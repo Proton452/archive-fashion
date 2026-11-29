@@ -10,7 +10,7 @@ Site : https://lovegofinds.com — hébergé sur Vercel, déployé automatiqueme
 - **Polices** : Poppins (sans, tout le site) + DM Serif Display via Google Fonts
 - **Données produits** : CSV du partenaire (My Little Shop / theqcbook) → `scripts/build_catalog.py` → `data/men.json` + `data/women.json` (statiques, servis par Vercel) **+ les maillots (ARTICLE = jersey) de la 1re feuille du Google Sheet**, servis par `/api/jerseys` (mis en cache 5 min par Vercel, donc une modif du sheet apparaît en ≤ 5 min) avec leurs marques best seller. Pour mettre à jour le CSV : `python scripts/build_catalog.py <chemin du csv>` puis commit.
 - **Images produits** : `img.theqcbook.com` (fournies par le CSV)
-- **Analytics** : GA4 (`G-H85B12JS2Y`) + Vercel Insights
+- **Analytics** : GA4 (`G-H85B12JS2Y`) + Vercel Insights + Microsoft Clarity (`zl9ekd0ut9`, script dans le `<head>` des 6 pages : index, women, reviews, faq, how-to-order, legal ; pas sur 404)
 
 ## Structure
 
