@@ -52,6 +52,19 @@
     return (dict && dict[norm(text)]) || text;
   }
 
+  // Translated text → its English original (for analytics: one name per button in every language)
+  let reverse = null, reverseOf = null;
+  function english(text) {
+    const dict = window.I18N_DICT;
+    if (!dict) return text;
+    if (reverseOf !== dict) {
+      reverse = new Map();
+      Object.keys(dict).forEach(k => reverse.set(norm(String(dict[k]).replace(/<[^>]*>/g, '')), k));
+      reverseOf = dict;
+    }
+    return reverse.get(norm(text)) || text;
+  }
+
   // ─── Static page text ─────────────────────────
   // Text nodes are matched one by one. An element mixing text with inline tags
   // ("Tap <strong>here</strong> to…") can also be translated as a
@@ -388,6 +401,7 @@
     get lang() { return lang; },
     langs: LANGS,
     t,
+    english,
     setLanguage,
     setCurrency,
     mountPicker: buildPicker,

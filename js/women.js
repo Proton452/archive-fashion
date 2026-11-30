@@ -626,7 +626,7 @@ function appendNextBatch() {
         if (window.RealPhotos) RealPhotos.open(p.id, { tab: 'qc' });   // Photos pill: straight to the real photos
         return;
       }
-      gaEvent('click_product', { item_name: name, price, item_type: p.article });
+      gaEvent('click_product', { item_name: name, item_id: Favs.key(p), item_brand: p.brand || '', price, item_type: p.article, source: 'card' });
       Recent.add(Favs.key(p));
     });
 

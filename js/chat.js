@@ -659,6 +659,12 @@
     const a = e.target.closest && e.target.closest('a[href*="lovegobuy.com"]');
     if (!a || e.defaultPrevented) return;
     try { sessionStorage.setItem(LEFT_KEY, String(Date.now())); } catch (e) {}
+    // Microsoft Clarity: tags the session so recordings can be filtered on visitors who
+    // went to Lovegobuy (sign-up link vs product link).
+    if (typeof window.clarity === 'function') {
+      window.clarity('event', 'clic_lovegobuy');
+      if (/signup/.test(a.href)) window.clarity('event', 'clic_inscription');
+    }
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) backFromLovegobuy(); });
   window.addEventListener('pageshow', backFromLovegobuy);   // reloaded or restored from the back cache
