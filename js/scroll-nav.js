@@ -40,7 +40,7 @@
     ticking = false;
     const y = window.scrollY;
     markStuck();
-    markCompact(y);
+    markCompact();
 
     // Phones hide everything; larger screens only the shop bar (and only where there is one)
     const hideClass  = phone.matches ? 'nav-hidden' : 'bar-hidden';
@@ -62,13 +62,16 @@
     if (Math.abs(delta) > MIN_DELTA) lastY = y;
   }
 
-  // Big logo at the top of the page; the bar shrinks only once the visitor has really
-  // started scrolling (not on the first pixels), and grows back near the top. Two
-  // thresholds so it doesn't flicker around one value.
-  const COMPACT_IN = 140, COMPACT_OUT = 60;
-  function markCompact(y) {
-    if (y > COMPACT_IN) root.classList.add('nav-compact');
-    else if (y < COMPACT_OUT) root.classList.remove('nav-compact');
+  // Big logo while the visitor is still in the page's top section (title, buttons); the bar
+  // shrinks once that section has scrolled away under it, i.e. where the catalog or the
+  // page's content starts (Cinejoy does the same, ~525 px on a computer). It grows back
+  // when the section comes back into view; 40 px of slack so it doesn't flicker.
+  const heroEl = document.querySelector('.hero, .page-hero');
+  function markCompact() {
+    const navBottom = nav.getBoundingClientRect().bottom;
+    const edge = heroEl ? heroEl.getBoundingClientRect().bottom : 300 - window.scrollY;
+    if (edge < navBottom) root.classList.add('nav-compact');
+    else if (edge > navBottom + 40) root.classList.remove('nav-compact');
   }
 
   // Shop bar stuck under the nav (products scroll under it): it gets its frosted glass
@@ -89,5 +92,5 @@
   window.addEventListener('resize', () => { measureBar(); update(); }, { passive: true });
   measureBar();
   markStuck();
-  markCompact(window.scrollY);
+  markCompact();
 })();

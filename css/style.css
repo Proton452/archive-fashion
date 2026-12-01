@@ -4109,8 +4109,8 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 .bar-hidden .shop-bar { transform: translateY(calc(-1 * (var(--header-h, 170px) + var(--nav-top)))); }
 
 /* ── Shrink on scroll (like Cinejoy): big logo at the top of the page, the bar gets smaller
-   and moves up once the page has scrolled 140 px (.nav-compact on <html>, js/scroll-nav.js;
-   back under 60 px). Everything placed under the bar follows --nav-top. ── */
+   and moves up once the top section (title, buttons) has scrolled away under it
+   (.nav-compact on <html>, markCompact() in js/scroll-nav.js). Everything placed under the bar follows --nav-top. ── */
 .nav { transition: top 0.35s var(--ease-out), background-color 0.3s, box-shadow 0.3s, transform 0.38s var(--ease-slide); }
 .shop-bar { transition: top 0.35s var(--ease-out), transform 0.38s var(--ease-slide), background-color 0.3s, box-shadow 0.3s; }
 .nav__brand-logo, .nav__brand .lovio-word { transition: height 0.35s var(--ease-out); }
