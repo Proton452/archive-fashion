@@ -3838,3 +3838,140 @@ a.reviews__tp-inline {
   box-shadow: var(--capsule-edge);
   border: 0;
 }
+
+/* Burger: a round glass button */
+.nav__burger {
+  border: 0;
+  border-radius: 999px;
+  background: var(--capsule);
+  box-shadow: var(--capsule-edge);
+}
+
+/* Men / Women switch (phones): iOS segmented control, white thumb instead of the red outline */
+@media (max-width: 1279px) {
+  .gender-switch {
+    background: var(--track);
+    border: 0;
+    box-shadow: none;
+  }
+}
+.gender-switch__thumb {
+  background: #fff;
+  border: 0;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 3px 8px rgba(0,0,0,0.07);
+}
+
+/* ── Category tabs: glass pills, the current one in black (was: underline) ── */
+.cat-tabs { gap: 8px; padding-top: 10px; padding-bottom: 6px; }
+.cat-tab {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--capsule);
+  box-shadow: var(--capsule-edge);
+  color: var(--text);
+  font-size: 0.85rem;
+  transition: background-color 0.2s, color 0.2s, transform 0.16s var(--ease-out);
+}
+@media (hover: hover) {
+  .cat-tab:hover { background: #fff; color: var(--text); }
+}
+.cat-tab.is-active {
+  background: var(--text);
+  color: #fff;
+  box-shadow: 0 4px 12px -4px rgba(36, 27, 25, 0.45);
+}
+.cat-page-link { padding-top: 8px; padding-bottom: 8px; }
+
+/* Sub-categories, leagues, clubs: smaller glass pills */
+.cat-chip {
+  border: 0;
+  background: var(--capsule);
+  box-shadow: var(--capsule-edge);
+  color: var(--text);
+}
+@media (hover: hover) {
+  .cat-chip:hover { background: #fff; color: var(--text); }
+}
+.cat-chip.is-active { background: var(--text); color: #fff; box-shadow: 0 4px 12px -4px rgba(36, 27, 25, 0.45); }
+
+/* ── Search / Category / Price: iOS fields, no borders ── */
+.toolbar { padding-top: 6px; padding-bottom: 10px; }
+.toolbar__filter-btn,
+.toolbar__sort,
+.toolbar__search {
+  border: 0;
+  border-radius: 12px;
+  background: var(--capsule);
+  box-shadow: var(--capsule-edge);
+  color: var(--text);
+}
+.toolbar__filter-btn,
+.toolbar__sort { padding: 10px 14px; font-weight: 600; }
+.toolbar__search { padding-top: 10px; padding-bottom: 10px; }
+.toolbar__search:focus { border: 0; box-shadow: var(--capsule-edge), 0 0 0 3px rgba(235, 45, 42, 0.18); }
+@media (hover: hover) {
+  .toolbar__filter-btn:hover,
+  .toolbar__sort:hover { background: #fff; color: var(--text); }
+}
+.toolbar__filter-btn.is-active { color: var(--accent); box-shadow: var(--capsule-edge), inset 0 0 0 1.5px var(--accent); }
+.toolbar__filter-dropdown {
+  background: #fff;
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 0 0 0.5px rgba(0,0,0,0.08), 0 16px 40px -12px rgba(60, 20, 20, 0.25);
+}
+.toolbar__filter-item::before { border-radius: 5px; }
+
+/* ── Product cards: glass cards, the photo on a white rounded square inside ── */
+.collection__grid { gap: 12px; }
+.product-card,
+.skeleton-card {
+  background: var(--glass);
+  border-radius: 22px;
+  padding: 6px;
+  box-shadow: var(--glass-edge);
+}
+@media (hover: hover) {
+  .product-card:hover { background: rgba(255, 255, 255, 0.85); }
+}
+.product-card__image,
+.skeleton-card__image { border-radius: 17px; }
+.product-card__info { border-top: 0; padding: 0.7rem 0.6rem 0.5rem; }
+@media (max-width: 768px) {
+  .collection__grid { gap: 8px; }
+  .product-card, .skeleton-card { border-radius: 18px; padding: 5px; }
+  .product-card__image, .skeleton-card__image { border-radius: 14px; }
+}
+@media (max-width: 480px) {
+  .product-card .product-card__info { padding: 0.6rem 0.45rem 0.45rem; }
+}
+
+/* "Photos" pill and heart on the photo: frosted glass */
+.product-card__photos {
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.06);
+}
+
+/* ── Other cards and boxes: same glass ── */
+.review-card,
+.faq__list,
+.legal__card,
+.track-box__input,
+.track-box__result,
+.football-notice,
+.collab-strip__btn,
+.collection__empty-btn,
+.video-placeholder,
+.back-to-top {
+  background: var(--glass);
+  border-color: transparent;
+  box-shadow: var(--glass-edge);
+}
+.review-card, .faq__list, .legal__card { border-radius: 22px; }
+.video-placeholder { border: 1.5px dashed rgba(235, 45, 42, 0.25); border-radius: 22px; }
+
+/* AI assistant button: same red pill as the main button */
+.chat-bubble { box-shadow: 0 12px 28px -10px rgba(235, 45, 42, 0.7); }

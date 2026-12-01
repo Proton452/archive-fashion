@@ -47,6 +47,15 @@ archive-fashion/
 └── logo.svg            Favicon
 ```
 
+## Design Lovio (branche dev) — fond à halo, verre façon iOS
+
+- Inspiré de Cinejoy (boutons iOS), BeatLink (barre flottante) et ScaleLab (`/Users/tdt/Documents/ScaleLab`, fond à halo de `components/BackdropCanvas.tsx`).
+- **Police** : SF Pro sur Apple, Inter (Google Fonts) ailleurs (`--sans`, `--display`). Plus de Poppins ni DM Serif.
+- **Fond** : `html` en `--page` (#F7F5F5), `body` transparent, et `js/halo.js` (6 pages) dessine dans un canvas fixe `.halo-bg` un halo rouge en haut à droite, rose en bas à gauche, lueur en haut : calculé pixel par pixel avec un léger bruit (Safari ne lisse pas les dégradés CSS et montre des anneaux), redessiné seulement si la largeur change ou la hauteur de plus de 160 px.
+- **Couche « LOVIO DESIGN » à la fin de `css/style.css`** : uniquement des propriétés visuelles (fonds, bordures, rayons, ombres, polices) par-dessus les règles d'origine. Ne pas y mettre de `display` (ça écrasait le `display: none` des téléphones sur `.nav__cta`). Tokens : `--glass`, `--glass-bar`, `--glass-blur`, `--glass-edge`, `--capsule`, `--capsule-edge`, `--track`.
+- Bandes de page transparentes (hero, onglets, toolbar, footer, sections), barre onglets + recherche collante en verre flouté. Barre du haut : verre pleine largeur sur téléphone, capsule flottante (12 px du haut) à partir de 1280 px. Liens = contrôle segmenté iOS (piste grise, pastille blanche). Boutons en pilule (rouge avec ombre rouge, secondaire en verre). Onglets catégories = pilules en verre, l'actif en noir. Champs recherche / Category / Price sans bordure. Cartes produits = cartes en verre (rayon 22 px, 18 px sur téléphone) avec la photo sur un carré blanc arrondi. Titre : 2e ligne en gris (#A69E9D) façon Apple au lieu du rouge.
+- Pas encore fait : barre d'onglets en bas sur téléphone (proposée, en attente), flèches → dans les boutons.
+
 ## Design Tokens (css/style.css :root) — palette Lovio (branche dev), plus aucun vert sauf le point « en ligne » du chat. Étoiles Trustpilot (badge du haut + page Reviews) en noir du logo (`--text`), moitié vide en #D9CFCD : demandé par l'utilisateur, le vert faisait bizarre avec le rouge
 
 | Variable       | Valeur    | Usage                      |
