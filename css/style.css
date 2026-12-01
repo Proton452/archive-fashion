@@ -154,9 +154,9 @@ a { text-decoration: none; color: inherit; }
 
 .nav__brand-logo {
   display: block;
-  width: 42px;   /* big enough to see the magnifying glass */
-  height: 42px;
-  min-width: 42px;
+  width: auto;   /* assets/lovio-mark-*.png: cropped to the drawing, no transparent margins */
+  height: 44px;  /* Cinejoy's logo height on computers */
+  min-width: 0;
   object-fit: contain;
   flex-shrink: 0;
   pointer-events: none;
@@ -180,7 +180,7 @@ a { text-decoration: none; color: inherit; }
 /* Slightly lowered: the heart is wide at the top and pointed at the bottom, so a word centred
    on its box read high. Picked by the owner between versions 4 (0.05em) and 5 (0.10em). */
 .nav__brand .lovio-word,
-.footer__brand .lovio-word { translate: 0 0.075em; }
+.footer__brand .lovio-word { translate: 0 0.05em; }
 .nav__brand { gap: 4px; }
 
 .nav__brand-text {
@@ -2438,7 +2438,7 @@ a.reviews__tp-inline {
   letter-spacing: -0.02em;
   color: var(--text);
 }
-.footer__brand-logo { display: block; width: 20px; height: 20px; min-width: 20px; flex-shrink: 0; }
+.footer__brand-logo { display: block; width: auto; height: 20px; min-width: 0; flex-shrink: 0; }
 
 .footer__brand-text { display: inline-flex; align-items: baseline; gap: 2px; }
 .footer__brand-accent { color: var(--accent); }
@@ -2595,7 +2595,7 @@ a.reviews__tp-inline {
   .nav__burger { display: flex; }
   .nav__cta { font-size: 0.75rem; padding: 8px 12px; }
   .nav__brand { font-size: 1.45rem; gap: 3px; }
-  .nav__brand-logo { width: 36px; height: 36px; min-width: 36px; }
+  .nav__brand-logo { width: auto; height: 34px; min-width: 0; }
 
   /* Mobile menu: now visible (display: flex) */
   .nav__mobile { display: flex; }
@@ -2670,7 +2670,7 @@ a.reviews__tp-inline {
 @media (max-width: 380px) {
   .nav { gap: 0.5rem; }
   .nav__brand { font-size: 1.3rem; }
-  .nav__brand-logo { width: 32px; height: 32px; min-width: 32px; }
+  .nav__brand-logo { width: auto; height: 31px; min-width: 0; }
   .nav__right { gap: 0.25rem; }
   .locale__btn { padding: 0 6px; }
   .hero__tp-badge { gap: 5px; padding: 6px 12px; font-size: 0.72rem; }   /* long translations ("700+ Bewertungen") fit */
@@ -3973,9 +3973,10 @@ a.reviews__tp-inline {
   box-shadow: none;
 }
 @media (min-width: 1280px) {
-  .nav { top: 12px; }
-  .hero { padding-top: calc(var(--nav-h) + 12px + 3.5rem); }
-  .shop-bar { top: calc(var(--nav-h) + 12px); }
+  :root { --nav-top: 18px; }   /* the floating bar's distance from the top (logo where Cinejoy's is) */
+  .nav { top: var(--nav-top); padding-left: 48px; padding-right: 48px; }
+  .hero { padding-top: calc(var(--nav-h) + var(--nav-top) + 3.5rem); }
+  .shop-bar { top: calc(var(--nav-h) + var(--nav-top)); }
 }
 .nav__pill {
   background: var(--capsule);
@@ -4043,7 +4044,7 @@ body:has(.nav__mobile.is-open) .nav {
 }
 .shop-bar.is-stuck::before { opacity: 1; }
 @media (min-width: 1280px) {
-  .shop-bar::before { top: calc(-1 * (var(--nav-h) + 12px)); }
+  .shop-bar::before { top: calc(-1 * (var(--nav-h) + var(--nav-top))); }
 }
 
 /* Same soft scroll edge under the top pills: on pages without a tabs bar (Reviews, FAQ…)
@@ -4068,7 +4069,7 @@ body:has(.nav__mobile.is-open) .nav {
 body:not(:has(#shopBar)) .nav.is-scrolled::before,
 .bar-hidden .nav::before { opacity: 1; }
 @media (min-width: 1280px) {
-  .nav::before { top: -12px; height: calc(100% + 12px + 36px); }
+  .nav::before { top: calc(-1 * var(--nav-top)); height: calc(100% + var(--nav-top) + 36px); }
 }
 
 /* Language / currency: a round glass settings button (gear) instead of "EN · €" */
