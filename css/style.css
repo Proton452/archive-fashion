@@ -163,6 +163,7 @@ a { text-decoration: none; color: inherit; }
 }
 .on-dark .lovio-word,
 .lovio-word.on-dark { color: #fff; }
+.nav__brand .lovio-word { height: 1em; }   /* 26 px computer, 23 px phone: the heart logo stays the main piece */
 
 .nav__brand-text {
   display: inline-flex;
