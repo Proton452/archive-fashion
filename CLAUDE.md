@@ -47,7 +47,7 @@ archive-fashion/
 └── logo.svg            Favicon
 ```
 
-## Design Tokens (css/style.css :root) — palette Lovio (branche dev), plus aucun vert sauf le point « en ligne » du chat et Trustpilot
+## Design Tokens (css/style.css :root) — palette Lovio (branche dev), plus aucun vert sauf le point « en ligne » du chat. Étoiles Trustpilot (badge du haut + page Reviews) en noir du logo (`--text`), moitié vide en #D9CFCD : demandé par l'utilisateur, le vert faisait bizarre avec le rouge
 
 | Variable       | Valeur    | Usage                      |
 |----------------|-----------|----------------------------|
