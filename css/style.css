@@ -180,7 +180,7 @@ a { text-decoration: none; color: inherit; }
    letters' body, so the word looked low and far; raised a little and moved closer (in em, so it
    holds at every size). Measured on screenshots, see CLAUDE.md. */
 .nav__brand .lovio-word,
-.footer__brand .lovio-word { translate: 0 -0.11em; }
+.footer__brand .lovio-word { translate: 0 -0.05em; }
 .nav__brand { gap: 4px; }
 
 .nav__brand-text {
