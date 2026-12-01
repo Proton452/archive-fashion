@@ -3918,13 +3918,17 @@ a.reviews__tp-inline {
    corners clip it (overflow: hidden), the name and price sit on the glass below */
 .product-card__image,
 .skeleton-card__image { border-radius: 0; }
-.product-card__info { border-top: 0; padding: 0.8rem 1rem 0.95rem; }
+.product-card__info { border-top: 0; padding: 0.3rem 1rem 0.95rem; }
+/* No divider between photo and name (the white photo melts into the white card), so the
+   item fills more of its square and the name sits closer: no empty band in between */
+.product-card__image img { width: 90%; height: 90%; }
+.skeleton-card__info { border-top: 0; }   /* loading cards match: no divider either */
 @media (max-width: 768px) {
   .collection__grid { gap: 8px; }
   .product-card, .skeleton-card { border-radius: 18px; }
 }
 @media (max-width: 480px) {
-  .product-card .product-card__info { padding: 0.65rem 0.7rem 0.8rem; }
+  .product-card .product-card__info { padding: 0.25rem 0.7rem 0.8rem; }
 }
 
 /* "Photos" pill and heart on the photo: frosted glass */
