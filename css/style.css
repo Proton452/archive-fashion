@@ -176,6 +176,12 @@ a { text-decoration: none; color: inherit; }
 .on-dark .lovio-word,
 .lovio-word.on-dark { color: #fff; }
 .nav__brand .lovio-word { height: 1em; }   /* 26 px computer, 23 px phone: the heart logo stays the main piece */
+/* Optical alignment with the heart logo: the tall L makes the word's box centre sit above its
+   letters' body, so the word looked low and far; raised a little and moved closer (in em, so it
+   holds at every size). Measured on screenshots, see CLAUDE.md. */
+.nav__brand .lovio-word,
+.footer__brand .lovio-word { translate: 0 -0.11em; }
+.nav__brand { gap: 4px; }
 
 .nav__brand-text {
   display: inline-flex;
@@ -2588,7 +2594,7 @@ a.reviews__tp-inline {
   .nav__center { display: none; }
   .nav__burger { display: flex; }
   .nav__cta { font-size: 0.75rem; padding: 8px 12px; }
-  .nav__brand { font-size: 1.45rem; gap: 6px; }
+  .nav__brand { font-size: 1.45rem; gap: 3px; }
   .nav__brand-logo { width: 36px; height: 36px; min-width: 36px; }
 
   /* Mobile menu: now visible (display: flex) */
@@ -4076,3 +4082,6 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 .locale__btn svg { display: block; transition: rotate 0.4s var(--ease-out); }
 @media (hover: hover) { .locale__btn:hover svg { rotate: 45deg; } }
 @media (max-width: 768px) { .locale__btn { width: 38px; height: 38px; } }
+
+/* Footer brand: same optical alignment as the navbar's (the base rule above sets 7px) */
+.footer__brand { gap: 3px; }
