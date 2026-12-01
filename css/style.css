@@ -845,7 +845,7 @@ a.reviews__tp-inline {
 /* Men / Women switch at the top of the hero: shown only while the nav links are in the burger menu */
 .gender-switch { display: none; }
 
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   .gender-switch {
     position: relative;
     display: inline-grid;
@@ -984,7 +984,7 @@ a.reviews__tp-inline {
    where the nav links sit in the burger menu. Stays reachable while scrolling the items */
 .cat-page-link { display: none; }
 
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   .cat-page-link {
     display: block;
     flex-shrink: 0;
@@ -2576,7 +2576,7 @@ a.reviews__tp-inline {
 
 /* Nav links move to the burger menu before they collide with the language button
    and the sign-up button (longer in French, German, Portuguese…) */
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   .nav { grid-template-columns: 1fr auto; }
   .nav__center { display: none; }
   .nav__burger { display: flex; }
@@ -3829,7 +3829,7 @@ a.reviews__tp-inline {
 }
 
 /* Men / Women switch (phones): iOS segmented control, white thumb instead of the red outline */
-@media (max-width: 1279px) {
+@media (max-width: 1023px) {
   .gender-switch {
     background: var(--track);
     border: 0;
@@ -3977,7 +3977,7 @@ a.reviews__tp-inline {
   border-bottom: 0;
   box-shadow: none;
 }
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   :root { --nav-top: 22px; }
   .nav { padding-left: 48px; padding-right: 48px; }
   .hero { padding-top: calc(var(--nav-h) + 3.5rem); }
@@ -4047,7 +4047,7 @@ body:has(.nav__mobile.is-open) .nav {
   transition: opacity 0.3s;
 }
 .shop-bar.is-stuck::before { opacity: 1; }
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
 
 }
 
@@ -4072,7 +4072,7 @@ body:has(.nav__mobile.is-open) .nav {
 }
 body:not(:has(#shopBar)) .nav.is-scrolled::before,
 .bar-hidden .nav::before { opacity: 1; }
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
 
 }
 
@@ -4096,7 +4096,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 /* ── Breathing room above the top bar (logo, buttons): --nav-top on every page and size.
    The bar sits that far from the top; everything placed under the bar follows. ── */
 :root { --nav-top: 14px; }
-@media (min-width: 1280px) { :root { --nav-top: 22px; } }
+@media (min-width: 1024px) { :root { --nav-top: 22px; } }
 .nav { top: var(--nav-top); }
 .hero, .page-hero { margin-top: var(--nav-top); }
 .shop-bar { top: calc(var(--nav-h) + var(--nav-top)); }
@@ -4114,7 +4114,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
    transforms are animated (GPU, no re-layout at each frame) and nothing in the page moves:
    --nav-top itself never changes, so the content below doesn't jump. ── */
 :root { --compact-shift: -8px; --compact-scale: 0.82; }
-@media (min-width: 1280px) { :root { --compact-shift: -12px; --compact-scale: 0.77; } }
+@media (min-width: 1024px) { :root { --compact-shift: -12px; --compact-scale: 0.77; } }
 .nav { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s, box-shadow 0.3s; }
 .shop-bar { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s, box-shadow 0.3s; }
 .nav__brand {
@@ -4177,3 +4177,13 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   background: #fff;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.12);
 }
+
+/* Links pill on smaller computers too (Mac Safari windows, 13" laptops): from 1024 px instead of
+   1280, tighter between 1024 and 1279 so logo, pill, gear and Sign up all fit, in every language */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .nav { padding-left: 28px; padding-right: 28px; gap: 12px; }
+  .nav__link { padding: 0 14px; }
+  .nav__cta { padding: 0 16px; font-size: 0.82rem; }
+  .nav__right { gap: 0.5rem; }
+}
+.nav-tight .nav__cta { display: none; }   /* see fitNav() in js/scroll-nav.js */

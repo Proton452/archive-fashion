@@ -91,6 +91,23 @@
   }, { passive: true });
 
   window.addEventListener('resize', () => { measureBar(); update(); }, { passive: true });
+  // Links pill on narrower computers (1024-1279 px, or Mac Safari windows) in long languages
+  // (French, German, Portuguese…): if logo, links and the right side don't all fit, the
+  // top bar's Sign up button steps aside (.nav-tight). The red one in the page, the menu
+  // and every item link still carry the invite code.
+  function fitNav() {
+    const pill = document.querySelector('.nav__pill'), brand = document.querySelector('.nav__brand'),
+          right = document.querySelector('.nav__right');
+    root.classList.remove('nav-tight');
+    if (!pill || !brand || !right || !pill.offsetWidth) return;
+    const p = pill.getBoundingClientRect(), b = brand.getBoundingClientRect(), r = right.getBoundingClientRect();
+    if (p.left < b.right + 12 || p.right + 8 > r.left || r.right > document.documentElement.clientWidth) root.classList.add('nav-tight');
+  }
+  fitNav();
+  window.addEventListener('resize', fitNav, { passive: true });
+  document.addEventListener('localechange', fitNav);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
+
   measureBar();
   markStuck();
   markCompact();
