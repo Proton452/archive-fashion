@@ -151,6 +151,19 @@ a { text-decoration: none; color: inherit; }
   user-select: none;
 }
 
+/* "Lovio" wordmark (assets/lovio-wordmark.svg): letters in currentColor, heart always red.
+   Sized in em, so it follows the brand's font-size; on a dark background give the parent a
+   light color (or add .on-dark) and the letters turn white. */
+.lovio-word {
+  display: block;
+  height: 1.2em;
+  width: auto;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+.on-dark .lovio-word,
+.lovio-word.on-dark { color: #fff; }
+
 .nav__brand-text {
   display: inline-flex;
   align-items: baseline;
