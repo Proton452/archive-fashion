@@ -75,6 +75,7 @@ window.addEventListener('scroll', () => {
   nav.classList.toggle('is-scrolled', window.scrollY > 20);
   if (backToTop) backToTop.classList.toggle('is-visible', window.scrollY > 600);
 }, { passive: true });
+nav.classList.toggle('is-scrolled', window.scrollY > 20);   // page opened or reloaded mid-scroll: glass bar right away
 
 // ─── Highlight active nav page ───────────────────
 (function () {

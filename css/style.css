@@ -3727,11 +3727,17 @@ a.reviews__tp-inline {
 }
 .hero { background: none; }
 
-/* Sticky tabs + search: frosted glass, so the products scroll under it */
+/* Sticky tabs + search: clear over the halo at rest, frosted glass once stuck under the nav
+   (.is-stuck, js/scroll-nav.js), so the products scroll under glass */
 .shop-bar {
+  background: transparent;
+  transition: transform 0.38s var(--ease-slide), background-color 0.3s, box-shadow 0.3s;
+}
+.shop-bar.is-stuck {
   background: var(--glass-bar);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
+  box-shadow: 0 0.5px 0 rgba(0, 0, 0, 0.06);
 }
 .cat-tabs-wrapper::after { background: linear-gradient(to right, rgba(250,248,248,0), rgba(250,248,248,0.95)); }
 
@@ -3975,3 +3981,32 @@ a.reviews__tp-inline {
 
 /* AI assistant button: same red pill as the main button */
 .chat-bubble { box-shadow: 0 12px 28px -10px rgba(235, 45, 42, 0.7); }
+
+/* ── Top bar, iOS style: no bar at the top of the page (logo and buttons float on the
+   halo), the frosted glass fades in once the page scrolls under it (.is-scrolled, set by
+   main.js / women.js / nav.js) or while the phone menu is open ── */
+.nav {
+  transition: background-color 0.3s, box-shadow 0.3s, border-color 0.3s,
+              -webkit-backdrop-filter 0.3s, backdrop-filter 0.3s, transform 0.38s var(--ease-slide);
+}
+.nav:not(.is-scrolled) {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+/* Floating alone on the halo, the links get their own glass capsule */
+.nav:not(.is-scrolled) .nav__pill {
+  background: var(--capsule);
+  box-shadow: var(--capsule-edge);
+}
+body:has(.nav__mobile.is-open) .nav {
+  background: var(--glass-bar);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+@media (min-width: 1280px) {
+  body:has(.nav__mobile.is-open) .nav { background: var(--glass); box-shadow: var(--glass-edge); }
+}

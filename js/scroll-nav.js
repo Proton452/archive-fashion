@@ -39,6 +39,7 @@
   function update() {
     ticking = false;
     const y = window.scrollY;
+    markStuck();
 
     // Phones hide everything; larger screens only the shop bar (and only where there is one)
     const hideClass  = phone.matches ? 'nav-hidden' : 'bar-hidden';
@@ -60,6 +61,14 @@
     if (Math.abs(delta) > MIN_DELTA) lastY = y;
   }
 
+  // Shop bar stuck under the nav (products scroll under it): it gets its frosted glass
+  // (.is-stuck); at rest in the page it stays clear over the halo
+  function markStuck() {
+    if (!shopBar) return;
+    const top = shopBar.getBoundingClientRect().top;
+    shopBar.classList.toggle('is-stuck', top <= parseFloat(getComputedStyle(shopBar).top) + 1);
+  }
+
   window.addEventListener('scroll', () => {
     if (!ticking) {
       ticking = true;
@@ -69,4 +78,5 @@
 
   window.addEventListener('resize', () => { measureBar(); update(); }, { passive: true });
   measureBar();
+  markStuck();
 })();
