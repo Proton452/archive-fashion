@@ -4107,3 +4107,23 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 .nav-hidden .nav { transform: translateY(calc(-1 * (var(--header-h, 100%) + var(--nav-top)))); }
 .nav-hidden .shop-bar,
 .bar-hidden .shop-bar { transform: translateY(calc(-1 * (var(--header-h, 170px) + var(--nav-top)))); }
+
+/* ── Shrink on scroll (like Cinejoy): big logo at the top of the page, the bar gets smaller
+   and moves up once the page scrolls (.is-scrolled on .nav, set by main.js / women.js /
+   nav.js). Everything placed under the bar follows --nav-top. ── */
+.nav { transition: top 0.35s var(--ease-out), background-color 0.3s, box-shadow 0.3s, transform 0.38s var(--ease-slide); }
+.shop-bar { transition: top 0.35s var(--ease-out), transform 0.38s var(--ease-slide), background-color 0.3s, box-shadow 0.3s; }
+.nav__brand-logo, .nav__brand .lovio-word { transition: height 0.35s var(--ease-out); }
+:root:has(.nav.is-scrolled) { --nav-top: 6px; }
+.nav.is-scrolled .nav__brand-logo { height: 34px; }
+.nav.is-scrolled .nav__brand .lovio-word { height: 26px; }
+@media (min-width: 1280px) {
+  :root:has(.nav.is-scrolled) { --nav-top: 10px; }
+}
+@media (max-width: 768px) {
+  .nav.is-scrolled .nav__brand-logo { height: 28px; }
+  .nav.is-scrolled .nav__brand .lovio-word { height: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav, .shop-bar, .nav__brand-logo, .nav__brand .lovio-word { transition: none; }
+}
