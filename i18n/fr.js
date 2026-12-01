@@ -12,7 +12,7 @@ window.I18N_DICT = {
  "Football jerseys &": "Maillots de foot &",
  "trending finds": "pépites tendance",
  "Women's fits & trending finds": "Looks femme & pépites tendance",
- "top quality, unbeatable prices": "top qualité, prix imbattables",
+ "the same quality for less": "la même qualité pour moins cher",
  "6,000+ curated finds, shipped worldwide via Lovegobuy.": "6 000+ pépites sélectionnées, livrées partout dans le monde via Lovegobuy.",
  "1,500+ curated finds, shipped worldwide via Lovegobuy.": "1 500+ pépites sélectionnées, livrées partout dans le monde via Lovegobuy.",
  "How it works": "Comment ça marche",

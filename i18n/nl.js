@@ -12,7 +12,7 @@ window.I18N_DICT = {
  "Football jerseys &": "Voetbalshirts &",
  "trending finds": "trendy vondsten",
  "Women's fits & trending finds": "Damesoutfits & trendy vondsten",
- "top quality, unbeatable prices": "topkwaliteit, onverslaanbare prijzen",
+ "the same quality for less": "dezelfde kwaliteit voor minder",
  "6,000+ curated finds, shipped worldwide via Lovegobuy.": "6.000+ geselecteerde finds, wereldwijd verzonden via Lovegobuy.",
  "1,500+ curated finds, shipped worldwide via Lovegobuy.": "1.500+ geselecteerde finds, wereldwijd verzonden via Lovegobuy.",
  "How it works": "Hoe het werkt",

@@ -3805,6 +3805,7 @@ a.reviews__tp-inline {
   line-height: 1.04;
 }
 .hero__title-accent { color: #A69E9D; }
+.hero__title-accent { display: inline-block; text-wrap: balance; }   /* phones: no lone last word ("less") on its own line */
 .hero__sub { line-height: 1.55; }
 
 /* Trustpilot badge: a glass capsule instead of the pink one */

@@ -12,7 +12,7 @@ window.I18N_DICT = {
  "Football jerseys &": "قمصان كرة القدم و",
  "trending finds": "أحدث الصيحات",
  "Women's fits & trending finds": "إطلالات نسائية وأحدث الصيحات",
- "top quality, unbeatable prices": "جودة عالية وأسعار لا تُقاوم",
+ "the same quality for less": "الجودة نفسها بسعر أقل",
  "6,000+ curated finds, shipped worldwide via Lovegobuy.": "أكثر من 6000 قطعة مختارة، مع الشحن إلى جميع أنحاء العالم عبر Lovegobuy.",
  "1,500+ curated finds, shipped worldwide via Lovegobuy.": "أكثر من 1500 قطعة مختارة، مع الشحن إلى جميع أنحاء العالم عبر Lovegobuy.",
  "How it works": "كيف يعمل",
