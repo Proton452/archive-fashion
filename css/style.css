@@ -674,7 +674,7 @@ a.reviews__tp-inline {
 
 .hero__tp-count { color: var(--text-muted); }
 
-.hero__tp-badge > * { white-space: nowrap; }   /* stars and "600+ reviews" never split over two lines */
+.hero__tp-badge > * { white-space: nowrap; }   /* stars and "700+ reviews" never split over two lines */
 
 .hero__title {
   font-family: var(--sans);
@@ -2659,7 +2659,7 @@ a.reviews__tp-inline {
   .nav__brand-logo { width: 32px; height: 32px; min-width: 32px; }
   .nav__right { gap: 0.25rem; }
   .locale__btn { padding: 0 6px; }
-  .hero__tp-badge { gap: 5px; padding: 6px 12px; font-size: 0.72rem; }   /* long translations ("600+ Bewertungen") fit */
+  .hero__tp-badge { gap: 5px; padding: 6px 12px; font-size: 0.72rem; }   /* long translations ("700+ Bewertungen") fit */
 }
 
 /* ================================================
