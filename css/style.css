@@ -177,8 +177,10 @@ a { text-decoration: none; color: inherit; }
 .lovio-word.on-dark { color: #fff; }
 .nav__brand .lovio-word { height: 1em; }   /* 26 px computer, 23 px phone: the heart logo stays the main piece */
 /* Word next to the heart logo: centred on it, and close to it */
-/* (no vertical nudge: the word's drawn top and bottom are centred on the heart, which is
-   what reads level; raising it to centre the small letters looked too high) */
+/* Slightly lowered: the heart is wide at the top and pointed at the bottom, so a word centred
+   on its box read high. Picked by the owner between versions 4 (0.05em) and 5 (0.10em). */
+.nav__brand .lovio-word,
+.footer__brand .lovio-word { translate: 0 0.075em; }
 .nav__brand { gap: 4px; }
 
 .nav__brand-text {
