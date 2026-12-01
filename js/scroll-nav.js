@@ -40,6 +40,7 @@
     ticking = false;
     const y = window.scrollY;
     markStuck();
+    markCompact(y);
 
     // Phones hide everything; larger screens only the shop bar (and only where there is one)
     const hideClass  = phone.matches ? 'nav-hidden' : 'bar-hidden';
@@ -61,6 +62,15 @@
     if (Math.abs(delta) > MIN_DELTA) lastY = y;
   }
 
+  // Big logo at the top of the page; the bar shrinks only once the visitor has really
+  // started scrolling (not on the first pixels), and grows back near the top. Two
+  // thresholds so it doesn't flicker around one value.
+  const COMPACT_IN = 140, COMPACT_OUT = 60;
+  function markCompact(y) {
+    if (y > COMPACT_IN) root.classList.add('nav-compact');
+    else if (y < COMPACT_OUT) root.classList.remove('nav-compact');
+  }
+
   // Shop bar stuck under the nav (products scroll under it): it gets its frosted glass
   // (.is-stuck); at rest in the page it stays clear over the halo
   function markStuck() {
@@ -79,4 +89,5 @@
   window.addEventListener('resize', () => { measureBar(); update(); }, { passive: true });
   measureBar();
   markStuck();
+  markCompact(window.scrollY);
 })();
