@@ -850,6 +850,7 @@ function appendNextBatch() {
         return;
       }
       gaEvent('click_product', { item_name: name, item_id: Favs.key(p), item_brand: p.brand || '', price, item_type: p.article, source: 'card' });
+      if (window.ItemViews) ItemViews.select(p);
       Recent.add(Favs.key(p));
       if (isFootball && link && currentCategoryTab === 'football' && !jerseyPopupDismissed) {
         e.preventDefault();
