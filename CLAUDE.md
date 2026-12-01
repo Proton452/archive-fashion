@@ -36,6 +36,7 @@ archive-fashion/
 │   └── partner.js      Liens partenaires (/slug → code d'invitation, feuille "Codes")
 ├── assets/
 │   ├── logo.png
+│   ├── lovio-logo-{96,64,512}.png  Logo Lovio (cœur rouge) : barre du haut (96, affiché 26 px), favicon (64), schema.org (512). Original 1254 px non commité : « Lovio logo.png »
 │   └── reviews/        Photos et miniatures vidéo des avis (WebP compressé)
 ├── og-image.jpg        Image d'aperçu des liens partagés (1200×630)
 ├── robots.txt / sitemap.xml
