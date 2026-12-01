@@ -398,17 +398,10 @@
 
   // Called right after the navbar in each page (before the first paint, so the button
   // doesn't pop in on every page change), then again on DOMContentLoaded to translate its label
-  function buildPicker() {
-    if (btn) { updateButton(); return; }
-    const right = document.querySelector('.nav__right');
-    if (!right || !window.Prices) return;
-    btn = el('button', 'locale__btn');
-    btn.type = 'button';
-    btn.setAttribute('aria-haspopup', 'dialog');
-    btn.addEventListener('click', open);
-    updateButton();
-    right.prepend(btn);
-  }
+  // The language / currency window now opens from the profile menu (js/profile.js);
+  // no button of its own any more (was a settings gear, before that "EN · €")
+  function buildPicker() {}
+
 
   window.I18N = {
     get lang() { return lang; },
@@ -418,6 +411,7 @@
     setLanguage,
     setCurrency,
     mountPicker: buildPicker,
+    openPicker: open,
   };
   window.t = t;
 

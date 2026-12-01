@@ -297,5 +297,8 @@ window.I18N_DICT = {
  "Styles": "موديلات",
  "Style": "موديل",
  "Available styles": "الموديلات المتاحة",
- "Every colour and design you can order.": "كل الألوان والتصاميم التي يمكنك طلبها."
+ "Every colour and design you can order.": "كل الألوان والتصاميم التي يمكنك طلبها.",
+  "Profile": "الملف الشخصي",
+  "Sign up on Lovegobuy": "سجّل في Lovegobuy",
+  "Get 500€ in shipping coupons": "احصل على قسائم شحن بقيمة 500 €",
 };

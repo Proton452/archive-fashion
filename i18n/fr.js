@@ -297,5 +297,8 @@ window.I18N_DICT = {
  "Styles": "Modèles",
  "Style": "Modèle",
  "Available styles": "Modèles disponibles",
- "Every colour and design you can order.": "Tous les coloris et motifs que tu peux commander."
+ "Every colour and design you can order.": "Tous les coloris et motifs que tu peux commander.",
+  "Profile": "Profil",
+  "Sign up on Lovegobuy": "Inscris-toi sur Lovegobuy",
+  "Get 500€ in shipping coupons": "500 € de coupons de livraison offerts",
 };

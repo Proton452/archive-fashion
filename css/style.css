@@ -4187,3 +4187,126 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   .nav__right { gap: 0.5rem; }
 }
 .nav-tight .nav__cta { display: none; }   /* see fitNav() in js/scroll-nav.js */
+
+/* ================================================================================
+   PROFILE MENU + CINEJOY-STYLE DARK GLASS (js/profile.js)
+   ================================================================================ */
+/* Computers: no right-hand group any more (Sign up and the gear moved into the profile
+   menu); the links pill goes to the right, like Cinejoy's */
+@media (min-width: 1024px) {
+  .nav { grid-template-columns: 1fr auto; }
+  .nav__right { display: none; }
+  .nav__center { justify-content: flex-end; }
+}
+
+/* Links pill in dark glass, as on Cinejoy (rgba(14,14,16,.38) + blur, faint light edge):
+   white text at 60 %, current page on a white pill with dark text */
+.nav__pill,
+.nav:not(.is-scrolled) .nav__pill {
+  background: rgba(22, 18, 17, 0.84);   /* dark enough not to turn taupe over the pink halo */
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 30px -6px rgba(40, 10, 10, 0.35);
+}
+.nav__link { color: rgba(255, 255, 255, 0.62); }
+@media (hover: hover) { .nav__link:hover { color: #fff; } }
+.nav__link.is-active-page { color: #111; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+.nav__pill-sep { background: rgba(255, 255, 255, 0.18); }
+
+/* Secondary button ("How it works") in the same dark glass, next to the solid red one
+   (Cinejoy: solid Play + dark glass "+ ⓘ") */
+.btn--ghost {
+  background: rgba(22, 18, 17, 0.84);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px -10px rgba(40, 10, 10, 0.4);
+}
+@media (hover: hover) { .btn--ghost:hover { background: rgba(22, 18, 17, 0.92); color: #fff; } }
+
+/* Profile button */
+.profile-btn { position: relative; display: flex; }
+.profile-btn__trigger {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  color: var(--text);
+  transition: background-color 0.2s, color 0.2s;
+}
+.profile-btn--in-pill { margin-inline-end: 2px; }
+.profile-btn--in-pill .profile-btn__trigger { color: rgba(255, 255, 255, 0.62); }
+@media (hover: hover) {
+  .profile-btn__trigger:hover { background: rgba(36, 27, 25, 0.06); }
+  .profile-btn--in-pill .profile-btn__trigger:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+}
+.profile-open .profile-btn--in-pill .profile-btn__trigger { color: #fff; background: rgba(255, 255, 255, 0.12); }
+@media (max-width: 1023px) {
+  .profile-btn__trigger { width: 40px; height: 40px; }
+}
+
+/* Menu: light frosted card under the icon (phones: full width under the bar) */
+.profile-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: -8px;
+  width: 360px;
+  padding: 6px;
+  border-radius: 22px;
+  text-align: start;
+  background: rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 24px 50px -16px rgba(60, 20, 20, 0.3);
+  z-index: 300;
+  animation: profile-in 0.18s var(--ease-out);
+}
+.profile-menu[hidden] { display: none; }
+@keyframes profile-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+@media (max-width: 1023px) {
+  .profile-menu { position: fixed; top: calc(var(--nav-h) + var(--nav-top) + 4px); left: 12px; right: 12px; width: auto; }
+}
+.profile-menu__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 16px;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14.5px;
+  font-weight: 500;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+@media (hover: hover) { .profile-menu__row:hover { background: rgba(36, 27, 25, 0.05); } }
+.profile-menu__row:active { background: rgba(36, 27, 25, 0.08); }
+.profile-menu__row > svg:last-child { margin-inline-start: auto; color: #B9B1B0; flex-shrink: 0; }
+.profile-menu__value + svg { margin-inline-start: 6px !important; }
+.profile-menu__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: rgba(118, 118, 128, 0.1);
+  flex-shrink: 0;
+}
+.profile-menu__icon--red { background: rgba(235, 45, 42, 0.1); color: var(--accent); }
+.profile-menu__text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.profile-menu__title { white-space: nowrap; }
+.profile-menu__text small { margin-top: 2px; font-size: 12.5px; font-weight: 400; color: var(--text-muted); }
+.profile-menu__value { margin-inline-start: auto; padding-inline-start: 12px; font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+.profile-menu__sep { height: 1px; margin: 4px 12px; background: rgba(36, 27, 25, 0.08); }
+[dir="rtl"] .profile-menu { right: auto; left: -8px; }
+[dir="rtl"] .profile-menu__row > svg:last-child { transform: scaleX(-1); }
+/* Phones / tablets: the profile icon is a round glass button like the burger next to it */
+@media (max-width: 1023px) {
+  .profile-btn__trigger { background: var(--capsule); box-shadow: var(--capsule-edge); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+}
