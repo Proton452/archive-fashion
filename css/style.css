@@ -4145,3 +4145,35 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   .locale__btn:hover { color: var(--text); background: rgba(36, 27, 25, 0.06); }
 }
 .locale-open .locale__btn { color: var(--text); }
+
+/* ── Links pill, measured on Cinejoy's: 6 px inside padding, 4 px between links, 40 px tall
+   links with 24 px side padding, 14 px medium text, inactive links at 60 % of the text colour,
+   the current page on a white pill. Light frosted glass with a fine edge and a soft shadow
+   (Cinejoy's is dark: same build, Lovio's light colours). ── */
+.nav__pill,
+.nav:not(.is-scrolled) .nav__pill {
+  padding: 6px;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 30px -6px rgba(60, 20, 20, 0.16);
+}
+.nav__link {
+  height: 40px;
+  padding: 0 24px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: rgba(36, 27, 25, 0.6);
+}
+@media (hover: hover) {
+  .nav__link:hover { color: var(--text); }
+}
+.nav__link.is-active-page {
+  font-weight: 500;
+  color: var(--text);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.12);
+}
