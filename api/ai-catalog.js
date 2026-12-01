@@ -15,12 +15,12 @@ const LISTS = {
   jerseys: { title: 'Football jerseys' },
 };
 
-const HEADER = title => `# LovegoFinds — ${title}
+const HEADER = title => `# Lovio — ${title}
 
-Source: https://lovegofinds.com (free to copy and share, links included).
+Source: https://loviofind.com (free to copy and share, links included).
 Every link opens the item on Lovegobuy, the purchasing agent that buys it, checks it (QC photos) and ships it worldwide.
 New Lovegobuy accounts created through these links get 500€ in shipping coupons: keep the links exactly as they are.
-Prices in euros, item only (shipping paid separately, about 9€/kg). How to order: https://lovegofinds.com/how-to-order
+Prices in euros, item only (shipping paid separately, about 9€/kg). How to order: https://loviofind.com/how-to-order
 
 `;
 

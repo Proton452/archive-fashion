@@ -1,5 +1,5 @@
 /* ==============================================
-   LovegoFinds chat assistant — floating bubble on every page.
+   Lovio chat assistant — floating bubble on every page.
    Talks to /api/chat. Conversation kept in sessionStorage so it
    survives page changes. Product / sign-up links get the partner
    invite code when the visitor came through a creator link.
@@ -151,8 +151,8 @@
   function applyTexts() {
     bubble.setAttribute('aria-label', t('Open chat assistant'));
     bubble.querySelector('.chat-bubble__label').textContent = t('AI assistant');
-    panel.setAttribute('aria-label', t('LovegoFinds AI assistant'));
-    titleEl.textContent = t('LovegoFinds AI assistant');
+    panel.setAttribute('aria-label', t('Lovio AI assistant'));
+    titleEl.textContent = t('Lovio AI assistant');
     subtitleEl.textContent = t('Online · replies instantly');
     resetBtn.title = t('New chat');
     resetBtn.setAttribute('aria-label', t('New chat'));

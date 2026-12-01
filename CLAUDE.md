@@ -1,8 +1,10 @@
-# LovegoFinds (repo archive-fashion) — CLAUDE.md
+# Lovio, ex-LovegoFinds (repo archive-fashion) — CLAUDE.md
 
 Référence pour toutes les sessions futures sur ce projet.
 
 Site : https://lovegofinds.com — hébergé sur Vercel, déployé automatiquement à chaque push sur `main`.
+
+**Renommage en cours : LovegoFinds → Lovio (loviofind.com).** Branche `dev` = Lovio (déployée en preview sur loviofind.com), `main` = ancien site lovegofinds.com, inchangé tant que l'utilisateur ne demande pas la fusion. Sur `dev`, la marque s'écrit « Lovio » partout (textes, i18n, api/chat.js, llms.txt, catalogue IA) et les URLs sont `loviofind.com`. Gardés exprès : « Lovegobuy » (le partenaire), le compte Instagram `instagram.com/lovegofinds/` (schema `sameAs`), les clés internes `lgf-*`, `scripts/qc_to_bunny.py`.
 
 ## Stack
 

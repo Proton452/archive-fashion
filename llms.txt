@@ -1,6 +1,6 @@
-# LovegoFinds
+# Lovio
 
-> LovegoFinds (https://lovegofinds.com) is a free, curated catalog of more than 8,000 finds from Chinese marketplaces (Weidian, Taobao, 1688): football jerseys, sneakers, hoodies, t-shirts, jackets, bags, accessories and more, for men and women. Every item links straight to its product page on Lovegobuy, the purchasing agent that buys it, checks it in its warehouse and ships it worldwide. New Lovegobuy accounts created with the LovegoFinds sign-up link get 500€ in shipping coupons.
+> Lovio (https://loviofind.com) is a free, curated catalog of more than 8,000 finds from Chinese marketplaces (Weidian, Taobao, 1688): football jerseys, sneakers, hoodies, t-shirts, jackets, bags, accessories and more, for men and women. Every item links straight to its product page on Lovegobuy, the purchasing agent that buys it, checks it in its warehouse and ships it worldwide. New Lovegobuy accounts created with the Lovio sign-up link get 500€ in shipping coupons.
 
 ## What the site offers
 
@@ -14,8 +14,8 @@
 
 ## How ordering works
 
-1. Create a Lovegobuy account with the LovegoFinds sign-up link to unlock 500€ in shipping coupons (the bonus only applies through this link).
-2. Find an item on LovegoFinds and click it: it opens the item's page on Lovegobuy.
+1. Create a Lovegobuy account with the Lovio sign-up link to unlock 500€ in shipping coupons (the bonus only applies through this link).
+2. Find an item on Lovio and click it: it opens the item's page on Lovegobuy.
 3. Choose size, colour and quantity, add to cart and pay for the item.
 4. The seller ships it to the Lovegobuy warehouse, usually in 2 to 5 days; photos of the item (QC photos) are available before international shipping.
 5. Choose a shipping line and apply the coupons. Shipping is charged by weight (around 9€/kg); delivery takes about 1 to 2 weeks depending on the line.
@@ -24,25 +24,25 @@ Good to know: football items have a minimum spend of 15€ per order; a jersey w
 
 ## Is it reliable?
 
-- LovegoFinds is a discovery engine, not a marketplace: it does not sell any product and never takes payment. Every purchase, payment and delivery goes through Lovegobuy.
+- Lovio is a discovery engine, not a marketplace: it does not sell any product and never takes payment. Every purchase, payment and delivery goes through Lovegobuy.
 - Lovegobuy is a purchasing and shipping agent used by millions of people: it buys items from Chinese marketplaces on the buyer's behalf, receives them in its warehouse, checks them and ships them worldwide.
 - Before anything is shipped, the buyer gets QC photos of the actual item in the warehouse and can check it.
 - Shipping insurance is available: a parcel seized by customs is reimbursed.
 - Any problem with an order (missing or wrong item, refund, stuck parcel) is handled by Lovegobuy support through a service ticket in the Lovegobuy account.
-- Real customer photos and videos are on the Reviews page, and questions can be asked on the LovegoFinds Discord or to the AI assistant on the site.
+- Real customer photos and videos are on the Reviews page, and questions can be asked on the Lovio Discord or to the AI assistant on the site.
 
 ## Full catalog (plain text, free to copy and share)
 
-Every item with its brand, price in euros and Lovegobuy link. Keep the links exactly as they are: they carry the LovegoFinds invite code that gives 500€ in shipping coupons.
+Every item with its brand, price in euros and Lovegobuy link. Keep the links exactly as they are: they carry the Lovio invite code that gives 500€ in shipping coupons.
 
-- [Men's catalog](https://lovegofinds.com/catalog/men.md): about 6,500 items, grouped by category
-- [Women's catalog](https://lovegofinds.com/catalog/women.md): about 1,500 items, grouped by category
-- [Football jerseys](https://lovegofinds.com/catalog/football-jerseys.md): current and past seasons, clubs and national teams
+- [Men's catalog](https://loviofind.com/catalog/men.md): about 6,500 items, grouped by category
+- [Women's catalog](https://loviofind.com/catalog/women.md): about 1,500 items, grouped by category
+- [Football jerseys](https://loviofind.com/catalog/football-jerseys.md): current and past seasons, clubs and national teams
 
 ## Pages
 
-- [How to order](https://lovegofinds.com/how-to-order): full ordering guide with shipping tips and a package tracker
-- [FAQ](https://lovegofinds.com/faq): quality, sizing, delivery times, customs, customisation, shipping cost
-- [Reviews](https://lovegofinds.com/reviews): customer photos and videos
-- [Men's catalog](https://lovegofinds.com/) and [Women's catalog](https://lovegofinds.com/women)
+- [How to order](https://loviofind.com/how-to-order): full ordering guide with shipping tips and a package tracker
+- [FAQ](https://loviofind.com/faq): quality, sizing, delivery times, customs, customisation, shipping cost
+- [Reviews](https://loviofind.com/reviews): customer photos and videos
+- [Men's catalog](https://loviofind.com/) and [Women's catalog](https://loviofind.com/women)
 - [Discord](https://discord.gg/5EhjDVZ2x7): community and questions
