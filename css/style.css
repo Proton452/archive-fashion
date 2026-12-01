@@ -11,7 +11,7 @@
   --bg-card:     #FFFFFF;
   --bg-hover:    #F2F2F2;
   --text:        #241B19;
-  --text-muted:  #6B7280;
+  --text-muted:  #6F6867;   /* warm grey, goes with the logo's black */
   --border:      #E5E5E5;
   --accent:      #EB2D2A;   /* Lovio red (logo heart) */
   --accent-dark: #D51715;   /* hover, shadows */
@@ -19,8 +19,19 @@
   --accent-bg:   rgba(235, 45, 42, 0.09);
   --pink:        #F77975;   /* badges, details (logo cheeks) */
 
-  --display: 'DM Serif Display', Georgia, serif;
-  --sans:    'Poppins', system-ui, sans-serif;
+  /* Apple system type: SF Pro on iPhone / Mac, Inter (Google Fonts) elsewhere */
+  --display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --sans:    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  /* Lovio design: light page under a red / pink halo (js/halo.js), glass surfaces */
+  --page:         #F7F5F5;
+  --glass:        rgba(255, 255, 255, 0.62);
+  --glass-bar:    rgba(250, 248, 248, 0.72);
+  --glass-blur:   saturate(180%) blur(20px);
+  --glass-edge:   inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(255,255,255,0.55), 0 0 0 0.5px rgba(0,0,0,0.08), 0 10px 28px -14px rgba(60,20,20,0.18);
+  --capsule:      rgba(255, 255, 255, 0.82);
+  --capsule-edge: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255,255,255,0.7), 0 0 0 0.5px rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.05);
+  --track:        rgba(118, 118, 128, 0.10);   /* iOS segmented-control track */
 
   --nav-h:  64px;
   --max-w:  1440px;
@@ -46,8 +57,9 @@ html {
   overflow-x: clip; /* clip (not hidden) so position: sticky keeps working */
 }
 
+html { background: var(--page); }
 body {
-  background: var(--bg);
+  background: transparent;   /* the halo canvas (js/halo.js) shows through */
   color: var(--text);
   font-family: var(--sans);
   font-weight: 400;
@@ -3679,4 +3691,150 @@ a.reviews__tp-inline {
 @media (prefers-reduced-motion: reduce) {
   .photos-modal, .photos-sheet { transition: none; }
   .photos-slide__spinner { animation-duration: 2s; }
+}
+
+/* ================================================================================
+   LOVIO DESIGN — light page under a red / pink halo, iOS-style glass and pills
+   (inspired by Cinejoy's buttons, BeatLink's floating bar and ScaleLab's halo).
+   Visual properties only: layout, sizes and behaviour stay in the rules above.
+   ================================================================================ */
+
+/* Halo canvas (js/halo.js): fixed behind everything */
+.halo-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Page bands let the halo show through: no white bands, no hairlines between them */
+.hero,
+.cat-tabs-wrapper,
+.cat-chips,
+.toolbar,
+.collection__count-wrapper,
+.footer,
+.reviews,
+.size-section,
+.faq,
+.collab-strip,
+.page-hero {
+  background: transparent;
+  border-top: 0;
+  border-bottom: 0;
+}
+.hero { background: none; }
+
+/* Sticky tabs + search: frosted glass, so the products scroll under it */
+.shop-bar {
+  background: var(--glass-bar);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.cat-tabs-wrapper::after { background: linear-gradient(to right, rgba(250,248,248,0), rgba(250,248,248,0.95)); }
+
+/* ── Top bar ── phones / tablets: a full-width frosted bar */
+.nav {
+  background: var(--glass-bar);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.06);
+}
+.nav.is-scrolled { box-shadow: 0 6px 24px -12px rgba(60, 20, 20, 0.18); }
+
+/* Computers: a floating glass capsule, like BeatLink's / Cinejoy's */
+@media (min-width: 1280px) {
+  .nav {
+    top: 12px;
+    left: var(--pad-x);
+    right: var(--pad-x);
+    padding: 0 10px 0 16px;
+    border-radius: 999px;
+    border-bottom: 0;
+    background: var(--glass);
+    box-shadow: var(--glass-edge);
+  }
+  .nav.is-scrolled { box-shadow: var(--glass-edge), 0 12px 32px -14px rgba(60, 20, 20, 0.22); }
+  .hero { padding-top: calc(var(--nav-h) + 12px + 3.5rem); }
+  .shop-bar { top: calc(var(--nav-h) + 12px); }
+}
+
+/* Links: an iOS segmented control (grey track, white thumb on the current page) */
+.nav__pill {
+  background: var(--track);
+  border: 0;
+  box-shadow: none;
+  padding: 3px;
+}
+.nav__link {
+  color: var(--text-muted);
+  border: 0;
+  font-weight: 600;
+  padding: 8px 18px;
+}
+.nav__link.is-active-page {
+  color: var(--text);
+  background: #fff;
+  border: 0;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 3px 8px rgba(0,0,0,0.06);
+  text-shadow: none;
+}
+@media (hover: hover) {
+  .nav__link.is-active-page:hover { background: #fff; }
+}
+
+/* Language / currency: a glass capsule */
+.locale__btn {
+  border-radius: 999px;
+  padding: 0 14px;
+  background: var(--capsule);
+  box-shadow: var(--capsule-edge);
+}
+
+/* ── Buttons: iOS pills ── */
+.btn,
+.nav__cta,
+.nav__mobile-cta {
+  border-radius: 999px;
+  font-family: var(--sans);
+  letter-spacing: -0.01em;
+}
+.btn { padding: 14px 28px; font-size: 0.95rem; }
+.nav__cta {   /* no display here: phones hide it (rules above) */
+  height: 40px;
+  line-height: 40px;
+  padding: 0 20px;
+  box-shadow: 0 6px 16px -8px rgba(36, 27, 25, 0.6);
+}
+.btn--primary { box-shadow: 0 10px 24px -10px rgba(235, 45, 42, 0.7); }
+@media (hover: hover) {
+  .btn--primary:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -10px rgba(235, 45, 42, 0.75); }
+  .nav__cta:hover { transform: none; background: #3a2e2b; }
+}
+.btn--ghost {
+  background: var(--capsule);
+  box-shadow: var(--capsule-edge);
+  border: 0;
+  color: var(--text);
+}
+@media (hover: hover) {
+  .btn--ghost:hover { background: #fff; color: var(--text); }
+}
+
+/* ── Title: Apple-style, the second line in grey instead of red ── */
+.hero__title {
+  font-family: var(--display);
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+.hero__title-accent { color: #A69E9D; }
+.hero__sub { line-height: 1.55; }
+
+/* Trustpilot badge: a glass capsule instead of the pink one */
+.hero__tp-badge {
+  background: var(--capsule);
+  box-shadow: var(--capsule-edge);
+  border: 0;
 }
