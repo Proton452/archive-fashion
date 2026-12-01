@@ -245,6 +245,7 @@
   const CHECK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const CLOSE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   const CHEVRON = '<svg class="locale__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const GEAR = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>';   // settings (Lucide, ISC)
   const CURRENCY_NAMES = { EUR: 'Euro', USD: 'Dollar', GBP: 'Pound', PLN: 'Złoty', CNY: 'Yuan' };   // short: the code is shown below
 
   let btn = null, modal = null, lastFocus = null;
@@ -259,10 +260,10 @@
   function updateButton() {
     if (!btn) return;
     const cur = Prices.current();
-    btn.innerHTML = '<span class="locale__code">' + lang.toUpperCase() + '</span>' +
-      '<span class="locale__sep" aria-hidden="true">·</span>' +
-      '<span class="locale__symbol">' + Prices.CURRENCIES[cur].symbol + '</span>' + CHEVRON;
+    // A settings button (gear) opens the language / currency window (was "EN · € ▾" text)
+    btn.innerHTML = GEAR;
     btn.setAttribute('aria-label', t('Language and currency') + ': ' + info(lang).name + ', ' + cur);
+    btn.title = t('Language and currency');
   }
 
   function card(name, sub, lead, active, onPick) {
@@ -301,6 +302,18 @@
         if (!scrollers.some(sel => n.matches(sel))) continue;
         if (Math.abs(dx) > Math.abs(dy) ? n.scrollWidth > n.clientWidth
             : (dy < 0 ? n.scrollTop + n.clientHeight < n.scrollHeight - 1 : n.scrollTop > 0)) return;
+      }
+      e.preventDefault();
+    }, { passive: false });
+    // Computers: the mouse wheel / trackpad over the window must not scroll the page behind.
+    // (The page used to be locked with overflow: hidden, but Safari then drops the scrollbar
+    // and the whole page grows by its width, which looked like a zoom.)
+    overlay.addEventListener('wheel', e => {
+      const dy = e.deltaY, dx = e.deltaX;
+      for (let n = e.target; n && n !== overlay; n = n.parentElement) {
+        if (!scrollers.some(sel => n.matches(sel))) continue;
+        if (Math.abs(dx) > Math.abs(dy) ? n.scrollWidth > n.clientWidth
+            : (dy > 0 ? n.scrollTop + n.clientHeight < n.scrollHeight - 1 : n.scrollTop > 0)) return;
       }
       e.preventDefault();
     }, { passive: false });

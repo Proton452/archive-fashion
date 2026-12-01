@@ -291,14 +291,10 @@ a { text-decoration: none; color: inherit; }
 .locale__sep { color: var(--text-muted); font-weight: 400; }
 .locale__chevron { color: var(--text-muted); margin-inline-start: -2px; }
 
-/* Page scroll lock on computers only. On phones the page must stay scrollable: iPhone Safari
-   shows solid bars (status bar, address bar) when it can't scroll. Touches outside the
-   window are blocked in JS instead (js/i18n.js, js/photos.js). */
-@media (min-width: 701px) {
-  .locale-open { overflow: hidden; }
-}
-/* Keep the scrollbar's room while the page is locked, so nothing shifts or grows */
-html { scrollbar-gutter: stable; }
+/* No page scroll lock (overflow: hidden) while a window is open: Safari drops the scrollbar and
+   the page grows by its width, which looked like a zoom. Wheel and touches outside the window's
+   scrollable parts are blocked in JS instead (blockTouchScroll in js/i18n.js, js/photos.js);
+   on phones the page must stay scrollable anyway (iPhone Safari shows solid bars otherwise). */
 
 .locale-modal {
   position: fixed;
@@ -3292,9 +3288,7 @@ a.reviews__tp-inline {
 /* "Favorites" tab: shown once there is a favorite */
 .cat-tab[hidden] { display: none; }
 
-@media (min-width: 701px) {
-  .photos-open { overflow: hidden; }   /* see .locale-open: computers only */
-}
+
 
 /* The green chat button stays out of the way while a window is open
    (phone browsers tint their address bar with what is under it) */
@@ -4069,3 +4063,16 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 @media (min-width: 1280px) {
   .nav::before { top: -12px; height: calc(100% + 12px + 36px); }
 }
+
+/* Language / currency: a round glass settings button (gear) instead of "EN · €" */
+.locale__btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  justify-content: center;
+  gap: 0;
+  color: var(--text);
+}
+.locale__btn svg { display: block; transition: rotate 0.4s var(--ease-out); }
+@media (hover: hover) { .locale__btn:hover svg { rotate: 45deg; } }
+@media (max-width: 768px) { .locale__btn { width: 38px; height: 38px; } }

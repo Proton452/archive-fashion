@@ -158,7 +158,7 @@
     }, { passive: true });
 
     enableDragToClose();
-    blockTouchScroll(modal, ['.photos-track', '.photos-sheet']);
+    blockTouchScroll(modal, ['.photos-track', '.photos-sheet', '.photos-info', '.photos-styles']);   // .photos-info scrolls alone on computers
     document.body.append(modal);
   }
 
@@ -458,6 +458,18 @@
         if (!scrollers.some(sel => n.matches(sel))) continue;
         if (Math.abs(dx) > Math.abs(dy) ? n.scrollWidth > n.clientWidth
             : (dy < 0 ? n.scrollTop + n.clientHeight < n.scrollHeight - 1 : n.scrollTop > 0)) return;
+      }
+      e.preventDefault();
+    }, { passive: false });
+    // Computers: the mouse wheel / trackpad over the window must not scroll the page behind.
+    // (The page used to be locked with overflow: hidden, but Safari then drops the scrollbar
+    // and the whole page grows by its width, which looked like a zoom.)
+    overlay.addEventListener('wheel', e => {
+      const dy = e.deltaY, dx = e.deltaX;
+      for (let n = e.target; n && n !== overlay; n = n.parentElement) {
+        if (!scrollers.some(sel => n.matches(sel))) continue;
+        if (Math.abs(dx) > Math.abs(dy) ? n.scrollWidth > n.clientWidth
+            : (dy > 0 ? n.scrollTop + n.clientHeight < n.scrollHeight - 1 : n.scrollTop > 0)) return;
       }
       e.preventDefault();
     }, { passive: false });
