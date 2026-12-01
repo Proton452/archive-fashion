@@ -407,7 +407,18 @@
     btn.setAttribute('aria-haspopup', 'dialog');
     btn.addEventListener('click', open);
     updateButton();
-    right.prepend(btn);
+    // Computers: the gear sits inside the links pill, after a thin divider (like Cinejoy's
+    // settings button); phones / tablets (links in the burger menu): its own round button
+    const pill = document.querySelector('.nav__pill');
+    const sep = el('span', 'nav__pill-sep');
+    sep.setAttribute('aria-hidden', 'true');
+    const wide = window.matchMedia('(min-width: 1280px)');
+    const place = () => {
+      if (wide.matches && pill) { pill.append(sep, btn); btn.classList.add('locale__btn--in-pill'); }
+      else { sep.remove(); right.prepend(btn); btn.classList.remove('locale__btn--in-pill'); }
+    };
+    place();
+    wide.addEventListener('change', place);
   }
 
   window.I18N = {
