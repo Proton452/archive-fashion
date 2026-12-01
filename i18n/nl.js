@@ -13,7 +13,7 @@ window.I18N_DICT = {
  "trending finds": "trendy vondsten",
  "Women's fits & trending finds": "Damesoutfits & trendy vondsten",
  "the same quality for less": "dezelfde kwaliteit voor minder",
- "Shipped worldwide via Lovegobuy.": "Wereldwijd verzonden via Lovegobuy.",
+ "Shipped worldwide via Lovegobuy": "Wereldwijd verzonden via Lovegobuy",
  "How it works": "Hoe het werkt",
  "700+ reviews": "700+ reviews",
  "Best Sellers": "Bestsellers",

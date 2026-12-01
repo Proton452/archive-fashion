@@ -13,7 +13,7 @@ window.I18N_DICT = {
  "trending finds": "achados em tendência",
  "Women's fits & trending finds": "Looks femininos e achados em tendência",
  "the same quality for less": "a mesma qualidade por menos",
- "Shipped worldwide via Lovegobuy.": "Envio para todo o mundo através da Lovegobuy.",
+ "Shipped worldwide via Lovegobuy": "Envio para todo o mundo através da Lovegobuy",
  "How it works": "Como funciona",
  "700+ reviews": "700+ avaliações",
  "Best Sellers": "Mais vendidos",
