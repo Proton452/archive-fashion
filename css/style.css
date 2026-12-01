@@ -4070,19 +4070,15 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 }
 
 /* ── Mascot above the title (home / women hero): the red heart with its magnifying glass,
-   floating gently. Floating cut-out items around it were tried and removed (looked pasted). ── */
+   small and still, like an app icon above a headline. Tried and removed: floating cut-out
+   items around it (looked pasted), a bigger mascot that floated (looked gimmicky). ── */
 .hero-mascot {
   display: block;
-  width: 136px;
+  width: 92px;
   height: auto;
-  margin: 0 auto -0.5rem;
-  filter: drop-shadow(0 16px 22px rgba(180, 30, 30, 0.22));
-  animation: lv-float 6s ease-in-out infinite;
+  margin: 0 auto -0.25rem;
+  filter: drop-shadow(0 10px 16px rgba(180, 30, 30, 0.2));
 }
-@keyframes lv-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 @media (max-width: 768px) {
-  .hero-mascot { width: 96px; margin-bottom: -0.4rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-mascot { animation: none; }
+  .hero-mascot { width: 72px; margin-bottom: -0.3rem; }
 }
