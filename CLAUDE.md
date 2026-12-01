@@ -122,6 +122,10 @@ archive-fashion/
 - Préchargement au survol (speculation rules) essayé puis retiré : la page préchargée lisait le drapeau trop tôt, et précharger le catalogue charge des images de theqcbook (limite de débit). `js/analytics.js` attend quand même `prerenderingchange` si une page est préchargée.
 - Tests en local : `python3 -m http.server` ne gère pas `/women`, `/faq`… (404) ; utiliser un petit serveur qui réécrit ces adresses vers `*.html` comme vercel.json.
 
+## Barre d'onglets en bas — js/tabbar.js (téléphone / tablette < 1024 px, branche dev)
+
+- Remplace le burger (essai validé par l'utilisateur, à réévaluer à l'usage ; retour possible : menu burger refait avec Men / Women en grand). Barre en verre flottante en bas : sélecteur **Men | Women** (les deux boutons les plus importants selon l'utilisateur ; pastille blanche qui glisse, pose le drapeau `gender-switch`), Reviews (étoile), Help (menu : How to order, FAQ, Discord) et Profil (js/profile.js s'y déplace). Se cache quand on descend avec la barre du haut (`.nav-hidden`) et revient en remontant. Le sélecteur Men / Women du haut de page et le lien « Women » des onglets sont masqués sur ces tailles. Le bouton « AI assistant » et le bouton retour en haut remontent au-dessus de la barre (redescendent quand elle se cache) et s'effacent quand un menu de la barre est ouvert (`.help-open` / `.profile-open`). Zone `tabbar` dans js/clicks.js. Le panneau `.nav__mobile` reste dans le HTML mais n'est plus affiché.
+
 ## Menu profil — js/profile.js (branche dev)
 
 - Une icône personne remplace le bouton « Sign up » de la barre et la roue dentée (décidé avec l'utilisateur après les chiffres GA/Clarity : ~88 % de visiteurs sur téléphone, où ce bouton était déjà caché ; 54 clics d'inscription contre 2 216 clics d'articles en 30 jours, et chaque lien d'article porte le code). Pas de « Log in » : Lovio n'a pas de comptes.

@@ -9,6 +9,8 @@
   // First match wins: the more specific parts come first
   const ZONES = [
     ['.photos-modal', 'photos_window'],
+    ['.tabbar', 'tabbar'],
+    ['.profile-menu', 'profile_menu'],
     ['.chat-panel, .chat-bubble, [class*="chat-teaser"]', 'chat'],
     ['[class*="locale"]', 'language_picker'],
     ['.jersey-popup', 'jersey_popup'],

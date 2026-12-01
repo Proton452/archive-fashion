@@ -301,4 +301,5 @@ window.I18N_DICT = {
   "Profile": "الملف الشخصي",
   "Sign up on Lovegobuy": "سجّل في Lovegobuy",
   "Get 500€ in shipping coupons": "احصل على قسائم شحن بقيمة 500 €",
+  "Help": "المساعدة",
 };

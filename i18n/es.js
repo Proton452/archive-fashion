@@ -301,4 +301,5 @@ window.I18N_DICT = {
   "Profile": "Perfil",
   "Sign up on Lovegobuy": "Regístrate en Lovegobuy",
   "Get 500€ in shipping coupons": "Consigue 500 € en cupones de envío",
+  "Help": "Ayuda",
 };

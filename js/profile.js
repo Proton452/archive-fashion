@@ -92,6 +92,10 @@
     if (window.matchMedia('(min-width: 1024px)').matches && pill) {
       pill.append(sep, btn);
       btn.classList.add('profile-btn--in-pill');
+    } else if (document.querySelector('.tabbar__profile')) {   // phones / tablets: in the bottom tab bar
+      sep.remove();
+      document.querySelector('.tabbar__profile').append(btn);
+      btn.classList.remove('profile-btn--in-pill');
     } else if (right) {
       sep.remove();
       right.prepend(btn);
