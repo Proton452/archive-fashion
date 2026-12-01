@@ -3904,22 +3904,23 @@ a.reviews__tp-inline {
 .skeleton-card {
   background: var(--glass);
   border-radius: 22px;
-  padding: 6px;
+  padding: 0;
   box-shadow: var(--glass-edge);
 }
 @media (hover: hover) {
   .product-card:hover { background: rgba(255, 255, 255, 0.85); }
 }
+/* The white photo runs to the card's edges (no pink rim around it); the card's rounded
+   corners clip it (overflow: hidden), the name and price sit on the glass below */
 .product-card__image,
-.skeleton-card__image { border-radius: 17px; }
-.product-card__info { border-top: 0; padding: 0.7rem 0.6rem 0.5rem; }
+.skeleton-card__image { border-radius: 0; }
+.product-card__info { border-top: 0; padding: 0.8rem 1rem 0.95rem; }
 @media (max-width: 768px) {
   .collection__grid { gap: 8px; }
-  .product-card, .skeleton-card { border-radius: 18px; padding: 5px; }
-  .product-card__image, .skeleton-card__image { border-radius: 14px; }
+  .product-card, .skeleton-card { border-radius: 18px; }
 }
 @media (max-width: 480px) {
-  .product-card .product-card__info { padding: 0.6rem 0.45rem 0.45rem; }
+  .product-card .product-card__info { padding: 0.65rem 0.7rem 0.8rem; }
 }
 
 /* "Photos" pill and heart on the photo: frosted glass */
@@ -4035,8 +4036,9 @@ body:has(.nav__mobile.is-open) .nav {
   .shop-bar::before { top: calc(-1 * (var(--nav-h) + 12px)); }
 }
 
-/* Same soft scroll edge under the top pills on pages without a tabs bar (Reviews, FAQ…) */
-body:not(:has(#shopBar)) .nav::before {
+/* Same soft scroll edge under the top pills: on pages without a tabs bar (Reviews, FAQ…)
+   once scrolled, and on the catalog while the tabs bar is slid away (.bar-hidden, computers) */
+.nav::before {
   content: '';
   position: absolute;
   left: 0;
@@ -4053,7 +4055,8 @@ body:not(:has(#shopBar)) .nav::before {
   opacity: 0;
   transition: opacity 0.3s;
 }
-body:not(:has(#shopBar)) .nav.is-scrolled::before { opacity: 1; }
+body:not(:has(#shopBar)) .nav.is-scrolled::before,
+.bar-hidden .nav::before { opacity: 1; }
 @media (min-width: 1280px) {
-  body:not(:has(#shopBar)) .nav::before { top: -12px; height: calc(100% + 12px + 36px); }
+  .nav::before { top: -12px; height: calc(100% + 12px + 36px); }
 }
