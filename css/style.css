@@ -176,11 +176,9 @@ a { text-decoration: none; color: inherit; }
 .on-dark .lovio-word,
 .lovio-word.on-dark { color: #fff; }
 .nav__brand .lovio-word { height: 1em; }   /* 26 px computer, 23 px phone: the heart logo stays the main piece */
-/* Optical alignment with the heart logo: the tall L makes the word's box centre sit above its
-   letters' body, so the word looked low and far; raised a little and moved closer (in em, so it
-   holds at every size). Measured on screenshots, see CLAUDE.md. */
-.nav__brand .lovio-word,
-.footer__brand .lovio-word { translate: 0 -0.05em; }
+/* Word next to the heart logo: centred on it, and close to it */
+/* (no vertical nudge: the word's drawn top and bottom are centred on the heart, which is
+   what reads level; raising it to centre the small letters looked too high) */
 .nav__brand { gap: 4px; }
 
 .nav__brand-text {
