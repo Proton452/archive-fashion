@@ -124,7 +124,7 @@ a { text-decoration: none; color: inherit; }
   align-items: center;
   gap: 8px;
   font-family: var(--sans);
-  font-size: 1.35rem;
+  font-size: 1.65rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text);
@@ -142,9 +142,9 @@ a { text-decoration: none; color: inherit; }
 
 .nav__brand-logo {
   display: block;
-  width: 26px;
-  height: 26px;
-  min-width: 26px;
+  width: 42px;   /* big enough to see the magnifying glass */
+  height: 42px;
+  min-width: 42px;
   object-fit: contain;
   flex-shrink: 0;
   pointer-events: none;
@@ -2566,6 +2566,8 @@ a.reviews__tp-inline {
   .nav__center { display: none; }
   .nav__burger { display: flex; }
   .nav__cta { font-size: 0.75rem; padding: 8px 12px; }
+  .nav__brand { font-size: 1.45rem; gap: 6px; }
+  .nav__brand-logo { width: 36px; height: 36px; min-width: 36px; }
 
   /* Mobile menu: now visible (display: flex) */
   .nav__mobile { display: flex; }
@@ -2639,6 +2641,8 @@ a.reviews__tp-inline {
 /* Very small phones (320px): tighter nav so the menu button isn't cut off */
 @media (max-width: 380px) {
   .nav { gap: 0.5rem; }
+  .nav__brand { font-size: 1.3rem; }
+  .nav__brand-logo { width: 32px; height: 32px; min-width: 32px; }
   .nav__right { gap: 0.25rem; }
   .locale__btn { padding: 0 6px; }
   .hero__tp-badge { gap: 5px; padding: 6px 12px; font-size: 0.72rem; }   /* long translations ("600+ Bewertungen") fit */
