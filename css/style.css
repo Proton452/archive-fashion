@@ -4130,25 +4130,18 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   .nav, .shop-bar, .nav__brand { transition: none; }
 }
 
-/* Settings gear inside the links pill on computers (like Cinejoy): no glass of its own, a thin
-   divider before it, same grey as the inactive links */
-.nav__pill-sep {
-  width: 1px;
-  height: 18px;
-  margin: 0 6px 0 4px;
-  background: rgba(36, 27, 25, 0.14);
-  flex-shrink: 0;
-}
-.locale__btn.locale__btn--in-pill {
-  width: 36px;
-  height: 36px;
-  margin-inline-end: 2px;
+/* Settings gear styled like Cinejoy's: just the thin outline icon, no glass circle around it,
+   muted grey, darker on hover with a faint round highlight */
+.locale__btn {
   background: transparent;
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   color: var(--text-muted);
+  transition: color 0.2s, background-color 0.2s;
 }
+.locale__btn svg { width: 21px; height: 21px; }
 @media (hover: hover) {
-  .locale__btn.locale__btn--in-pill:hover { color: var(--text); background: transparent; }
+  .locale__btn:hover { color: var(--text); background: rgba(36, 27, 25, 0.06); }
 }
+.locale-open .locale__btn { color: var(--text); }
