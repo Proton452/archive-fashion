@@ -4019,6 +4019,7 @@ body:has(.nav__mobile.is-open) .nav {
 .cat-tabs-wrapper::after { display: none; }   /* the white fade on the right would show as a band too */
 .toolbar__search-icon { z-index: 1; }   /* the frosted field is a layer of its own: keep the icon on top */
 
+/* Light tint, strong blur: a white tint showed as a white cloud over the pink halo (top right) */
 /* iOS 26 "scroll edge": once the tabs bar is stuck, the products fade out softly under the
    top pills instead of showing a white band. One layer from the top of the screen to just
    under the search, frosted and tinted like the page, its bottom edge dissolving into the
@@ -4032,9 +4033,9 @@ body:has(.nav__mobile.is-open) .nav {
   bottom: -28px;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(to bottom, rgba(247, 245, 245, 0.92) 0%, rgba(247, 245, 245, 0.8) 55%, rgba(247, 245, 245, 0) 100%);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: linear-gradient(to bottom, rgba(247, 245, 245, 0.5) 0%, rgba(247, 245, 245, 0.32) 55%, rgba(247, 245, 245, 0) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
   opacity: 0;
@@ -4056,9 +4057,9 @@ body:has(.nav__mobile.is-open) .nav {
   height: calc(100% + 36px);
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(to bottom, rgba(247, 245, 245, 0.92) 0%, rgba(247, 245, 245, 0.8) 50%, rgba(247, 245, 245, 0) 100%);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: linear-gradient(to bottom, rgba(247, 245, 245, 0.5) 0%, rgba(247, 245, 245, 0.32) 55%, rgba(247, 245, 245, 0) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
   opacity: 0;
@@ -4080,7 +4081,8 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   color: var(--text);
 }
 .locale__btn svg { display: block; transition: rotate 0.4s var(--ease-out); }
-@media (hover: hover) { .locale__btn:hover svg { rotate: 45deg; } }
+/* The gear turns only when clicked: a quarter turn while the window is open, back when it closes */
+.locale-open .locale__btn svg { rotate: 90deg; }
 @media (max-width: 768px) { .locale__btn { width: 38px; height: 38px; } }
 
 /* Footer brand: same optical alignment as the navbar's (the base rule above sets 7px) */
