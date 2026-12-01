@@ -68,7 +68,8 @@
   // when the section comes back into view; 40 px of slack so it doesn't flicker.
   const heroEl = document.querySelector('.hero, .page-hero');
   function markCompact() {
-    const navBottom = nav.getBoundingClientRect().bottom;
+    // the bar's resting bottom (its own shrink / hide transforms left out, so it can't feed back)
+    const navBottom = (parseFloat(getComputedStyle(nav).top) || 0) + nav.offsetHeight;
     const edge = heroEl ? heroEl.getBoundingClientRect().bottom : 300 - window.scrollY;
     if (edge < navBottom) root.classList.add('nav-compact');
     else if (edge > navBottom + 40) root.classList.remove('nav-compact');

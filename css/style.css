@@ -4108,22 +4108,24 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 .nav-hidden .shop-bar,
 .bar-hidden .shop-bar { transform: translateY(calc(-1 * (var(--header-h, 170px) + var(--nav-top)))); }
 
-/* ── Shrink on scroll (like Cinejoy): big logo at the top of the page, the bar gets smaller
-   and moves up once the top section (title, buttons) has scrolled away under it
-   (.nav-compact on <html>, markCompact() in js/scroll-nav.js). Everything placed under the bar follows --nav-top. ── */
-.nav { transition: top 0.35s var(--ease-out), background-color 0.3s, box-shadow 0.3s, transform 0.38s var(--ease-slide); }
-.shop-bar { transition: top 0.35s var(--ease-out), transform 0.38s var(--ease-slide), background-color 0.3s, box-shadow 0.3s; }
-.nav__brand-logo, .nav__brand .lovio-word { transition: height 0.35s var(--ease-out); }
-.nav-compact { --nav-top: 6px; }
-.nav-compact .nav__brand-logo { height: 34px; }
-.nav-compact .nav__brand .lovio-word { height: 26px; }
-@media (min-width: 1280px) {
-  .nav-compact { --nav-top: 10px; }
+/* ── Shrink on scroll (like Cinejoy): big logo while the page's top section is in view; once
+   it has scrolled away under the bar (.nav-compact on <html>, markCompact() in
+   js/scroll-nav.js) the logo + word shrink and the bar moves up a little. Smooth: only
+   transforms are animated (GPU, no re-layout at each frame) and nothing in the page moves:
+   --nav-top itself never changes, so the content below doesn't jump. ── */
+:root { --compact-shift: -8px; --compact-scale: 0.82; }
+@media (min-width: 1280px) { :root { --compact-shift: -12px; --compact-scale: 0.77; } }
+.nav { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s, box-shadow 0.3s; }
+.shop-bar { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s, box-shadow 0.3s; }
+.nav__brand {
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
-@media (max-width: 768px) {
-  .nav-compact .nav__brand-logo { height: 28px; }
-  .nav-compact .nav__brand .lovio-word { height: 21px; }
-}
+.nav-compact .nav__brand { transform: scale(var(--compact-scale)); }
+.nav-compact:not(.nav-hidden) .nav { transform: translateY(var(--compact-shift)); }
+.nav-compact:not(.nav-hidden):not(.bar-hidden) .shop-bar { transform: translateY(var(--compact-shift)); }
+[dir="rtl"] .nav__brand { transform-origin: right center; }
 @media (prefers-reduced-motion: reduce) {
-  .nav, .shop-bar, .nav__brand-logo, .nav__brand .lovio-word { transition: none; }
+  .nav, .shop-bar, .nav__brand { transition: none; }
 }
