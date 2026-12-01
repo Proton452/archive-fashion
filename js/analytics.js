@@ -1,0 +1,39 @@
+/* ─── Analytics switch: Google Analytics + Microsoft Clarity on production only ───
+   Asks /api/env which Vercel environment this deployment is (answer kept for the
+   visit in sessionStorage, so only the first page asks) and starts the trackers
+   only on "production": previews (branch dev), test URLs and local copies send nothing.
+   - GA4: the gtag.js tag stays in the <head> of Men / Women (Google Search Console
+     verification looks for it), but without 'config' it loads and sends nothing.
+   - Clarity: its script is only added on production.
+   The gtag() / clarity() stubs always exist, so the site's tracking calls never fail. */
+(function () {
+  const GA_ID = 'G-H85B12JS2Y';
+  const CLARITY_ID = 'zl9ekd0ut9';
+  const KEY = 'lgf-analytics';
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { dataLayer.push(arguments); };
+  window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+
+  function start() {
+    if (document.querySelector('script[src*="googletagmanager.com/gtag/"]')) gtag('config', GA_ID);
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.clarity.ms/tag/' + CLARITY_ID;
+    document.head.appendChild(s);
+  }
+
+  let saved = null;
+  try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+  if (saved === 'on') return start();
+  if (saved === 'off') return;
+
+  fetch('/api/env')
+    .then(r => (r.ok ? r.json() : {}))
+    .catch(() => ({}))
+    .then(d => {
+      const on = d && d.env === 'production';
+      try { sessionStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) {}
+      if (on) start();
+    });
+})();
