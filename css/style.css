@@ -3733,39 +3733,8 @@ a.reviews__tp-inline {
   background: transparent;
   transition: transform 0.38s var(--ease-slide), background-color 0.3s, box-shadow 0.3s;
 }
-.shop-bar.is-stuck {
-  background: var(--glass-bar);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  box-shadow: 0 0.5px 0 rgba(0, 0, 0, 0.06);
-}
+/* Stuck: still no band, only the pills float over the products (frosted, below) */
 .cat-tabs-wrapper::after { background: linear-gradient(to right, rgba(250,248,248,0), rgba(250,248,248,0.95)); }
-
-/* ── Top bar ── phones / tablets: a full-width frosted bar */
-.nav {
-  background: var(--glass-bar);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border-bottom: 0.5px solid rgba(0, 0, 0, 0.06);
-}
-.nav.is-scrolled { box-shadow: 0 6px 24px -12px rgba(60, 20, 20, 0.18); }
-
-/* Computers: a floating glass capsule, like BeatLink's / Cinejoy's */
-@media (min-width: 1280px) {
-  .nav {
-    top: 12px;
-    left: var(--pad-x);
-    right: var(--pad-x);
-    padding: 0 10px 0 16px;
-    border-radius: 999px;
-    border-bottom: 0;
-    background: var(--glass);
-    box-shadow: var(--glass-edge);
-  }
-  .nav.is-scrolled { box-shadow: var(--glass-edge), 0 12px 32px -14px rgba(60, 20, 20, 0.22); }
-  .hero { padding-top: calc(var(--nav-h) + 12px + 3.5rem); }
-  .shop-bar { top: calc(var(--nav-h) + 12px); }
-}
 
 /* Links: an iOS segmented control (grey track, white thumb on the current page) */
 .nav__pill {
@@ -3982,31 +3951,122 @@ a.reviews__tp-inline {
 /* AI assistant button: same red pill as the main button */
 .chat-bubble { box-shadow: 0 12px 28px -10px rgba(235, 45, 42, 0.7); }
 
-/* ── Top bar, iOS style: no bar at the top of the page (logo and buttons float on the
-   halo), the frosted glass fades in once the page scrolls under it (.is-scrolled, set by
-   main.js / women.js / nav.js) or while the phone menu is open ── */
-.nav {
-  transition: background-color 0.3s, box-shadow 0.3s, border-color 0.3s,
-              -webkit-backdrop-filter 0.3s, backdrop-filter 0.3s, transform 0.38s var(--ease-slide);
-}
-.nav:not(.is-scrolled) {
+/* ── Top bar: no bar at all, its pieces float on their own (iOS 26 / Cinejoy style).
+   The links, the language, "Sign up" and the burger already are pills; the logo gets a
+   small glass pill of its own once the page scrolls under it (.is-scrolled, set by
+   main.js / women.js / nav.js), so it stays readable over the photos. ── */
+.nav,
+.nav.is-scrolled {
   background: transparent;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  border-bottom-color: transparent;
+  border-bottom: 0;
   box-shadow: none;
 }
-/* Floating alone on the halo, the links get their own glass capsule */
-.nav:not(.is-scrolled) .nav__pill {
+@media (min-width: 1280px) {
+  .nav { top: 12px; }
+  .hero { padding-top: calc(var(--nav-h) + 12px + 3.5rem); }
+  .shop-bar { top: calc(var(--nav-h) + 12px); }
+}
+.nav__pill {
   background: var(--capsule);
   box-shadow: var(--capsule-edge);
 }
+.nav__brand {
+  margin-inline-start: -8px;
+  padding: 4px 14px 4px 8px;
+  border-radius: 999px;
+  transition: background-color 0.3s, box-shadow 0.3s, -webkit-backdrop-filter 0.3s, backdrop-filter 0.3s;
+}
+.nav.is-scrolled .nav__brand {
+  background: var(--capsule);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--capsule-edge);
+}
+/* The language pill and the burger float over photos too: frosted */
+.locale__btn,
+.nav__burger,
+.nav__pill {
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+/* Phone menu open: a glass bar again, the menu panel hangs under it */
 body:has(.nav__mobile.is-open) .nav {
   background: var(--glass-bar);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  border-bottom-color: rgba(0, 0, 0, 0.06);
 }
+
+/* Tabs, chips and search float over the photos once the bar is stuck: frosted pills.
+   The Men / Women text link (phones) gets a pill too, it has no background of its own. */
+.cat-tab,
+.cat-chip,
+.toolbar__filter-btn,
+.toolbar__sort,
+.toolbar__search {
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.shop-bar .cat-page-link { transition: background-color 0.3s, box-shadow 0.3s; }
+.shop-bar.is-stuck .cat-page-link {
+  margin-inline-end: 8px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  background: var(--capsule);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--capsule-edge);
+}
+.shop-bar.is-stuck .cat-page-link::after { display: none; }
+.cat-tabs-wrapper::after { display: none; }   /* the white fade on the right would show as a band too */
+.toolbar__search-icon { z-index: 1; }   /* the frosted field is a layer of its own: keep the icon on top */
+
+/* iOS 26 "scroll edge": once the tabs bar is stuck, the products fade out softly under the
+   top pills instead of showing a white band. One layer from the top of the screen to just
+   under the search, frosted and tinted like the page, its bottom edge dissolving into the
+   products (mask), so no edge can be seen. */
+.shop-bar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(-1 * var(--nav-h));
+  bottom: -28px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(247, 245, 245, 0.92) 0%, rgba(247, 245, 245, 0.8) 55%, rgba(247, 245, 245, 0) 100%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.shop-bar.is-stuck::before { opacity: 1; }
 @media (min-width: 1280px) {
-  body:has(.nav__mobile.is-open) .nav { background: var(--glass); box-shadow: var(--glass-edge); }
+  .shop-bar::before { top: calc(-1 * (var(--nav-h) + 12px)); }
+}
+
+/* Same soft scroll edge under the top pills on pages without a tabs bar (Reviews, FAQ…) */
+body:not(:has(#shopBar)) .nav::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(100% + 36px);
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(247, 245, 245, 0.92) 0%, rgba(247, 245, 245, 0.8) 50%, rgba(247, 245, 245, 0) 100%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+body:not(:has(#shopBar)) .nav.is-scrolled::before { opacity: 1; }
+@media (min-width: 1280px) {
+  body:not(:has(#shopBar)) .nav::before { top: -12px; height: calc(100% + 12px + 36px); }
 }
