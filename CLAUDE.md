@@ -116,6 +116,12 @@ archive-fashion/
 - Une seule page « Privacy & Terms » (`/legal`), même bandeau de titre que FAQ / Reviews (`page-hero`), puis deux cartes (confidentialité, conditions) avec parties numérotées et listes, contact en bas (pas de date « Last updated » : retirée à la demande de l'utilisateur, la partie 10 ne parle plus de date) : confidentialité 1-5 (qui, données utilisées, services tiers, durée de conservation, droits RGPD), conditions 6-10 (acceptation, ce qu'est le site, responsabilité courte et rassurante, marques, modifications), contact Discord. Choix de l'utilisateur : pas de mentions légales (éditeur / hébergeur), pas de mention d'affiliation ni de « not operated by Lovegobuy ». Le chat enregistre les questions anonymisées (`logQuestion` dans api/chat.js) : c'est indiqué sur la page.
 - Si un service ou une donnée collectée change, mettre la page à jour. `legal` est dans `PAGE_NAMES` de partner.js (sinon pris pour un code partenaire) et dans vercel.json.
 
+## Changements de page fluides (branche dev)
+
+- View Transitions entre pages (`@view-transition { navigation: auto; }` en fin de style.css) : fondu au lieu d'un flash blanc ; la barre (`site-nav`), le halo (`site-halo`) restent en place et la pastille blanche de la page active (`nav-active`) glisse de l'ancien lien au nouveau. Chrome 126+, Safari 18.2+, sinon chargement normal. Men ↔ Women depuis la barre pose le même drapeau `gender-switch` que le sélecteur téléphone (js/scroll-nav.js) : le haut de la nouvelle page apparaît en simple fondu.
+- Préchargement au survol (speculation rules) essayé puis retiré : la page préchargée lisait le drapeau trop tôt, et précharger le catalogue charge des images de theqcbook (limite de débit). `js/analytics.js` attend quand même `prerenderingchange` si une page est préchargée.
+- Tests en local : `python3 -m http.server` ne gère pas `/women`, `/faq`… (404) ; utiliser un petit serveur qui réécrit ces adresses vers `*.html` comme vercel.json.
+
 ## Menu profil — js/profile.js (branche dev)
 
 - Une icône personne remplace le bouton « Sign up » de la barre et la roue dentée (décidé avec l'utilisateur après les chiffres GA/Clarity : ~88 % de visiteurs sur téléphone, où ce bouton était déjà caché ; 54 clics d'inscription contre 2 216 clics d'articles en 30 jours, et chaque lien d'article porte le code). Pas de « Log in » : Lovio n'a pas de comptes.
@@ -142,7 +148,7 @@ archive-fashion/
 - BEM : `.block__element--modifier`
 - État actif : `.is-active`, `.is-visible`, `.is-scrolled`, `.has-more`
 - Animations : CSS pur uniquement (`transition`, `@keyframes`)
-- Responsive : breakpoints `768px` et `1200px` ; sous `1024px` (avant : 1280, mais Safari sur Mac avec barre de défilement retirait ~12 px et montrait le burger sur ordinateur, signalé par l'utilisateur) les liens du menu passent dans le burger ; entre 1024 et 1279 px, pilule plus serrée (liens 14 px de côté). `fitNav()` (js/scroll-nav.js) ajoute `.nav-tight` sur `<html>` si logo + liens + droite ne tiennent pas (français, portugais…) : le bouton « Sign up » de la barre se cache alors (place pour le bouton langue + le CTA dans les langues longues)
+- Responsive : breakpoints `768px` et `1200px` ; sous `1024px` (avant : 1280, mais Safari sur Mac avec barre de défilement retirait ~12 px et montrait le burger sur ordinateur, signalé par l'utilisateur) les liens du menu passent dans le burger ; entre 1024 et 1279 px, pilule plus serrée (liens 14 px de côté). (le bouton « Sign up » de la barre n'existe plus, voir Menu profil ; place pour le bouton langue + le CTA dans les langues longues)
 
 ## Logique JS (main.js / women.js)
 

@@ -16,6 +16,8 @@
   window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
 
   function start() {
+    // Page prepared in advance on hover (speculation rules): count it only once really opened
+    if (document.prerendering) { document.addEventListener('prerenderingchange', start, { once: true }); return; }
     if (document.querySelector('script[src*="googletagmanager.com/gtag/"]')) gtag('config', GA_ID);
     const s = document.createElement('script');
     s.async = true;

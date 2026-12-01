@@ -4186,7 +4186,6 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   .nav__cta { padding: 0 16px; font-size: 0.82rem; }
   .nav__right { gap: 0.5rem; }
 }
-.nav-tight .nav__cta { display: none; }   /* see fitNav() in js/scroll-nav.js */
 
 /* ================================================================================
    PROFILE MENU + CINEJOY-STYLE DARK GLASS (js/profile.js)
@@ -4311,4 +4310,22 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 /* Phones / tablets: the profile icon is a round glass button like the burger next to it */
 @media (max-width: 1023px) {
   .profile-btn__trigger { background: var(--capsule); box-shadow: var(--capsule-edge); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+}
+
+/* ── Smooth page changes (Men ↔ Women, Reviews, FAQ…): cross-document View Transitions.
+   The page cross-fades instead of flashing white; the top bar, the logo and the halo stay
+   put; the white "current page" pill slides from the old link to the new one. Chrome 126+,
+   Safari 18.2+; other browsers just load the page as before. ── */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: site-nav; }
+.halo-bg { view-transition-name: site-halo; }
+.nav__link.is-active-page { view-transition-name: nav-active; }
+.gender-switch__thumb { view-transition-name: gender-thumb; }
+::view-transition-group(*) { animation-duration: 0.38s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.24s; }
+::view-transition-old(site-halo),
+::view-transition-new(site-halo) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
