@@ -3902,13 +3902,17 @@ a.reviews__tp-inline {
 .collection__grid { gap: 12px; }
 .product-card,
 .skeleton-card {
-  background: var(--glass);
+  background: #fff;   /* solid white: the same on every card, wherever the halo is behind */
   border-radius: 22px;
   padding: 0;
-  box-shadow: var(--glass-edge);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(60, 20, 20, 0.04), 0 10px 26px -14px rgba(60, 20, 20, 0.16);
+  transition: box-shadow 0.3s var(--ease-out);
 }
 @media (hover: hover) {
-  .product-card:hover { background: rgba(255, 255, 255, 0.85); }
+  .product-card:hover {
+    background: #fff;
+    box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(60, 20, 20, 0.05), 0 18px 36px -16px rgba(60, 20, 20, 0.24);
+  }
 }
 /* The white photo runs to the card's edges (no pink rim around it); the card's rounded
    corners clip it (overflow: hidden), the name and price sit on the glass below */
