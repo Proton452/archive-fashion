@@ -3952,9 +3952,8 @@ a.reviews__tp-inline {
 .chat-bubble { box-shadow: 0 12px 28px -10px rgba(235, 45, 42, 0.7); }
 
 /* ── Top bar: no bar at all, its pieces float on their own (iOS 26 / Cinejoy style).
-   The links, the language, "Sign up" and the burger already are pills; the logo gets a
-   small glass pill of its own once the page scrolls under it (.is-scrolled, set by
-   main.js / women.js / nav.js), so it stays readable over the photos. ── */
+   The links, the language, "Sign up" and the burger are pills; the logo stays bare,
+   readable thanks to the soft scroll-edge fade under the bars (below). ── */
 .nav,
 .nav.is-scrolled {
   background: transparent;
@@ -3970,18 +3969,6 @@ a.reviews__tp-inline {
 }
 .nav__pill {
   background: var(--capsule);
-  box-shadow: var(--capsule-edge);
-}
-.nav__brand {
-  margin-inline-start: -8px;
-  padding: 4px 14px 4px 8px;
-  border-radius: 999px;
-  transition: background-color 0.3s, box-shadow 0.3s, -webkit-backdrop-filter 0.3s, backdrop-filter 0.3s;
-}
-.nav.is-scrolled .nav__brand {
-  background: var(--capsule);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
   box-shadow: var(--capsule-edge);
 }
 /* The language pill and the burger float over photos too: frosted */
