@@ -46,17 +46,20 @@ archive-fashion/
 └── logo.svg            Favicon
 ```
 
-## Design Tokens (css/style.css :root)
+## Design Tokens (css/style.css :root) — palette Lovio (branche dev), plus aucun vert sauf le point « en ligne » du chat et Trustpilot
 
 | Variable       | Valeur    | Usage                      |
 |----------------|-----------|----------------------------|
 | `--bg`         | `#FFFFFF` | Fond principal             |
 | `--bg-hover`   | `#F2F2F2` | Survol                     |
-| `--text`       | `#0D0D0D` | Texte principal            |
+| `--text`       | `#241B19` | Texte principal (noir du logo) |
 | `--text-muted` | `#6B7280` | Texte secondaire           |
 | `--border`     | `#E5E5E5` | Séparateurs                |
-| `--accent`     | `#00A86B` | Vert — accent unique, CTA  |
-| `--accent-dark`| `#008F5A` | Survol accent              |
+| `--accent`     | `#EB2D2A` | Rouge Lovio (cœur du logo) — accent unique, CTA |
+| `--accent-light`| `#FB4844` | Petits accents (reflet du cœur) |
+| `--pink`       | `#F77975` | Badges, détails (joues) ; avatar du chat |
+| `--bg-alt`     | `#FFF1F0` | Rose très pâle : sections alternées (avis, guide des tailles) ; cartes produits restent blanches (`--bg-card`) |
+| `--accent-dark`| `#D51715` | Survol accent, ombres      |
 | `--display`    | DM Serif Display | Titres display      |
 | `--sans`       | Poppins   | Tout le reste              |
 

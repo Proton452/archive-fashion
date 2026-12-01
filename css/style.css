@@ -7,15 +7,17 @@
 /* --- Design Tokens --- */
 :root {
   --bg:          #FFFFFF;
-  --bg-alt:      #FFFFFF;
+  --bg-alt:      #FFF1F0;   /* pale pink, alternates with white (reviews, size guide) */
   --bg-card:     #FFFFFF;
   --bg-hover:    #F2F2F2;
-  --text:        #0D0D0D;
+  --text:        #241B19;
   --text-muted:  #6B7280;
   --border:      #E5E5E5;
-  --accent:      #00A86B;
-  --accent-dark: #008F5A;
-  --accent-bg:   rgba(0, 168, 107, 0.09);
+  --accent:      #EB2D2A;   /* Lovio red (logo heart) */
+  --accent-dark: #D51715;   /* hover, shadows */
+  --accent-light:#FB4844;   /* small accents */
+  --accent-bg:   rgba(235, 45, 42, 0.09);
+  --pink:        #F77975;   /* badges, details (logo cheeks) */
 
   --display: 'DM Serif Display', Georgia, serif;
   --sans:    'Poppins', system-ui, sans-serif;
@@ -67,7 +69,7 @@ img {
 button { background: none; border: none; cursor: pointer; font-family: inherit; }
 a { text-decoration: none; color: inherit; }
 
-::selection { background: rgba(0, 168, 107, 0.55); color: #fff; }
+::selection { background: rgba(235, 45, 42, 0.55); color: #fff; }
 
 /* Page scrollbar: visible enough to grab on a long catalog, still discreet */
 /* Firefox only: in Chrome these standard properties would override the styles below */
@@ -196,18 +198,18 @@ a { text-decoration: none; color: inherit; }
 
 @media (hover: hover) {
   .nav__link:hover {
-    color: #0D0D0D;
+    color: var(--text);
     background: transparent;
   }
 }
 
 .nav__link.is-active-page {
-  color: #0D0D0D;
+  color: var(--text);
   background: transparent;
   border-color: var(--accent);
   font-weight: 600;
-  box-shadow: 0 0 8px rgba(0, 168, 107, 0.28);
-  text-shadow: 0 0 10px rgba(0, 168, 107, 0.18);
+  box-shadow: 0 0 8px rgba(235, 45, 42, 0.28);
+  text-shadow: 0 0 10px rgba(235, 45, 42, 0.18);
 }
 
 @media (hover: hover) {
@@ -392,7 +394,7 @@ html { scrollbar-gutter: stable; }
 
 .locale-card.is-active {
   border-color: var(--accent);
-  background: rgba(0, 168, 107, 0.06);
+  background: rgba(235, 45, 42, 0.06);
   box-shadow: inset 0 0 0 1px var(--accent);
 }
 
@@ -488,7 +490,7 @@ html { scrollbar-gutter: stable; }
 
 .nav__cta {
   padding: 10px 22px;
-  background: #0D0D0D;
+  background: var(--text);
   color: #fff;
   font-size: 0.85rem;
   font-weight: 600;
@@ -605,7 +607,7 @@ html { scrollbar-gutter: stable; }
   display: flex;
   flex-direction: column;
   border-bottom: 1px solid var(--border);
-  background: radial-gradient(ellipse 80% 60% at 50% -5%, rgba(0,168,107,0.10) 0%, transparent 65%);
+  background: radial-gradient(ellipse 80% 60% at 50% -5%, rgba(235, 45, 42, 0.10) 0%, transparent 65%);
 }
 
 .hero__content {
@@ -839,7 +841,7 @@ a.reviews__tp-inline {
   width: calc(50% - 4px);
   border: 1.5px solid var(--accent);
   border-radius: 100px;
-  box-shadow: 0 0 8px rgba(0, 168, 107, 0.28);
+  box-shadow: 0 0 8px rgba(235, 45, 42, 0.28);
   pointer-events: none;
   transition: translate 0.45s cubic-bezier(0.34, 1.45, 0.64, 1), scale 0.3s cubic-bezier(0.34, 1.45, 0.64, 1);
 }
@@ -1616,7 +1618,7 @@ a.reviews__tp-inline {
 .product-tooltip {
   position: fixed;
   background: #fff;
-  color: #0D0D0D;
+  color: var(--text);
   font-family: var(--sans);
   font-size: 0.72rem;
   font-weight: 500;
@@ -1969,7 +1971,7 @@ a.reviews__tp-inline {
 .tl-step--key .tl-step__num { background: var(--accent); color: #fff; }
 .tl-step--key .tl-step__body {
   background: var(--accent-bg);
-  border: 1px solid rgba(0,168,107,0.2);
+  border: 1px solid rgba(235, 45, 42, 0.2);
   border-radius: 14px;
   padding: 1.1rem 1.25rem 1.25rem;
   margin-top: -0.4rem;
@@ -2170,13 +2172,13 @@ a.reviews__tp-inline {
 .size-table tbody tr:last-child { border-bottom: none; }
 .size-table td { padding: 10px 6px; text-align: center; }
 .size-table td:first-child { text-align: left; padding-left: 16px; color: var(--text-muted); font-size: 0.72rem; border-right: 1px solid var(--border); background: var(--bg-card); }
-.sz-m   { color: #1a7a50; background: rgba(0,168,107,0.08); }
-.sz-l   { color: #008F5A; background: rgba(0,168,107,0.12); }
-.sz-xl  { color: #00A86B; background: rgba(0,168,107,0.16); }
-.sz-xxl { color: #00B87A; background: rgba(0,168,107,0.20); }
-.sz-3xl { color: #007a4d; background: rgba(0,168,107,0.24); }
-.sz-4xl { color: #006640; background: rgba(0,168,107,0.28); }
-.sz-5xl { color: #005233; background: rgba(0,168,107,0.32); }
+.sz-m   { color: #F77975; background: rgba(235, 45, 42, 0.08); }
+.sz-l   { color: #FB4844; background: rgba(235, 45, 42, 0.12); }
+.sz-xl  { color: #EB2D2A; background: rgba(235, 45, 42, 0.16); }
+.sz-xxl { color: #D51715; background: rgba(235, 45, 42, 0.20); }
+.sz-3xl { color: #B8120F; background: rgba(235, 45, 42, 0.24); }
+.sz-4xl { color: #960E0C; background: rgba(235, 45, 42, 0.28); }
+.sz-5xl { color: #740A09; background: rgba(235, 45, 42, 0.32); }
 .size-tips { display: flex; flex-direction: column; gap: 0.5rem; }
 .size-tip { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
 .size-tip::before { content: '→'; color: var(--accent); flex-shrink: 0; }
@@ -2477,7 +2479,7 @@ a.reviews__tp-inline {
   .collab-strip__btn:hover {
     border-color: var(--accent);
     color: var(--accent);
-    box-shadow: 0 2px 12px rgba(0,168,107,0.12);
+    box-shadow: 0 2px 12px rgba(235, 45, 42, 0.12);
   }
 }
 
@@ -2502,7 +2504,7 @@ a.reviews__tp-inline {
 .page-hero {
   padding: calc(var(--nav-h) + 3rem) var(--pad-x) 2.5rem;
   text-align: center;
-  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0,168,107,0.08) 0%, transparent 65%);
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(235, 45, 42, 0.08) 0%, transparent 65%);
   border-bottom: 1px solid var(--border);
 }
 
@@ -2680,9 +2682,9 @@ a.reviews__tp-inline {
 /* One gentle pulse when the teaser appears */
 .chat-bubble.is-pulsing { animation: chat-pulse 1.1s var(--ease-out) 2; }
 @keyframes chat-pulse {
-  0%   { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16), 0 0 0 0 rgba(0, 168, 107, 0.45); }
-  70%  { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16), 0 0 0 14px rgba(0, 168, 107, 0); }
-  100% { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16), 0 0 0 0 rgba(0, 168, 107, 0); }
+  0%   { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16), 0 0 0 0 rgba(235, 45, 42, 0.45); }
+  70%  { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16), 0 0 0 14px rgba(235, 45, 42, 0); }
+  100% { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16), 0 0 0 0 rgba(235, 45, 42, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .chat-bubble.is-pulsing { animation: none; }
@@ -2741,7 +2743,7 @@ a.reviews__tp-inline {
   flex-shrink: 0;
   overflow: hidden;
   border-radius: 50%;
-  background: #BFE3D2;
+  background: #F77975;
 }
 .chat-avatar--header { width: 38px; height: 38px; }
 .chat-avatar svg { display: block; width: 100%; height: 100%; }
@@ -2780,7 +2782,7 @@ a.reviews__tp-inline {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #BFE3D2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='12.5' r='6' fill='%23fff'/%3E%3Cpath d='M4 32c0-7 5.4-11.5 12-11.5S28 25 28 32z' fill='%23fff'/%3E%3C/svg%3E") center / 100% no-repeat;
+  background: #F77975 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='12.5' r='6' fill='%23fff'/%3E%3Cpath d='M4 32c0-7 5.4-11.5 12-11.5S28 25 28 32z' fill='%23fff'/%3E%3C/svg%3E") center / 100% no-repeat;
 }
 .chat-msg--user { align-self: flex-end; align-items: flex-end; }
 
@@ -3160,7 +3162,7 @@ a.reviews__tp-inline {
 .product-card__photos svg { flex-shrink: 0; color: var(--accent); }
 
 @media (hover: hover) {
-  .product-card__photos:hover { background: rgba(0, 168, 107, 0.15); }
+  .product-card__photos:hover { background: rgba(235, 45, 42, 0.15); }
 }
 
 .product-card__photos:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -3499,7 +3501,7 @@ a.reviews__tp-inline {
 .photos-jersey {
   padding: 10px 14px;
   border-radius: 10px;
-  background: rgba(0, 168, 107, 0.08);
+  background: rgba(235, 45, 42, 0.08);
   font-size: 0.82rem;
   color: var(--text);
 }
