@@ -4068,17 +4068,3 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 @media (min-width: 1280px) {
   .nav::before { top: -12px; height: calc(100% + 12px + 36px); }
 }
-
-/* ── Mascot above the title (home / women hero): the red heart with its magnifying glass,
-   small and still, like an app icon above a headline. Tried and removed: floating cut-out
-   items around it (looked pasted), a bigger mascot that floated (looked gimmicky). ── */
-.hero-mascot {
-  display: block;
-  width: 92px;
-  height: auto;
-  margin: 0 auto -0.25rem;
-  filter: drop-shadow(0 10px 16px rgba(180, 30, 30, 0.2));
-}
-@media (max-width: 768px) {
-  .hero-mascot { width: 72px; margin-bottom: -0.3rem; }
-}
