@@ -4546,12 +4546,30 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 
 /* Smaller, like Cinejoy's: as wide as its longest line (not a fixed 290 px), tighter rows */
 @media (min-width: 1024px) {
-  .profile-menu.profile-menu--floating { width: max-content; min-width: 220px; padding: 5px; border-radius: 18px; }
-  .profile-menu--floating .profile-menu__row { gap: 10px; padding: 9px 11px; border-radius: 12px; font-size: 14px; }   /* same text size as the bar's links, 36 px rows: easy with a mouse, no wasted room */
+  .profile-menu.profile-menu--floating { width: max-content; min-width: 220px; padding: 6px; border-radius: 24px; }   /* rounder: the hover pill is fully round like the bar's */
+  .profile-menu--floating .profile-menu__row { gap: 10px; padding: 9px 13px; border-radius: 999px; font-size: 14px; }   /* same text size as the bar's links, 36 px rows: easy with a mouse, no wasted room */
   .profile-menu--floating .profile-menu__icon { width: 18px; height: 18px; }
   .profile-menu--floating .profile-menu__icon svg { width: 17px; height: 17px; }
   .profile-menu--floating .profile-menu__text small { font-size: 12px; white-space: nowrap; }
   .profile-menu--floating .profile-menu__value { font-size: 13px; padding-inline-start: 16px; }
   .profile-menu--floating .profile-menu__check { width: 18px; }
   .profile-menu--floating .profile-menu__sep { margin: 3px 10px; }
+}
+/* Computer menu reads like the bar: grey text (same as the links), black on hover, with the
+   bar's white pill behind the row under the mouse */
+@media (min-width: 1024px) {
+  .profile-menu--floating .profile-menu__row { color: rgba(36, 27, 25, 0.6); transition: background-color 0.15s, color 0.15s, box-shadow 0.15s; }
+  .profile-menu--floating .profile-menu__icon { color: inherit; }
+  .profile-menu--floating .profile-menu__icon--red { color: var(--accent); }
+  .profile-menu--floating .profile-menu__value,
+  .profile-menu--floating .profile-menu__text small,
+  .profile-menu--floating .profile-menu__row > svg:last-child { color: rgba(36, 27, 25, 0.42); }
+  .profile-menu--floating .profile-menu__back,
+  .profile-menu--floating .profile-menu__choice.is-on { color: var(--text); }
+  .profile-menu--floating .profile-menu__row:hover {
+    color: var(--text);
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14);
+  }
+  .profile-menu--floating .profile-menu__row:active { background: #fff; }
 }
