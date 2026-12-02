@@ -4215,7 +4215,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 .nav__link { color: rgba(36, 27, 25, 0.6); }
 @media (hover: hover) { .nav__link:hover { color: var(--text); } }
 .nav__link.is-active-page { color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14); }
-.nav__pill-sep { background: rgba(36, 27, 25, 0.14); }
+.nav__pill-sep { flex: none; width: 1px; height: 18px; margin: 0 4px; border-radius: 1px; background: rgba(36, 27, 25, 0.14); }   /* fine line between the links and the profile icon, like Cinejoy's */
 
 /* Secondary button ("How it works"): light iOS glass. Tried in the dark glass too, and in
    half-dark: on a light page a see-through dark turns grey and looks disabled. Only the links
@@ -4465,9 +4465,9 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 @media (prefers-reduced-motion: reduce) { .nav__pill-thumb { transition: none; } }
 /* Computers: the profile icon is added to the links pill by js/profile.js. Safari shows the page
    before that script runs: the pill was 50 px narrower for a moment, then grew. Its place is kept
-   empty until the icon is there (.has-profile, set by js/profile.js; `:has()` was updated late in Safari) (gap 4 + divider + gap 4 + icon 40 + 2) */
+   empty until the icon is there (.has-profile, set by js/profile.js; `:has()` was updated late in Safari) (gap 4 + divider 1 + its margins 8 + gap 4 + icon 40 + 2; measure again if they change) */
 @media (min-width: 1024px) {
-  .nav__pill:not(.has-profile)::after { content: ''; flex: none; width: 46px; height: 40px; }
+  .nav__pill:not(.has-profile)::after { content: ''; flex: none; width: 55px; height: 40px; }
 }
 /* Page change: what is the same on both pages (bar with the logo, "the same quality for less",
    the line under it, the buttons, Trustpilot, search / Category / Price, phone tab bar) has its own
