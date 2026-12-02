@@ -119,6 +119,7 @@ archive-fashion/
 ## Changements de page fluides (branche dev)
 
 - View Transitions entre pages (`@view-transition { navigation: auto; }` en fin de style.css) : fondu au lieu d'un flash blanc ; la barre (`site-nav`), le halo (`site-halo`) restent en place et la pastille blanche de la page active (`nav-active`) glisse de l'ancien lien au nouveau. Chrome 126+, Safari 18.2+, sinon chargement normal. Men ↔ Women depuis la barre pose le même drapeau `gender-switch` que le sélecteur téléphone (js/scroll-nav.js) : le haut de la nouvelle page apparaît en simple fondu.
+- **Liens de la barre ordi (js/scroll-nav.js)** : au survol, la page visée et son catalogue (data/men.json / women.json) sont chargés en arrière-plan (`<link rel=prefetch>`, sans exécuter la page) ; au clic, la pastille blanche passe tout de suite sur le lien cliqué, sans attendre la page suivante. Pas de glisser à la souris (pas l'usage sur ordi).
 - Préchargement au survol (speculation rules) essayé puis retiré : la page préchargée lisait le drapeau trop tôt, et précharger le catalogue charge des images de theqcbook (limite de débit). `js/analytics.js` attend quand même `prerenderingchange` si une page est préchargée.
 - Tests en local : `python3 -m http.server` ne gère pas `/women`, `/faq`… (404) ; utiliser un petit serveur qui réécrit ces adresses vers `*.html` comme vercel.json.
 

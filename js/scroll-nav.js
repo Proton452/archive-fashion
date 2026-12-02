@@ -95,12 +95,36 @@
   // Men <-> Women from the top bar: the next page skips its full hero entrance (same flag
   // as the phone switch, js/gender-switch.js), so with the page cross-fade it feels like one page
   const onCatalog = !!document.getElementById('productsGrid');
-  document.querySelectorAll('.nav__link').forEach(a => a.addEventListener('click', () => {
+  const DATA = { '/': '/data/men.json', '/women': '/data/women.json' };
+  const fetched = new Set();
+  const prefetch = url => {
+    if (fetched.has(url)) return;
+    fetched.add(url);
+    const l = document.createElement('link');
+    l.rel = 'prefetch';
+    l.href = url;
+    if (url.endsWith('.json')) l.as = 'fetch';
+    document.head.appendChild(l);
+  };
+  document.querySelectorAll('.nav__link').forEach(a => {
     const to = a.getAttribute('href');
-    if (onCatalog && (to === '/' || to === '/women') && !a.classList.contains('is-active-page')) {
-      try { sessionStorage.setItem('gender-switch', '1'); } catch (e) {}
-    }
-  }));
+    // Hovering a link loads that page (and its catalog) in the background: the click then opens it at once
+    a.addEventListener('pointerenter', () => {
+      if (a.classList.contains('is-active-page')) return;
+      prefetch(to);
+      if (DATA[to]) prefetch(DATA[to]);
+    });
+    a.addEventListener('click', e => {
+      if (a.classList.contains('is-active-page') || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      if (onCatalog && (to === '/' || to === '/women')) {
+        try { sessionStorage.setItem('gender-switch', '1'); } catch (err) {}
+      }
+      // The white pill moves to the clicked link at once, without waiting for the next page
+      const cur = document.querySelector('.nav__link.is-active-page');
+      if (cur) cur.classList.remove('is-active-page');
+      a.classList.add('is-active-page');
+    });
+  });
 
   measureBar();
   markStuck();
