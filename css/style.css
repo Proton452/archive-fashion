@@ -4326,11 +4326,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
    cross-fade lands on a finished page */
 .from-switch #productsGrid > .product-card:nth-child(-n+12) { opacity: 1; transform: none; transition: none; }
 .nav { view-transition-name: site-nav; }
-.nav__pill-thumb { view-transition-name: nav-active; }   /* the white pill (js/scroll-nav.js) */
-/* During the page change, groups with a name are drawn above the rest: the white pill would
-   cover the link names. The bar is drawn above it instead (its glass is white too, labels stay on top) */
-::view-transition-group(nav-active) { z-index: 1; }
-::view-transition-group(site-nav) { z-index: 2; }
+/* The white pill (js/scroll-nav.js) has no name: it has finished sliding before the page changes */
 .gender-switch__thumb { view-transition-name: gender-thumb; }
 ::view-transition-group(*) { animation-duration: 0.38s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
 ::view-transition-old(root),
@@ -4460,7 +4456,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   border-radius: 999px;
   background: #fff;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14);
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 .nav__pill-thumb.is-still { transition: none; }

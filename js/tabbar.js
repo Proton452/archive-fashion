@@ -36,8 +36,14 @@
       if (page === key) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
       // the next catalog page skips its full hero entrance (same flag as the hero switch)
       if (onCatalog) { try { sessionStorage.setItem('gender-switch', '1'); } catch (err) {} }
-      seg.classList.toggle('is-second', key === 'women');   // the thumb starts sliding at once
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      // Like lovegofinds' switch: the thumb finishes sliding, then the next page opens with it in place
+      e.preventDefault();
+      seg.classList.toggle('is-second', key === 'women');
       seg.classList.remove('is-none');
+      seg.querySelectorAll('.tabbar__opt').forEach(o => o.classList.toggle('is-active', o === a));
+      const wait = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300;
+      setTimeout(() => { location.href = href; }, wait);
     });
     seg.append(a);
   });

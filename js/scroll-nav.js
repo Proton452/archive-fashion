@@ -119,11 +119,17 @@
       if (onCatalog && (to === '/' || to === '/women')) {
         try { sessionStorage.setItem('gender-switch', '1'); } catch (err) {}
       }
-      // The white pill slides to the clicked link at once, without waiting for the next page
+      // Like lovegofinds' Men / Women switch: the white pill finishes sliding here, then the next
+      // page opens with it already in place. Sliding during the page change stuttered (the new
+      // page loading at the same time)
+      if (!thumb) return;
+      e.preventDefault();
       const cur = document.querySelector('.nav__link.is-active-page');
       if (cur) cur.classList.remove('is-active-page');
       a.classList.add('is-active-page');
       placeThumb(true);
+      const wait = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300;
+      setTimeout(() => { location.href = to; }, wait);
     });
   });
 
