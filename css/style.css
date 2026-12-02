@@ -4485,3 +4485,49 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 ::view-transition-new(site-nav), ::view-transition-new(tabbar), ::view-transition-new(hero-accent),
 ::view-transition-new(hero-sub), ::view-transition-new(hero-ctas), ::view-transition-new(hero-tp),
 ::view-transition-new(shop-toolbar) { animation: none; }
+
+/* ================================================================================
+   PROFILE MENU, CINEJOY-STYLE (js/profile.js) — small glass list like Cinejoy's settings
+   menu: right edge on the bar's, see-through like the bar, compact rows with plain icons,
+   fades in / out. Language and currency are two rows that open their list in the menu
+   ================================================================================ */
+.profile-menu {
+  width: 290px;   /* French / German "Sign up" line on one line */
+  padding: 6px;
+  border-radius: 20px;
+  /* almost solid: inside the bar (which has its own blur) the menu's blur can't reach the page,
+     so a see-through menu showed the big title sharp behind it */
+  background: rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 #fff, 0 18px 40px -14px rgba(60, 20, 20, 0.28);
+  transform-origin: top right;
+}
+.profile-menu.is-closing { opacity: 0; transform: translateY(-4px) scale(0.98); transition: opacity 0.14s, transform 0.14s; }
+@media (min-width: 1024px) {
+  /* right edge on the bar's right edge, a small gap under it */
+  .profile-btn--in-pill .profile-menu { top: calc(100% + 15px); right: -9px; }
+  [dir="rtl"] .profile-btn--in-pill .profile-menu { right: auto; left: -9px; transform-origin: top left; }
+}
+.profile-menu__row { gap: 10px; padding: 8px 10px; border-radius: 13px; font-size: 14px; }
+.profile-menu__icon { width: 20px; height: 20px; border-radius: 0; background: none; color: rgba(36, 27, 25, 0.62); }
+.profile-menu__icon svg { width: 18px; height: 18px; }
+.profile-menu__icon--red { background: none; color: var(--accent); }
+.profile-menu__text small { font-size: 12px; }
+.profile-menu__value { font-size: 13px; font-weight: 400; }
+.profile-menu__sep { margin: 4px 10px; }
+/* Language / currency lists inside the menu */
+.profile-menu__back { font-weight: 600; color: var(--text); }
+.profile-menu__back > svg { color: rgba(36, 27, 25, 0.62); flex-shrink: 0; margin-inline-start: -2px; }
+[dir="rtl"] .profile-menu__back > svg { transform: scaleX(-1); }
+.profile-menu__choice { font-weight: 400; }
+.profile-menu__choice.is-on { font-weight: 600; }
+.profile-menu__check { width: 20px; flex-shrink: 0; color: var(--accent); line-height: 0; }
+/* Open: a soft tint behind the icon, like Cinejoy's gear (no white pill) */
+.profile-open .profile-btn--in-pill .profile-btn__trigger { color: var(--text); background: rgba(36, 27, 25, 0.07); box-shadow: none; }
+/* Phones / tablets: the same list, full width above the tab bar, rows big enough for a thumb */
+@media (max-width: 1023px) {
+  .profile-menu, .tabbar .profile-menu { width: auto; background: #fff; }   /* solid: products showed faintly through it */
+  .profile-menu__row { padding: 12px 12px; font-size: 15px; }
+}

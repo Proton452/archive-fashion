@@ -2,7 +2,8 @@
    One person icon instead of the "Sign up" button and the settings gear. Opens a small
    glass menu: Favorites, Recently viewed (the catalog tabs, kept in this browser),
    Sign up on Lovegobuy (invite code, 500€ coupons) and Language & currency (current
-   values shown, opens the existing window). Lovio has no accounts: nothing to log in to.
+   values shown, each opens its list inside the menu). Lovio has no accounts: nothing to log in to.
+   Looks like Cinejoy's settings menu: small glass list under the bar, fades in.
    Computers (≥ 1024 px): the icon sits inside the links pill after a thin divider, like
    Cinejoy's; phones / tablets: next to the burger. Every page; after js/i18n.js. */
 (function () {
@@ -19,23 +20,28 @@
     clock: svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
     gift:  svg('<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8c-2-3.5-6-3.5-6-1s4 1 6 1Zm0 0c2-3.5 6-3.5 6-1s-4 1-6 1Z"/>'),
     globe: svg('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5Z"/>'),
+    coins: svg('<circle cx="9" cy="9" r="5.5"/><path d="M14.6 9.6A5.5 5.5 0 1 1 9.6 14.6"/>'),
     chev:  svg('<path d="m9 6 6 6-6 6"/>', 15),
+    back:  svg('<path d="m15 6-6 6 6 6"/>', 17),
+    check: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   };
+  const CURRENCY_NAMES = { EUR: 'Euro', USD: 'Dollar', GBP: 'Pound', PLN: 'Złoty', CNY: 'Yuan' };   // as in js/i18n.js
 
   const count = key => { try { return (JSON.parse(localStorage.getItem(key + PAGE)) || []).length; } catch (e) { return 0; } };
 
   let btn, menu, sep, open = false;
 
+  // cls: 'link' (Lovegobuy, red icon), 'more' (opens a list: chevron), else a plain row
   function row(icon, title, sub, value, cls) {
     const a = document.createElement(cls === 'link' ? 'a' : 'button');
     a.className = 'profile-menu__row';
     if (cls !== 'link') a.type = 'button';
     a.innerHTML = '<span class="profile-menu__icon' + (cls === 'link' ? ' profile-menu__icon--red' : '') + '">' + icon + '</span>' +
       '<span class="profile-menu__text"><span class="profile-menu__title"></span>' + (sub ? '<small></small>' : '') + '</span>' +
-      (value != null ? '<span class="profile-menu__value"></span>' : '') + ICON.chev;
+      (value != null && value !== '' ? '<span class="profile-menu__value"></span>' : '') + (cls === 'more' ? ICON.chev : '');
     a.querySelector('.profile-menu__title').textContent = title;
     if (sub) a.querySelector('small').textContent = sub;
-    if (value != null) a.querySelector('.profile-menu__value').textContent = value;
+    if (value) a.querySelector('.profile-menu__value').textContent = value;
     return a;
   }
 
@@ -50,13 +56,15 @@
     if (bar) window.scrollTo({ top: Math.max(0, bar.offsetTop - 8), behavior: 'smooth' });
   }
 
+  // Main list, or the list of languages / currencies in the same menu (like iOS / Cinejoy:
+  // no second window). Language and currency are two separate rows.
+  let view = 'main';
+  const line = () => { const d = document.createElement('div'); d.className = 'profile-menu__sep'; return d; };
+
   function build() {
     menu.innerHTML = '';
-    const fav = count('favs-'), rec = count('recent-');
-    const f = row(ICON.heart, t('Favorites'), '', fav ? String(fav) : '');
-    f.addEventListener('click', () => showTab('favorites'));
-    const r = row(ICON.clock, t('Recently viewed'), '', rec ? String(rec) : '');
-    r.addEventListener('click', () => showTab('recent'));
+    menu.dataset.view = view;
+    if (view === 'lang' || view === 'cur') return buildChoice();
     const s = row(ICON.gift, t('Sign up on Lovegobuy'), t('Get 500€ in shipping coupons'), null, 'link');
     s.href = SIGNUP + (window.PARTNER_CODE || DEFAULT_CODE);
     s.target = '_blank';
@@ -65,21 +73,65 @@
       close();
       if (typeof gtag === 'function') gtag('event', 'click_signup', { source: 'profile_menu', transport_type: 'beacon' });
     });
-    let langValue = '';
+    const fav = count('favs-'), rec = count('recent-');
+    const f = row(ICON.heart, t('Favorites'), '', fav ? String(fav) : '');
+    f.addEventListener('click', () => showTab('favorites'));
+    const r = row(ICON.clock, t('Recently viewed'), '', rec ? String(rec) : '');
+    r.addEventListener('click', () => showTab('recent'));
+    menu.append(s, line(), f, r);
     if (window.I18N && window.Prices) {
       const l = (I18N.langs || []).find(x => x.code === I18N.lang);
-      langValue = (l ? l.name : I18N.lang.toUpperCase()) + ' · ' + Prices.CURRENCIES[Prices.current()].symbol;
+      const g = row(ICON.globe, t('Language'), '', l ? l.name : I18N.lang.toUpperCase(), 'more');
+      g.addEventListener('click', () => { view = 'lang'; build(); });
+      const cur = Prices.current();
+      const c = row(ICON.coins, t('Currency'), '', Prices.CURRENCIES[cur].symbol + ' ' + cur, 'more');
+      c.addEventListener('click', () => { view = 'cur'; build(); });
+      menu.append(line(), g, c);
     }
-    const g = row(ICON.globe, t('Language and currency'), '', langValue);
-    g.addEventListener('click', () => { close(); if (window.I18N && I18N.openPicker) I18N.openPicker(); });
-    const line = () => { const d = document.createElement('div'); d.className = 'profile-menu__sep'; return d; };
-    menu.append(f, r, line(), s, line(), g);
   }
 
+  function buildChoice() {
+    const isLang = view === 'lang';
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'profile-menu__row profile-menu__back';
+    back.innerHTML = ICON.back + '<span class="profile-menu__title"></span>';
+    back.querySelector('.profile-menu__title').textContent = t(isLang ? 'Language' : 'Currency');
+    back.addEventListener('click', () => { view = 'main'; build(); });
+    menu.append(back, line());
+    const items = isLang
+      ? (I18N.langs || []).map(l => [l.code, l.name, '', l.code === I18N.lang])
+      : Object.keys(Prices.CURRENCIES).map(c => [c, t(CURRENCY_NAMES[c] || c), Prices.CURRENCIES[c].symbol + ' ' + c, c === Prices.current()]);
+    items.forEach(([code, name, value, on]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'profile-menu__row profile-menu__choice' + (on ? ' is-on' : '');
+      b.innerHTML = '<span class="profile-menu__check">' + (on ? ICON.check : '') + '</span><span class="profile-menu__title"></span>' +
+        (value ? '<span class="profile-menu__value"></span>' : '');
+      b.querySelector('.profile-menu__title').textContent = name;
+      if (value) b.querySelector('.profile-menu__value').textContent = value;
+      if (isLang) {
+        const l = I18N.langs.find(x => x.code === code);
+        if (l && l.rtl) b.querySelector('.profile-menu__title').dir = 'rtl';
+      }
+      b.addEventListener('click', () => {
+        close();
+        if (on) return;
+        if (isLang) I18N.setLanguage(code); else I18N.setCurrency(code);
+      });
+      menu.append(b);
+    });
+  }
+
+  let hideTimer;
   function setOpen(v) {
     open = v;
-    if (v) build();
-    menu.hidden = !v;
+    clearTimeout(hideTimer);
+    if (v) { view = 'main'; build(); menu.hidden = false; menu.classList.remove('is-closing'); }
+    else {   // fades out, then hidden
+      menu.classList.add('is-closing');
+      hideTimer = setTimeout(() => { menu.hidden = true; menu.classList.remove('is-closing'); }, 140);
+    }
     btn.setAttribute('aria-expanded', String(v));
     document.documentElement.classList.toggle('profile-open', v);
     if (v && typeof gtag === 'function') gtag('event', 'open_profile_menu');
