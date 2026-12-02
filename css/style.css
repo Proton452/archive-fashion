@@ -4320,18 +4320,17 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
    put; the white "current page" pill slides from the old link to the new one. Chrome 126+,
    Safari 18.2+; other browsers just load the page as before. ── */
 @view-transition { navigation: auto; }
+/* The halo has no name of its own: a named group is drawn above the page and hid it for 0.4 s,
+   and behind the page it was hidden. Same halo on both pages, so the page cross-fade keeps it still */
+/* Page reached with Men / Women: the first cards are there at once (no one-by-one fade), so the
+   cross-fade lands on a finished page */
+.from-switch #productsGrid > .product-card:nth-child(-n+12) { opacity: 1; transform: none; transition: none; }
 .nav { view-transition-name: site-nav; }
-.halo-bg { view-transition-name: site-halo; }
 .nav__link.is-active-page { view-transition-name: nav-active; }
 .gender-switch__thumb { view-transition-name: gender-thumb; }
 ::view-transition-group(*) { animation-duration: 0.38s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
 ::view-transition-old(root),
 ::view-transition-new(root) { animation-duration: 0.24s; }
-::view-transition-old(site-halo),
-::view-transition-new(site-halo) { animation: none; }
-/* Named groups are drawn above the page (root) during the transition: the full-screen halo
-   would hide the whole page for its 0.4 s (empty page, then the new one popping in). Behind it */
-::view-transition-group(site-halo) { z-index: -1; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
