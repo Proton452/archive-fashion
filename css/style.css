@@ -4329,6 +4329,9 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 ::view-transition-new(root) { animation-duration: 0.24s; }
 ::view-transition-old(site-halo),
 ::view-transition-new(site-halo) { animation: none; }
+/* Named groups are drawn above the page (root) during the transition: the full-screen halo
+   would hide the whole page for its 0.4 s (empty page, then the new one popping in). Behind it */
+::view-transition-group(site-halo) { z-index: -1; }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
