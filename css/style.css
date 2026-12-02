@@ -831,7 +831,7 @@ a.reviews__tp-inline {
 .hero__content > *:nth-child(5) { animation-delay: 0.54s; }
 
 /* Page reached with the Men / Women switch: the switch stays put, the rest just fades in quickly */
-.from-switch .hero__content > * { animation: hero-fade-in-soft 0.3s var(--ease-out) both; }
+.from-switch .hero__content > * { animation: none; }   /* the page cross-fade does it; parts that are the same don't move at all */
 .from-switch .hero__content > .gender-switch { animation: none; }
 
 .page-hero > * {
@@ -4469,3 +4469,19 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 @media (min-width: 1024px) {
   .nav__pill:not(.has-profile)::after { content: ''; flex: none; width: 46px; height: 40px; }
 }
+/* Page change: what is the same on both pages (bar with the logo, "the same quality for less",
+   the line under it, the buttons, Trustpilot, search / Category / Price, phone tab bar) has its own
+   name and is swapped at once instead of fading (it went pale for a moment); only what really
+   changes (title, tabs, products) cross-fades with the page. If its place differs (scrolled page),
+   it slides there */
+.hero__title-accent { view-transition-name: hero-accent; }
+.hero__sub { view-transition-name: hero-sub; }
+.hero__ctas { view-transition-name: hero-ctas; }
+.hero__tp-badge { view-transition-name: hero-tp; }
+#toolbar { view-transition-name: shop-toolbar; }
+::view-transition-old(site-nav), ::view-transition-old(tabbar), ::view-transition-old(hero-accent),
+::view-transition-old(hero-sub), ::view-transition-old(hero-ctas), ::view-transition-old(hero-tp),
+::view-transition-old(shop-toolbar) { animation: none; opacity: 0; }
+::view-transition-new(site-nav), ::view-transition-new(tabbar), ::view-transition-new(hero-accent),
+::view-transition-new(hero-sub), ::view-transition-new(hero-ctas), ::view-transition-new(hero-tp),
+::view-transition-new(shop-toolbar) { animation: none; }
