@@ -4547,11 +4547,11 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 /* Smaller, like Cinejoy's: as wide as its longest line (not a fixed 290 px), tighter rows */
 @media (min-width: 1024px) {
   .profile-menu.profile-menu--floating { width: max-content; min-width: 220px; padding: 5px; border-radius: 18px; }
-  .profile-menu--floating .profile-menu__row { gap: 9px; padding: 7px 10px; border-radius: 12px; font-size: 13.5px; }
+  .profile-menu--floating .profile-menu__row { gap: 10px; padding: 9px 11px; border-radius: 12px; font-size: 14px; }   /* same text size as the bar's links, 36 px rows: easy with a mouse, no wasted room */
   .profile-menu--floating .profile-menu__icon { width: 18px; height: 18px; }
-  .profile-menu--floating .profile-menu__icon svg { width: 16px; height: 16px; }
-  .profile-menu--floating .profile-menu__text small { font-size: 11.5px; white-space: nowrap; }
-  .profile-menu--floating .profile-menu__value { font-size: 12.5px; padding-inline-start: 16px; }
+  .profile-menu--floating .profile-menu__icon svg { width: 17px; height: 17px; }
+  .profile-menu--floating .profile-menu__text small { font-size: 12px; white-space: nowrap; }
+  .profile-menu--floating .profile-menu__value { font-size: 13px; padding-inline-start: 16px; }
   .profile-menu--floating .profile-menu__check { width: 18px; }
   .profile-menu--floating .profile-menu__sep { margin: 3px 10px; }
 }
