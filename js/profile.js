@@ -61,6 +61,9 @@
   let view = 'main';
   const line = () => { const d = document.createElement('div'); d.className = 'profile-menu__sep'; return d; };
 
+  // The menu is as wide as its longest line: keep that width in the language / currency lists
+  const lockWidth = () => { menu.style.minWidth = menu.offsetWidth + 'px'; };
+
   function build() {
     menu.innerHTML = '';
     menu.dataset.view = view;
@@ -82,10 +85,10 @@
     if (window.I18N && window.Prices) {
       const l = (I18N.langs || []).find(x => x.code === I18N.lang);
       const g = row(ICON.globe, t('Language'), '', l ? l.name : I18N.lang.toUpperCase(), 'more');
-      g.addEventListener('click', () => { view = 'lang'; build(); });
+      g.addEventListener('click', () => { lockWidth(); view = 'lang'; build(); });
       const cur = Prices.current();
       const c = row(ICON.coins, t('Currency'), '', Prices.CURRENCIES[cur].symbol + ' ' + cur, 'more');
-      c.addEventListener('click', () => { view = 'cur'; build(); });
+      c.addEventListener('click', () => { lockWidth(); view = 'cur'; build(); });
       menu.append(line(), g, c);
     }
   }
@@ -127,7 +130,7 @@
   function setOpen(v) {
     open = v;
     clearTimeout(hideTimer);
-    if (v) { view = 'main'; build(); placeMenu(); menu.hidden = false; menu.classList.remove('is-closing'); }
+    if (v) { view = 'main'; menu.style.minWidth = ''; build(); placeMenu(); menu.hidden = false; menu.classList.remove('is-closing'); }
     else {   // fades out, then hidden
       menu.classList.add('is-closing');
       hideTimer = setTimeout(() => { menu.hidden = true; menu.classList.remove('is-closing'); }, 140);
