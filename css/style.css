@@ -4553,7 +4553,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   .profile-menu--floating .profile-menu__text small { font-size: 12px; white-space: nowrap; }
   .profile-menu--floating .profile-menu__value { font-size: 13px; padding-inline-start: 16px; }
   .profile-menu--floating .profile-menu__check { width: 18px; }
-  .profile-menu--floating .profile-menu__sep { margin: 3px 10px; }
+  .profile-menu--floating .profile-menu__sep { height: 0; margin: 3px 0; background: none; }   /* no lines: the white hover pill ran into them; a small gap still groups the rows */
 }
 /* Computer menu reads like the bar: grey text (same as the links), black on hover, with the
    bar's white pill behind the row under the mouse */
