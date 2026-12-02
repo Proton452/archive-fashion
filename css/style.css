@@ -4245,7 +4245,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 .profile-btn--in-pill .profile-btn__trigger { color: rgba(36, 27, 25, 0.6); }
 @media (hover: hover) {
   .profile-btn__trigger:hover { background: rgba(36, 27, 25, 0.06); }
-  .profile-btn--in-pill .profile-btn__trigger:hover { color: var(--text); background: rgba(36, 27, 25, 0.06); }
+  .profile-btn--in-pill .profile-btn__trigger:hover { color: var(--text); background: transparent; }   /* like the links: darker, no circle */
 }
 .profile-open .profile-btn--in-pill .profile-btn__trigger { color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 12px -2px rgba(60,20,20,.14); }
 @media (max-width: 1023px) {
