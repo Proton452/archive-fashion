@@ -4463,3 +4463,9 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 .nav__pill.has-thumb .nav__link { position: relative; z-index: 1; }
 .nav__pill.has-thumb .nav__link.is-active-page { background: transparent; box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .nav__pill-thumb { transition: none; } }
+/* Computers: the profile icon is added to the links pill by js/profile.js. Safari shows the page
+   before that script runs: the pill was 50 px narrower for a moment, then grew. Its place is kept
+   empty until the icon is there (.has-profile, set by js/profile.js; `:has()` was updated late in Safari) (gap 4 + divider + gap 4 + icon 40 + 2) */
+@media (min-width: 1024px) {
+  .nav__pill:not(.has-profile)::after { content: ''; flex: none; width: 46px; height: 40px; }
+}

@@ -92,11 +92,14 @@
     if (window.matchMedia('(min-width: 1024px)').matches && pill) {
       pill.append(sep, btn);
       btn.classList.add('profile-btn--in-pill');
-    } else if (document.querySelector('.tabbar__profile')) {   // phones / tablets: in the bottom tab bar
+      pill.classList.add('has-profile');   // its empty placeholder goes (css)
+    } else if (document.querySelector('.tabbar__profile')) {
+      if (pill) pill.classList.remove('has-profile');   // phones / tablets: in the bottom tab bar
       sep.remove();
       document.querySelector('.tabbar__profile').append(btn);
       btn.classList.remove('profile-btn--in-pill');
     } else if (right) {
+      if (pill) pill.classList.remove('has-profile');
       sep.remove();
       right.prepend(btn);
       btn.classList.remove('profile-btn--in-pill');
