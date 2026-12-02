@@ -119,12 +119,37 @@
       if (onCatalog && (to === '/' || to === '/women')) {
         try { sessionStorage.setItem('gender-switch', '1'); } catch (err) {}
       }
-      // The white pill moves to the clicked link at once, without waiting for the next page
+      // The white pill slides to the clicked link at once, without waiting for the next page
       const cur = document.querySelector('.nav__link.is-active-page');
       if (cur) cur.classList.remove('is-active-page');
       a.classList.add('is-active-page');
+      placeThumb(true);
     });
   });
+
+  // White pill under the current link: one element that slides from link to link (on click
+  // here, then the page cross-fade carries it to its place on the next page, view-transition-name)
+  const pill = document.querySelector('.nav__pill');
+  let thumb = null;
+  function placeThumb(animate) {
+    const on = pill && pill.querySelector('.nav__link.is-active-page');
+    if (!thumb || !on || !on.offsetWidth) { if (thumb) thumb.style.opacity = on ? '' : '0'; return; }
+    thumb.classList.toggle('is-still', !animate);
+    thumb.style.opacity = '';
+    thumb.style.width = on.offsetWidth + 'px';
+    thumb.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+  }
+  if (pill) {
+    thumb = document.createElement('span');
+    thumb.className = 'nav__pill-thumb';
+    thumb.setAttribute('aria-hidden', 'true');
+    pill.prepend(thumb);
+    pill.classList.add('has-thumb');
+    placeThumb(false);
+    window.addEventListener('resize', () => placeThumb(false), { passive: true });
+    document.addEventListener('localechange', () => requestAnimationFrame(() => placeThumb(false)));
+    if (document.fonts) document.fonts.ready.then(() => placeThumb(false));
+  }
 
   measureBar();
   markStuck();
