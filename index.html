@@ -70,7 +70,6 @@
     gtag('js', new Date());   // 'config' is sent by js/analytics.js, on production only
   </script>
   <script src="/js/analytics.js" async></script>
-  <script src="/js/halo.js" defer></script>
 </head>
 <body>
   <!-- "Lovio" wordmark (assets/lovio-wordmark.svg) in the page: as an outside file Safari showed it a moment late after a page change -->
@@ -96,6 +95,12 @@
       </button>
     </div>
   </nav>
+  <!-- Bottom tab bar, profile icon and halo built right here, before the first paint: Safari shows a new
+       page before deferred scripts, so after a page change they were missing for a moment. Halo last
+       (the slowest): Chrome may paint right after it, by then the bars are there -->
+  <script src="/js/tabbar.js"></script>
+  <script src="/js/profile.js"></script>
+  <script src="/js/halo.js"></script>
   <script>I18N.mountPicker();</script>   <!-- language button before the first paint (js/i18n.js) -->
 
   <!-- MOBILE MENU -->
@@ -268,8 +273,6 @@
   <script src="js/photos.js"></script>
   <script src="js/chat.js" defer></script>
   <script src="js/clicks.js" defer></script>
-  <script src="/js/tabbar.js" defer></script>
-  <script src="/js/profile.js" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

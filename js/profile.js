@@ -8,7 +8,7 @@
 (function () {
   const t = s => (window.t ? window.t(s) : s);
   const PAGE = /women/.test(location.pathname) ? 'women' : 'men';
-  const CATALOG = !!document.getElementById('productsGrid');
+  const isCatalog = () => !!document.getElementById('productsGrid');   // read late: this runs before the grid is parsed
   const DEFAULT_CODE = '500EUROSOFFERED';
   const SIGNUP = 'https://www.lovegobuy.com/login/signup/?invite_code=';
 
@@ -42,7 +42,7 @@
   // Favorites / Recently viewed: on the catalog, show that tab and scroll to it; elsewhere, go there
   function showTab(cat) {
     close();
-    if (!CATALOG) { location.href = (PAGE === 'women' ? '/women' : '/') + '?show=' + cat; return; }
+    if (!isCatalog()) { location.href = (PAGE === 'women' ? '/women' : '/') + '?show=' + cat; return; }
     const tab = document.querySelector('.cat-tab[data-cat="' + cat + '"]');
     if (!tab) return;
     tab.click();
@@ -139,12 +139,17 @@
 
     // Arrived from another page with ?show=favorites / ?show=recent: open that tab once the catalog is there
     const want = new URLSearchParams(location.search).get('show');
-    if (CATALOG && (want === 'favorites' || want === 'recent')) {
-      history.replaceState(null, '', location.pathname + location.hash);
-      setTimeout(() => showTab(want), 600);
+    if (want === 'favorites' || want === 'recent') {
+      const go = () => {
+        if (!isCatalog()) return;
+        history.replaceState(null, '', location.pathname + location.hash);
+        setTimeout(() => showTab(want), 600);
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
     }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else start();
+  // Loaded right after the top bar (before the first paint): the bar is there, so start now
+  if (document.querySelector('.nav')) start();
+  else document.addEventListener('DOMContentLoaded', start);
 })();
