@@ -4531,3 +4531,15 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   .profile-menu, .tabbar .profile-menu { width: auto; background: #fff; }   /* solid: products showed faintly through it */
   .profile-menu__row { padding: 12px 12px; font-size: 15px; }
 }
+
+/* Computers: the menu is in the page (js/profile.js), so it can be the same glass as the links pill */
+.profile-menu.profile-menu--floating {
+  position: fixed;
+  z-index: 300;
+  background: rgba(255, 255, 255, 0.62);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 #fff, 0 8px 30px -8px rgba(60, 20, 20, 0.18);
+}
+[dir="rtl"] .profile-menu--floating { transform-origin: top left; }

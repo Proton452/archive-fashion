@@ -127,7 +127,7 @@
   function setOpen(v) {
     open = v;
     clearTimeout(hideTimer);
-    if (v) { view = 'main'; build(); menu.hidden = false; menu.classList.remove('is-closing'); }
+    if (v) { view = 'main'; build(); placeMenu(); menu.hidden = false; menu.classList.remove('is-closing'); }
     else {   // fades out, then hidden
       menu.classList.add('is-closing');
       hideTimer = setTimeout(() => { menu.hidden = true; menu.classList.remove('is-closing'); }, 140);
@@ -156,7 +156,19 @@
       right.prepend(btn);
       btn.classList.remove('profile-btn--in-pill');
     }
-    btn.append(menu);
+    // Computers: the menu sits in the page itself, not in the links pill. Inside the pill (which
+    // has its own blur) its blur couldn't reach the page: it could only be almost solid. Out here
+    // it is the same see-through glass as the pill. Placed under the pill when it opens.
+    if (btn.classList.contains('profile-btn--in-pill')) { document.body.append(menu); menu.classList.add('profile-menu--floating'); }
+    else { btn.append(menu); menu.classList.remove('profile-menu--floating'); menu.style.top = menu.style.left = menu.style.right = ''; }
+  }
+
+  function placeMenu() {
+    if (!menu.classList.contains('profile-menu--floating')) return;
+    const r = document.querySelector('.nav__pill').getBoundingClientRect();
+    menu.style.top = Math.round(r.bottom + 8) + 'px';
+    if (document.documentElement.dir === 'rtl') { menu.style.left = Math.round(r.left) + 'px'; menu.style.right = 'auto'; }
+    else { menu.style.right = Math.round(innerWidth - r.right) + 'px'; menu.style.left = 'auto'; }
   }
 
   function start() {
@@ -180,7 +192,8 @@
     sep.className = 'nav__pill-sep';
     sep.setAttribute('aria-hidden', 'true');
     place();
-    window.matchMedia('(min-width: 1024px)').addEventListener('change', place);
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', () => { close(); place(); });
+    window.addEventListener('resize', close, { passive: true });
     document.addEventListener('click', close);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     window.addEventListener('scroll', close, { passive: true });
