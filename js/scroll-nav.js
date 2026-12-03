@@ -79,8 +79,12 @@
     // the bar's resting bottom (its own shrink / hide transforms left out, so it can't feed back)
     const navBottom = (parseFloat(getComputedStyle(nav).top) || 0) + nav.offsetHeight;
     const edge = heroEl ? heroEl.getBoundingClientRect().bottom : 300 - window.scrollY;
-    if (edge < navBottom) setClass(root, 'nav-compact', true);
-    else if (edge > navBottom + 40) setClass(root, 'nav-compact', false);
+    // Catalog (Men / Women): the logo shrinks at the very point where the tabs + search bar can
+    // hide (canHide), so both move in one go instead of two moves 100-200 px apart. It stays
+    // small until the top of the page is back. Other pages: when the top section is under the bar
+    const at = shopBar ? -shopBar.offsetHeight : navBottom;
+    if (edge < at) setClass(root, 'nav-compact', true);
+    else if (edge > at + 40) setClass(root, 'nav-compact', false);
   }
 
   // Shop bar stuck under the nav (products scroll under it): it gets its frosted glass

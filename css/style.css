@@ -4835,3 +4835,11 @@ html.vt-arrive:not(.from-switch)::view-transition-new(root) { animation: none; }
 /* Each card is laid out on its own: a change inside one card (hover, a thumbnail loading, a price
    in another currency) doesn't make the browser re-check the whole grid of hundreds of cards */
 .collection__grid > .product-card, .collection__grid > .steps-card { contain: layout style; }
+
+/* Tabs + search bar hiding / coming back: softer (it looked abrupt): a little longer, easing in and
+   out, fading as it goes. Same curve as the logo shrinking, which now happens at the same moment */
+.shop-bar { transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease, background-color 0.3s, box-shadow 0.3s; }
+.bar-hidden .shop-bar, .nav-hidden .shop-bar { opacity: 0; }
+.nav { transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease, background-color 0.3s, box-shadow 0.3s; }
+.nav__brand { transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) { .nav, .shop-bar, .nav__brand { transition: none; } }
