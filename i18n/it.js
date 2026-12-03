@@ -239,7 +239,7 @@ window.I18N_DICT = {
  "See real photos": "Vedi foto reali",
  "Real photos": "Foto reali",
  "Buy on Lovegobuy →": "Acquista su Lovegobuy →",
- "Size and colour are chosen on Lovegobuy.": "Taglia e colore si scelgono su Lovegobuy.",
+ "You pick your size and colour on Lovegobuy.": "Scegli taglia e colore su Lovegobuy.",
  "Previous photo": "Foto precedente",
  "Next photo": "Foto successiva",
  "This photo couldn't be loaded.": "Impossibile caricare questa foto.",
