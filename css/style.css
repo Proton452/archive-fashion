@@ -4993,3 +4993,9 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
    choice now: no red outside the important actions (user's choice) */
 .toolbar__filter-item.is-active::before { background-color: var(--text); }
 .profile-menu__check { color: var(--text); }
+/* Category / Price: grey at rest like the links bar, black on hover and when a filter / sort is on,
+   so that state shows at a glance */
+.toolbar__filter-btn, .toolbar__sort { color: rgba(36, 27, 25, 0.6); transition: color 0.15s, background-color 0.15s; }
+@media (hover: hover) { .toolbar__filter-btn:hover, .toolbar__sort:hover { color: var(--text); } }
+.toolbar__filter-btn.is-active, .toolbar__sort.is-asc, .toolbar__sort.is-desc,
+.toolbar__filter-wrapper:has(.is-open) .toolbar__filter-btn { color: var(--text); }
