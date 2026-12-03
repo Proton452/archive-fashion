@@ -268,9 +268,21 @@ sentinel.className = 'products-sentinel';
 const infiniteScrollObserver = new IntersectionObserver(entries => {
   if (entries[0].isIntersecting) {
     infiniteScrollObserver.unobserve(sentinel);
-    appendNextBatch();
+    appendInChunks(PAGE_SIZE);
   }
 }, { rootMargin: '400px 0px' });
+
+// While scrolling, the next 30 cards are added a few per frame instead of all at once: building and
+// drawing 30 cards in one frame was a small stutter every few rows. Stops if the grid is redrawn
+const CHUNK = 6;
+function appendInChunks(left) {
+  const list = visibleProducts;
+  const n = Math.min(CHUNK, left);
+  appendNextBatch(n, left > n);
+  if (left > n && displayedCount < visibleProducts.length) {
+    requestAnimationFrame(() => { if (visibleProducts === list) appendInChunks(left - n); });
+  }
+}
 
 document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
 
@@ -792,8 +804,8 @@ function renderProducts(products) {
 }
 
 // ─── Append Next Batch (infinite scroll) ─────────
-function appendNextBatch() {
-  const batch = visibleProducts.slice(displayedCount, displayedCount + PAGE_SIZE);
+function appendNextBatch(size = PAGE_SIZE, more = false) {   // more: other chunks follow (appendInChunks)
+  const batch = visibleProducts.slice(displayedCount, displayedCount + size);
   if (!batch.length) return;
 
   const batchStart = displayedCount;
@@ -911,7 +923,7 @@ function appendNextBatch() {
     if (window.CardStyles) CardStyles.observe(el);
   });
 
-  if (displayedCount < visibleProducts.length) {
+  if (!more && displayedCount < visibleProducts.length) {
     grid.after(sentinel);
     infiniteScrollObserver.observe(sentinel);
   }
