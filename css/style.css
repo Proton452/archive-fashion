@@ -4573,13 +4573,9 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   }
   .profile-menu--floating .profile-menu__row:active { background: #fff; }
 }
-/* Back-to-top: on hover it turns solid white with a black arrow, like the bar's white pill (no red: the red AI
+/* Back-to-top: on hover the arrow just turns black, like the bar's links (tried: solid white,
+   red ring; the user preferred this). No red: the red AI assistant button is right under it, and nothing else on the site turns red on hover (no red: the red AI
    assistant button is right under it, and nothing else on the site turns red on hover) */
 @media (hover: hover) {
-  .back-to-top:hover {   /* solid white, like the bar's / profile menu's white pill */
-    border-color: transparent;
-    color: var(--text);
-    background: #fff;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14);
-  }
+  .back-to-top:hover { border-color: transparent; color: var(--text); }
 }
