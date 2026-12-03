@@ -5350,3 +5350,6 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
    selectable; in the collab strip only its sentence is */
 .collab-strip, .footer { -webkit-user-select: none; user-select: none; }
 .collab-strip__text { -webkit-user-select: text; user-select: text; }
+/* How to order: no grey line across the page under "Simple enough for a first order." (user): the
+   other pages have no divider under their title either */
+.how-to-order { border-top: 0; }
