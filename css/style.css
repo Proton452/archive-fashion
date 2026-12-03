@@ -5304,3 +5304,8 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
    text in the softer grey, instead of the yellow warning box */
 .chat-msg--error .chat-msg__bubble { background: rgba(36, 27, 25, 0.05); color: var(--text-muted); }
 .chat-panel__reset[hidden] { display: none; }
+
+/* Follow-up questions under the last answer: the welcome's pills, lined up with the answer bubbles */
+.chat-suggest { padding-left: 36px; margin-top: -0.25rem; }
+[dir="rtl"] .chat-suggest { padding-left: 0; padding-right: 36px; }
+.chat-suggest .chat-quick__btn { padding: 7px 13px; font-size: 13px; }

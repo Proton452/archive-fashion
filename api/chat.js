@@ -50,6 +50,7 @@ HOW YOU WRITE
 - No markdown: no headings, no bold, no asterisks.
 - Keep it short and concrete. When the answer has several parts, send it as several short messages instead of one big block, like in a messaging app: put [[next]] on its own line between two messages. Each message is 1 to 3 sentences, or one numbered list. Usually 1 to 3 messages in total; never more than 4.
 - When explaining a process (how to order, how it works, shipping steps), use a numbered list "1. 2. 3." with one short line per step, in a message of its own.
+- At the very end of every answer, add [[ask:first question|second question]] on its own line: 2 short follow-up questions the visitor would likely ask next, written as the visitor would ask them, in their language, 6 words at most each, no emoji. They show as buttons under your answer, so make them useful for the next step (an item, shipping, sizing, how to sign up…). Skip it only when you decline an off-topic question.
 Only discuss Lovio, Lovegobuy, ordering, shipping, sizing and the catalog; politely decline anything else.
 
 PRODUCTS
@@ -192,7 +193,7 @@ async function streamGemini(contents, systemText, onText) {
 // Text that can be shown while it is still being written: a tag or a
 // **bold** that isn't finished yet waits for the next piece
 function settledText(text) {
-  text = text.replace(/\[\[?[a-z0-9:]*\]?$/i, '');
+  text = text.replace(/\[\[?[^\]\n]*\]?$/, '');   // a tag still being written ([[p:…, [[ask:…) never shows
   if ((text.match(/\*\*/g) || []).length % 2) text = text.slice(0, text.lastIndexOf('**'));
   return text.replace(/\*$/, '');
 }
@@ -201,6 +202,12 @@ function settledText(text) {
 // model placed them. Only catalog links survive: raw URLs are dropped.
 function buildReply(rawText, found) {
   const blocks = [];
+  // Follow-up questions ([[ask:q1|q2]]): taken out of the text, sent as their own block at the end
+  let suggestions = [];
+  rawText = String(rawText).replace(/\[\[ask:([^\]]*)\]\]/gi, (_, list) => {
+    suggestions = list.split('|').map(q => q.replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '').trim()).filter(q => q && q.length <= 60).slice(0, 3);
+    return '';
+  });
   const shown = new Set();
   let productCount = 0;
 
@@ -236,6 +243,7 @@ function buildReply(rawText, found) {
     }
   }
   pushText(rawText.slice(last));
+  if (suggestions.length) blocks.push({ type: 'suggestions', items: suggestions });
 
   const text = blocks.filter(b => b.type === 'text').map(b => b.text).join('\n\n');
   const products = blocks.filter(b => b.type === 'products').flatMap(b => b.items);

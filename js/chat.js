@@ -20,10 +20,25 @@
   // ─── State ────────────────────────────────────
   let state = { open: false, messages: [] };
   try { state = Object.assign(state, JSON.parse(sessionStorage.getItem(STORE_KEY) || '{}')); } catch (e) {}
+  // The conversation is also kept 24 h on the device (user): someone who closes the tab, or comes back
+  // from Lovegobuy in a new one, finds it again. Whether the window is open stays per tab
+  const HISTORY_KEY = 'lgf-chat-history';
+  const HISTORY_MS = 24 * 60 * 60 * 1000;
+  if (!state.messages.length) {
+    try {
+      const h = JSON.parse(localStorage.getItem(HISTORY_KEY) || 'null');
+      if (h && Date.now() - h.savedAt < HISTORY_MS && Array.isArray(h.messages)) state.messages = h.messages;
+      else localStorage.removeItem(HISTORY_KEY);
+    } catch (e) {}
+  }
   let sending = false;
 
   function save() {
     try { sessionStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    try {
+      if (state.messages.length) localStorage.setItem(HISTORY_KEY, JSON.stringify({ messages: state.messages, savedAt: Date.now() }));
+      else localStorage.removeItem(HISTORY_KEY);   // "new chat" clears it here too
+    } catch (e) {}
   }
 
   function track(name, params) {
@@ -245,6 +260,7 @@
       b.items.forEach(p => wrap.append(productCard(p)));
       return wrap;
     }
+    if (b.type === 'suggestions') return document.createComment('');   // shown under the last answer, see render()
     if (b.type === 'button' && BUTTON_LABELS[b.kind]) {
       const wrap = el('div', 'chat-msg__actions');
       wrap.append(actionButton(b.kind));
@@ -387,6 +403,21 @@
     }
 
     state.messages.forEach(m => list.append(renderMessage(m)));
+    // Follow-up questions under the last answer (from the assistant's [[ask:…]]), as the site's pills;
+    // a tap asks it. Only under the latest answer, and not while a reply is coming
+    const lastMsg = state.messages[state.messages.length - 1];
+    const follow = !sending && lastMsg && lastMsg.role !== 'user' && !lastMsg.error && (lastMsg.blocks || []).find(b => b.type === 'suggestions');
+    if (follow && follow.items && follow.items.length && userCount() < MAX_USER_MESSAGES) {
+      const row = el('div', 'chat-quick chat-suggest');
+      follow.items.forEach(q => {
+        const b = el('button', 'chat-quick__btn');
+        b.type = 'button';
+        b.append(el('span', 'chat-quick__text', q));
+        b.addEventListener('click', () => { track('chat_suggestion'); send(q); });
+        row.append(b);
+      });
+      list.append(row);
+    }
     // "Read" in small grey under the latest question only, once Lovio has "read" it
     const userRows = list.querySelectorAll('.chat-msg--user');
     if (seen && userRows.length) userRows[userRows.length - 1].append(el('span', 'chat-msg__read' + (justSeen ? ' is-new' : ''), t('Read')));
