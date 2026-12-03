@@ -5345,3 +5345,8 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 }
 @media (hover: hover) and (max-width: 480px) { .hero__ctas .btn--ghost:hover { background: none; box-shadow: none; color: var(--text); } }   /* phones: it's a text link */
 @media (hover: hover) { .btn--primary:hover { box-shadow: 0 10px 24px -10px rgba(235, 45, 42, 0.7); } }   /* same shadow as at rest: only the red darkens */
+/* Same for the bottom of the pages (outside <main>): the collab strip and the footer. Selecting there
+   highlighted the empty space between them (user). The footer is only links and the copyright: not
+   selectable; in the collab strip only its sentence is */
+.collab-strip, .footer { -webkit-user-select: none; user-select: none; }
+.collab-strip__text { -webkit-user-select: text; user-select: text; }
