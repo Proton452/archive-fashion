@@ -201,8 +201,13 @@ const fadeObserver = new IntersectionObserver(entries => {
 const preloadObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
-      const img = entry.target.querySelector('img[loading="lazy"]');
-      if (img) img.removeAttribute('loading');
+      const img = entry.target.querySelector('.product-card__image > img');
+      if (img) {
+        img.removeAttribute('loading');
+        // Decoded now, off screen: the first time photos came on screen Safari decoded them all
+        // during the scroll (a hitch on the first big scroll from the top)
+        if (img.decode) img.decode().catch(() => {});
+      }
       preloadObserver.unobserve(entry.target);
     }
   });
@@ -721,7 +726,7 @@ function appendNextBatch(size = PAGE_SIZE, more = false) {   // more: other chun
     } else {
       fadeObserver.observe(el);
     }
-    if (batchStart + i >= 8) preloadObserver.observe(el);
+    preloadObserver.observe(el);   // every card: load + decode its photo ahead
     if (window.CardStyles) CardStyles.observe(el);
   });
 

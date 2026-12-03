@@ -4824,3 +4824,10 @@ html.vt-arrive:not(.from-switch)::view-transition-new(root) { animation: none; }
     mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0,0,0,.55) 60%, rgba(0,0,0,.18) 82%, transparent 100%);
   }
 }
+
+/* First big scroll from the top: the bar shrinks, the tabs bar sticks then slides away, and the
+   blur layers under them faded in / out (0.3 s) and slid with the bars, so Safari redid the blur on
+   every frame of those animations, all at once (a hitch on the first scroll, smooth afterwards).
+   The blur layers now switch at once, and the tabs bar's one is gone as soon as the bar leaves */
+.shop-bar::before, .nav::before { transition: none; }
+.bar-hidden .shop-bar::before, .nav-hidden .shop-bar::before { opacity: 0; }

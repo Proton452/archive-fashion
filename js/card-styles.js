@@ -51,7 +51,7 @@
         img.parentElement.classList.toggle('is-loaded', ok);
         pump();
       };
-      img.onload = () => done(true);
+      img.onload = () => { if (img.decode) img.decode().catch(() => {}); done(true); };
       img.onerror = () => {
         if (!img.dataset.fallback) return done(false);
         img.dataset.full = img.dataset.fallback;   // not on Bunny yet: the partner's photo, once
@@ -76,7 +76,7 @@
       main.addEventListener('load', start, { once: true });
       main.addEventListener('error', start, { once: true });
     }
-  }), { rootMargin: '100px 0px' });
+  }), { rootMargin: '1200px 0px' });   // thumbnails load before the card is reached, not while scrolling past it
 
   function observe(card) {
     if (card.querySelector('.card-style')) seen.observe(card);
