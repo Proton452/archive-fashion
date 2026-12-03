@@ -638,6 +638,9 @@
     if (document.activeElement === input) e.preventDefault();
   });
 
+  // Any [data-open-chat] on the page (e.g. "Ask Lovio" in the FAQ) opens the chat
+  document.addEventListener('click', e => { if (e.target.closest('[data-open-chat]')) { e.preventDefault(); setOpen(true); } });
+
   form.addEventListener('submit', e => {
     e.preventDefault();
     send(input.value);
