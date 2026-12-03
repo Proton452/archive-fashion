@@ -4756,5 +4756,15 @@ html { overflow-y: scroll; }
    hero's parts came one by one (up to 0.54 s late, the title after the products) and the products
    faded in column by column. Now the hero fades in as one block, quickly; the first products show
    as soon as they replace the grey loading cards (js/main.js / women.js: no fade for the first batch) */
-.hero__content > *, .page-hero > * { animation: hero-fade-in-soft 0.35s var(--ease-out) both; animation-delay: 0s !important; }
+@keyframes lovio-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.hero__content > *, .page-hero > * { animation: lovio-rise 0.55s var(--ease-out) both; }
+/* small steps, in reading order (was up to 0.54 s: the title came after the products) */
+.hero__content > *:nth-child(1), .page-hero > *:nth-child(1) { animation-delay: 0s; }
+.hero__content > *:nth-child(2), .page-hero > *:nth-child(2) { animation-delay: 0.04s; }
+.hero__content > *:nth-child(3), .page-hero > *:nth-child(3) { animation-delay: 0.08s; }
+.hero__content > *:nth-child(4), .page-hero > *:nth-child(4) { animation-delay: 0.12s; }
+.hero__content > *:nth-child(5), .page-hero > *:nth-child(5) { animation-delay: 0.16s; }
+/* first products: all together, same little rise (js/main.js / women.js add .first-in) */
+.product-card.first-in { animation: lovio-rise 0.55s var(--ease-out) both; }   /* no delay: no blank moment after the grey loading cards go */
+@media (prefers-reduced-motion: reduce) { .hero__content > *, .page-hero > *, .product-card.first-in { animation: none; } }
 .from-switch .hero__content > * { animation: none; }

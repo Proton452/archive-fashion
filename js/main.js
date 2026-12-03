@@ -912,13 +912,13 @@ function appendNextBatch(size = PAGE_SIZE, more = false) {   // more: other chun
   // Read every position first, then change the cards: reading after each change made the browser
   // lay out the whole grid again for every card (a stutter each time a batch was added on scroll)
   const onScreen = batchStart > 0 ? newCards.map(el => el.getBoundingClientRect().top < window.innerHeight) : [];
-  // First batch: shown at once, in place of the grey loading cards (a fade left a blank moment and
-  // the products came in column by column during the page's arrival)
+  // First batch: all together with one little rise (css .first-in), not column by column
   const first = batchStart === 0;
   newCards.forEach((el, i) => {
-    if (first) {
+    if (first) {   // visible state at once; .first-in gives them all the same little rise together
       el.style.transition = 'none';
-      el.classList.add('is-visible');
+      el.classList.add('is-visible', 'first-in');
+      el.addEventListener('animationend', () => el.classList.remove('first-in'), { once: true });
       requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transition = ''; el.style.transitionDelay = ''; }));
     } else if (onScreen[i]) {
       el.style.transitionDelay = '0ms';
