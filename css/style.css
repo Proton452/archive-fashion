@@ -5353,3 +5353,42 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 /* How to order: no grey line across the page under "Simple enough for a first order." (user): the
    other pages have no divider under their title either */
 .how-to-order { border-top: 0; }
+
+/* ================================================================================
+   HOW TO ORDER, FAQ, REVIEWS (and the legal links) IN THE LOVIO STYLE (user, 2026-12-04): the same
+   rules as the rest of the site. Cards like the product cards (80 % white, no border, soft shadow, 22 px
+   corners); black for what is active or numbered; light grey pills for small labels; no red outside the
+   main actions (sign-up buttons); links in the text colour with a soft underline; no dashed boxes
+   ================================================================================ */
+/* -- How to order -- */
+.tl-step__num { color: var(--text); background: rgba(255, 255, 255, 0.85); border: 0; box-shadow: var(--capsule-edge); }
+.tl-step--key .tl-step__num { background: rgba(36, 27, 25, 0.88); color: #fff; box-shadow: none; }
+.tl-step--key .tl-step__body { background: rgba(255, 255, 255, 0.8); border: 0; border-radius: 22px; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(60, 20, 20, 0.04), 0 10px 26px -14px rgba(60, 20, 20, 0.16); }
+.tl-step__tag { color: rgba(36, 27, 25, 0.6); background: rgba(36, 27, 25, 0.06); }
+.tl-step__link, .legal__inner a { color: var(--text); font-weight: 500; text-decoration: underline; text-decoration-color: rgba(36, 27, 25, 0.3); text-underline-offset: 3px; }
+@media (hover: hover) { .tl-step__link:hover, .legal__inner a:hover { text-decoration-color: var(--text); } }
+.video-placeholder { border: 0; border-radius: 22px; background: rgba(255, 255, 255, 0.8); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 10px 26px -14px rgba(60, 20, 20, 0.16); }
+.video-placeholder__btn { background: rgba(36, 27, 25, 0.88); color: #fff; border: 0; }
+/* tracking field like the search bar, its button in the chat's black (secondary action) */
+.track-box__input { border: 0; border-radius: 999px; background: #fff; box-shadow: var(--capsule-edge); }
+.track-box__input:focus { border: 0; outline: none; box-shadow: var(--capsule-edge); }
+.track-box__form .track-box__btn { background: rgba(36, 27, 25, 0.88); color: #fff; box-shadow: none; }
+@media (hover: hover) { .track-box__form .track-box__btn:hover { background: var(--text); } }
+/* -- FAQ -- */
+.faq__list { background: rgba(255, 255, 255, 0.8); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(60, 20, 20, 0.04), 0 10px 26px -14px rgba(60, 20, 20, 0.16); }
+.faq-item { border-bottom-color: rgba(36, 27, 25, 0.06); }
+.faq-item.is-open > .faq-item__q { color: var(--text); }
+.faq-item.is-open > .faq-item__q .faq-item__icon { color: var(--text); }
+@media (hover: hover) { .faq-item__q:hover { background: rgba(36, 27, 25, 0.025); } }
+/* -- Reviews -- */
+.review-card { background: rgba(255, 255, 255, 0.8); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(60, 20, 20, 0.04), 0 10px 26px -14px rgba(60, 20, 20, 0.16); }
+.review-card__stars { color: var(--tp-ink, #4A4342); }   /* same dark stars as the Trustpilot line */
+.review-card__avatar { background: rgba(36, 27, 25, 0.06); color: rgba(36, 27, 25, 0.7); }
+.reviews__cta a, .reviews__cta-buttons a { text-decoration: none; }
+/* Phones, bottom bar: the current page (Reviews star, Help "?") and an open menu shown like the top bar's
+   current link, a white pill with a black icon, instead of red on pink (old style) */
+@media (max-width: 1023px) {
+  .tabbar__icon.is-active, .help-open .tabbar__help .tabbar__icon, .profile-open .tabbar__profile .profile-btn__trigger {
+    color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14);
+  }
+}
