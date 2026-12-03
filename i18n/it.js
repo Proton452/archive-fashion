@@ -12,7 +12,7 @@ window.I18N_DICT = {
  "Football jerseys &": "Maglie da calcio e",
  "trending finds": "scoperte di tendenza",
  "Women's fits & trending finds": "Look donna e scoperte di tendenza",
- "the same quality for less": "la stessa qualità a meno",
+ "for way less": "a molto meno",
  "Shipped worldwide via Lovegobuy": "Spedizione in tutto il mondo tramite Lovegobuy",
  "How it works": "Come funziona",
  "700+ reviews": "700+ recensioni",

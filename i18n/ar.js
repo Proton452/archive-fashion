@@ -12,7 +12,7 @@ window.I18N_DICT = {
  "Football jerseys &": "قمصان كرة القدم و",
  "trending finds": "أحدث الصيحات",
  "Women's fits & trending finds": "إطلالات نسائية وأحدث الصيحات",
- "the same quality for less": "الجودة نفسها بسعر أقل",
+ "for way less": "بسعر أقل بكثير",
  "Shipped worldwide via Lovegobuy": "الشحن إلى جميع أنحاء العالم عبر Lovegobuy",
  "How it works": "كيف يعمل",
  "700+ reviews": "أكثر من 700 تقييم",

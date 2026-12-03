@@ -12,7 +12,7 @@ window.I18N_DICT = {
  "Football jerseys &": "Camisolas de futebol e",
  "trending finds": "achados em tendência",
  "Women's fits & trending finds": "Looks femininos e achados em tendência",
- "the same quality for less": "a mesma qualidade por menos",
+ "for way less": "por muito menos",
  "Shipped worldwide via Lovegobuy": "Envio para todo o mundo através da Lovegobuy",
  "How it works": "Como funciona",
  "700+ reviews": "700+ avaliações",

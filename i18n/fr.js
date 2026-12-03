@@ -12,7 +12,7 @@ window.I18N_DICT = {
  "Football jerseys &": "Maillots de foot &",
  "trending finds": "pépites tendance",
  "Women's fits & trending finds": "Looks femme & pépites tendance",
- "the same quality for less": "la même qualité pour moins cher",
+ "for way less": "pour bien moins cher",
  "Shipped worldwide via Lovegobuy": "Livraison partout dans le monde via Lovegobuy",
  "How it works": "Comment ça marche",
  "700+ reviews": "700+ avis",
