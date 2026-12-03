@@ -97,7 +97,7 @@ a { text-decoration: none; color: inherit; }
   border-radius: 999px;
   background-clip: padding-box;
 }
-::-webkit-scrollbar-thumb:hover { background-color: #6F6867; }
+::-webkit-scrollbar-thumb:hover { background-color: rgba(111, 104, 103, 0.8); }
 ::-webkit-scrollbar-button { display: none; }
 
 /* ================================================
@@ -4679,18 +4679,21 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
    The track takes the halo's own colours along the right edge (same formula as js/halo.js:
    pink at the top fading to the page colour), the thumb is a soft rounded grey. Chrome and
    Safari read ::-webkit-scrollbar; Firefox only takes two flat colours */
-html::-webkit-scrollbar { width: 12px; height: 12px; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { width: 12px; height: 12px; }
 html::-webkit-scrollbar-track, body::-webkit-scrollbar-track {
-  background: linear-gradient(to bottom, rgb(245, 212, 211) 0%, rgb(245, 215, 215) 10%, rgb(246, 221, 220) 20%, rgb(246, 227, 227) 30%, rgb(246, 233, 232) 40%, rgb(247, 237, 237) 50%, rgb(247, 241, 241) 60%, rgb(247, 243, 243) 70%, rgb(247, 245, 245) 100%);
+  /* Top: the colours of the page once scrolled, with the light veil under the bars (measured
+     beside the bar), else the top of the bar looked pinker than the page. At the very top of
+     the page the thumb itself covers that part of the track */
+  background: linear-gradient(to bottom, rgb(248, 227, 227) 0px, rgb(246, 224, 224) 40px, rgb(245, 217, 217) 80px, rgb(246, 221, 220) 20%, rgb(246, 227, 227) 30%, rgb(246, 233, 232) 40%, rgb(247, 237, 237) 50%, rgb(247, 241, 241) 60%, rgb(247, 243, 243) 70%, rgb(247, 245, 245) 100%);
 }
-html::-webkit-scrollbar-thumb {
+html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb {
   background: rgba(166, 158, 157, 0.7);   /* see the general rule above */
   border-radius: 999px;
   border: 3px solid transparent;
   background-clip: padding-box;
 }
-html::-webkit-scrollbar-thumb:hover { background-color: #6F6867; }   /* --text-muted */
-html::-webkit-scrollbar-corner { background: transparent; }
+html::-webkit-scrollbar-thumb:hover, body::-webkit-scrollbar-thumb:hover { background-color: rgba(111, 104, 103, 0.8); }   /* --text-muted softened: full was a jump from the pale thumb */
+html::-webkit-scrollbar-corner, body::-webkit-scrollbar-corner { background: transparent; }
 @supports (-moz-appearance: none) {
   html { scrollbar-color: #A69E9D #F5E8E7; }
 }
@@ -4703,3 +4706,4 @@ html {
 /* (scrollbar-color for Safari was tried: no more white, but Safari then uses its native bar,
    which hides itself until you scroll; the user wants it always there, for people without a
    mouse. Back to the drawn bar, always visible, its see-through track over this background) */
+
