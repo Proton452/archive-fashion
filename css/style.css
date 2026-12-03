@@ -5030,3 +5030,7 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
   .football-notice { margin: 10px auto 10px; min-height: 36px; padding: 0 14px 0 10px; }
   .football-notice__title { font-size: 13px; }
 }
+/* No cart icon: the text says it all, the pill is shorter */
+.football-notice__icon { display: none; }
+.football-notice { padding: 0 16px; }
+@media (max-width: 768px) { .football-notice { padding: 0 14px; } }
