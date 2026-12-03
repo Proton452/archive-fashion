@@ -4976,3 +4976,10 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
   outline: none;
 }
 .toolbar__search { transition: background-color 0.15s, box-shadow 0.15s; }
+
+/* Search icon: drawn like the site's other icons (round line ends, iPhone proportions), a bit further
+   from the pill's rounded edge */
+.toolbar__search-icon { left: 15px; width: 17px; height: 17px; }
+.toolbar__search { padding-left: 41px; }
+[dir="rtl"] .toolbar__search-icon { left: auto; right: 15px; }
+[dir="rtl"] .toolbar__search { padding-left: 14px; padding-right: 41px; }
