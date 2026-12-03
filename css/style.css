@@ -2404,7 +2404,7 @@ a.reviews__tp-inline {
   opacity: 0;
   visibility: hidden;
   transform: translateY(8px);
-  transition: opacity 0.3s var(--ease-out), visibility 0.3s, transform 0.3s var(--ease-out), scale 0.16s var(--ease-out), border-color 0.2s, color 0.2s;
+  transition: opacity 0.3s var(--ease-out), visibility 0.3s, transform 0.3s var(--ease-out), scale 0.16s var(--ease-out), border-color 0.2s, color 0.2s, background-color 0.2s, box-shadow 0.2s;
   box-shadow: var(--shadow-md);
 }
 
@@ -4573,8 +4573,13 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   }
   .profile-menu--floating .profile-menu__row:active { background: #fff; }
 }
-/* Back-to-top: on hover the arrow just turns black, like the bar's links (no red: the red AI
+/* Back-to-top: on hover it turns solid white with a black arrow, like the bar's white pill (no red: the red AI
    assistant button is right under it, and nothing else on the site turns red on hover) */
 @media (hover: hover) {
-  .back-to-top:hover { border-color: transparent; color: var(--text); }
+  .back-to-top:hover {   /* solid white, like the bar's / profile menu's white pill */
+    border-color: transparent;
+    color: var(--text);
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14);
+  }
 }
