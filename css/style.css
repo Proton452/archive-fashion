@@ -5232,7 +5232,8 @@ html {
    light grey with no borders (like the Photos window's item card); no divider lines; rounder window.
    Only the "Sign up & get 500€ coupons" button stays red (the action that matters), now a pill
    ================================================================================ */
-.chat-panel { border: 0; border-radius: 26px; box-shadow: 0 0 0 0.5px rgba(36, 27, 25, 0.08), 0 24px 60px -12px rgba(60, 20, 20, 0.28); }
+@media (min-width: 481px) { .chat-panel { border: 0; border-radius: 26px; box-shadow: 0 0 0 0.5px rgba(36, 27, 25, 0.08), 0 24px 60px -12px rgba(60, 20, 20, 0.28); } }   /* computers / tablets only: the phone sheet keeps its square bottom and its white under-copy for Safari's bar */
+@media (max-width: 480px) { .chat-panel { border-radius: 26px 26px 0 0; } }
 .chat-panel__header { border-bottom: 0; padding: 1rem 0.9rem 0.6rem 1.1rem; }
 .chat-avatar { background: rgba(36, 27, 25, 0.88); display: flex; align-items: center; justify-content: center; }
 .chat-avatar svg { width: 58%; height: 58%; }
@@ -5265,3 +5266,17 @@ html {
 @media (hover: hover) { .chat-panel__send:hover:not(:disabled) { background: var(--text); } }
 /* Phones: the bottom bar (Men / Women…) sat over the chat's text field: hidden while the chat is open */
 html.chat-open .tabbar { opacity: 0; pointer-events: none; }
+
+/* Empty chat (welcome + 3 questions): the window is only as tall as that, instead of its full height with a
+   big empty middle (user); it grows to its full height once the conversation starts (js/chat.js .is-welcome) */
+.chat-panel.is-welcome { height: auto; }
+.chat-panel.is-welcome .chat-panel__messages { flex: 0 1 auto; padding-bottom: 1.25rem; }
+.chat-panel__header { padding-bottom: 0.25rem; }
+.chat-welcome { padding-top: 0.25rem; }
+.chat-welcome__title { margin-bottom: 0.75rem; }
+/* The 3 questions as the site's pills (like the tabs and the search bar): white, thin capsule edge, grey
+   text that turns black on hover, wrapping on several lines; no chevrons */
+.chat-quick { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+.chat-quick__btn { width: auto; gap: 0; padding: 9px 15px; border-radius: 999px; background: #fff; box-shadow: var(--capsule-edge); color: rgba(36, 27, 25, 0.75); font-size: 14px; font-weight: 500; }
+.chat-quick__chevron { display: none; }
+@media (hover: hover) { .chat-quick__btn:hover { background: #fff; color: var(--text); } }

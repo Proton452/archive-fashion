@@ -303,6 +303,7 @@
 
   function render() {
     list.replaceChildren();
+    panel.classList.toggle('is-welcome', !state.messages.length && !sending);   // empty chat: window as tall as its content (css)
     // Empty chat: a welcome screen with one-tap questions; once it starts, a short greeting on top
     if (!state.messages.length && !sending) {
       const welcome = el('div', 'chat-welcome');
