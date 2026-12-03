@@ -5395,6 +5395,6 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 
 /* FAQ answers open and close smoothly: the height animates to the answer's real height (js/nav.js
    sets --faq-h), with a soft ease and the text fading in */
-.faq-item__a { opacity: 0; transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease; }
-.faq-item.is-open .faq-item__a { max-height: var(--faq-h, 1200px); opacity: 1; transition: max-height 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease 0.06s; }
+.faq-item__a { opacity: 0; transition: max-height 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease; }   /* 0.38 s felt a little slow (user) */
+.faq-item.is-open .faq-item__a { max-height: var(--faq-h, 1200px); opacity: 1; transition: max-height 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease 0.04s; }
 @media (prefers-reduced-motion: reduce) { .faq-item__a, .faq-item.is-open .faq-item__a { transition: none; } }
