@@ -301,5 +301,12 @@ window.I18N_DICT = {
   "Profile": "Perfil",
   "Sign up on Lovegobuy": "Regístrate en Lovegobuy",
   "Get 500€ in shipping coupons": "Consigue 500 € en cupones de envío",
+  "Get 500€ in shipping coupons →": "Consigue 500 € en cupones de envío →",
   "Help": "Ayuda",
+  "New to Lovegobuy?": "¿Nuevo en Lovegobuy?",
+  "Order in 3 steps": "Pide en 3 pasos",
+  "Sign up with our link": "Regístrate con nuestro enlace",
+  "Pick your item and size": "Elige tu artículo y tu talla",
+  "Check the QC photos, then ship": "Revisa las fotos QC y envía",
+  "How it works →": "Cómo funciona →",
 };

@@ -301,5 +301,12 @@ window.I18N_DICT = {
   "Profile": "الملف الشخصي",
   "Sign up on Lovegobuy": "سجّل في Lovegobuy",
   "Get 500€ in shipping coupons": "احصل على قسائم شحن بقيمة 500 €",
+  "Get 500€ in shipping coupons →": "احصل على قسائم شحن بقيمة 500 € ←",
   "Help": "المساعدة",
+  "New to Lovegobuy?": "جديد على Lovegobuy؟",
+  "Order in 3 steps": "اطلب في 3 خطوات",
+  "Sign up with our link": "سجّل عبر رابطنا",
+  "Pick your item and size": "اختر منتجك ومقاسك",
+  "Check the QC photos, then ship": "تحقق من صور QC ثم اشحن",
+  "How it works →": "كيف يعمل ←",
 };
