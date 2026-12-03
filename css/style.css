@@ -5337,3 +5337,9 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 }
 .btn .btn-arrow, .photos-buy .btn-arrow, .chat-action .btn-arrow, .steps-card__cta .btn-arrow { margin-left: -0.1em; }   /* these buttons already put a gap between their parts */
 [dir="rtl"] .btn .btn-arrow, [dir="rtl"] .photos-buy .btn-arrow, [dir="rtl"] .chat-action .btn-arrow, [dir="rtl"] .steps-card__cta .btn-arrow { margin-right: -0.1em; margin-left: 0; }
+/* "How it works" (white pill) on hover: no dark outline any more (an old rule; nothing else on the site
+   gets one), just full white and a slightly deeper shadow, like the product cards */
+@media (hover: hover) {
+  .btn--ghost:hover { border-color: transparent; outline: none; background: #fff; color: var(--text); box-shadow: inset 0 1px 0 #fff, 0 12px 28px -10px rgba(60, 20, 20, 0.3); }
+}
+@media (hover: hover) and (max-width: 480px) { .hero__ctas .btn--ghost:hover { background: none; box-shadow: none; color: var(--text); } }   /* phones: it's a text link */
