@@ -2720,10 +2720,10 @@ a.reviews__tp-inline {
 /* Round, icon only, on the logo's black with a thin white ring (user, 2026-12-03, from a mock-up: the
    "AI assistant" pill took room over the products on phones; red stays for the main actions). The
    teaser next to it still says what it is */
-.chat-bubble svg { width: 26px; height: 26px; }
+.chat-bubble svg { width: 31px; height: 31px; }   /* ~55 % of the circle (26 px looked small, user; 33 px heavy) */
 @media (max-width: 480px) {
   .chat-bubble { width: 50px; height: 50px; }
-  .chat-bubble svg { width: 24px; height: 24px; }
+  .chat-bubble svg { width: 28px; height: 28px; }
 }
 
 /* One gentle pulse when the teaser appears */
