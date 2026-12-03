@@ -160,7 +160,8 @@ def load_dict(lang):
     if not f.exists():
         return None
     src = f.read_text(encoding='utf-8')
-    return json.loads(src[src.index('{'):src.rindex('}') + 1])
+    body = src[src.index('{'):src.rindex('}') + 1]
+    return json.loads(re.sub(r',\s*}$', '}', body))   # JS allows a comma after the last entry, JSON doesn't
 
 
 def main():
