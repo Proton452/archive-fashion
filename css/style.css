@@ -86,18 +86,18 @@ a { text-decoration: none; color: inherit; }
 /* Page scrollbar: visible enough to grab on a long catalog, still discreet */
 /* Firefox only: in Chrome these standard properties would override the styles below */
 @supports not selector(::-webkit-scrollbar) {
-  html { scrollbar-color: #C2C2C2 transparent; }
+  html { scrollbar-color: #A69E9D transparent; }
   .chat-panel__input { scrollbar-width: thin; }
 }
 ::-webkit-scrollbar { width: 12px; height: 12px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: #C2C2C2;
+  background: #A69E9D;   /* the site's warm greys (title's 2nd line, --text-muted on hover) */
   border: 3px solid transparent;
   border-radius: 999px;
   background-clip: padding-box;
 }
-::-webkit-scrollbar-thumb:hover { background-color: #9A9A9A; }
+::-webkit-scrollbar-thumb:hover { background-color: #6F6867; }
 ::-webkit-scrollbar-button { display: none; }
 
 /* ================================================
