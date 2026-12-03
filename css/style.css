@@ -5004,3 +5004,7 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
    stands out */
 .cat-tab:not(.is-active) { color: rgba(36, 27, 25, 0.6); font-weight: 500; transition: color 0.15s, background-color 0.15s; }
 @media (hover: hover) { .cat-tab:not(.is-active):hover { color: var(--text); background: #fff; } }
+/* Sub-categories (leagues, clubs, the category chips of the other tabs): same rule as the tabs —
+   grey at rest, black on hover, the chosen one the black pill */
+.cat-chip:not(.is-active) { color: rgba(36, 27, 25, 0.6); background: rgba(255, 255, 255, 0.9); transition: color 0.15s, background-color 0.15s; }
+@media (hover: hover) { .cat-chip:not(.is-active):hover { color: var(--text); background: #fff; } }
