@@ -188,7 +188,7 @@ window.I18N_DICT = {
  "See how to order": "Ver cómo hacer un pedido",
  "How to Order | Lovio": "Cómo pedir | Lovio",
  "From click to delivery": "Del clic a la entrega",
- "Simple enough for a first order.": "Tan fácil que sirve para tu primer pedido.",
+ "Your first order in 6 simple steps.": "Tu primer pedido en 6 pasos sencillos.",
  "Create your Lovegobuy account": "Crea tu cuenta de Lovegobuy",
  "2 min": "2 min",
  "Sign up with our referral link to unlock 500€ in shipping coupons instantly. Without our link, you won't get the bonus. Tip: create a new account for each big order to get fresh coupons every time.": "Regístrate con nuestro enlace de referido para desbloquear al instante 500€ en cupones de envío. Sin nuestro enlace no tendrás el bono. Consejo: crea una cuenta nueva para cada pedido grande y tendrás cupones nuevos cada vez.",
