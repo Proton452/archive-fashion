@@ -5156,3 +5156,14 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
 .product-card .product-card__image .card-style-preview { background: transparent; }
 .product-card__image > img:not(.card-style-preview) { transition: opacity 0.2s, transform 0.55s var(--ease-out); }
 .product-card__image.is-previewing > img:not(.card-style-preview) { opacity: 0; }
+
+/* Photos window, computers: "Buy on Lovegobuy" always in view at the bottom of the right column (user,
+   2026-12-03, after a before / after mock-up). On the Styles side the grid pushed it out of the window
+   (only a red edge showed at 1440 px, nothing on smaller laptops). The grid and the item card scroll
+   under it and fade out behind a white band; the note stays under the button. First try pinned the item
+   card too: the grid got half a row, rejected. Styles side only (.is-styles): on Real photos everything
+   already fits and the white band covered the item card's bottom. Phones unchanged: the whole sheet scrolls there */
+@media (min-width: 701px) {
+  .photos-sheet.is-styles .photos-buy { position: sticky; bottom: 40px; z-index: 2; box-shadow: 0 0 0 12px #fff, 0 -26px 22px 6px #fff, 0 10px 22px -10px rgba(235, 45, 42, 0.55); }
+  .photos-sheet.is-styles .photos-note { position: sticky; bottom: -24px; z-index: 1; background: #fff; margin: -30px -24px -24px; padding: 22px 24px 24px; }
+}
