@@ -4843,8 +4843,20 @@ html.vt-arrive:not(.from-switch)::view-transition-new(root) { animation: none; }
 .nav { transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease, background-color 0.3s, box-shadow 0.3s; }
 .nav__brand { transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1); }
 @media (prefers-reduced-motion: reduce) { .nav, .shop-bar, .nav__brand { transition: none; } }
-/* Scrolling back up: the tabs bar slides back in with its own blur, so the blur under the logo stays
-   on until it has arrived (switched off 0.4 s later, at once), else the logo and links had no blur
-   behind them for that moment. Switching on stays immediate */
-.nav::before { transition: opacity 0s linear 0.4s; }
-.bar-hidden .nav::before, body:not(:has(#shopBar)) .nav.is-scrolled::before { transition: none; }
+/* Catalog: ONE blur layer under the top bars, the nav's. It covers the nav and, while the tabs + search
+   bar is there, that bar too; when the bar hides it shrinks to the nav. Two layers (one per bar)
+   had to hand over when the bar slid back: a moment with no blur, or a double blur (both reported) */
+.shop-bar::before { display: none; }
+body:has(.shop-bar.is-stuck) .nav::before { opacity: 1; height: calc(var(--nav-top) + var(--header-h, 170px) + 90px); }
+html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:has(.shop-bar.is-stuck) .nav::before { height: calc(100% + var(--nav-top) + 90px); }   /* bar hidden: back to the nav's size */
+.nav::before {
+  transition: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 110px), rgba(0,0,0,.55) calc(100% - 66px), rgba(0,0,0,.18) calc(100% - 26px), transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 110px), rgba(0,0,0,.55) calc(100% - 66px), rgba(0,0,0,.18) calc(100% - 26px), transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+}
+@media (max-width: 1023px) {
+  .nav::before { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 110px), rgba(0,0,0,.55) calc(100% - 66px), rgba(0,0,0,.18) calc(100% - 26px), transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 110px), rgba(0,0,0,.55) calc(100% - 66px), rgba(0,0,0,.18) calc(100% - 26px), transparent 100%); }
+}
+/* The tabs + search bar sits above the nav's blur layer (which now reaches under it), so the blur is
+   behind the tabs, not on them */
+.shop-bar { z-index: 201; }
