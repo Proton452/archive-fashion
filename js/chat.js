@@ -262,7 +262,32 @@
   // Reply being streamed (api/chat.js): updated in place as it grows, so the
   // text already shown and the product photos don't flash on every piece
   let live = null;   // { row, keys: [] }
+
+  // Feels like a person answering (user): after a question nothing shows for a moment (Lovio "reads"),
+  // then "Lovio is typing…" for at least a little while, then the reply. The answer is still fetched
+  // straight away in the background; what arrives early just waits for its turn
+  const READ_MS = 1000;        // pause before "typing" appears
+  const TYPING_MIN_MS = 1200;  // "typing" stays at least this long before the first words show
+  let phase = null;            // 'reading' → 'typing' → 'live' while sending
+  let pendingBlocks = null;    // reply pieces that arrived before their turn
+  let releaseAt = 0;
+  const phaseTimers = [];
+  function startPhases() {
+    phase = 'reading';
+    pendingBlocks = null;
+    releaseAt = Date.now() + READ_MS + TYPING_MIN_MS;
+    phaseTimers.push(setTimeout(() => { if (phase === 'reading') { phase = 'typing'; render(); } }, READ_MS));
+    phaseTimers.push(setTimeout(() => {
+      if (!sending) return;
+      phase = 'live';
+      if (pendingBlocks) { const bl = pendingBlocks; pendingBlocks = null; updateLive(bl); }
+    }, READ_MS + TYPING_MIN_MS));
+  }
+  function stopPhases() { phaseTimers.splice(0).forEach(clearTimeout); phase = null; pendingBlocks = null; }
+  const replyTurn = () => new Promise(done => setTimeout(done, Math.max(0, releaseAt - Date.now())));
+
   function updateLive(blocks) {
+    if (phase !== 'live') { pendingBlocks = blocks; return; }   // not its turn yet
     const first = !live;
     if (first) live = { row: el('div', 'chat-msg chat-msg--bot'), keys: [] };
     const nodes = live.row.childNodes;
@@ -325,7 +350,7 @@
     state.messages.forEach(m => list.append(renderMessage(m)));
 
     if (sending && live) list.append(live.row);
-    else if (sending) {
+    else if (sending && phase !== 'reading') {
       const typing = el('div', 'chat-msg chat-msg--bot');
       const dots = el('div', 'chat-msg__bubble chat-typing');
       dots.setAttribute('role', 'status');
@@ -490,6 +515,7 @@
     input.value = '';
     fitInput();
     sending = true;
+    startPhases();
     save();
     render();
     track('chat_message');
@@ -507,13 +533,16 @@
       const streamed = r.ok && (r.headers.get('content-type') || '').includes('ndjson');
       const data = streamed ? await readReply(r) : await r.json().catch(() => ({}));
       if (!r.ok || data.error) throw new Error(data.error || 'error');
+      await replyTurn();   // a fast reply still waits for the reading / typing moments
       state.messages.push({ role: 'model', text: data.text || '', blocks: data.blocks || [] });
     } catch (err) {
       const msg = err.message && err.message !== 'error' && err.message !== 'Failed to fetch'
         ? t(err.message)
         : t('Connection failed. Please try again.');
+      await replyTurn();
       state.messages.push({ role: 'model', text: msg, error: true });
     } finally {
+      stopPhases();
       sending = false;
       live = null;
       save();
