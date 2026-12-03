@@ -5034,3 +5034,23 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
 .football-notice__icon { display: none; }
 .football-notice { padding: 0 16px; }
 @media (max-width: 768px) { .football-notice { padding: 0 14px; } }
+
+/* "Before you go" popup (football jerseys) in the new style: rounder card like the menus, softer
+   page dimming, no pink icon square (the icon is gone), the amount in black like the notice, both
+   buttons as round pills: Cancel in light grey glass, Continue stays red (it opens Lovegobuy) */
+.jersey-popup { background: rgba(36, 27, 25, 0.28); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.jersey-popup__box {
+  border-radius: 28px;
+  padding: 28px 24px 22px;
+  max-width: 360px;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 30px 70px -20px rgba(36, 27, 25, 0.45);
+}
+.jersey-popup__icon { display: none; }
+.jersey-popup__title { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px; }
+.jersey-popup__text { font-size: 14.5px; color: rgba(36, 27, 25, 0.6); }
+.jersey-popup__text strong { color: var(--text); font-weight: 600; }
+.jersey-popup__actions { margin-top: 20px; gap: 8px; }
+.jersey-popup__cancel, .jersey-popup__confirm { height: 44px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
+.jersey-popup__cancel { background: rgba(36, 27, 25, 0.06); border: 0; color: var(--text); }
+@media (hover: hover) { .jersey-popup__cancel:hover { background: rgba(36, 27, 25, 0.1); } }
+.jersey-popup__confirm { border: 0; box-shadow: 0 10px 22px -10px rgba(235, 45, 42, 0.7); }
