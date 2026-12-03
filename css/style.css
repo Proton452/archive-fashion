@@ -4831,3 +4831,7 @@ html.vt-arrive:not(.from-switch)::view-transition-new(root) { animation: none; }
    The blur layers now switch at once, and the tabs bar's one is gone as soon as the bar leaves */
 .shop-bar::before, .nav::before { transition: none; }
 .bar-hidden .shop-bar::before, .nav-hidden .shop-bar::before { opacity: 0; }
+
+/* Each card is laid out on its own: a change inside one card (hover, a thumbnail loading, a price
+   in another currency) doesn't make the browser re-check the whole grid of hundreds of cards */
+.collection__grid > .product-card, .collection__grid > .steps-card { contain: layout style; }

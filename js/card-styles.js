@@ -107,5 +107,8 @@
     });
   }
 
-  window.CardStyles = { html, observe };
+  // the grid is redrawn: forget the old cards and their waiting thumbnails
+  function reset() { seen.disconnect(); queue.length = 0; }
+
+  window.CardStyles = { html, observe, reset };
 })();

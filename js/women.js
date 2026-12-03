@@ -247,6 +247,16 @@ function appendInChunks(left) {
   }
 }
 
+// The sticky bar changed height: tell the page once, on the next frame (after the grid is redrawn).
+// Done at once it made the page re-measure itself with all the old cards still there (hundreds after
+// a long scroll): a tab click took ~0.3 s
+let barResizeQueued = false;
+function barResized() {
+  if (barResizeQueued) return;
+  barResizeQueued = true;
+  requestAnimationFrame(() => { barResizeQueued = false; window.dispatchEvent(new Event('resize')); });
+}
+
 // ─── Load the catalog JSON → product objects ─────
 async function fetchCatalog(url) {
   const r = await fetch(url);
@@ -465,7 +475,7 @@ function generateFilterDropdown() {
     chips.scrollLeft = scrollLeft;
     if (chips.hidden === show) {
       chips.hidden = !show;
-      window.dispatchEvent(new Event('resize'));   // the sticky bar changed height
+      barResized();   // the sticky bar changed height
     }
   }
 
@@ -598,7 +608,14 @@ function renderProducts(products) {
   infiniteScrollObserver.unobserve(sentinel);
   if (sentinel.parentNode) sentinel.parentNode.removeChild(sentinel);
 
-  grid.innerHTML = '';
+  // Stop watching the old cards (observers keep removed cards otherwise: after a long scroll,
+  // thousands of them were still checked on every frame)
+  fadeObserver.disconnect();
+  preloadObserver.disconnect();
+  if (window.CardStyles && CardStyles.reset) CardStyles.reset();
+  grid.style.display = 'none';   // emptied while hidden: no re-layout of the page for each removed card
+  grid.textContent = '';
+  grid.style.display = '';
   visibleProducts = products;
   displayedCount  = 0;
 
