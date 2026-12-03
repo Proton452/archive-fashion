@@ -4782,6 +4782,8 @@ html.vt-arrive:not(.from-switch)::view-transition-new(root) { animation: none; }
 .fade-in { transition-duration: 0.4s; }
 .product-card.fade-in { transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out), scale 0.16s var(--ease-out); }
 
-/* Test switch for the owner: loviofind.com/?noblur turns off the blur under the top bars (js/halo.js),
+/* Test switch for the owner: loviofind.com/?noblur turns off all the blurs (js/halo.js),
    to compare how smooth the scroll is on a real Mac. Remove once decided */
 html.no-veil .shop-bar::before, html.no-veil .nav::before { display: none; }
+/* … and every other frosted-glass blur (tabs, search, Category / Price, links pill, tab bar, menus) */
+html.no-veil *, html.no-veil *::before, html.no-veil *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }

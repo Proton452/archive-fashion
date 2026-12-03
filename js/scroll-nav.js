@@ -11,6 +11,10 @@
   if (!nav) return;
 
   const phone = window.matchMedia('(max-width: 600px)');
+  // Change a class only when it really changes: classList.add / remove write the class attribute
+  // even when nothing changes, and a write on <html> makes the browser restyle the whole page
+  // (hundreds of cards). This ran ~3 times per frame while scrolling: the stutter
+  const setClass = (el, cls, on) => { if (el.classList.contains(cls) !== on) el.classList.toggle(cls, on); };
   const MIN_DELTA = 6;   // ignore tiny finger jitters
   let lastY = window.scrollY;
   let ticking = false;
@@ -45,7 +49,7 @@
     // Phones hide everything; larger screens only the shop bar (and only where there is one)
     const hideClass  = phone.matches ? 'nav-hidden' : 'bar-hidden';
     const otherClass = phone.matches ? 'bar-hidden' : 'nav-hidden';
-    root.classList.remove(otherClass);
+    setClass(root, otherClass, false);
     if (!phone.matches && !shopBar) { lastY = y; return; }
 
     // The page is frozen while the mobile chat sheet is open: ignore those jumps
@@ -53,11 +57,11 @@
 
     const delta = y - lastY;
     if (!canHide(y) || menuOpen()) {
-      root.classList.remove(hideClass);
+      setClass(root, hideClass, false);
     } else if (delta > MIN_DELTA) {
-      root.classList.add(hideClass);
+      setClass(root, hideClass, true);
     } else if (delta < -MIN_DELTA) {
-      root.classList.remove(hideClass);
+      setClass(root, hideClass, false);
     }
     if (Math.abs(delta) > MIN_DELTA) lastY = y;
   }
@@ -71,8 +75,8 @@
     // the bar's resting bottom (its own shrink / hide transforms left out, so it can't feed back)
     const navBottom = (parseFloat(getComputedStyle(nav).top) || 0) + nav.offsetHeight;
     const edge = heroEl ? heroEl.getBoundingClientRect().bottom : 300 - window.scrollY;
-    if (edge < navBottom) root.classList.add('nav-compact');
-    else if (edge > navBottom + 40) root.classList.remove('nav-compact');
+    if (edge < navBottom) setClass(root, 'nav-compact', true);
+    else if (edge > navBottom + 40) setClass(root, 'nav-compact', false);
   }
 
   // Shop bar stuck under the nav (products scroll under it): it gets its frosted glass
@@ -80,7 +84,7 @@
   function markStuck() {
     if (!shopBar) return;
     const top = shopBar.getBoundingClientRect().top;
-    shopBar.classList.toggle('is-stuck', top <= parseFloat(getComputedStyle(shopBar).top) + 1);
+    setClass(shopBar, 'is-stuck', top <= parseFloat(getComputedStyle(shopBar).top) + 1);
   }
 
   window.addEventListener('scroll', () => {
