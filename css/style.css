@@ -5309,3 +5309,8 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 .chat-suggest { padding-left: 36px; margin-top: -0.25rem; }
 [dir="rtl"] .chat-suggest { padding-left: 0; padding-right: 36px; }
 .chat-suggest .chat-quick__btn { padding: 7px 13px; font-size: 13px; }
+
+/* Assistant picture: the person silhouette (user's choice, more human) in white on the chat's
+   translucent black, in the header and next to each answer */
+.chat-avatar, .chat-msg--bot::before { background: rgba(36, 27, 25, 0.88) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='12.5' r='6' fill='%23fff'/%3E%3Cpath d='M4 32c0-7 5.4-11.5 12-11.5S28 25 28 32z' fill='%23fff'/%3E%3C/svg%3E") center / 100% no-repeat; }
+.chat-avatar svg { display: none; }
