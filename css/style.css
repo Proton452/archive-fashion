@@ -4803,3 +4803,24 @@ html.vt-arrive:not(.from-switch)::view-transition-new(root) { animation: none; }
 .cat-tab:not(.is-active), .cat-page-link,
 .toolbar__filter-btn, .toolbar__search, .toolbar__sort { background: rgba(255, 255, 255, 0.9); }
 .btn--ghost { background: rgba(255, 255, 255, 0.85); }
+
+/* Softer edge for the blur under the bars: it went from blurred to sharp over a short band, which
+   showed as a line on the products (now that the small pieces have no blur of their own). Taller,
+   a lighter blur, and a long gentle fade */
+.shop-bar::before { bottom: -90px; }
+.nav::before { height: calc(100% + var(--nav-top) + 90px); }
+.shop-bar::before, .nav::before { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.shop-bar::before {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0,0,0,.55) 60%, rgba(0,0,0,.18) 82%, transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0,0,0,.55) 60%, rgba(0,0,0,.18) 82%, transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+}
+.nav::before {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0,0,0,.55) 60%, rgba(0,0,0,.18) 82%, transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0,0,0,.55) 60%, rgba(0,0,0,.18) 82%, transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+}
+@media (max-width: 1023px) {
+  .shop-bar::before, .nav::before {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0,0,0,.55) 60%, rgba(0,0,0,.18) 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0,0,0,.55) 60%, rgba(0,0,0,.18) 82%, transparent 100%);
+  }
+}

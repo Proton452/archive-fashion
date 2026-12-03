@@ -261,7 +261,7 @@ const fadeObserver = new IntersectionObserver(entries => {
       fadeObserver.unobserve(el);
     }
   });
-}, { threshold: 0, rootMargin: '0px 0px 700px 0px' });   // the fade happens below the screen: cards are already there when scrolled to (a fade on screen looked like an empty gap)
+}, { threshold: 0, rootMargin: '0px 0px 40px 0px' });   // fades in as it comes on screen (visible little animation); on a fast scroll it shows at once (scrollFast)
 
 // ─── IntersectionObserver: preload images ───────
 const preloadObserver = new IntersectionObserver(entries => {
