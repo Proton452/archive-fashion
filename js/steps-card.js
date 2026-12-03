@@ -13,12 +13,11 @@
   const SIGNUP = 'https://www.lovegobuy.com/login/signup/?invite_code=';
   let card = null;
   // Same fade-in as the product cards (main.js / women.js): .is-visible once on screen
+  // Comes in with its row (revealRow in main.js / women.js), the same way as the cards around it
   const fade = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
-    const gr = grid.getBoundingClientRect(), r = e.boundingClientRect;
-    e.target.style.transitionDelay = (r.width ? Math.max(0, Math.round((r.left - gr.left) / (r.width + 8))) * 60 : 0) + 'ms';
-    e.target.classList.add('is-visible');
     fade.unobserve(e.target);
+    if (typeof revealRow === 'function') revealRow(e.target); else e.target.classList.add('is-visible');
   }), { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
 
   function build() {

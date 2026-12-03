@@ -177,26 +177,32 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 const fadeObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      // Stagger left to right from the card's real column (the "3 steps" card in the grid shifts
-      // the cards after it, so their place in the list no longer gave their column: the first
-      // column came in last)
-      const el = entry.target;
-      if (el.style.transitionDelay && el.parentNode) {
-        const gr = el.parentNode.getBoundingClientRect(), r = entry.boundingClientRect;
-        const col = r.width ? Math.round((r.left - gr.left) / (r.width + 8)) : 0;
-        el.style.transitionDelay = `${Math.max(0, col) * 60}ms`;
-      }
-      if (scrollFast) {
-        el.style.transition = 'none';
-        requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transition = ''; el.style.transitionDelay = ''; }));
-      }
-      el.classList.add('is-visible');
-      fadeObserver.unobserve(el);
+  entries.forEach(entry => { if (entry.isIntersecting) revealRow(entry.target); });
+}, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });   // a row fades in once a bit of it is on screen; on a fast scroll it shows at once (scrollFast)
+
+// The whole row comes in together, always the same way: left to right, 60 ms apart (1, 2, 3…).
+// Each card used to decide alone (when it crossed the edge, how fast the page moved, which batch
+// it came in), so a row came in 1-2-3, or 1 then 2-3, or nothing then all at once
+function revealRow(card) {
+  const grid = card.parentNode;
+  if (!grid) return;
+  const top = card.offsetTop;
+  const row = [...grid.children].filter(el => el.offsetTop === top && el.classList.contains('fade-in') && !el.classList.contains('is-visible'));
+  const instant = scrollFast;
+  row.sort((a, b) => a.offsetLeft - b.offsetLeft);
+  const rtl = document.documentElement.dir === 'rtl';
+  row.forEach((el, i) => {
+    const step = rtl ? row.length - 1 - i : i;
+    fadeObserver.unobserve(el);
+    if (instant) {
+      el.style.transition = 'none';
+      requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transition = ''; el.style.transitionDelay = ''; }));
+    } else {
+      el.style.transitionDelay = `${step * 60}ms`;
     }
+    el.classList.add('is-visible');
   });
-}, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });   // fades in once a bit of it is on screen (the little animation); on a fast scroll it shows at once (scrollFast)
+}
 
 const preloadObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
