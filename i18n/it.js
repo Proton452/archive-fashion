@@ -15,7 +15,7 @@ window.I18N_DICT = {
  "for way less": "a molto meno",
  "Shipped worldwide via Lovegobuy": "Spedizione in tutto il mondo tramite Lovegobuy",
  "How it works": "Come funziona",
- "700+ reviews": "700+ recensioni",
+ "from 700+ reviews on Trustpilot": "da 700+ recensioni su Trustpilot",
  "Best Sellers": "Più venduti",
  "International": "Nazionali",
  "Other clubs": "Altri club",

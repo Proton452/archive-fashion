@@ -676,8 +676,6 @@ a.reviews__tp-inline {
 
 .hero__tp-logo-star { display: block; flex-shrink: 0; }
 
-.hero__tp-wordmark { font-weight: 600; color: var(--text-muted); letter-spacing: -0.01em; }
-
 .hero__tp-stars { color: var(--text); font-size: 0.75rem; letter-spacing: 1px; }
 .hero__tp-half {
   display: inline-block;
