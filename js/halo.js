@@ -63,4 +63,15 @@
     window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => draw(false), 200); });
   }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+
+  // Over-scroll colour (css: html / html.at-bottom): the top or bottom edge of the halo, whichever
+  // the visitor is closer to, since that's where a rubber-band pull would show it
+  let bottom = null;
+  function edge() {
+    const doc = document.documentElement;
+    const b = window.scrollY + window.innerHeight / 2 > doc.scrollHeight / 2;
+    if (b !== bottom) { bottom = b; doc.classList.toggle('at-bottom', b); }
+  }
+  window.addEventListener('scroll', edge, { passive: true });
+  edge();
 })();

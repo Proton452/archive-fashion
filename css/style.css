@@ -4736,3 +4736,10 @@ html {
   .shop-bar::before { -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%); }
   .nav::before { -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%); }
 }
+
+/* Pulling the page past its top or bottom (Mac trackpad / iPhone "rubber band"): the browser fills
+   the gap with the page's plain background colour, which was near-white under the pink halo. It
+   takes the halo's average colour along that edge: pink at the top, almost the page colour at the
+   bottom (js/halo.js switches .at-bottom once past the middle of the page) */
+html { background-color: rgb(246, 223, 223); }
+html.at-bottom { background-color: rgb(247, 239, 238); }
