@@ -4538,10 +4538,10 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   position: fixed;
   z-index: 300;
   background: rgba(255, 255, 255, 0.62);
-  /* No blur, like the links pill: the pill can't blur (the bar has a view-transition-name, which
-     stops it) and the user prefers it that way, the page showing through; the menu matches it */
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  /* Blurred (tried without, like the pill: menu text mixed with the products' text). The pill
+     itself isn't blurred: the bar has a view-transition-name, which stops it, and the user likes it so */
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow: inset 0 1px 0 #fff, 0 8px 30px -8px rgba(60, 20, 20, 0.18);
 }
