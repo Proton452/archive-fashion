@@ -4751,3 +4751,10 @@ html.at-bottom { background-color: rgb(247, 239, 238); }
 /* The page scrollbar is always there (every page is taller than the screen): reserved from the very
    first paint, so the top bar never shifts 12 px when it appears after a page change */
 html { overflow-y: scroll; }
+
+/* Calm page load (stutter on refresh, reported): everything arrives in one soft wave. Before, the
+   hero's parts came one by one (up to 0.54 s late, the title after the products) and the products
+   faded in column by column. Now the hero fades in as one block, quickly; the first products show
+   as soon as they replace the grey loading cards (js/main.js / women.js: no fade for the first batch) */
+.hero__content > *, .page-hero > * { animation: hero-fade-in-soft 0.35s var(--ease-out) both; animation-delay: 0s !important; }
+.from-switch .hero__content > * { animation: none; }
