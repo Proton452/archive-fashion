@@ -716,8 +716,8 @@ a.reviews__tp-inline {
 .hero__sub { max-width: 780px; }
 .hero__sub-ship { white-space: nowrap; }
 .hero__sub-sep { margin: 0 0.55em; }
-.hero__sub .hero__tp-badge { font-size: inherit; gap: 0.35em; vertical-align: baseline; }
-.hero__sub .hero__tp-stars { font-size: 0.92em; }
+.hero__sub .hero__tp-badge, .page-hero__sub .hero__tp-badge { font-size: inherit; gap: 0.35em; vertical-align: baseline; }
+.hero__sub .hero__tp-stars, .page-hero__sub .hero__tp-stars { font-size: 0.92em; }
 @media (max-width: 767px) {
   .hero__sub-sep { display: none; }
   .hero__sub .hero__tp-badge { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.35em; row-gap: 0; }
