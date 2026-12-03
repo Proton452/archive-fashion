@@ -5169,3 +5169,19 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
   .photos-sheet.is-styles .photos-info.at-end .photos-buy { box-shadow: 0 0 0 0 transparent, 0 0 0 0 transparent, 0 10px 22px -10px rgba(235, 45, 42, 0.55); }   /* scrolled to the end: no fade over the item card (js/photos.js markBuyEdge) */
   .photos-sheet.is-styles .photos-note { position: sticky; bottom: -24px; z-index: 1; background: #fff; margin: -30px -24px -24px; padding: 22px 24px 24px; }
 }
+
+/* Buttons and controls can't be selected or copied (a drag or a long press on them used to highlight
+   their text, user 2026-12-03); what people may want to copy stays selectable: item names, prices,
+   titles and the texts of the pages (FAQ, guide, reviews, legal), chat messages. Fields stay typable
+   (Safari breaks typing in an input under user-select: none, hence the explicit reset) */
+button, .btn, [role="button"], [role="tab"],
+.nav, .nav__mobile, .tabbar, .profile-btn, .profile-menu, .locale-modal,
+.gender-switch, .cat-tabs, .cat-chips, .cat-page-link, .toolbar,
+.product-card__photos, .product-card__fav, .card-styles, .card-style,
+.photos-tabs, .photos-nav, .photos-counter, .photos-sheet__close, .photos-grip, .photos-fav, .photos-styles, .photos-buy,
+.back-to-top, .chat-bubble, .chat-teaser, .jersey-popup__actions, .hero__ctas, .steps-card__btn, .steps-card__link {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+input, textarea, [contenteditable="true"] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
