@@ -5008,3 +5008,25 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
    grey at rest, black on hover, the chosen one the black pill */
 .cat-chip:not(.is-active) { color: rgba(36, 27, 25, 0.6); background: rgba(255, 255, 255, 0.9); transition: color 0.15s, background-color 0.15s; }
 @media (hover: hover) { .cat-chip:not(.is-active):hover { color: var(--text); background: #fff; } }
+
+/* "Minimum order for football items: 15€" in the new style: a light glass pill like the toolbar
+   (no pink box, no red), the cart icon in grey, the text grey and the amount black semi-bold */
+.football-notice {
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto 14px;
+  padding: 0 16px 0 12px;
+  min-height: 38px;
+  gap: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--capsule-edge);
+}
+.football-notice__icon { width: 20px; height: 20px; background: none; border-radius: 0; color: rgba(36, 27, 25, 0.5); }
+.football-notice__title { font-size: 14px; font-weight: 500; color: rgba(36, 27, 25, 0.6); }
+.football-notice__title strong { color: var(--text); font-weight: 600; }
+@media (max-width: 768px) {
+  .football-notice { margin: 10px auto 10px; min-height: 36px; padding: 0 14px 0 10px; }
+  .football-notice__title { font-size: 13px; }
+}
