@@ -208,7 +208,7 @@
   }
 
   const BUTTON_LABELS = {   // English; shown through t()
-    signup:  'Sign up & get 500€ coupons →',
+    signup:  'Sign up for up to 500€ off shipping →',
     discord: 'Ask on Discord',
     howto:   'See the full ordering guide',
     faq:     'Read the FAQ',

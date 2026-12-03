@@ -68,7 +68,7 @@
     menu.innerHTML = '';
     menu.dataset.view = view;
     if (view === 'lang' || view === 'cur') return buildChoice();
-    const s = row(ICON.gift, t('Sign up on Lovegobuy'), t('Get 500€ in shipping coupons'), null, 'link');
+    const s = row(ICON.gift, t('Sign up on Lovegobuy'), t('Up to 500€ off shipping'), null, 'link');
     s.href = SIGNUP + (window.PARTNER_CODE || DEFAULT_CODE);
     s.target = '_blank';
     s.rel = 'noopener noreferrer';

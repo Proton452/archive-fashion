@@ -45,7 +45,7 @@
     li[1].textContent = t('Pick your item and size');
     li[2].textContent = t('Check the QC photos, then ship');
     const cta = el.querySelector('.steps-card__cta');
-    cta.textContent = t('Get 500€ in shipping coupons →');
+    cta.textContent = t('Get up to 500€ off shipping →');
     cta.href = SIGNUP + (window.PARTNER_CODE || '500EUROSOFFERED');
     el.querySelector('.steps-card__more').textContent = t('How it works →');
   }
