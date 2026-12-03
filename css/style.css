@@ -4705,9 +4705,9 @@ html::-webkit-scrollbar-corner, body::-webkit-scrollbar-corner { background: tra
 /* Safari: its page scrollbar showed a white strip behind its see-through track. The page's own
    background gets the halo colours along the right edge (fixed to the screen; the halo canvas
    covers it everywhere else), so the track shows them instead */
-html {
-  background: var(--page) linear-gradient(to bottom, rgb(246, 223, 223) 0px, rgb(246, 221, 221) 16px, rgb(246, 218, 218) 32px, rgb(245, 215, 214) 48px, rgb(245, 214, 213) 64px, rgb(246, 221, 220) 20%, rgb(246, 227, 227) 30%, rgb(246, 233, 232) 40%, rgb(247, 237, 237) 50%, rgb(247, 241, 241) 60%, rgb(247, 243, 243) 70%, rgb(247, 245, 245) calc(100% - 64px), rgb(247, 242, 241) calc(100% - 32px), rgb(247, 239, 238) 100%) fixed;
-}
+/* (A fixed halo-coloured gradient on html was tried behind the see-through track: a fixed background
+   makes Safari repaint the whole page on every scroll frame — scrolling got less smooth. The track
+   has its own gradient instead.) */
 /* (scrollbar-color for Safari was tried: no more white, but Safari then uses its native bar,
    which hides itself until you scroll; the user wants it always there, for people without a
    mouse. Back to the drawn bar, always visible, its see-through track over this background) */
@@ -4717,25 +4717,12 @@ html {
    bars and stopped at the scrollbar (a visible line there). Only the blur stays: over the halo it
    changes nothing, over products it softens them under the logo and pills */
 .shop-bar::before, .nav::before { background: none; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }   /* no colour boost either: the halo next to the scrollbar stays its exact colour */
-/* The blur under the top bars also smeared the products into the side margins: at the right
-   edge the page turned a bit darker than the scrollbar track next to it, a thin line at the top
-   (user's screenshot). The blur now fades out over the side margins, where there are no products,
-   so the page meets the track in the halo's own colour */
-.shop-bar::before {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-}
-.nav::before {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-}
-@media (max-width: 1023px) {   /* phones: the products run close to the edges, keep the blur full width */
-  .shop-bar::before { -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%); }
-  .nav::before { -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%); }
+/* The blur under the top bars also smeared the products into the side margins: at the right edge
+   the page turned darker than the scrollbar track next to it (a line, user's screenshot). On
+   computers the blur layers stop 56 px from the sides, where there are no products. (A second,
+   sideways mask did the same but two masks on a blur cost more on every scroll frame.) */
+@media (min-width: 1024px) {
+  .shop-bar::before, .nav::before { left: 56px; right: 56px; }
 }
 
 /* Pulling the page past its top or bottom (Mac trackpad / iPhone "rubber band"): the browser fills

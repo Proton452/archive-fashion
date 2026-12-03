@@ -83,7 +83,12 @@
     const b = window.scrollY + window.innerHeight / 2 > doc.scrollHeight / 2;
     if (b !== bottom) { bottom = b; doc.classList.toggle('at-bottom', b); }
   }
-  window.addEventListener('scroll', edge, { passive: true });
+  let edgeQueued = false;   // at most once per frame: reading the page height on every scroll event costs
+  window.addEventListener('scroll', () => {
+    if (edgeQueued) return;
+    edgeQueued = true;
+    requestAnimationFrame(() => { edgeQueued = false; edge(); });
+  }, { passive: true });
   // not right away: this runs while the page is still being read, and measuring it then made
   // Safari lay out (and paint) the half-built page early, without its scrollbar (the top bar
   // then jumped 12 px sideways after a page change)
