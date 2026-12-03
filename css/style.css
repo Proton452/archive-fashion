@@ -4473,7 +4473,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   border-radius: 999px;
   background: #fff;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), width 0.16s cubic-bezier(0.22, 1, 0.36, 1);   /* 0.3 s + waiting for it made page changes feel slow (user) */
   pointer-events: none;
 }
 .nav__pill-thumb.is-still { transition: none; }
@@ -4777,8 +4777,8 @@ html { overflow-y: scroll; }
    hero's parts came one by one (up to 0.54 s late, the title after the products) and the products
    faded in column by column. Now the hero fades in as one block, quickly; the first products show
    as soon as they replace the grey loading cards (js/main.js / women.js: no fade for the first batch) */
-@keyframes lovio-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-.hero__content > *, .page-hero > * { animation: lovio-rise 0.55s var(--ease-out) both; }
+@keyframes lovio-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.hero__content > *, .page-hero > * { animation: lovio-rise 0.35s var(--ease-out) both; }   /* 0.55 s: pages felt slow to arrive (user) */
 /* small steps, in reading order (was up to 0.54 s: the title came after the products) */
 .hero__content > *:nth-child(1), .page-hero > *:nth-child(1) { animation-delay: 0s; }
 .hero__content > *:nth-child(2), .page-hero > *:nth-child(2) { animation-delay: 0.04s; }

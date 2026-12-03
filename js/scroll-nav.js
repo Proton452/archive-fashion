@@ -159,7 +159,7 @@
       if (cur) cur.classList.remove('is-active-page');
       a.classList.add('is-active-page');
       placeThumb(true);
-      const wait = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300;
+      const wait = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 160;   // 300 felt slow (user): the pill slides faster (0.16 s, css) and the page opens right after
       setTimeout(() => { location.href = to; }, wait);
     });
   });
