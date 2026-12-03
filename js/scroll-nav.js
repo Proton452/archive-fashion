@@ -41,11 +41,30 @@
     return menu && menu.classList.contains('is-open');
   }
 
+  // Blur under the bars follows the scroll (like iOS): 0 while the page's top is in place, growing
+  // over VEIL_RAMP px as content goes under the bars. A fade set off at one point felt abrupt.
+  // Written on the nav only (a variable on <html> would restyle the whole page each frame)
+  const VEIL_RAMP = 180;
+  let veil = -1;
+  function markVeil() {
+    let start;
+    if (shopBar) {
+      const above = shopBar.previousElementSibling;
+      // the point where the tabs bar sticks under the nav
+      start = above ? above.getBoundingClientRect().bottom + window.scrollY - (parseFloat(getComputedStyle(shopBar).top) || 0) : 0;
+    } else {
+      start = 0;
+    }
+    const v = Math.round(Math.min(1, Math.max(0, (window.scrollY - start) / VEIL_RAMP)) * 100) / 100;
+    if (v !== veil) { veil = v; nav.style.setProperty('--veil', v); }
+  }
+
   function update() {
     ticking = false;
     const y = window.scrollY;
     markStuck();
     markCompact();
+    markVeil();
 
     // Phones hide everything; larger screens only the shop bar (and only where there is one)
     const hideClass  = phone.matches ? 'nav-hidden' : 'bar-hidden';
@@ -182,4 +201,5 @@
   measureBar();
   markStuck();
   markCompact();
+  markVeil();
 })();

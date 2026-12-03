@@ -4863,3 +4863,8 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
 /* The blur fades in / out softly (it popped in). Only the opacity is animated, once, on a single
    layer: cheap. Its size changes (tabs bar hiding / coming back) stay instant */
 .nav::before { transition: opacity 0.7s cubic-bezier(0.25, 0.1, 0.25, 1); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }   /* 0.35 s and 12 px: still abrupt and too blurry (user) */
+
+/* Blur under the bars follows the scroll (js/scroll-nav.js sets --veil on the nav, 0 → 1 over
+   180 px past the point where the tabs bar sticks): no fade set off at one moment any more */
+.nav::before, body:has(.shop-bar.is-stuck) .nav::before, .bar-hidden .nav::before,
+body:not(:has(#shopBar)) .nav.is-scrolled::before { opacity: var(--veil, 0); transition: none; }
