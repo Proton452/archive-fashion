@@ -4674,3 +4674,23 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 @media (min-width: 2050px) { .collection__grid { grid-template-columns: repeat(6, 1fr); } }
 @media (min-width: 2450px) { .collection__grid { grid-template-columns: repeat(7, 1fr); } }
 @media (min-width: 2850px) { .collection__grid { grid-template-columns: repeat(8, 1fr); } }
+
+/* Page scrollbar (Mac with a mouse, Windows): its white strip cut the halo off on the right.
+   The track takes the halo's own colours along the right edge (same formula as js/halo.js:
+   pink at the top fading to the page colour), the thumb is a soft rounded grey. Chrome and
+   Safari read ::-webkit-scrollbar; Firefox only takes two flat colours */
+html::-webkit-scrollbar { width: 12px; height: 12px; }
+html::-webkit-scrollbar-track {
+  background: linear-gradient(to bottom, rgb(245, 212, 211) 0%, rgb(245, 215, 215) 10%, rgb(246, 221, 220) 20%, rgb(246, 227, 227) 30%, rgb(246, 233, 232) 40%, rgb(247, 237, 237) 50%, rgb(247, 241, 241) 60%, rgb(247, 243, 243) 70%, rgb(247, 245, 245) 100%);
+}
+html::-webkit-scrollbar-thumb {
+  background: rgba(36, 27, 25, 0.22);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+html::-webkit-scrollbar-thumb:hover { background-color: rgba(36, 27, 25, 0.38); }
+html::-webkit-scrollbar-corner { background: transparent; }
+@supports (-moz-appearance: none) {
+  html { scrollbar-color: rgba(36, 27, 25, 0.28) #F5E8E7; }
+}
