@@ -12,10 +12,19 @@
   const POSITION = 11;   // 0-based: the 12th place
   const SIGNUP = 'https://www.lovegobuy.com/login/signup/?invite_code=';
   let card = null;
+  // Same fade-in as the product cards (main.js / women.js): .is-visible once on screen
+  const fade = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const gr = grid.getBoundingClientRect(), r = e.boundingClientRect;
+    e.target.style.transitionDelay = (r.width ? Math.max(0, Math.round((r.left - gr.left) / (r.width + 8))) * 60 : 0) + 'ms';
+    e.target.classList.add('is-visible');
+    fade.unobserve(e.target);
+  }), { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
 
   function build() {
     const el = document.createElement('div');
-    el.className = 'steps-card';
+    el.className = 'steps-card fade-in';   // fades in with the cards around it (else, on a fast scroll, it was the only thing showing)
+    fade.observe(el);
     el.innerHTML =
       '<p class="steps-card__eyebrow"></p>' +
       '<p class="steps-card__title"></p>' +
