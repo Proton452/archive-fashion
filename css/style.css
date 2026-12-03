@@ -4986,3 +4986,6 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
 /* Category with a category chosen: black like the rest (no red border / text), the count shown */
 .toolbar__filter-btn.is-active { border-color: transparent; color: var(--text); background: #fff; font-weight: 600; box-shadow: var(--capsule-edge); }
 .toolbar__filter-btn.is-active .toolbar__filter-count { color: var(--text-muted); font-weight: 500; }
+/* Price with a sort on: like Category with a choice — white, black semi-bold, black arrow (no red) */
+.toolbar__sort.is-asc, .toolbar__sort.is-desc { background: #fff; color: var(--text); font-weight: 600; border-color: transparent; box-shadow: var(--capsule-edge); }
+.toolbar__sort.is-asc .toolbar__sort-chevron, .toolbar__sort.is-desc .toolbar__sort-chevron { color: var(--text); }
