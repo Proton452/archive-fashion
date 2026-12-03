@@ -4777,3 +4777,11 @@ html { overflow-y: scroll; }
 html.vt-arrive:not(.from-switch)::view-transition-old(root) { animation: none; opacity: 0; }
 html.vt-arrive:not(.from-switch)::view-transition-new(root) { animation: none; }
 .from-switch .hero__content > * { animation: none; }
+
+/* Cards fade in a bit quicker on scroll (0.55 s looked like a gap on a fast scroll) */
+.fade-in { transition-duration: 0.4s; }
+.product-card.fade-in { transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out), scale 0.16s var(--ease-out); }
+
+/* Test switch for the owner: loviofind.com/?noblur turns off the blur under the top bars (js/halo.js),
+   to compare how smooth the scroll is on a real Mac. Remove once decided */
+html.no-veil .shop-bar::before, html.no-veil .nav::before { display: none; }

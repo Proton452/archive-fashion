@@ -79,6 +79,13 @@
   }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 
+  // Owner's test switch: ?noblur (css html.no-veil), kept for the visit. Remove once decided
+  try {
+    if (/[?&]noblur\b/.test(location.search)) sessionStorage.setItem('noblur', '1');
+    if (/[?&]blur\b/.test(location.search)) sessionStorage.removeItem('noblur');
+    if (sessionStorage.getItem('noblur')) document.documentElement.classList.add('no-veil');
+  } catch (e) {}
+
   // Arriving through a page change (view transition): css html.vt-arrive turns off the page change's
   // cross-fade, so the page's own entrance is the one animation. Registered here because this file
   // runs before the first paint, when pagereveal fires

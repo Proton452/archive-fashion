@@ -232,6 +232,15 @@ sortBtn.addEventListener('click', () => {
 });
 
 // ─── IntersectionObserver: fade-in on scroll ────
+// Scroll speed: on a fast scroll the cards show at once (a fade still running on screen looked like
+// an empty gap); on a normal scroll they fade in below the screen, before being reached
+let scrollFast = false, lastScrollY = window.scrollY, lastScrollT = performance.now();
+window.addEventListener('scroll', () => {
+  const now = performance.now(), dt = now - lastScrollT;
+  if (dt > 0) scrollFast = Math.abs(window.scrollY - lastScrollY) / dt > 2.5;   // px per ms (2500 px/s)
+  lastScrollY = window.scrollY; lastScrollT = now;
+}, { passive: true });
+
 const fadeObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -244,11 +253,15 @@ const fadeObserver = new IntersectionObserver(entries => {
         const col = r.width ? Math.round((r.left - gr.left) / (r.width + 8)) : 0;
         el.style.transitionDelay = `${Math.max(0, col) * 60}ms`;
       }
+      if (scrollFast) {
+        el.style.transition = 'none';
+        requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transition = ''; el.style.transitionDelay = ''; }));
+      }
       el.classList.add('is-visible');
       fadeObserver.unobserve(el);
     }
   });
-}, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+}, { threshold: 0, rootMargin: '0px 0px 700px 0px' });   // the fade happens below the screen: cards are already there when scrolled to (a fade on screen looked like an empty gap)
 
 // ─── IntersectionObserver: preload images ───────
 const preloadObserver = new IntersectionObserver(entries => {
@@ -259,7 +272,7 @@ const preloadObserver = new IntersectionObserver(entries => {
       preloadObserver.unobserve(entry.target);
     }
   });
-}, { rootMargin: '1200px 0px', threshold: 0 });
+}, { rootMargin: '2500px 0px', threshold: 0 });   // photos start loading well ahead
 
 // ─── Sentinel: infinite scroll ───────────────────
 const sentinel = document.createElement('div');
@@ -270,7 +283,7 @@ const infiniteScrollObserver = new IntersectionObserver(entries => {
     infiniteScrollObserver.unobserve(sentinel);
     appendInChunks(PAGE_SIZE);
   }
-}, { rootMargin: '400px 0px' });
+}, { rootMargin: '2000px 0px' });   // next cards built well before they're reached (400 px left a gap on a fast scroll)
 
 // While scrolling, the next 30 cards are added a few per frame instead of all at once: building and
 // drawing 30 cards in one frame was a small stutter every few rows. Stops if the grid is redrawn
