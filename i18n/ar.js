@@ -72,7 +72,6 @@ window.I18N_DICT = {
  "See the full ordering guide": "عرض دليل الطلب الكامل",
  "Read the FAQ": "اقرأ الأسئلة الشائعة",
  "Hi 👋 How can I help?": "مرحبًا 👋 كيف يمكنني مساعدتك؟",
- "Instant answers.": "إجابات فورية.",
  "Conversation limit reached, start a new chat": "تم بلوغ الحد، ابدأ محادثة جديدة",
  "Connection failed. Please try again.": "فشل الاتصال. يُرجى المحاولة مرة أخرى.",
  "Stuck? Ask me, I reply instantly 👋": "هل تحتاج مساعدة؟ اسألني، أرد فورًا 👋",

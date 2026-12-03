@@ -306,10 +306,7 @@
     // Empty chat: a welcome screen with one-tap questions; once it starts, a short greeting on top
     if (!state.messages.length && !sending) {
       const welcome = el('div', 'chat-welcome');
-      welcome.append(
-        el('p', 'chat-welcome__title', t('Hi 👋 How can I help?')),
-        el('p', 'chat-welcome__sub', t('Instant answers.')),
-      );
+      welcome.append(el('p', 'chat-welcome__title', t('Hi 👋 How can I help?')));   // no sub-line ("Instant answers." removed, user)
       const quick = el('div', 'chat-quick');
       suggestions().forEach(q => {
         const b = el('button', 'chat-quick__btn');

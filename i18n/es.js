@@ -72,7 +72,6 @@ window.I18N_DICT = {
  "See the full ordering guide": "Ver la guía completa para pedir",
  "Read the FAQ": "Leer las preguntas frecuentes",
  "Hi 👋 How can I help?": "Hola 👋 ¿En qué te ayudo?",
- "Instant answers.": "Respuestas al instante.",
  "Conversation limit reached, start a new chat": "Límite alcanzado, empieza un nuevo chat",
  "Connection failed. Please try again.": "Error de conexión. Inténtalo de nuevo.",
  "Stuck? Ask me, I reply instantly 👋": "¿Atascado? Pregúntame, respondo al instante 👋",
