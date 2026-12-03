@@ -5204,3 +5204,20 @@ input:focus, textarea:focus, [contenteditable="true"] { -webkit-user-select: tex
    legal page's subtitle, user): the page's frame isn't selectable, only its texts are */
 main { -webkit-user-select: none; user-select: none; }
 main :is(h1, h2, h3, h4, p, li, dt, dd, blockquote, figcaption, td, th, address):not(.product-card *, button *, .btn *, .steps-card *) { -webkit-user-select: text; user-select: text; }
+
+/* Page change to Reviews / FAQ / How to order / Legal: the view transition ends at once. During it the
+   browser shows a picture of the new page, and Safari's picture lagged the title's rise: when the real
+   page replaced it the title jumped up at the end, like the animation played twice (user). Now the rise
+   plays on the real page only. The page is still held until it's ready (no white flash) and the bar,
+   logo and halo still don't move; Men <-> Women (.from-switch) keeps its own smooth version */
+html:not(.from-switch)::view-transition-group(*),
+html:not(.from-switch)::view-transition-old(*),
+html:not(.from-switch)::view-transition-new(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
+
+/* Pink square bottom right (Safari): the page's own background showed through under the scrollbar, and
+   it was pink (the colour for a rubber-band pull at the top). Now it's pink only at the very top of the
+   page and pale below, so the bottom of the screen can't show pink; the top pull is still pink */
+html {
+  background-image: linear-gradient(to bottom, rgb(246, 223, 223) 0, rgb(247, 239, 238) 420px);
+  background-repeat: no-repeat;
+}
