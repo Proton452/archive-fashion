@@ -4325,7 +4325,12 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 /* Page reached with Men / Women: the first cards are there at once (no one-by-one fade), so the
    cross-fade lands on a finished page */
 .from-switch #productsGrid > .product-card:nth-child(-n+12) { opacity: 1; transform: none; transition: none; }
-.nav { view-transition-name: site-nav; }
+/* The logo and the links pill stay put during a page change. Named one by one, not the whole .nav:
+   a name makes its element a "backdrop root", which stops blurs inside it; on .nav it stopped the
+   soft blur under the bars (.nav::before). On .nav__center it still keeps the pill unblurred,
+   the look the user likes */
+.nav__brand { view-transition-name: site-brand; }
+.nav__center { view-transition-name: site-links; }
 /* The white pill (js/scroll-nav.js) has no name: it has finished sliding before the page changes */
 .gender-switch__thumb { view-transition-name: gender-thumb; }
 ::view-transition-group(*) { animation-duration: 0.38s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
@@ -4479,10 +4484,10 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 .hero__ctas { view-transition-name: hero-ctas; }
 .hero__tp-badge { view-transition-name: hero-tp; }
 #toolbar { view-transition-name: shop-toolbar; }
-::view-transition-old(site-nav), ::view-transition-old(tabbar), ::view-transition-old(hero-accent),
+::view-transition-old(site-brand), ::view-transition-old(site-links), ::view-transition-old(tabbar), ::view-transition-old(hero-accent),
 ::view-transition-old(hero-sub), ::view-transition-old(hero-ctas), ::view-transition-old(hero-tp),
 ::view-transition-old(shop-toolbar) { animation: none; opacity: 0; }
-::view-transition-new(site-nav), ::view-transition-new(tabbar), ::view-transition-new(hero-accent),
+::view-transition-new(site-brand), ::view-transition-new(site-links), ::view-transition-new(tabbar), ::view-transition-new(hero-accent),
 ::view-transition-new(hero-sub), ::view-transition-new(hero-ctas), ::view-transition-new(hero-tp),
 ::view-transition-new(shop-toolbar) { animation: none; }
 
@@ -4681,10 +4686,9 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
    Safari read ::-webkit-scrollbar; Firefox only takes two flat colours */
 html::-webkit-scrollbar, body::-webkit-scrollbar { width: 12px; height: 12px; }
 html::-webkit-scrollbar-track, body::-webkit-scrollbar-track {
-  /* Top: the colours of the page once scrolled, with the light veil under the bars (measured
-     beside the bar), else the top of the bar looked pinker than the page. At the very top of
-     the page the thumb itself covers that part of the track */
-  background: linear-gradient(to bottom, rgb(248, 227, 227) 0px, rgb(246, 224, 224) 40px, rgb(245, 217, 217) 80px, rgb(246, 221, 220) 20%, rgb(246, 227, 227) 30%, rgb(246, 233, 232) 40%, rgb(247, 237, 237) 50%, rgb(247, 241, 241) 60%, rgb(247, 243, 243) 70%, rgb(247, 245, 245) 100%);
+  /* the halo's colours along the right edge (no veil under the bars any more, so the same at
+     rest and scrolled) */
+  background: linear-gradient(to bottom, rgb(245, 212, 211) 0%, rgb(245, 215, 215) 10%, rgb(246, 221, 220) 20%, rgb(246, 227, 227) 30%, rgb(246, 233, 232) 40%, rgb(247, 237, 237) 50%, rgb(247, 241, 241) 60%, rgb(247, 243, 243) 70%, rgb(247, 245, 245) 100%);
 }
 html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb {
   background: rgba(166, 158, 157, 0.7);   /* see the general rule above */
@@ -4707,3 +4711,8 @@ html {
    which hides itself until you scroll; the user wants it always there, for people without a
    mouse. Back to the drawn bar, always visible, its see-through track over this background) */
 
+
+/* Scroll edge without the white tint: the light veil showed as a faint white band under the top
+   bars and stopped at the scrollbar (a visible line there). Only the blur stays: over the halo it
+   changes nothing, over products it softens them under the logo and pills */
+.shop-bar::before, .nav::before { background: none; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }   /* no colour boost either: the halo next to the scrollbar stays its exact colour */
