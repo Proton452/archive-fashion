@@ -13,7 +13,11 @@
     { x: 0.02, y: 0.80, sx: 0.32, sy: 0.30, c: [247, 121, 117], k: 0.15 },
     { x: 0.50, y: -0.05, sx: 0.34, sy: 0.12, c: [251, 72, 68],  k: 0.06 },
   ];
-  const MAX_DPR = 1.5;                              // a soft blur needs no more pixels
+  // Drawn at half the CSS pixels and stretched by the browser: a soft blur needs no more, and
+  // drawing it at full size (≈ 4 million pixels on a 16" Mac) blocked the page ~70 ms on every load,
+  // right during the buttons' / cards' entrance (stutter on refresh). Now ≈ 15 ms, same look
+  // (max 2-3 levels of 255 apart, no banding)
+  const SCALE = 0.5;
   // A rubber-band pull past the top / bottom of the page (Mac trackpad, iPhone) shows a flat colour
   // (css: html background, Safari won't show more halo there). The halo's top and bottom edges
   // blend into those colours over EDGE px, so the pulled strip joins the page with no visible line
@@ -29,7 +33,7 @@
     const vw = window.innerWidth, vh = window.innerHeight;
     if (!force && vw === lastW && Math.abs(vh - lastH) < 160) return;
     lastW = vw; lastH = vh;
-    const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+    const dpr = SCALE;
     const w = Math.max(1, Math.round(vw * dpr)), h = Math.max(1, Math.round(vh * dpr));
     const H = h, e = Math.max(1, Math.round(EDGE * dpr));
     canvas.width = w; canvas.height = H;
