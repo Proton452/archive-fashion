@@ -77,5 +77,8 @@
     if (b !== bottom) { bottom = b; doc.classList.toggle('at-bottom', b); }
   }
   window.addEventListener('scroll', edge, { passive: true });
-  edge();
+  // not right away: this runs while the page is still being read, and measuring it then made
+  // Safari lay out (and paint) the half-built page early, without its scrollbar (the top bar
+  // then jumped 12 px sideways after a page change)
+  window.addEventListener('load', edge);
 })();
