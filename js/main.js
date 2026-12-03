@@ -235,8 +235,17 @@ sortBtn.addEventListener('click', () => {
 const fadeObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
-      entry.target.classList.add('is-visible');
-      fadeObserver.unobserve(entry.target);
+      // Stagger left to right from the card's real column (the "3 steps" card in the grid shifts
+      // the cards after it, so their place in the list no longer gave their column: the first
+      // column came in last)
+      const el = entry.target;
+      if (el.style.transitionDelay && el.parentNode) {
+        const gr = el.parentNode.getBoundingClientRect(), r = entry.boundingClientRect;
+        const col = r.width ? Math.round((r.left - gr.left) / (r.width + 8)) : 0;
+        el.style.transitionDelay = `${Math.max(0, col) * 60}ms`;
+      }
+      el.classList.add('is-visible');
+      fadeObserver.unobserve(el);
     }
   });
 }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
