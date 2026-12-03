@@ -5117,3 +5117,7 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
 @media (min-width: 769px) { .photos-tabs { margin-inline-end: 44px; } }
 .photos-sheet__close { color: rgba(36, 27, 25, 0.6); transition: color 0.15s, background-color 0.15s; }
 @media (hover: hover) { .photos-sheet__close:hover { color: var(--text); } }
+/* Photos window: no "brand · category" line under the name — the name already says it for 96 % of
+   items, and where it doesn't the partner's brand is often wrong ("Unknown", "Y2K Style") */
+.photos-product__meta { display: none; }
+.photos-product__price { margin-top: 3px; }
