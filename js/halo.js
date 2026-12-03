@@ -79,10 +79,9 @@
   }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 
-  // Arriving through a page change (view transition): the page already fades in with it, so the
-  // entrance animations must not play on top (css html.vt-arrive; the cards check vt-arriving, which
-  // goes when the transition ends: cards drawn later get their little rise). Registered here because
-  // this file runs before the first paint, when pagereveal fires
+  // Arriving through a page change (view transition): css html.vt-arrive turns off the page change's
+  // cross-fade, so the page's own entrance is the one animation. Registered here because this file
+  // runs before the first paint, when pagereveal fires
   window.addEventListener('pagereveal', e => {
     if (!e.viewTransition) return;
     const root = document.documentElement;

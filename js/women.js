@@ -687,7 +687,7 @@ function appendNextBatch(size = PAGE_SIZE, more = false) {   // more: other chun
     if (first) {   // visible state at once; .first-in gives them all the same little rise together
       el.style.transition = 'none';
       el.classList.add('is-visible');
-      if (!document.documentElement.classList.contains('vt-arriving')) el.classList.add('first-in');   // not during a page change's fade
+      if (!document.documentElement.classList.contains('from-switch')) el.classList.add('first-in');   // Men <-> Women: no rise (the page swaps smoothly)
       el.addEventListener('animationend', () => el.classList.remove('first-in'), { once: true });
       requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transition = ''; el.style.transitionDelay = ''; }));
     } else if (onScreen[i]) {
