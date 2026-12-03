@@ -6,6 +6,7 @@
 ============================================== */
 
 (function () {
+  const ARROW_SVG = '<svg class="btn-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';   // drawn arrow after a button's text (was a → character in the text)
   const STORE_KEY  = 'lgf-chat';
   const MAX_USER_MESSAGES = 20;
   const SIGNUP_URL  = 'https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED';
@@ -199,7 +200,9 @@
     img.loading = 'lazy';
     const info = el('span', 'chat-product__info');
     info.append(el('span', 'chat-product__name', p.name), el('span', 'chat-product__price', p.cny != null ? Prices.format(p.cny) : p.price));
-    a.append(img, info, el('span', 'chat-product__arrow', '→'));
+    const arrow = el('span', 'chat-product__arrow');
+    arrow.innerHTML = ARROW_SVG;
+    a.append(img, info, arrow);
     a.addEventListener('click', () => {
       a.href = withPartnerCode(p.link);
       track('chat_product_click', { item_name: p.name });
@@ -208,7 +211,7 @@
   }
 
   const BUTTON_LABELS = {   // English; shown through t()
-    signup:  'Sign up for up to 500€ off shipping →',
+    signup:  'Sign up for up to 500€ off shipping',
     discord: 'Ask on Discord',
     howto:   'See the full ordering guide',
     faq:     'Read the FAQ',
@@ -223,6 +226,7 @@
 
   function actionButton(kind) {
     const a = el('a', 'chat-action chat-action--' + kind, t(BUTTON_LABELS[kind]));
+    if (kind === 'signup') a.insertAdjacentHTML('beforeend', ARROW_SVG);
     if (kind === 'faq' || kind === 'howto') {
       a.href = sitePath(kind === 'faq' ? 'faq' : 'how-to-order');
       a.addEventListener('click', () => track('chat_page_link', { page: kind }));

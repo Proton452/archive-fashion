@@ -6,6 +6,7 @@
    A trial: the user may remove it. Put back after every redraw of the grid (tab, search,
    sort, language). After js/main.js / js/women.js. */
 (function () {
+  const ARROW_SVG = '<svg class="btn-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';   // drawn arrow after a button's text (was a → character in the text)
   const grid = document.getElementById('productsGrid');
   if (!grid) return;
   const t = s => (window.t ? window.t(s) : s);
@@ -45,9 +46,12 @@
     li[1].textContent = t('Pick your item and size');
     li[2].textContent = t('Check the QC photos, then ship');
     const cta = el.querySelector('.steps-card__cta');
-    cta.textContent = t('Get up to 500€ off shipping →');
+    cta.textContent = t('Get up to 500€ off shipping');
+    cta.insertAdjacentHTML('beforeend', ARROW_SVG);
     cta.href = SIGNUP + (window.PARTNER_CODE || '500EUROSOFFERED');
-    el.querySelector('.steps-card__more').textContent = t('How it works →');
+    const more = el.querySelector('.steps-card__more');
+    more.textContent = t('How it works');
+    more.insertAdjacentHTML('beforeend', ARROW_SVG);
   }
 
   // Only on the plain catalog: All tab, no search (the card isn't an item to find)

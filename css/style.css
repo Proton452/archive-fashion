@@ -5316,3 +5316,24 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
    melted into the white window (no outline at the bottom when zoomed out, user) */
 .chat-avatar, .chat-msg--bot::before { background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Ccircle cx='16' cy='16' r='14'/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='16' fill='%23241B19' fill-opacity='.88'/%3E%3Cg clip-path='url%28%23c%29'%3E%3Ccircle cx='16' cy='12.6' r='5.4' fill='%23fff'/%3E%3Cpath d='M5.5 31c0-6.4 4.9-10.4 10.5-10.4S26.5 24.6 26.5 31z' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E") center / 100% no-repeat; }
 .chat-avatar svg { display: none; }
+
+/* Drawn arrow after a button's text (instead of a → character: thin, lined up with the text, same
+   stroke as the site's other icons); flips for Arabic */
+.btn-arrow { display: inline-block; flex-shrink: 0; width: 1em; height: 1em; margin-left: 0.4em; vertical-align: -0.14em; }
+[dir="rtl"] .btn-arrow { margin-left: 0; margin-right: 0.4em; transform: scaleX(-1); }
+.chat-product__arrow .btn-arrow { margin: 0; }
+/* The red button no longer lifts on hover (user): only its colour and shadow change */
+@media (hover: hover) { .btn--primary:hover { transform: none; } }
+/* Phones: "How it works" shown again (it was hidden), as a small grey link under the red button
+   rather than a second big pill: it's the reassuring step for people who think "500€? a scam" (user) */
+@media (max-width: 480px) {
+  .hero__ctas { flex-direction: column; align-items: center; gap: 0.35rem; }
+  .hero__ctas .btn--ghost {
+    display: inline-flex; width: auto; min-height: 0; padding: 0.35rem 0.75rem;
+    background: none; box-shadow: none; border: 0;
+    font-size: 14px; font-weight: 500; color: rgba(36, 27, 25, 0.6);
+    text-decoration: underline; text-decoration-color: rgba(36, 27, 25, 0.25); text-underline-offset: 3px;
+  }
+}
+.btn .btn-arrow, .photos-buy .btn-arrow, .chat-action .btn-arrow, .steps-card__cta .btn-arrow { margin-left: -0.1em; }   /* these buttons already put a gap between their parts */
+[dir="rtl"] .btn .btn-arrow, [dir="rtl"] .photos-buy .btn-arrow, [dir="rtl"] .chat-action .btn-arrow, [dir="rtl"] .steps-card__cta .btn-arrow { margin-right: -0.1em; margin-left: 0; }

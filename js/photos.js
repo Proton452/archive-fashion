@@ -15,6 +15,7 @@
 ============================================== */
 
 (function () {
+  const ARROW_SVG = '<svg class="btn-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';   // drawn arrow after a button's text (was a → character in the text)
   const LINK_TPL  = 'https://www.lovegobuy.com/product?id={id}&shop_type=weidian&invite_code=500EUROSOFFERED';
   const IMAGE_TPL = 'https://archivefashion.b-cdn.net/products/{id}.webp?width=400&quality=75&format=auto';   // = the card's (js/main.js)
   // Card photo replaced by a style (COVERS in build_catalog.py): same address as the card's
@@ -331,7 +332,8 @@
     jersey.innerHTML = t('Football items: <strong>{amount} minimum</strong> per order.')
       .replace('{amount}', `<bdi>${Prices.formatMinimum(Prices.FOOTBALL_MIN_EUR)}</bdi>`);
     const buy = q('.photos-buy');
-    buy.textContent = t('Buy on Lovegobuy →');
+    buy.textContent = t('Buy on Lovegobuy');
+    buy.insertAdjacentHTML('beforeend', ARROW_SVG);
     buy.href = buyLink(itemId);
     q('.photos-note').textContent = t('You pick your size and colour on Lovegobuy');
   }
