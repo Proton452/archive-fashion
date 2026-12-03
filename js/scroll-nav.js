@@ -16,6 +16,7 @@
   // (hundreds of cards). This ran ~3 times per frame while scrolling: the stutter
   const setClass = (el, cls, on) => { if (el.classList.contains(cls) !== on) el.classList.toggle(cls, on); };
   const MIN_DELTA = 6;   // ignore tiny finger jitters
+  const SHOW_DELTA = 36;  // px up before the bars come back
   let lastY = window.scrollY;
   let ticking = false;
 
@@ -60,10 +61,13 @@
       setClass(root, hideClass, false);
     } else if (delta > MIN_DELTA) {
       setClass(root, hideClass, true);
-    } else if (delta < -MIN_DELTA) {
+    } else if (delta < -SHOW_DELTA) {
       setClass(root, hideClass, false);
     }
-    if (Math.abs(delta) > MIN_DELTA) lastY = y;
+    // Going down, every few px count; going up, the bar only comes back after a real move up
+    // (SHOW_DELTA): between two trackpad swipes the page often moves back 1-20 px, which made the
+    // bar slide in and out again on every swipe (a stutter on "swipe, swipe, swipe")
+    if (delta > MIN_DELTA || delta < -SHOW_DELTA) lastY = y;   // small moves up add up until SHOW_DELTA
   }
 
   // Big logo while the visitor is still in the page's top section (title, buttons); the bar
