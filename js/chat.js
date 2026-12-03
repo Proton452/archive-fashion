@@ -367,6 +367,7 @@
   function render() {
     list.replaceChildren();
     panel.classList.toggle('is-welcome', !state.messages.length && !sending);   // empty chat: window as tall as its content (css)
+    resetBtn.hidden = !state.messages.length && !sending;   // "new chat" only once there is something to clear
     // Empty chat: a welcome screen with one-tap questions; once it starts, a short greeting on top
     if (!state.messages.length && !sending) {
       const welcome = el('div', 'chat-welcome');

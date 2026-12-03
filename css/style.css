@@ -5291,3 +5291,16 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 .chat-msg__read.is-new { animation: chat-read-in 0.25s ease-out both; }
 @keyframes chat-read-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .chat-msg__read.is-new { animation: none; } }
+
+/* Teaser next to the chat button ("Need help ordering?", "Stuck on Lovegobuy? Ask me"…) in the site's style:
+   a white pill with the thin capsule edge and a soft shadow, like the tabs and the search bar, centred on
+   the round button; grey ×, black on hover */
+.chat-teaser { border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.96); box-shadow: var(--capsule-edge), 0 10px 26px -10px rgba(60, 20, 20, 0.28); }
+.chat-teaser__text { padding: 0.62rem 0.25rem 0.62rem 1.05rem; font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap; }
+.chat-teaser__close { width: 28px; height: 28px; margin-right: 5px; color: rgba(36, 27, 25, 0.45); }
+@media (hover: hover) { .chat-teaser__close:hover { background: rgba(36, 27, 25, 0.06); color: var(--text); } }
+@media (max-width: 380px) { .chat-teaser__text { white-space: normal; } }   /* long translations on small phones */
+/* Error messages ("Connection failed…", "Chat is not configured yet."): same grey bubble as the answers,
+   text in the softer grey, instead of the yellow warning box */
+.chat-msg--error .chat-msg__bubble { background: rgba(36, 27, 25, 0.05); color: var(--text-muted); }
+.chat-panel__reset[hidden] { display: none; }
