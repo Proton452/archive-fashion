@@ -4573,3 +4573,8 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   }
   .profile-menu--floating .profile-menu__row:active { background: #fff; }
 }
+/* Back-to-top: on hover the arrow just turns black, like the bar's links (no red: the red AI
+   assistant button is right under it, and nothing else on the site turns red on hover) */
+@media (hover: hover) {
+  .back-to-top:hover { border-color: transparent; color: var(--text); }
+}
