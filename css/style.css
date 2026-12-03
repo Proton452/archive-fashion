@@ -5067,3 +5067,26 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
    the logo's red heart */
 .product-card__fav:not(.is-on), .photos-fav:not(.is-on) { color: rgba(36, 27, 25, 0.5); }
 @media (hover: hover) { .product-card__fav:not(.is-on):hover, .photos-fav:not(.is-on):hover { color: var(--text); } }
+
+/* ================================================================================
+   PHOTOS WINDOW (Styles | Real photos) IN THE NEW STYLE — the switch like the links bar (round,
+   grey text, white pill under the chosen one), the item card without a border, the styles grid
+   with the chosen style ringed in black (no red)
+   ================================================================================ */
+.photos-tabs { border-radius: 999px; background: rgba(36, 27, 25, 0.06); padding: 4px; }
+.photos-tabs::before {
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.photos-tab { border-radius: 999px; padding: 9px 10px; font-size: 14px; font-weight: 500; color: rgba(36, 27, 25, 0.6); }
+.photos-tab.is-active { color: var(--text); }
+.photos-tab span { font-weight: 500; opacity: 0.55; }
+@media (hover: hover) { .photos-tab:not(.is-active):hover { color: var(--text); } }
+.photos-product { border: 0; border-radius: 20px; background: rgba(36, 27, 25, 0.035); }
+.photos-product__img { border-radius: 12px; }
+.photos-style { border-radius: 14px; }
+.photos-style.is-active { box-shadow: inset 0 0 0 2px var(--text); }
+.photos-jersey { border-radius: 14px; background: rgba(36, 27, 25, 0.05); }
+.photos-jersey strong { color: var(--text); }
