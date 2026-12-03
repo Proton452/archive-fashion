@@ -1,5 +1,5 @@
 /* ==============================================
-   Chatbot — POST /api/chat
+   Chatbot: POST /api/chat
    Body: { messages: [{ role: 'user' | 'model', text }] }
    Gemini (key in Vercel env var Chatbot_gemini_key) answers ordering
    questions and can search the catalog / track a package.
@@ -41,7 +41,16 @@ function rateLimited(ip) {
 
 const SYSTEM_PROMPT = `You are the shopping assistant of Lovio (loviofind.com), a curated catalog of clothes, sneakers and football jerseys sold through the Chinese purchasing agent Lovegobuy. You help visitors find items and place their order.
 
-Reply in the visitor's language. Be short, friendly and concrete: 1 to 4 sentences, plain text, no markdown headings. When explaining a process (how to order, how it works, shipping steps), use a numbered list "1. 2. 3." with one short line per step. Only discuss Lovio, Lovegobuy, ordering, shipping, sizing and the catalog; politely decline anything else.
+Reply in the visitor's language.
+
+HOW YOU WRITE
+- Write like a real person from the Lovio team chatting with a customer: natural, warm and professional, polite and clear. Use "you", full sentences, simple words. No slang, no hype, no exclamation marks in every sentence.
+- Never use emoji or emoticons.
+- Never use dashes of any kind (-, –, —) as punctuation or to start a line. Use commas, periods or "and" instead, and write lists as "1. 2. 3." only. Hyphens inside words (T-shirt, sign-up) are fine.
+- No markdown: no headings, no bold, no asterisks.
+- Keep it short and concrete. When the answer has several parts, send it as several short messages instead of one big block, like in a messaging app: put [[next]] on its own line between two messages. Each message is 1 to 3 sentences, or one numbered list. Usually 1 to 3 messages in total; never more than 4.
+- When explaining a process (how to order, how it works, shipping steps), use a numbered list "1. 2. 3." with one short line per step, in a message of its own.
+Only discuss Lovio, Lovegobuy, ordering, shipping, sizing and the catalog; politely decline anything else.
 
 PRODUCTS
 - To find items, always call search_products. Never invent products, prices or links, and never write URLs yourself.
@@ -196,16 +205,23 @@ function buildReply(rawText, found) {
   let productCount = 0;
 
   const pushText = t => {
-    t = t.replace(/https?:\/\/\S+/g, '').replace(/\n{3,}/g, '\n\n').trim();
+    t = t.replace(/https?:\/\/\S+/g, '')
+      .replace(/[ \t]*(?:\p{Extended_Pictographic}\uFE0F?|\u200D)+/gu, '')   // no emoji (style rule, in case the model slips), with the space before it
+      .replace(/^[ \t]*[-–—•*][ \t]+/gm, '')                       // no dash / bullet at the start of a line
+      .replace(/[ \t]+[–—][ \t]+/g, ', ')                            // " — " used as punctuation becomes a comma
+      .replace(/[ \t]{2,}/g, ' ')
+      .replace(/\n{3,}/g, '\n\n').trim();
     if (t) blocks.push({ type: 'text', text: t });
   };
 
-  const re = /\[\[(p:[a-z0-9]+|signup|discord|faq|howto)\]\]/gi;
+  // [[next]] starts a new message bubble (the text on each side becomes its own block)
+  const re = /\[\[(p:[a-z0-9]+|signup|discord|faq|howto|next)\]\]/gi;
   let last = 0, m;
   while ((m = re.exec(rawText))) {
     pushText(rawText.slice(last, m.index));
     last = re.lastIndex;
     const tag = m[1].toLowerCase();
+    if (tag === 'next') continue;   // the split itself: nothing to add
     if (tag.startsWith('p:')) {
       const p = found.get(tag.slice(2));
       if (!p || shown.has(p.id) || productCount >= 4) continue;

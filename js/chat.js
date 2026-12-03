@@ -12,7 +12,7 @@
   const DISCORD_URL = 'https://discord.gg/5EhjDVZ2x7';
   // Texts follow the site language (js/i18n.js) and are re-read on each render,
   // so a language switch updates the open chat without a reload
-  const welcomeText = () => t("Hi! 👋 I can help you find items, explain how to order, or track your package. Ask me in any language.");
+  const welcomeText = () => t("Hi! I can help you find items, explain how to order, or track your package. Ask me in any language.");
   // Big one-tap questions on the empty chat: the things people get stuck on
   const suggestions = () => [t('How do I order?'), t('How do I get the 500€ coupons?'), t('Is the quality good?')];
   const placeholder = () => t('Ask your question…');
@@ -291,8 +291,41 @@
   function stopPhases() { phaseTimers.splice(0).forEach(clearTimeout); phase = null; pendingBlocks = null; seen = true; }
   const replyTurn = () => new Promise(done => setTimeout(done, Math.max(0, releaseAt - Date.now())));
 
+  // Several messages in one reply arrive one after the other, like a person sending them: the next
+  // bubble waits a moment with "Lovio is typing…" under the previous one; a product card or a button
+  // follows its text quickly. A block is complete once the next one exists, so pacing never cuts text
+  const NEXT_BUBBLE_MS = 1100, NEXT_ITEM_MS = 350;
+  let liveTarget = [];   // every block received so far
+  let liveShown = 0;     // how many are on screen
+  let paceTimer = null;
+  let waitingNext = false;
+  let paceWaiters = [];
   function updateLive(blocks) {
     if (phase !== 'live') { pendingBlocks = blocks; return; }   // not its turn yet
+    liveTarget = blocks;
+    if (!liveShown && blocks.length) liveShown = 1;
+    renderLive(liveTarget.slice(0, liveShown));
+    pace();
+  }
+  function pace() {
+    if (paceTimer) return;
+    if (liveShown >= liveTarget.length) { paceWaiters.splice(0).forEach(f => f()); return; }
+    const nextIsText = liveTarget[liveShown].type === 'text';
+    if (nextIsText && !waitingNext) { waitingNext = true; render(); }   // "typing…" under the last bubble
+    paceTimer = setTimeout(() => {
+      paceTimer = null;
+      liveShown++;
+      const wasWaiting = waitingNext;
+      waitingNext = false;
+      renderLive(liveTarget.slice(0, liveShown));
+      if (wasWaiting) render();
+      pace();
+    }, nextIsText ? NEXT_BUBBLE_MS : NEXT_ITEM_MS);
+  }
+  const paceDone = () => new Promise(done => { if (!paceTimer && liveShown >= liveTarget.length) done(); else paceWaiters.push(done); });
+  function resetPace() { clearTimeout(paceTimer); paceTimer = null; liveTarget = []; liveShown = 0; waitingNext = false; paceWaiters.splice(0).forEach(f => f()); }
+
+  function renderLive(blocks) {
     const first = !live;
     if (first) live = { row: el('div', 'chat-msg chat-msg--bot'), keys: [] };
     const nodes = live.row.childNodes;
@@ -337,7 +370,7 @@
     // Empty chat: a welcome screen with one-tap questions; once it starts, a short greeting on top
     if (!state.messages.length && !sending) {
       const welcome = el('div', 'chat-welcome');
-      welcome.append(el('p', 'chat-welcome__title', t('Hi 👋 How can I help?')));   // no sub-line ("Instant answers." removed, user)
+      welcome.append(el('p', 'chat-welcome__title', t('Hi, how can I help?')));   // no sub-line ("Instant answers." removed, user)
       const quick = el('div', 'chat-quick');
       suggestions().forEach(q => {
         const b = el('button', 'chat-quick__btn');
@@ -358,7 +391,7 @@
     if (seen && userRows.length) userRows[userRows.length - 1].append(el('span', 'chat-msg__read' + (justSeen ? ' is-new' : ''), t('Read')));
 
     if (sending && live) list.append(live.row);
-    else if (sending && phase !== 'reading') {
+    if (sending && (waitingNext || (!live && phase !== 'reading'))) {
       const typing = el('div', 'chat-msg chat-msg--bot');
       const dots = el('div', 'chat-msg__bubble chat-typing');
       dots.setAttribute('role', 'status');
@@ -542,6 +575,7 @@
       const data = streamed ? await readReply(r) : await r.json().catch(() => ({}));
       if (!r.ok || data.error) throw new Error(data.error || 'error');
       await replyTurn();   // a fast reply still waits for the reading / typing moments
+      if (data.blocks && data.blocks.length) { phase = 'live'; updateLive(data.blocks); await paceDone(); }   // its messages one after the other
       state.messages.push({ role: 'model', text: data.text || '', blocks: data.blocks || [] });
     } catch (err) {
       const msg = err.message && err.message !== 'error' && err.message !== 'Failed to fetch'
@@ -551,6 +585,7 @@
       state.messages.push({ role: 'model', text: msg, error: true });
     } finally {
       stopPhases();
+      resetPace();
       sending = false;
       live = null;
       save();
@@ -582,8 +617,8 @@
   const RETURN_KEY    = 'lgf-chat-teaser-return'; // sessionStorage: "back from Lovegobuy" shown
   const onHelpPage = /^\/(how-to-order|faq)(\/|\.html|$)/.test(location.pathname);
   const TEASER_TEXT = {   // English; shown through t()
-    timer:  onHelpPage ? 'Stuck? Ask me, I reply instantly 👋' : 'Need help ordering? 👋',
-    return: 'Stuck on Lovegobuy? Ask me 👋',
+    timer:  onHelpPage ? 'Stuck? Ask me, I reply instantly' : 'Need help ordering?',
+    return: 'Stuck on Lovegobuy? Ask me',
   };
   let teaser = null;
   let teaserTimer = null;
