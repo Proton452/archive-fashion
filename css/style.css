@@ -99,6 +99,7 @@ a { text-decoration: none; color: inherit; }
 }
 ::-webkit-scrollbar-thumb:hover { background-color: rgba(111, 104, 103, 0.8); }
 ::-webkit-scrollbar-button { display: none; }
+::-webkit-scrollbar-corner { background: transparent; }   /* the square where two scrollbars meet: no coloured block in the page's bottom-right corner */
 
 /* ================================================
    TOP BANNER
