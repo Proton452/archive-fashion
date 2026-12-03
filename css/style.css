@@ -4748,3 +4748,6 @@ html.at-bottom { background-color: rgb(247, 239, 238); }
 
 /* (content-visibility: auto on the cards was tried for smoother scrolling: in Safari a fast scroll
    showed them blank for a moment, reported by the user. Removed) */
+/* The page scrollbar is always there (every page is taller than the screen): reserved from the very
+   first paint, so the top bar never shifts 12 px when it appears after a page change */
+html { overflow-y: scroll; }
