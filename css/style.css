@@ -4595,3 +4595,15 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   -webkit-touch-callout: none;
 }
 .nav img, .nav svg, .nav a, .tabbar a, .profile-menu a { -webkit-user-drag: none; }
+
+/* ================================================================================
+   COMPACT HERO ON PHONES (≤ 600 px) — the top of Men / Women took 62 % of a 390×700 screen
+   and only a sliver of the first product showed. Smaller title, tighter gaps, so a row of
+   products shows on arrival (88 % of visitors are on phones). Same content, nothing removed
+   ================================================================================ */
+@media (max-width: 600px) {
+  .hero { padding-top: calc(var(--nav-h) + 0.5rem); }
+  .hero__content { gap: 0.75rem; padding-bottom: 1rem; }
+  .hero__title { font-size: clamp(1.55rem, 7.6vw, 2.2rem); }
+  .hero__title-accent { margin-top: 0.06em; }
+}
