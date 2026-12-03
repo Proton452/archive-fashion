@@ -5054,3 +5054,12 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
 .jersey-popup__cancel { background: rgba(36, 27, 25, 0.06); border: 0; color: var(--text); }
 @media (hover: hover) { .jersey-popup__cancel:hover { background: rgba(36, 27, 25, 0.1); } }
 .jersey-popup__confirm { border: 0; box-shadow: 0 10px 22px -10px rgba(235, 45, 42, 0.7); }
+
+/* "Photos" badge on the cards: same rule as the rest — grey text and a grey thin icon (no red),
+   black on hover */
+.product-card__photos { color: rgba(36, 27, 25, 0.6); font-weight: 500; }
+.product-card__photos svg { color: rgba(36, 27, 25, 0.55); }
+@media (hover: hover) {
+  .product-card__photos:hover { background: #fff; color: var(--text); }
+  .product-card__photos:hover svg { color: var(--text); }
+}
