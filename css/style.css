@@ -689,7 +689,7 @@ a.reviews__tp-inline {
 
 .hero__tp-count { color: var(--text-muted); }
 
-.hero__tp-badge > * { white-space: nowrap; }   /* stars and "725 reviews" never split over two lines */
+.hero__tp-badge > * { white-space: nowrap; }   /* stars and "725+ reviews" never split over two lines */
 
 .hero__title {
   font-family: var(--sans);
@@ -709,7 +709,7 @@ a.reviews__tp-inline {
 
 .hero__sub strong { color: var(--text); }
 
-/* Subtitle + Trustpilot proof on one line: "Shipped worldwide via Lovegobuy · ★★★★½ 4.3 from 725 reviews on Trustpilot".
+/* Subtitle + Trustpilot proof on one line: "Shipped worldwide via Lovegobuy · ★★★★½ 4.3 from 725+ reviews on Trustpilot".
    Phones: the Trustpilot part goes on its own line and the dot is hidden. */
 .hero__sub { max-width: 780px; }
 .hero__sub-ship { white-space: nowrap; }
@@ -2687,7 +2687,7 @@ a.reviews__tp-inline {
   .nav__brand-logo { width: auto; height: 31px; min-width: 0; }
   .nav__right { gap: 0.25rem; }
   .locale__btn { padding: 0 6px; }
-  .hero__tp-badge { gap: 5px; font-size: 0.72rem; }   /* long translations ("725 Bewertungen") fit */
+  .hero__tp-badge { gap: 5px; font-size: 0.72rem; }   /* long translations ("725+ Bewertungen") fit */
 }
 
 /* ================================================
