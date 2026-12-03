@@ -4582,6 +4582,5 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 /* Computers: cards are ~310 px wide, the 14 px name looked small under the big photo. Phones keep
    14 px (175 px cards: bigger would cut more names) */
 @media (min-width: 1024px) {
-  .product-card__name { font-size: 15px; }    /* 15.5 / 18 looked too big to the user */
-  .product-card__price { font-size: 17.5px; }
+  .product-card__name { font-size: 15px; }    /* 15.5 looked too big to the user; the price keeps its 1.05rem (16.8 px) */
 }
