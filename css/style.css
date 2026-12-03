@@ -4694,3 +4694,14 @@ html::-webkit-scrollbar-corner { background: transparent; }
 @supports (-moz-appearance: none) {
   html { scrollbar-color: rgba(36, 27, 25, 0.28) #F5E8E7; }
 }
+/* Safari 26: its page scrollbar ignores ::-webkit-scrollbar (white strip reported by the user).
+   It reads the standard scrollbar-color: soft grey thumb on a see-through track (only Safari
+   gets it: in Chrome it would switch off the gradient above). Behind the see-through track:
+   the page's own background, given the same halo colours (fixed to the screen; the halo canvas
+   covers it everywhere else) */
+html {
+  background: var(--page) linear-gradient(to bottom, rgb(245, 212, 211) 0%, rgb(245, 215, 215) 10%, rgb(246, 221, 220) 20%, rgb(246, 227, 227) 30%, rgb(246, 233, 232) 40%, rgb(247, 237, 237) 50%, rgb(247, 241, 241) 60%, rgb(247, 243, 243) 70%, rgb(247, 245, 245) 100%) fixed;
+}
+@supports (font: -apple-system-body) and (-webkit-appearance: none) and (not (-moz-appearance: none)) {
+  html { scrollbar-color: rgba(36, 27, 25, 0.3) transparent; }
+}
