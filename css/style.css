@@ -3978,8 +3978,11 @@ a.reviews__tp-inline {
 .video-placeholder { border: 1.5px dashed rgba(235, 45, 42, 0.25); border-radius: 22px; }
 
 /* AI assistant button: same red pill as the main button */
-.chat-bubble { background: var(--text); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95), 0 10px 24px -8px rgba(36, 27, 25, 0.55); }
-@media (hover: hover) { .chat-bubble:hover { background: #000; } }
+/* Translucent warm black (the logo's #241B19) at 88 % (85 % looked a little brown on white cards) with a blur behind: the glass feel of the site's
+   other floating parts, still nearly black on white cards (75-80 % turned grey there; tested on a white
+   and a black item, the icon reads on both — user's web designer's check). White ring kept */
+.chat-bubble { background: rgba(36, 27, 25, 0.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95), 0 10px 24px -8px rgba(36, 27, 25, 0.55); }
+@media (hover: hover) { .chat-bubble:hover { background: rgba(36, 27, 25, 0.95); } }
 
 /* ── Top bar: no bar at all, its pieces float on their own (iOS 26 / Cinejoy style).
    The links, the language, "Sign up" and the burger are pills; the logo stays bare,
