@@ -4862,4 +4862,4 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
 .shop-bar { z-index: 201; }
 /* The blur fades in / out softly (it popped in). Only the opacity is animated, once, on a single
    layer: cheap. Its size changes (tabs bar hiding / coming back) stay instant */
-.nav::before { transition: opacity 0.35s ease; }
+.nav::before { transition: opacity 0.7s cubic-bezier(0.25, 0.1, 0.25, 1); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }   /* 0.35 s and 12 px: still abrupt and too blurry (user) */
