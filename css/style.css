@@ -4716,3 +4716,23 @@ html {
    bars and stopped at the scrollbar (a visible line there). Only the blur stays: over the halo it
    changes nothing, over products it softens them under the logo and pills */
 .shop-bar::before, .nav::before { background: none; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }   /* no colour boost either: the halo next to the scrollbar stays its exact colour */
+/* The blur under the top bars also smeared the products into the side margins: at the right
+   edge the page turned a bit darker than the scrollbar track next to it, a thin line at the top
+   (user's screenshot). The blur now fades out over the side margins, where there are no products,
+   so the page meets the track in the halo's own colour */
+.shop-bar::before {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.nav::before {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+@media (max-width: 1023px) {   /* phones: the products run close to the edges, keep the blur full width */
+  .shop-bar::before { -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%); }
+  .nav::before { -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%); }
+}
