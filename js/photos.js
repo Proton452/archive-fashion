@@ -315,8 +315,8 @@
     q('.photos-label__qc').hidden = onStyles;
     // No agent name: some photos come from other agents' warehouses (Hipobuy watermark)
     q('.photos-caption').textContent = onStyles
-      ? t('Every colour and design you can order.')
-      : t('Real photos of this item, taken at the warehouse.');
+      ? t('Every colour and design you can order')
+      : t('Real photos of this item, taken at the warehouse');
     modal.querySelectorAll('.photos-style').forEach((b, i) => b.setAttribute('aria-label', t('Style') + ' ' + (i + 1)));
     const productImg = q('.photos-product__img');
     productImg.onerror = () => { productImg.onerror = null; productImg.src = SOURCE_TPL.replace('{id}', item.i); };   // not on Bunny yet
@@ -332,7 +332,7 @@
     const buy = q('.photos-buy');
     buy.textContent = t('Buy on Lovegobuy →');
     buy.href = buyLink(itemId);
-    q('.photos-note').textContent = t('You pick your size and colour on Lovegobuy.');
+    q('.photos-note').textContent = t('You pick your size and colour on Lovegobuy');
   }
 
   // ─── Styles: grid of all of them; a tap shows that one big in the photo strip ───
