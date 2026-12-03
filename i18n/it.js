@@ -75,7 +75,7 @@ window.I18N_DICT = {
  "Hi, how can I help?": "Ciao, come posso aiutarti?",
  "Conversation limit reached, start a new chat": "Limite raggiunto, inizia una nuova chat",
  "Connection failed. Please try again.": "Connessione non riuscita. Riprova.",
- "Stuck? Ask me, I reply instantly": "Bloccato? Chiedimi, rispondo subito",
+ "Questions? I'm here to help": "Domande? Sono qui per aiutarti",
  "Need help ordering?": "Ti serve aiuto per ordinare?",
  "Stuck on Lovegobuy? Ask me": "Bloccato su Lovegobuy? Chiedimi",
  "Dismiss": "Chiudi",

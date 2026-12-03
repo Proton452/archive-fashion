@@ -75,7 +75,7 @@ window.I18N_DICT = {
  "Hi, how can I help?": "Hoi, waarmee kan ik helpen?",
  "Conversation limit reached, start a new chat": "Limiet bereikt, start een nieuwe chat",
  "Connection failed. Please try again.": "Verbinding mislukt. Probeer het opnieuw.",
- "Stuck? Ask me, I reply instantly": "Vastgelopen? Vraag het me, ik antwoord direct",
+ "Questions? I'm here to help": "Vragen? Ik help je graag",
  "Need help ordering?": "Hulp nodig bij het bestellen?",
  "Stuck on Lovegobuy? Ask me": "Vastgelopen op Lovegobuy? Vraag het me",
  "Dismiss": "Sluiten",

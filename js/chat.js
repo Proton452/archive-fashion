@@ -649,7 +649,7 @@
   const RETURN_KEY    = 'lgf-chat-teaser-return'; // sessionStorage: "back from Lovegobuy" shown
   const onHelpPage = /^\/(how-to-order|faq)(\/|\.html|$)/.test(location.pathname);
   const TEASER_TEXT = {   // English; shown through t()
-    timer:  onHelpPage ? 'Stuck? Ask me, I reply instantly' : 'Need help ordering?',
+    timer:  onHelpPage ? 'Questions? I\'m here to help' : 'Need help ordering?',
     return: 'Stuck on Lovegobuy? Ask me',
   };
   let teaser = null;
