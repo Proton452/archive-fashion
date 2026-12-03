@@ -4792,8 +4792,11 @@ html { overflow-y: scroll; }
    entrance plays (the little rise); the page change itself doesn't cross-fade the page on top of it
    (that made two animations; with only the fade, there was almost nothing). The bar, logo and halo
    stay put as before. Men <-> Women keeps its own smooth version (.from-switch) */
-html.vt-arrive:not(.from-switch)::view-transition-old(root) { animation: none; opacity: 0; }
-html.vt-arrive:not(.from-switch)::view-transition-new(root) { animation: none; }
+/* Without waiting for html.vt-arrive: it's set on 'pagereveal', which some Safari versions don't send,
+   so there the page cross-faded AND the title rose (twice, user). These pseudo-elements only exist
+   during a page change anyway */
+html:not(.from-switch)::view-transition-old(root) { animation: none; opacity: 0; }
+html:not(.from-switch)::view-transition-new(root) { animation: none; }
 .from-switch .hero__content > * { animation: none; }
 
 /* Cards fade in a bit quicker on scroll (0.55 s looked like a gap on a fast scroll) */
