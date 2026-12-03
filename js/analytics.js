@@ -3,7 +3,8 @@
    visit in sessionStorage, so only the first page asks) and starts the trackers
    only on "production": previews (branch dev), test URLs and local copies send nothing.
    - GA4: the gtag.js tag stays in the <head> of Men / Women (Google Search Console
-     verification looks for it), but without 'config' it loads and sends nothing.
+     verification looks for it), but without 'config' it loads and sends nothing. The other
+     pages get the tag from here, on production only.
    - Clarity: its script is only added on production.
    The gtag() / clarity() stubs always exist, so the site's tracking calls never fail. */
 (function () {
@@ -18,7 +19,16 @@
   function start() {
     // Page prepared in advance on hover (speculation rules): count it only once really opened
     if (document.prerendering) { document.addEventListener('prerenderingchange', start, { once: true }); return; }
-    if (document.querySelector('script[src*="googletagmanager.com/gtag/"]')) gtag('config', GA_ID);
+    // Men / Women carry the gtag.js tag in their <head>; the other pages (Reviews, How to order, FAQ,
+    // Legal) get it here, so every page is measured, still on production only
+    if (!document.querySelector('script[src*="googletagmanager.com/gtag/"]')) {
+      const g = document.createElement('script');
+      g.async = true;
+      g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(g);
+      gtag('js', new Date());
+    }
+    gtag('config', GA_ID);
     const s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.clarity.ms/tag/' + CLARITY_ID;
