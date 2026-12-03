@@ -4989,3 +4989,7 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
 /* Price with a sort on: like Category with a choice — white, black semi-bold, black arrow (no red) */
 .toolbar__sort.is-asc, .toolbar__sort.is-desc { background: #fff; color: var(--text); font-weight: 600; border-color: transparent; box-shadow: var(--capsule-edge); }
 .toolbar__sort.is-asc .toolbar__sort-chevron, .toolbar__sort.is-desc .toolbar__sort-chevron { color: var(--text); }
+/* Ticks in the menus (Category, Language, Currency) in black, like everything else that shows a
+   choice now: no red outside the important actions (user's choice) */
+.toolbar__filter-item.is-active::before { background-color: var(--text); }
+.profile-menu__check { color: var(--text); }
