@@ -5090,3 +5090,30 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
 .photos-style.is-active { box-shadow: inset 0 0 0 2px var(--text); }
 .photos-jersey { border-radius: 14px; background: rgba(36, 27, 25, 0.05); }
 .photos-jersey strong { color: var(--text); }
+
+/* Photos window, round 2:
+   - switching Styles / Real photos: the side column got a scrollbar on the Styles side (long grid),
+     which made everything in it 6-12 px narrower: the text moved. Its scrollbar is hidden (still
+     scrolls with the wheel / trackpad), so the width never changes
+   - arrows: grey icon on white, black on hover
+   - the Styles | Real photos switch built like the links bar (Men / Women…): white pill on a light
+     track with a fine edge, 40 px buttons */
+.photos-info { scrollbar-width: none; }
+.photos-info::-webkit-scrollbar { display: none; }
+.photos-nav { color: rgba(36, 27, 25, 0.55); transition: color 0.15s, background-color 0.15s; }
+@media (hover: hover) { .photos-nav:hover { color: var(--text); background: #fff; } }
+.photos-tabs {
+  padding: 5px;
+  gap: 4px;
+  background: rgba(36, 27, 25, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(36, 27, 25, 0.06);
+}
+.photos-tabs::before { top: 5px; bottom: 5px; inset-inline-start: 5px; width: calc(50% - 7px); }
+.photos-tabs.is-single::before { width: calc(100% - 10px); }
+.photos-tabs.is-second::before { transform: translateX(calc(100% + 4px)); }
+.photos-tab { height: 40px; padding: 0 14px; }
+/* The close button sat on the end of the Styles | Real photos switch: room left for it (computers,
+   where it is at the top of the side column); close icon grey like the arrows, black on hover */
+@media (min-width: 769px) { .photos-tabs { margin-inline-end: 44px; } }
+.photos-sheet__close { color: rgba(36, 27, 25, 0.6); transition: color 0.15s, background-color 0.15s; }
+@media (hover: hover) { .photos-sheet__close:hover { color: var(--text); } }
