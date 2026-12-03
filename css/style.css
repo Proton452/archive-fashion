@@ -4999,3 +4999,8 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
 @media (hover: hover) { .toolbar__filter-btn:hover, .toolbar__sort:hover { color: var(--text); } }
 .toolbar__filter-btn.is-active, .toolbar__sort.is-asc, .toolbar__sort.is-desc,
 .toolbar__filter-wrapper:has(.is-open) .toolbar__filter-btn { color: var(--text); }
+/* Category tabs (Best Sellers, All, Football…): grey and lighter at rest like the links and the
+   toolbar, black on hover; the current tab stays the black pill with white text, the one thing that
+   stands out */
+.cat-tab:not(.is-active) { color: rgba(36, 27, 25, 0.6); font-weight: 500; transition: color 0.15s, background-color 0.15s; }
+@media (hover: hover) { .cat-tab:not(.is-active):hover { color: var(--text); background: #fff; } }
