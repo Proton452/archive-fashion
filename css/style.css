@@ -5184,4 +5184,9 @@ button, .btn, [role="button"], [role="tab"],
   user-select: none;
   -webkit-touch-callout: none;
 }
-input, textarea, [contenteditable="true"] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+/* Images (product photos, styles, logo) can't be selected, dragged out or saved with a long press either */
+img, svg, .product-card, .product-card__image { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none; }
+/* Fields: not selectable as a block (a drag across the page highlighted the search bar), but once you
+   click in to type they're normal text fields (Safari can't type in an input under user-select: none) */
+input, textarea { -webkit-user-select: none; user-select: none; }
+input:focus, textarea:focus, [contenteditable="true"] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
