@@ -57,6 +57,10 @@
       });
 
       if (!isOpen) {
+        // the answer's real height, so the opening takes the whole animation instead of reaching its
+        // size in the first few frames (max-height 1200px made it look abrupt, user)
+        const answer = item.querySelector('.faq-item__a');
+        if (answer) answer.style.setProperty('--faq-h', answer.scrollHeight + 'px');
         item.classList.add('is-open');
         btn.setAttribute('aria-expanded', 'true');
       }
