@@ -153,10 +153,10 @@
   // Fixed labels of the chat UI, in the site language
   function applyTexts() {
     bubble.setAttribute('aria-label', t('Open chat assistant'));
-    bubble.title = t('AI assistant');   // the name shows on hover (computers)
-    panel.setAttribute('aria-label', t('Lovio AI assistant'));
-    titleEl.textContent = t('Lovio AI assistant');
-    subtitleEl.textContent = t('Online · replies instantly');
+    bubble.title = t('Lovio assistant');   // the name shows on hover (computers)
+    panel.setAttribute('aria-label', t('Lovio assistant'));
+    titleEl.textContent = t('Lovio assistant');   // no "AI" (user)
+    subtitleEl.textContent = t('Online');
     resetBtn.title = t('New chat');
     resetBtn.setAttribute('aria-label', t('New chat'));
     closeBtn.setAttribute('aria-label', t('Close chat'));
