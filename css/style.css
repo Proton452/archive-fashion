@@ -5095,7 +5095,8 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
 .photos-tab.is-active { color: var(--text); }
 .photos-tab span { font-weight: 500; opacity: 0.55; }
 @media (hover: hover) { .photos-tab:not(.is-active):hover { color: var(--text); } }
-.photos-product { border: 0; border-radius: 20px; background: rgba(36, 27, 25, 0.035); }
+.photos-product { border: 0; border-radius: 22px; background: rgba(36, 27, 25, 0.035); }   /* same corners as the catalog cards (22 px, 18 px on phones): it's a small version of one */
+@media (max-width: 768px) { .photos-product { border-radius: 18px; } }
 .photos-product__img { border-radius: 12px; }
 .photos-style { border-radius: 14px; }
 .photos-style.is-active { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--text); }   /* Apple Store-style ring: thin black ring around the tile with a white gap (the 2 px border inside looked like a heavy frame) */
