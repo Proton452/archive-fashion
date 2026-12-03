@@ -62,6 +62,7 @@ window.I18N_DICT = {
  "Open chat assistant": "Assistent openen",
  "Lovio assistant": "Lovio-assistent",
  "Lovio is typing…": "Lovio is aan het typen…",
+ "Read": "Gelezen",
  "Online": "Online",
  "New chat": "Nieuwe chat",
  "Close chat": "Chat sluiten",

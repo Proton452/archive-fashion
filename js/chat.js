@@ -272,7 +272,12 @@
   let pendingBlocks = null;    // reply pieces that arrived before their turn
   let releaseAt = 0;
   const phaseTimers = [];
+  const SEEN_MS = 600;         // "Read" appears under the question during the pause (iMessage style)
+  let seen = true;             // the latest question has been "read"
+  let justSeen = false;        // fade "Read" in only on the render that shows it first
   function startPhases() {
+    seen = false;
+    phaseTimers.push(setTimeout(() => { seen = true; justSeen = true; render(); justSeen = false; }, SEEN_MS));
     phase = 'reading';
     pendingBlocks = null;
     releaseAt = Date.now() + READ_MS + TYPING_MIN_MS;
@@ -283,7 +288,7 @@
       if (pendingBlocks) { const bl = pendingBlocks; pendingBlocks = null; updateLive(bl); }
     }, READ_MS + TYPING_MIN_MS));
   }
-  function stopPhases() { phaseTimers.splice(0).forEach(clearTimeout); phase = null; pendingBlocks = null; }
+  function stopPhases() { phaseTimers.splice(0).forEach(clearTimeout); phase = null; pendingBlocks = null; seen = true; }
   const replyTurn = () => new Promise(done => setTimeout(done, Math.max(0, releaseAt - Date.now())));
 
   function updateLive(blocks) {
@@ -348,6 +353,9 @@
     }
 
     state.messages.forEach(m => list.append(renderMessage(m)));
+    // "Read" in small grey under the latest question only, once Lovio has "read" it
+    const userRows = list.querySelectorAll('.chat-msg--user');
+    if (seen && userRows.length) userRows[userRows.length - 1].append(el('span', 'chat-msg__read' + (justSeen ? ' is-new' : ''), t('Read')));
 
     if (sending && live) list.append(live.row);
     else if (sending && phase !== 'reading') {

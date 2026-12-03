@@ -5285,3 +5285,9 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 .chat-typing { align-items: center; }
 .chat-typing__text { margin-left: 6px; font-style: normal; font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; }
 .chat-typing span { width: 5px; height: 5px; }
+
+/* "Read" under the latest question (iMessage style, user): small grey text, fades in once */
+.chat-msg__read { margin-top: -2px; padding-right: 4px; font-size: 11px; font-weight: 500; color: rgba(36, 27, 25, 0.45); }
+.chat-msg__read.is-new { animation: chat-read-in 0.25s ease-out both; }
+@keyframes chat-read-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .chat-msg__read.is-new { animation: none; } }
