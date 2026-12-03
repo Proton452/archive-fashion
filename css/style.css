@@ -1554,7 +1554,8 @@ a.reviews__tp-inline {
   /* Square, 34 px, but a bit smaller when a long price (e.g. in zł) needs the room */
   flex: 0 1 34px;
   min-width: 0;
-  aspect-ratio: 1;
+  height: 34px;   /* a set height, not aspect-ratio: 1 — square shrinking boxes in a flex row made
+                     Safari redo the layout of every card's row while scrolling (stutter) */
   border-radius: 8px;
   background: var(--bg-hover);
   overflow: hidden;
@@ -1592,7 +1593,7 @@ a.reviews__tp-inline {
 }
 /* Big screens: wider cards, bigger thumbnails */
 @media (min-width: 1440px) {
-  .card-style { flex-basis: 38px; }
+  .card-style { flex-basis: 38px; height: 38px; }
   .product-card .product-card__row { min-height: 38px; }
   .skeleton-card .skeleton-card__info { height: calc(1.4 * 0.88rem + 4px + max(1.5 * 1.05rem, 38px)); }
 }
@@ -1602,7 +1603,7 @@ a.reviews__tp-inline {
   .skeleton-card .skeleton-card__info { padding: 0.75rem 0.7rem 0.9rem; height: calc(1.4 * 0.88rem + 4px + max(1.5 * 1.05rem, 25px)); }
   .product-card .product-card__row { min-height: 25px; gap: 4px; }
   .card-styles { gap: 3px; }
-  .card-style { flex-basis: 25px; border-radius: 6px; }
+  .card-style { flex-basis: 25px; height: 25px; border-radius: 6px; }
   .card-style[data-style="3"], .card-styles__more--wide { display: none; }
   .card-styles__more--phone { display: inline; font-size: 0.68rem; }
 }
@@ -4744,6 +4745,3 @@ html {
 html { background-color: rgb(246, 223, 223); }
 html.at-bottom { background-color: rgb(247, 239, 238); }
 
-/* The halo canvas reaches 200 px above and below the screen (js/halo.js OVER): pulling the page
-   past its top / bottom (rubber band) shows more halo, not a flat strip with a visible edge */
-.halo-bg { top: -200px; bottom: auto; height: calc(100% + 400px); }

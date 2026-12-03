@@ -14,9 +14,11 @@
     { x: 0.50, y: -0.05, sx: 0.34, sy: 0.12, c: [251, 72, 68],  k: 0.06 },
   ];
   const MAX_DPR = 1.5;                              // a soft blur needs no more pixels
-  // The canvas reaches this far above and below the screen (css .halo-bg): a rubber-band pull at
-  // the top or bottom of the page (Mac trackpad, iPhone) shows more halo instead of a flat colour
-  const OVER = 200;
+  // A rubber-band pull past the top / bottom of the page (Mac trackpad, iPhone) shows a flat colour
+  // (css: html background, Safari won't show more halo there). The halo's top and bottom edges
+  // blend into those colours over EDGE px, so the pulled strip joins the page with no visible line
+  const TOP_EDGE = [246, 223, 223], BOTTOM_EDGE = [247, 239, 238];   // same as css html / html.at-bottom
+  const EDGE = 64;
 
   const canvas = document.createElement('canvas');
   canvas.className = 'halo-bg';
@@ -29,7 +31,7 @@
     lastW = vw; lastH = vh;
     const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
     const w = Math.max(1, Math.round(vw * dpr)), h = Math.max(1, Math.round(vh * dpr));
-    const o = Math.round(OVER * dpr), H = h + 2 * o;   // h: the screen (pools placed on it), H: with the margins
+    const H = h, e = Math.max(1, Math.round(EDGE * dpr));
     canvas.width = w; canvas.height = H;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -39,10 +41,13 @@
       const col = new Float32Array(w), row = new Float32Array(H);
       const kx = 1 / (2 * (p.sx * w) ** 2), ky = 1 / (2 * (p.sy * h) ** 2);
       for (let x = 0; x < w; x++) col[x] = Math.exp(-((x - p.x * w) ** 2) * kx);
-      for (let y = 0; y < H; y++) row[y] = p.k * Math.exp(-((y - o - p.y * h) ** 2) * ky);
+      for (let y = 0; y < H; y++) row[y] = p.k * Math.exp(-((y - p.y * h) ** 2) * ky);
       return { col, row, dc: [p.c[0] - BASE[0], p.c[1] - BASE[1], p.c[2] - BASE[2]] };
     });
     for (let y = 0; y < H; y++) {
+      // blend toward the over-scroll colour near the top / bottom edge (smooth, 1 at the edge)
+      const dt = y < e ? 1 - y / e : 0, db = y >= H - e ? 1 - (H - 1 - y) / e : 0;
+      const bt = dt * dt * (3 - 2 * dt), bb = db * db * (3 - 2 * db);
       for (let x = 0; x < w; x++) {
         const i = (y * w + x) * 4;
         let r = BASE[0], g = BASE[1], b = BASE[2];
@@ -50,6 +55,8 @@
           const p = pools[k], a = p.row[y] * p.col[x];
           r += a * p.dc[0]; g += a * p.dc[1]; b += a * p.dc[2];
         }
+        if (bt) { r += (TOP_EDGE[0] - r) * bt; g += (TOP_EDGE[1] - g) * bt; b += (TOP_EDGE[2] - b) * bt; }
+        if (bb) { r += (BOTTOM_EDGE[0] - r) * bb; g += (BOTTOM_EDGE[1] - g) * bb; b += (BOTTOM_EDGE[2] - b) * bb; }
         const n = Math.random() + Math.random() - 1;   // same noise on the 3 channels: no coloured specks
         d[i]     = Math.min(255, Math.max(0, Math.round(r + n)));
         d[i + 1] = Math.min(255, Math.max(0, Math.round(g + n)));
