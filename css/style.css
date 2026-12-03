@@ -4579,3 +4579,9 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 @media (hover: hover) {
   .back-to-top:hover { border-color: transparent; color: var(--text); }
 }
+/* Computers: cards are ~310 px wide, the 14 px name looked small under the big photo. Phones keep
+   14 px (175 px cards: bigger would cut more names) */
+@media (min-width: 1024px) {
+  .product-card__name { font-size: 15.5px; }
+  .product-card__price { font-size: 18px; }
+}
