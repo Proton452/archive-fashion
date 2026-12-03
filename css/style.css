@@ -2717,22 +2717,21 @@ a.reviews__tp-inline {
   .chat-bubble:hover { background: var(--accent-dark); }
 }
 
-/* Pill with an "AI assistant" label so it reads as something to talk to, not a generic chat */
-.chat-bubble { width: auto; padding: 0 1.25rem 0 1rem; gap: 0.5rem; border-radius: 28px; }
-.chat-bubble svg { width: 22px; height: 22px; }
-.chat-bubble__label { font-size: 0.95rem; font-weight: 600; white-space: nowrap; }
+/* Round, icon only, on the logo's black with a thin white ring (user, 2026-12-03, from a mock-up: the
+   "AI assistant" pill took room over the products on phones; red stays for the main actions). The
+   teaser next to it still says what it is */
+.chat-bubble svg { width: 26px; height: 26px; }
 @media (max-width: 480px) {
-  .chat-bubble { height: 50px; padding: 0 1.05rem 0 0.9rem; gap: 0.4rem; }
-  .chat-bubble svg { width: 20px; height: 20px; }
-  .chat-bubble__label { font-size: 0.88rem; }
+  .chat-bubble { width: 50px; height: 50px; }
+  .chat-bubble svg { width: 24px; height: 24px; }
 }
 
 /* One gentle pulse when the teaser appears */
 .chat-bubble.is-pulsing { animation: chat-pulse 1.1s var(--ease-out) 2; }
-@keyframes chat-pulse {
-  0%   { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16), 0 0 0 0 rgba(235, 45, 42, 0.45); }
-  70%  { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16), 0 0 0 14px rgba(235, 45, 42, 0); }
-  100% { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16), 0 0 0 0 rgba(235, 45, 42, 0); }
+@keyframes chat-pulse {   /* keeps the white ring, a soft dark ring grows around it */
+  0%   { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95), 0 10px 24px -8px rgba(36, 27, 25, 0.55), 0 0 0 3px rgba(36, 27, 25, 0.35); }
+  70%  { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95), 0 10px 24px -8px rgba(36, 27, 25, 0.55), 0 0 0 16px rgba(36, 27, 25, 0); }
+  100% { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95), 0 10px 24px -8px rgba(36, 27, 25, 0.55), 0 0 0 3px rgba(36, 27, 25, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .chat-bubble.is-pulsing { animation: none; }
@@ -3979,7 +3978,8 @@ a.reviews__tp-inline {
 .video-placeholder { border: 1.5px dashed rgba(235, 45, 42, 0.25); border-radius: 22px; }
 
 /* AI assistant button: same red pill as the main button */
-.chat-bubble { box-shadow: 0 12px 28px -10px rgba(235, 45, 42, 0.7); }
+.chat-bubble { background: var(--text); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95), 0 10px 24px -8px rgba(36, 27, 25, 0.55); }
+@media (hover: hover) { .chat-bubble:hover { background: #000; } }
 
 /* ── Top bar: no bar at all, its pieces float on their own (iOS 26 / Cinejoy style).
    The links, the language, "Sign up" and the burger are pills; the logo stays bare,
