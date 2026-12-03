@@ -5190,3 +5190,7 @@ img, svg, .product-card, .product-card__image { -webkit-user-select: none; user-
    click in to type they're normal text fields (Safari can't type in an input under user-select: none) */
 input, textarea { -webkit-user-select: none; user-select: none; }
 input:focus, textarea:focus, [contenteditable="true"] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+/* Selecting text highlighted the empty space between blocks too (Safari paints the gaps, e.g. under the
+   legal page's subtitle, user): the page's frame isn't selectable, only its texts are */
+main { -webkit-user-select: none; user-select: none; }
+main :is(h1, h2, h3, h4, p, li, dt, dd, blockquote, figcaption, td, th, address):not(.product-card *, button *, .btn *, .steps-card *) { -webkit-user-select: text; user-select: text; }
