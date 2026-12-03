@@ -4480,11 +4480,14 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
    name and is swapped at once instead of fading (it went pale for a moment); only what really
    changes (title, tabs, products) cross-fades with the page. If its place differs (scrolled page),
    it slides there */
-.hero__title-accent { view-transition-name: hero-accent; }
-.hero__sub { view-transition-name: hero-sub; }
-.hero__ctas { view-transition-name: hero-ctas; }
-.hero__tp-badge { view-transition-name: hero-tp; }
-#toolbar { view-transition-name: shop-toolbar; }
+/* Only for Men <-> Women, with the top of the page on screen (html.vt-keep on the page left, set by
+   js/scroll-nav.js; .from-switch on the new one). Otherwise (e.g. the logo clicked at the bottom of
+   the page) these parts were off screen on the old page and slid in from the top, over the title */
+html.vt-keep .hero__title-accent, html.from-switch .hero__title-accent { view-transition-name: hero-accent; }
+html.vt-keep .hero__sub, html.from-switch .hero__sub { view-transition-name: hero-sub; }
+html.vt-keep .hero__ctas, html.from-switch .hero__ctas { view-transition-name: hero-ctas; }
+html.vt-keep .hero__tp-badge, html.from-switch .hero__tp-badge { view-transition-name: hero-tp; }
+html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-toolbar; }
 ::view-transition-old(site-brand), ::view-transition-old(site-links), ::view-transition-old(tabbar), ::view-transition-old(hero-accent),
 ::view-transition-old(hero-sub), ::view-transition-old(hero-ctas), ::view-transition-old(hero-tp),
 ::view-transition-old(shop-toolbar) { animation: none; opacity: 0; }

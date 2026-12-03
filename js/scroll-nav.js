@@ -157,6 +157,16 @@
     if (document.fonts) document.fonts.ready.then(() => placeThumb(false));
   }
 
+  // Page change: the hero parts stay put (css html.vt-keep) only on Men <-> Women and only if the top
+  // of the page is on screen; else they were off screen here and slid in over the new page's title
+  window.addEventListener('pageswap', () => {
+    let sw = false;
+    try { sw = !!sessionStorage.getItem('gender-switch'); } catch (e) {}
+    const hero = document.querySelector('.hero');
+    const top = hero && hero.getBoundingClientRect().bottom > 0;
+    document.documentElement.classList.toggle('vt-keep', sw && !!top);
+  });
+
   measureBar();
   markStuck();
   markCompact();
