@@ -4743,3 +4743,7 @@ html {
    bottom (js/halo.js switches .at-bottom once past the middle of the page) */
 html { background-color: rgb(246, 223, 223); }
 html.at-bottom { background-color: rgb(247, 239, 238); }
+
+/* The halo canvas reaches 200 px above and below the screen (js/halo.js OVER): pulling the page
+   past its top / bottom (rubber band) shows more halo, not a flat strip with a visible edge */
+.halo-bg { top: -200px; bottom: auto; height: calc(100% + 400px); }

@@ -14,6 +14,9 @@
     { x: 0.50, y: -0.05, sx: 0.34, sy: 0.12, c: [251, 72, 68],  k: 0.06 },
   ];
   const MAX_DPR = 1.5;                              // a soft blur needs no more pixels
+  // The canvas reaches this far above and below the screen (css .halo-bg): a rubber-band pull at
+  // the top or bottom of the page (Mac trackpad, iPhone) shows more halo instead of a flat colour
+  const OVER = 200;
 
   const canvas = document.createElement('canvas');
   canvas.className = 'halo-bg';
@@ -26,19 +29,20 @@
     lastW = vw; lastH = vh;
     const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
     const w = Math.max(1, Math.round(vw * dpr)), h = Math.max(1, Math.round(vh * dpr));
-    canvas.width = w; canvas.height = h;
+    const o = Math.round(OVER * dpr), H = h + 2 * o;   // h: the screen (pools placed on it), H: with the margins
+    canvas.width = w; canvas.height = H;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    const img = ctx.createImageData(w, h), d = img.data;
+    const img = ctx.createImageData(w, H), d = img.data;
     // A 2D Gaussian is separable: one curve per column and one per row
     const pools = POOLS.map(p => {
-      const col = new Float32Array(w), row = new Float32Array(h);
+      const col = new Float32Array(w), row = new Float32Array(H);
       const kx = 1 / (2 * (p.sx * w) ** 2), ky = 1 / (2 * (p.sy * h) ** 2);
       for (let x = 0; x < w; x++) col[x] = Math.exp(-((x - p.x * w) ** 2) * kx);
-      for (let y = 0; y < h; y++) row[y] = p.k * Math.exp(-((y - p.y * h) ** 2) * ky);
+      for (let y = 0; y < H; y++) row[y] = p.k * Math.exp(-((y - o - p.y * h) ** 2) * ky);
       return { col, row, dc: [p.c[0] - BASE[0], p.c[1] - BASE[1], p.c[2] - BASE[2]] };
     });
-    for (let y = 0; y < h; y++) {
+    for (let y = 0; y < H; y++) {
       for (let x = 0; x < w; x++) {
         const i = (y * w + x) * 4;
         let r = BASE[0], g = BASE[1], b = BASE[2];
