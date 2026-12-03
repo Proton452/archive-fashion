@@ -261,7 +261,7 @@ const fadeObserver = new IntersectionObserver(entries => {
       fadeObserver.unobserve(el);
     }
   });
-}, { threshold: 0, rootMargin: '0px 0px 40px 0px' });   // fades in as it comes on screen (visible little animation); on a fast scroll it shows at once (scrollFast)
+}, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });   // fades in once a bit of it is on screen (the little animation); on a fast scroll it shows at once (scrollFast)
 
 // ─── IntersectionObserver: preload images ───────
 const preloadObserver = new IntersectionObserver(entries => {
@@ -288,6 +288,18 @@ const infiniteScrollObserver = new IntersectionObserver(entries => {
 // While scrolling, the next 30 cards are added a few per frame instead of all at once: building and
 // drawing 30 cards in one frame was a small stutter every few rows. Stops if the grid is redrawn
 const CHUNK = 6;
+// The next cards are also added while the visitor pauses (not scrolling), so that work rarely falls
+// during a scroll: it was a small hitch every few seconds on a slow scroll
+let refillTimer;
+function refillWhenIdle() {
+  clearTimeout(refillTimer);
+  refillTimer = setTimeout(() => {
+    if (displayedCount >= visibleProducts.length || !sentinel.isConnected) return;
+    const left = sentinel.getBoundingClientRect().top - window.innerHeight;
+    if (left < 5000) { infiniteScrollObserver.unobserve(sentinel); appendInChunks(PAGE_SIZE); }
+  }, 600);   // a real pause (and after the page's entrance animation)
+}
+window.addEventListener('scroll', refillWhenIdle, { passive: true });
 function appendInChunks(left) {
   const list = visibleProducts;
   const n = Math.min(CHUNK, left);
@@ -924,17 +936,17 @@ function appendNextBatch(size = PAGE_SIZE, more = false) {   // more: other chun
 
   // Read every position first, then change the cards: reading after each change made the browser
   // lay out the whole grid again for every card (a stutter each time a batch was added on scroll)
-  const onScreen = batchStart > 0 ? newCards.map(el => el.getBoundingClientRect().top < window.innerHeight) : [];
+  const onScreen = newCards.map(el => el.getBoundingClientRect().top < window.innerHeight);
   // First batch: all together with one little rise (css .first-in), not column by column
   const first = batchStart === 0;
   newCards.forEach((el, i) => {
-    if (first) {   // visible state at once; .first-in gives them all the same little rise together
+    if (first && onScreen[i]) {   // on screen at once; .first-in gives them all the same little rise together (the rest fade in when reached)
       el.style.transition = 'none';
       el.classList.add('is-visible');
       if (!document.documentElement.classList.contains('from-switch')) el.classList.add('first-in');   // Men <-> Women: no rise (the page swaps smoothly)
       el.addEventListener('animationend', () => el.classList.remove('first-in'), { once: true });
       requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transition = ''; el.style.transitionDelay = ''; }));
-    } else if (onScreen[i]) {
+    } else if (!first && onScreen[i]) {
       el.style.transitionDelay = '0ms';
       el.classList.add('is-visible');
     } else {
@@ -947,6 +959,7 @@ function appendNextBatch(size = PAGE_SIZE, more = false) {   // more: other chun
   if (!more && displayedCount < visibleProducts.length) {
     grid.after(sentinel);
     infiniteScrollObserver.observe(sentinel);
+    refillWhenIdle();   // keep a good stock below the screen while nothing moves
   }
 }
 
