@@ -79,6 +79,17 @@
   }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 
+  // Arriving through a page change (view transition): the page already fades in with it, so the
+  // entrance animations must not play on top (css html.vt-arrive; the cards check vt-arriving, which
+  // goes when the transition ends: cards drawn later get their little rise). Registered here because
+  // this file runs before the first paint, when pagereveal fires
+  window.addEventListener('pagereveal', e => {
+    if (!e.viewTransition) return;
+    const root = document.documentElement;
+    root.classList.add('vt-arrive', 'vt-arriving');
+    e.viewTransition.finished.finally(() => root.classList.remove('vt-arriving'));
+  });
+
   // Over-scroll colour (css: html / html.at-bottom): the top or bottom edge of the halo, whichever
   // the visitor is closer to, since that's where a rubber-band pull would show it
   let bottom = null;

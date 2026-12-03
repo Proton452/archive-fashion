@@ -4770,4 +4770,6 @@ html { overflow-y: scroll; }
 /* first products: all together, same little rise (js/main.js / women.js add .first-in) */
 .product-card.first-in { animation: lovio-rise 0.55s var(--ease-out) both; }   /* no delay: no blank moment after the grey loading cards go */
 @media (prefers-reduced-motion: reduce) { .hero__content > *, .page-hero > *, .product-card.first-in { animation: none; } }
+/* Reached through a page change: the page change's fade is the only animation (js/halo.js) */
+html.vt-arrive .hero__content > *, html.vt-arrive .page-hero > * { animation: none; }
 .from-switch .hero__content > * { animation: none; }
