@@ -93,7 +93,8 @@
   const ICON_CHAT  = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M21 11.5a8.5 8 0 0 1-12.3 7.2L3.5 20l1.2-4.3A8.5 8 0 1 1 21 11.5z" fill="#fff"/><path d="M8.2 9h7.6M8.2 12h7.6M8.2 15h4.6" stroke="#241B19" stroke-width="1.7" stroke-linecap="round"/></svg>';
   const ICON_CLOSE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   // Default profile picture (Instagram-style silhouette, tinted green in CSS)
-  const AVATAR = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="12.5" r="6" fill="#fff"/><path d="M4 32c0-7 5.4-11.5 12-11.5S28 25 28 32z" fill="#fff"/></svg>';
+  // Assistant picture: the chat button's speech bubble (white, with lines) on the same translucent black
+  const AVATAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8 0 0 1-12.3 7.2L3.5 20l1.2-4.3A8.5 8 0 1 1 21 11.5z" fill="#fff"/><path d="M8.2 9h7.6M8.2 12h7.6M8.2 15h4.6" stroke="#241B19" stroke-width="1.7" stroke-linecap="round"/></svg>';
   const ICON_RESET = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
   const ICON_SEND  = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
