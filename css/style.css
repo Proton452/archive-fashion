@@ -4860,3 +4860,6 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
 /* The tabs + search bar sits above the nav's blur layer (which now reaches under it), so the blur is
    behind the tabs, not on them */
 .shop-bar { z-index: 201; }
+/* The blur fades in / out softly (it popped in). Only the opacity is animated, once, on a single
+   layer: cheap. Its size changes (tabs bar hiding / coming back) stay instant */
+.nav::before { transition: opacity 0.35s ease; }
