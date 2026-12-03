@@ -159,6 +159,7 @@
 
     enableDragToClose();
     blockTouchScroll(modal, ['.photos-track', '.photos-sheet', '.photos-info', '.photos-styles']);   // .photos-info scrolls alone on computers
+    modal.querySelector('.photos-info').addEventListener('scroll', markBuyEdge, { passive: true });
     document.body.append(modal);
   }
 
@@ -375,6 +376,14 @@
     for (let k = 0; k < AT_ONCE; k++) loadThumb();
   }
 
+  // Computers, Styles side: the Buy button stays pinned at the bottom with a white fade above it so the
+  // grid scrolls away under it. Once the column is scrolled to its end (or everything fits), the fade
+  // would lie on the item card right above the button: .at-end removes it (css/style.css)
+  function markBuyEdge() {
+    const info = modal && modal.querySelector('.photos-info');
+    if (info) info.classList.toggle('at-end', info.scrollTop + info.clientHeight >= info.scrollHeight - 4);
+  }
+
   // Items with styles: the window's height is the one it has without the styles grid (measured
   // again after a resize, e.g. rotation), so the grid scrolls inside instead of growing it
   function fitSize() {
@@ -386,6 +395,7 @@
     const h = sheet.offsetHeight;
     grid.hidden = !shown;
     sheet.style.height = h + 'px';
+    requestAnimationFrame(markBuyEdge);
   }
 
   // What the photo strip shows: 'qc' (real photos) or 'styles'
@@ -397,6 +407,7 @@
     renderTexts();
     buildSlides();
     if (!modal.hidden) goTo(0, false);
+    requestAnimationFrame(markBuyEdge);
   }
 
   // First photo of a set, downloaded ahead (same request as the photo strip's, so it's cached).

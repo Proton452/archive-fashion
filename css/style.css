@@ -5164,6 +5164,8 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
    card too: the grid got half a row, rejected. Styles side only (.is-styles): on Real photos everything
    already fits and the white band covered the item card's bottom. Phones unchanged: the whole sheet scrolls there */
 @media (min-width: 701px) {
-  .photos-sheet.is-styles .photos-buy { position: sticky; bottom: 40px; z-index: 2; box-shadow: 0 0 0 12px #fff, 0 -26px 22px 6px #fff, 0 10px 22px -10px rgba(235, 45, 42, 0.55); }
+  .photos-sheet.is-styles .photos-buy { position: sticky; bottom: 21px; z-index: 2; box-shadow: 0 -12px 0 #fff, 0 -26px 22px 6px #fff, 0 10px 22px -10px rgba(235, 45, 42, 0.55); }
+  .photos-sheet.is-styles .photos-buy { transition: box-shadow 0.2s ease; }
+  .photos-sheet.is-styles .photos-info.at-end .photos-buy { box-shadow: 0 0 0 0 transparent, 0 0 0 0 transparent, 0 10px 22px -10px rgba(235, 45, 42, 0.55); }   /* scrolled to the end: no fade over the item card (js/photos.js markBuyEdge) */
   .photos-sheet.is-styles .photos-note { position: sticky; bottom: -24px; z-index: 1; background: #fff; margin: -30px -24px -24px; padding: 22px 24px 24px; }
 }
