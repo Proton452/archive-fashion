@@ -4851,6 +4851,19 @@ html.vt-arrive:not(.from-switch)::view-transition-new(root) { animation: none; }
    out, fading as it goes. Same curve as the logo shrinking, which now happens at the same moment */
 .shop-bar { transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease, background-color 0.3s, box-shadow 0.3s; }   /* 0.55 s felt slow */
 .bar-hidden .shop-bar, .nav-hidden .shop-bar { opacity: 0; }
+/* Computers: the tabs + search bar slides away UNDER the top bar, never over the logo and links (user).
+   It stays above the nav in z-index (so the nav's blur is behind the tabs, not on them), but while it
+   slides up it is cut at its resting top edge: the clip grows exactly as much as the bar moves, so
+   nothing of it shows above that line. Negative insets in the visible state: the Category menu and
+   shadows below the bar aren't cut */
+@media (min-width: 1024px) {
+  .shop-bar {
+    clip-path: inset(0 -100vw -100vh -100vw);
+    transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), clip-path 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease, background-color 0.3s, box-shadow 0.3s;
+  }
+  html.bar-hidden:not(.nav-hidden) .shop-bar { clip-path: inset(calc(var(--header-h, 170px) + var(--nav-top)) -100vw -100vh -100vw); }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) { .shop-bar { transition: none; } }
 .nav { transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease, background-color 0.3s, box-shadow 0.3s; }
 .nav__brand { transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1); }
 @media (prefers-reduced-motion: reduce) { .nav, .shop-bar, .nav__brand { transition: none; } }
