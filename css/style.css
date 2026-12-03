@@ -4787,3 +4787,24 @@ html.vt-arrive:not(.from-switch)::view-transition-new(root) { animation: none; }
 html.no-veil .shop-bar::before, html.no-veil .nav::before { display: none; }
 /* … and every other frosted-glass blur (tabs, search, Category / Price, links pill, tab bar, menus) */
 html.no-veil *, html.no-veil *::before, html.no-veil *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* ================================================================================
+   SMOOTH SCROLLING: no blur on small pieces that scroll over the page (owner's test: with every
+   blur off the scroll was 100 % smooth, with them it stuttered). Safari redoes each blur on every
+   frame while the page moves: 33 "Photos" badges, 13 tabs, search / Category / Price, the "How it
+   works" button… Over white or the pale halo a blur barely shows: a more opaque white looks the same.
+   Kept: the soft blur under the logo and bar (.nav::before / .shop-bar::before), the phone tab bar,
+   the menus (only while open)
+   ================================================================================ */
+.product-card__photos,
+.cat-tab, .cat-page-link,
+.toolbar__filter-btn, .toolbar__search, .toolbar__sort,
+.nav__burger, .btn--ghost, .nav__pill,
+.nav:not(.is-scrolled) .nav__pill {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.product-card__photos { background: rgba(255, 255, 255, 0.94); }
+.cat-tab:not(.is-active), .cat-page-link,
+.toolbar__filter-btn, .toolbar__search, .toolbar__sort { background: rgba(255, 255, 255, 0.9); }
+.btn--ghost { background: rgba(255, 255, 255, 0.85); }
