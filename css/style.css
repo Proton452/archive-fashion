@@ -4876,3 +4876,93 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
 .nav::before { height: calc(100% + var(--nav-top) + 70px); }
 .nav::before { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 78px), rgba(0,0,0,.8) calc(100% - 64px), rgba(0,0,0,.55) calc(100% - 47px), rgba(0,0,0,.32) calc(100% - 31px), rgba(0,0,0,.14) calc(100% - 15px), transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 78px), rgba(0,0,0,.8) calc(100% - 64px), rgba(0,0,0,.55) calc(100% - 47px), rgba(0,0,0,.32) calc(100% - 31px), rgba(0,0,0,.14) calc(100% - 15px), transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%); }
 @media (max-width: 1023px) { .nav::before { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 78px), rgba(0,0,0,.8) calc(100% - 64px), rgba(0,0,0,.55) calc(100% - 47px), rgba(0,0,0,.32) calc(100% - 31px), rgba(0,0,0,.14) calc(100% - 15px), transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 78px), rgba(0,0,0,.8) calc(100% - 64px), rgba(0,0,0,.55) calc(100% - 47px), rgba(0,0,0,.32) calc(100% - 31px), rgba(0,0,0,.14) calc(100% - 15px), transparent 100%); } }
+
+
+/* ================================================================================
+   TOOLBAR (Category · search · Price) IN THE NEW STYLE — rounded pills like the tabs and the links
+   bar, same height and type, thin icons instead of the old ▾ / ↕ characters (the characters stay in
+   the HTML for the JS, hidden; the icon is drawn from them)
+   ================================================================================ */
+.toolbar__filter-btn, .toolbar__sort {
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  gap: 6px;
+}
+.toolbar__search {
+  height: 38px;
+  border-radius: 999px;
+  font-size: 14px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.toolbar__search::placeholder { color: rgba(36, 27, 25, 0.45); }
+.toolbar__search-icon { color: rgba(36, 27, 25, 0.5); }
+@media (hover: hover) {
+  .toolbar__filter-btn:hover, .toolbar__sort:hover { background: #fff; color: var(--text); }
+}
+.toolbar__chevron, .toolbar__sort-chevron {
+  font-size: 0;
+  width: 13px;
+  height: 13px;
+  flex: none;
+  vertical-align: middle;
+  background-color: currentColor;
+  opacity: 0.55;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m6%209%206%206%206-6%27/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m6%209%206%206%206-6%27/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.2s;
+}
+.toolbar__sort-chevron { -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m7%2015%205%205%205-5M7%209l5-5%205%205%27/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m7%2015%205%205%205-5M7%209l5-5%205%205%27/%3E%3C/svg%3E"); }
+.toolbar__sort.is-asc .toolbar__sort-chevron, .toolbar__sort.is-desc .toolbar__sort-chevron {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%205v14M6%2013l6%206%206-6%27/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%205v14M6%2013l6%206%206-6%27/%3E%3C/svg%3E"); opacity: 1;
+}
+.toolbar__filter-dropdown.is-open ~ * .toolbar__chevron, .toolbar__filter-wrapper:has(.is-open) .toolbar__chevron { transform: rotate(180deg); }
+@media (max-width: 768px) {
+  .toolbar__filter-btn, .toolbar__sort { height: 36px; padding: 0 12px; font-size: 13px; }
+  .toolbar__search { height: 36px; font-size: 16px; }   /* 16 px: iPhone doesn't zoom on focus */
+}
+
+/* Category menu like the profile menu: rounded glass card, grey rows that turn black on hover, a
+   red tick on the chosen ones (no square boxes, no lines between rows, "All" not shouted) */
+.toolbar__filter-dropdown {
+  top: calc(100% + 8px);
+  min-width: 220px;
+  padding: 6px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 18px 40px -14px rgba(60, 20, 20, 0.28);
+}
+.toolbar__filter-dropdown.is-open { max-height: 360px; }
+.toolbar__filter-item {
+  border-bottom: 0;
+  border-radius: 12px;
+  padding: 9px 12px;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(36, 27, 25, 0.6);
+  text-transform: none;
+}
+.toolbar__filter-item--all { color: rgba(36, 27, 25, 0.6); }
+@media (hover: hover) { .toolbar__filter-item:hover { background: rgba(36, 27, 25, 0.05); color: var(--text); } }
+.toolbar__filter-item.is-active { color: var(--text); font-weight: 600; }
+.toolbar__filter-item::before, .toolbar__filter-item--all::before {
+  display: block;
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  flex-shrink: 0;
+}
+.toolbar__filter-item.is-active::before {
+  background-color: var(--accent);
+  border-color: transparent;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%2012.5l4.5%204.5L19%207.5%27/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%2012.5l4.5%204.5L19%207.5%27/%3E%3C/svg%3E") center / contain no-repeat;
+}

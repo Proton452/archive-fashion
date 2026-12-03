@@ -578,7 +578,7 @@ function generateFilterDropdown() {
   filterDropdown.innerHTML = '';
   const allItem = document.createElement('div');
   allItem.className = 'toolbar__filter-item toolbar__filter-item--all' + (selectedFilters.size === 0 ? ' is-active' : '');
-  allItem.textContent = t('ALL');
+  allItem.textContent = t('All');
   // stopPropagation: the item is re-rendered, so the outside-click handler would close the menu
   allItem.addEventListener('click', e => { e.stopPropagation(); toggle(null); });
   filterDropdown.appendChild(allItem);
