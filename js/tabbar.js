@@ -99,6 +99,7 @@
   slot.className = 'tabbar__profile';
 
   bar.append(seg, reviews, helpWrap, slot);
+  bar.addEventListener('dragstart', e => e.preventDefault());   // its links can't be dragged out
   document.body.append(bar);
   document.documentElement.classList.add('has-tabbar');
 

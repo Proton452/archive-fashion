@@ -177,6 +177,7 @@
   function start() {
     if (btn || !document.querySelector('.nav')) return;
     if (window.I18N && I18N.translateNow) I18N.translateNow(document.querySelector('.nav'));   // see js/i18n.js
+    document.querySelector('.nav').addEventListener('dragstart', e => e.preventDefault());   // logo / links can't be dragged out (css: not selectable either)
     btn = document.createElement('div');
     btn.className = 'profile-btn';
     const trigger = document.createElement('button');

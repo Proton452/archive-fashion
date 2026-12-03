@@ -4584,3 +4584,11 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 @media (min-width: 1024px) {
   .product-card__name { font-size: 15px; }    /* 15.5 looked too big to the user; the price keeps its 1.05rem (16.8 px) */
 }
+/* Top bar, bottom tab bar and their menus can't be selected or dragged with the mouse (logo,
+   "Lovio", Men / Women…): they are buttons, not text to copy */
+.nav, .tabbar, .profile-menu, .nav__pill {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.nav img, .nav svg, .nav a, .tabbar a, .profile-menu a { -webkit-user-drag: none; }
