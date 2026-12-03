@@ -5132,3 +5132,26 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
    items, and where it doesn't the partner's brand is often wrong ("Unknown", "Y2K Style") */
 .photos-product__meta { display: none; }
 .photos-product__price { margin-top: 3px; }
+
+/* Product cards at 80 % white instead of solid white (user, 2026-12-03, after mock-ups A / 65 % / 80 %):
+   a faint warmth from the halo so the cards belong with the glass bars and pills, the items still
+   crisp (65 % looked washed out on phones). No blur: only the halo is behind the cards, already soft,
+   so plain transparency gives the same look for free (scrolling stays smooth). The photo square is
+   see-through too (partner photos have transparent backgrounds), and the style preview on hover
+   hides the main photo instead of covering it with a white square */
+.product-card,
+.skeleton-card,
+.steps-card { background: rgba(255, 255, 255, 0.8); }
+.product-card,
+.skeleton-card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 0 0.5px rgba(255, 255, 255, 0.7), 0 10px 26px -14px rgba(60, 20, 20, 0.16); }
+@media (hover: hover) {
+  .product-card:hover {
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 0 0.5px rgba(255, 255, 255, 0.7), 0 18px 36px -16px rgba(60, 20, 20, 0.24);
+  }
+}
+.product-card__image,
+.skeleton-card__image { background: transparent; }
+.product-card .product-card__image .card-style-preview { background: transparent; }
+.product-card__image > img:not(.card-style-preview) { transition: opacity 0.2s, transform 0.55s var(--ease-out); }
+.product-card__image.is-previewing > img:not(.card-style-preview) { opacity: 0; }
