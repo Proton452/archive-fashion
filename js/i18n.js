@@ -411,11 +411,33 @@
     setLanguage,
     setCurrency,
     mountPicker: buildPicker,
+    // Translate one part of the page right away (the top bar, from js/profile.js, before the first
+    // paint): Safari shows a new page before DOMContentLoaded, so the bar appeared in English, then
+    // got wider / narrower when translated. The rest of the page is translated on DOMContentLoaded
+    translateNow(el) { if (el && window.I18N_DICT) translateNode(el, window.I18N_DICT); },
     openPicker: open,
   };
   window.t = t;
 
+  // Saved language other than English: translate the page while it is being read, before it is
+  // shown. Safari (and sometimes Chrome) show a new page before DOMContentLoaded: the title, the
+  // bar… appeared in English for a moment and changed size when translated. A part read in two
+  // pieces may come out word by word, so on DOMContentLoaded the page is put back in English and
+  // translated once more as a whole (same task: nothing is shown in between).
+  let early = null;
+  if (lang !== 'en' && document.readyState === 'loading' && window.MutationObserver) {   // the dictionary script runs just after this file
+    early = new MutationObserver(list => {
+      const dict = window.I18N_DICT;
+      if (!dict) return;
+      list.forEach(m => m.addedNodes.forEach(n => {
+        if (n.nodeType === 3 || (n.nodeType === 1 && document.body && document.body.contains(n))) translateNode(n, dict);
+      }));
+    });
+    early.observe(html, { childList: true, subtree: true });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
+    if (early) { early.disconnect(); early = null; restorePage(); }
     DICTS[lang] = window.I18N_DICT || null;
     // Footer "© <year> Lovegobuy": the current year (the HTML's is only a fallback)
     document.querySelectorAll('.footer__year').forEach(y => { y.textContent = new Date().getFullYear(); });

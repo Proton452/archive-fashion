@@ -176,6 +176,7 @@
 
   function start() {
     if (btn || !document.querySelector('.nav')) return;
+    if (window.I18N && I18N.translateNow) I18N.translateNow(document.querySelector('.nav'));   // see js/i18n.js
     btn = document.createElement('div');
     btn.className = 'profile-btn';
     const trigger = document.createElement('button');
