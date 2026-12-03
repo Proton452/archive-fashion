@@ -4838,8 +4838,8 @@ html.vt-arrive:not(.from-switch)::view-transition-new(root) { animation: none; }
 
 /* Tabs + search bar hiding / coming back: softer (it looked abrupt): a little longer, easing in and
    out, fading as it goes. Same curve as the logo shrinking, which now happens at the same moment */
-.shop-bar { transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease, background-color 0.3s, box-shadow 0.3s; }
+.shop-bar { transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease, background-color 0.3s, box-shadow 0.3s; }   /* 0.55 s felt slow */
 .bar-hidden .shop-bar, .nav-hidden .shop-bar { opacity: 0; }
-.nav { transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease, background-color 0.3s, box-shadow 0.3s; }
-.nav__brand { transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1); }
+.nav { transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease, background-color 0.3s, box-shadow 0.3s; }
+.nav__brand { transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1); }
 @media (prefers-reduced-motion: reduce) { .nav, .shop-bar, .nav__brand { transition: none; } }
