@@ -4664,3 +4664,13 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   .steps-card__list li { font-size: 11px; }
   .steps-card__cta.btn { padding: 7px 5px; font-size: 11px; }
 }
+
+/* Big screens: more items per row instead of bigger margins. The grid was capped at 1280 px
+   (4 items, ~310 px each, wide empty sides, not lined up with the search bar above, which spans
+   the page). Now it spans like the bars and the number of items grows with the screen, cards
+   staying ~290–340 px: 4 up to a 14" laptop, 5 on a 16" (1728 px), 6 / 7 on large monitors */
+@media (min-width: 1441px) { .collection { max-width: none; } }
+@media (min-width: 1650px) { .collection__grid { grid-template-columns: repeat(5, 1fr); } }
+@media (min-width: 2050px) { .collection__grid { grid-template-columns: repeat(6, 1fr); } }
+@media (min-width: 2450px) { .collection__grid { grid-template-columns: repeat(7, 1fr); } }
+@media (min-width: 2850px) { .collection__grid { grid-template-columns: repeat(8, 1fr); } }
