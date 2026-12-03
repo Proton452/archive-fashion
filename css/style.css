@@ -5063,3 +5063,7 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
   .product-card__photos:hover { background: #fff; color: var(--text); }
   .product-card__photos:hover svg { color: var(--text); }
 }
+/* Empty heart in the site's warm grey (same as the Photos badge), darker on hover; a favourite stays
+   the logo's red heart */
+.product-card__fav:not(.is-on), .photos-fav:not(.is-on) { color: rgba(36, 27, 25, 0.5); }
+@media (hover: hover) { .product-card__fav:not(.is-on):hover, .photos-fav:not(.is-on):hover { color: var(--text); } }
