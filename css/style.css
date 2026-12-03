@@ -4966,3 +4966,12 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
   -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%2012.5l4.5%204.5L19%207.5%27/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%2012.5l4.5%204.5L19%207.5%27/%3E%3C/svg%3E") center / contain no-repeat;
 }
+/* Search field: no red (kept for the important actions). Hover: solid white like the other pills;
+   typing in it: solid white with a soft grey ring */
+@media (hover: hover) { .toolbar__search:hover { background: #fff; } }
+.toolbar__search:focus, .toolbar__search:focus-visible {
+  background: #fff;
+  border: 0;
+  box-shadow: var(--capsule-edge), 0 0 0 3px rgba(36, 27, 25, 0.1);
+}
+.toolbar__search { transition: background-color 0.15s, box-shadow 0.15s; }
