@@ -5280,3 +5280,8 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 .chat-quick__btn { width: auto; gap: 0; padding: 9px 15px; border-radius: 999px; background: #fff; box-shadow: var(--capsule-edge); color: rgba(36, 27, 25, 0.75); font-size: 14px; font-weight: 500; }
 .chat-quick__chevron { display: none; }
 @media (hover: hover) { .chat-quick__btn:hover { background: #fff; color: var(--text); } }
+
+/* Typing indicator: the three bouncing dots + "Lovio is typing…" in grey (user) */
+.chat-typing { align-items: center; }
+.chat-typing__text { margin-left: 6px; font-style: normal; font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; }
+.chat-typing span { width: 5px; height: 5px; }

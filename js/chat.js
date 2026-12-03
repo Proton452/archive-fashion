@@ -328,8 +328,9 @@
     else if (sending) {
       const typing = el('div', 'chat-msg chat-msg--bot');
       const dots = el('div', 'chat-msg__bubble chat-typing');
-      dots.setAttribute('aria-label', 'Assistant is typing');
-      dots.append(el('span'), el('span'), el('span'));
+      dots.setAttribute('role', 'status');
+      // "Lovio is typing…" next to the bouncing dots, like a messaging app (user)
+      dots.append(el('span'), el('span'), el('span'), el('em', 'chat-typing__text', t('Lovio is typing…')));
       typing.append(dots);
       list.append(typing);
     }
