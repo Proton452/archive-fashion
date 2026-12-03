@@ -676,16 +676,18 @@ a.reviews__tp-inline {
 
 .hero__tp-logo-star { display: block; flex-shrink: 0; }
 
-.hero__tp-stars { color: var(--text); font-size: 0.75rem; letter-spacing: 1px; }
+.hero__tp-stars { color: var(--tp-ink); font-size: 0.75rem; letter-spacing: 1px; }
 .hero__tp-half {
   display: inline-block;
-  background: linear-gradient(90deg, var(--text) 50%, #D9CFCD 50%);
+  background: linear-gradient(90deg, var(--tp-ink) 50%, #D9CFCD 50%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.hero__tp-score { color: #191919; font-weight: 700; }
+/* Stars and score: a dark grey between the title's black and the text's grey, so they lead the line without shouting */
+.hero__tp-badge { --tp-ink: #4A4342; }
+.hero__tp-score { color: var(--tp-ink); font-weight: 600; }
 
 .hero__tp-count { color: var(--text-muted); }
 
