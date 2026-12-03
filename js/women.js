@@ -657,8 +657,11 @@ function appendNextBatch() {
   grid.appendChild(fragment);
   displayedCount += batch.length;
 
+  // Read every position first, then change the cards: reading after each change made the browser
+  // lay out the whole grid again for every card (a stutter each time a batch was added on scroll)
+  const onScreen = batchStart > 0 ? newCards.map(el => el.getBoundingClientRect().top < window.innerHeight) : [];
   newCards.forEach((el, i) => {
-    if (batchStart > 0 && el.getBoundingClientRect().top < window.innerHeight) {
+    if (onScreen[i]) {
       el.style.transitionDelay = '0ms';
       el.classList.add('is-visible');
     } else {
