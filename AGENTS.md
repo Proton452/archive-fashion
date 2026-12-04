@@ -212,6 +212,8 @@ Le sheet doit être partagé en « Lecture pour tous avec le lien ».
 
 ## Préférences utilisateur
 
+- Sous-titres de pages (sous le titre) : jamais de point final, dans toutes les langues (rappelé le 2026-12-04)
+
 - Commit + push après chaque modification, sans demander
 - Proposer d'abord les idées (surtout design), attendre validation avant de coder
 - Animations subtiles uniquement (CSS pur, performance prioritaire)
