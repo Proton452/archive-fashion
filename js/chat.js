@@ -13,7 +13,47 @@
   const DISCORD_URL = 'https://discord.gg/5EhjDVZ2x7';
   // Texts follow the site language (js/i18n.js) and are re-read on each render,
   // so a language switch updates the open chat without a reload
-  const BOT_NAME = 'Philippe R.';   // header and "joined" line; he introduces himself by first name (user)
+  // Assistants' names (user): a new one "joins" when the visitor writes after 20 minutes without
+  // messages. Full name in the header and the "joined" line, first name elsewhere. "Lovio assistant"
+  // always shows under the name, and the assistant says it's an AI if asked (api/chat.js)
+  const AGENTS = [
+    { first: 'Philippe', full: 'Philippe R.', ar: 'فيليب ر.', arFirst: 'فيليب' },
+    { first: 'Zalya',    full: 'Zalya H.',    ar: 'زاليا ه.', arFirst: 'زاليا', f: true },
+    { first: 'Inès',     full: 'Inès D.',     ar: 'إيناس د.', arFirst: 'إيناس', f: true },
+    { first: 'Karim',    full: 'Karim B.',    ar: 'كريم ب.', arFirst: 'كريم' },
+    { first: 'Julien',   full: 'Julien F.',   ar: 'جوليان ف.', arFirst: 'جوليان' },
+    { first: 'Nora',     full: 'Nora S.',     ar: 'نورا س.', arFirst: 'نورا', f: true },
+    { first: 'Mehdi',    full: 'Mehdi K.',    ar: 'مهدي ك.', arFirst: 'مهدي' },
+    { first: 'Camille',  full: 'Camille T.',  ar: 'كاميل ت.', arFirst: 'كاميل', f: true },
+  ];
+  const AGENT_KEY = 'lgf-chat-agent';
+  const AGENT_MS = 20 * 60 * 1000;
+  let agentState = null;   // { i, at }: who answers and when the last message was
+  try { agentState = JSON.parse(localStorage.getItem(AGENT_KEY) || 'null'); } catch (e) {}
+  let nextAgent = null;    // picked ahead, so the header already shows who will join
+  const agentFresh = () => agentState && AGENTS[agentState.i] && Date.now() - agentState.at < AGENT_MS;
+  function agentNow() {
+    if (agentFresh()) return agentState.i;
+    if (nextAgent == null) {
+      const prev = agentState ? agentState.i : -1;
+      do { nextAgent = Math.floor(Math.random() * AGENTS.length); } while (nextAgent === prev);
+    }
+    return nextAgent;
+  }
+  function touchAgent(i) {
+    agentState = { i, at: Date.now() };
+    nextAgent = null;
+    try { localStorage.setItem(AGENT_KEY, JSON.stringify(agentState)); } catch (e) {}
+  }
+  const isAr = () => window.I18N && I18N.lang === 'ar';
+  const fullName = i => (isAr() ? AGENTS[i].ar : AGENTS[i].full);
+  const firstName = i => (isAr() ? AGENTS[i].arFirst : AGENTS[i].first);
+  // Text with {name}; a feminine version under "<key> (f)" where the language needs one
+  function tn(key, i, name) {
+    let v = AGENTS[i].f ? t(key + ' (f)') : key;
+    if (v === key + ' (f)' || !AGENTS[i].f) v = t(key);
+    return v.split('{name}').join(name);
+  }
   // First answer of a conversation: "Philippe R. joined the chat", then a greeting for the time of day
   // ("Bonsoir, je suis Philippe, l'assistant Lovio."), then the answer (user)
   const HELLO = {   // [morning, afternoon, evening] and the hours they start
@@ -26,11 +66,11 @@
     nl: [['Goedemorgen', 'Goedemiddag', 'Goedenavond'], [12, 18]],
     ar: [['صباح الخير', 'مساء الخير', 'مساء الخير'], [12, 18]],
   };
-  function greeting() {
+  function greeting(i) {
     const [words, [noon, eve]] = HELLO[(window.I18N && I18N.lang) || 'en'] || HELLO.en;
     const h = new Date().getHours();
     const w = h >= 4 && h < noon ? words[0] : h >= noon && h < eve ? words[1] : words[2];
-    return w + t(", I'm Philippe, the Lovio assistant.");
+    return w + tn(", I'm {name}, the Lovio assistant.", i, firstName(i));
   }
   let greetBlock = null;   // set while the first answer of a conversation is on its way
   const welcomeText = () => t("Hi! I can help you find items, explain how to order, or track your package. Ask me in any language.");
@@ -193,8 +233,9 @@
     panel.setAttribute('aria-label', t('Lovio assistant'));
     // The assistant is called Philippe (user); "Lovio assistant" stays under the name: an assistant,
     // not a person (the EU AI Act asks that people know they're talking to an AI)
-    titleEl.textContent = t(BOT_NAME);   // فيليب in Arabic
-    subtitleEl.textContent = t('Lovio assistant') + ' · ' + t('Online');
+    const ag = agentNow();
+    titleEl.textContent = fullName(ag);
+    subtitleEl.textContent = tn('Lovio assistant', ag, '') + ' · ' + t('Online');
     resetBtn.title = t('New chat');
     resetBtn.setAttribute('aria-label', t('New chat'));
     closeBtn.setAttribute('aria-label', t('Close chat'));
@@ -296,7 +337,7 @@
   }
 
   function renderMessage(m) {
-    if (m.role === 'event') return el('div', 'chat-event', t('Philippe R. joined the chat'));
+    if (m.role === 'event') { const i = AGENTS[m.agent] ? m.agent : 0; return el('div', 'chat-event', tn('{name} joined the chat', i, fullName(i))); }
     const row = el('div', 'chat-msg chat-msg--' + (m.role === 'user' ? 'user' : 'bot') + (m.error ? ' chat-msg--error' : ''));
     blocksOf(m).forEach(b => row.append(blockEl(b, m.role)));
     return row;
@@ -318,11 +359,13 @@
   const SEEN_MS = 600;         // "Read" appears under the question during the pause (iMessage style)
   let seen = true;             // the latest question has been "read"
   let justSeen = false;        // fade "Read" in only on the render that shows it first
+  let joinPending = null;       // index of the assistant joining, until its line is shown
+  function pushJoin() { if (joinPending != null) { state.messages.push({ role: 'event', agent: joinPending }); joinPending = null; } }
   const JOIN_MS = 700;          // first message: "Philippe R. joined the chat" shows after this, the rest follows
   function startPhases(join) {
     const d = join ? JOIN_MS + 500 : 0;
     seen = false;
-    if (join) phaseTimers.push(setTimeout(() => { state.messages.push({ role: 'event' }); save(); render(); }, JOIN_MS));
+    if (join) phaseTimers.push(setTimeout(() => { pushJoin(); save(); render(); }, JOIN_MS));
     phaseTimers.push(setTimeout(() => { seen = true; justSeen = true; render(); justSeen = false; }, SEEN_MS + d));
     phase = 'reading';
     pendingBlocks = null;
@@ -459,7 +502,7 @@
       const dots = el('div', 'chat-msg__bubble chat-typing');
       dots.setAttribute('role', 'status');
       // "Lovio is typing…" next to the bouncing dots, like a messaging app (user)
-      dots.append(el('span'), el('span'), el('span'), el('em', 'chat-typing__text', t('Philippe is typing…')));
+      dots.append(el('span'), el('span'), el('span'), el('em', 'chat-typing__text', tn('{name} is typing…', agentNow(), firstName(agentNow()))));
       typing.append(dots);
       list.append(typing);
     }
@@ -503,6 +546,7 @@
   }
 
   function setOpen(open, animate = true) {
+    if (open) applyTexts();   // after 20 minutes the header already shows who will answer next
     state.open = open;
     save();
     clearTimeout(closeTimer);
@@ -615,8 +659,13 @@
     text = String(text || '').trim().slice(0, 500);
     if (!text || sending || userCount() >= MAX_USER_MESSAGES) return;
 
-    const join = !state.messages.length;   // first message of the conversation
-    greetBlock = join ? { type: 'text', text: greeting() } : null;
+    // A new assistant joins on the first message, and after 20 minutes without messages
+    const join = !state.messages.length || !agentFresh();
+    const ag = agentNow();
+    touchAgent(ag);
+    joinPending = join ? ag : null;
+    greetBlock = join ? { type: 'text', text: greeting(ag) } : null;
+    applyTexts();
     state.messages.push({ role: 'user', text });
     input.value = '';
     fitInput();
@@ -634,24 +683,26 @@
       const r = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: history, currency: Prices.current(), lang: I18N.lang }),
+        body: JSON.stringify({ messages: history, currency: Prices.current(), lang: I18N.lang, agent: AGENTS[agentNow()].first }),
       });
       const streamed = r.ok && (r.headers.get('content-type') || '').includes('ndjson');
       const data = streamed ? await readReply(r) : await r.json().catch(() => ({}));
       if (!r.ok || data.error) throw new Error(data.error || 'error');
       await replyTurn();   // a fast reply still waits for the reading / typing moments
       if (data.blocks && data.blocks.length) { phase = 'live'; updateLive(data.blocks); await paceDone(); }   // its messages one after the other
-      if (greetBlock && !state.messages.some(m => m.role === 'event')) state.messages.push({ role: 'event' });   // very fast reply
+      pushJoin();   // very fast reply: its line first
       state.messages.push({ role: 'model', text: data.text || '', blocks: (greetBlock ? [greetBlock] : []).concat(data.blocks || []) });
     } catch (err) {
       const msg = err.message && err.message !== 'error' && err.message !== 'Failed to fetch'
         ? t(err.message)
         : t('Connection failed. Please try again.');
       await replyTurn();
-      if (greetBlock && !state.messages.some(m => m.role === 'event')) state.messages.push({ role: 'event' });
+      pushJoin();
       state.messages.push({ role: 'model', text: msg, error: true });
     } finally {
       greetBlock = null;
+      joinPending = null;
+      if (agentState) touchAgent(agentState.i);   // the 20 minutes count from the last message
       stopPhases();
       resetPace();
       sending = false;
