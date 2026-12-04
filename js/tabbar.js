@@ -1,7 +1,7 @@
 /* ─── Bottom tab bar (phones and tablets, < 1024 px) ─────────────────────────
    Replaces the burger menu: a floating glass bar under the thumb with the Men | Women
-   switch (the two most important buttons), then Reviews, Help (How to order, FAQ,
-   Discord in a small menu) and the profile icon (js/profile.js moves itself here).
+   switch (the two most important buttons), then How to order, Reviews and FAQ as direct
+   icons, and the profile icon (js/profile.js moves itself here).
    Hides while scrolling down and comes back on the slightest scroll up, with the top bar
    (.nav-hidden, js/scroll-nav.js). Every page; built before i18n translates the page. */
 (function () {
@@ -57,56 +57,31 @@
     el.dataset.track = label;
     return el;
   };
-  const reviews = icon('link', 'Reviews', ICON.star);
-  reviews.href = '/reviews';
-  if (page === 'reviews') reviews.classList.add('is-active');
-
-  // Help: small menu with How to order, FAQ, Discord (same look as the profile menu)
-  const helpWrap = document.createElement('div');
-  helpWrap.className = 'tabbar__help';
-  const help = icon('button', 'Help', ICON.help);
-  help.setAttribute('aria-haspopup', 'menu');
-  if (page === 'faq' || page === 'how-to-order') help.classList.add('is-active');
-  const menu = document.createElement('div');
-  menu.className = 'profile-menu tabbar__menu';
-  menu.hidden = true;
-  const row = (href, title, ic, ext) => {
-    const a = document.createElement('a');
-    a.className = 'profile-menu__row';
+  // How to order, Reviews, FAQ as direct icons (user, 2026-12-04): one tap opens the page. Was a "?" menu
+  // with How to order, FAQ and Discord; without Discord it would have held two rows only
+  const link = (href, label, ic, pages) => {
+    const a = icon('link', label, ic);
     a.href = href;
-    if (ext) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-    a.innerHTML = '<span class="profile-menu__icon">' + ic + '</span><span class="profile-menu__text"><span class="profile-menu__title"></span></span>' + ICON.chev;
-    a.querySelector('.profile-menu__title').textContent = t(title);
+    if (pages.includes(page)) a.classList.add('is-active');
     return a;
   };
-  menu.append(row('/how-to-order', 'How to order', ICON.box), row('/faq', 'FAQ', ICON.help),
-              row('https://discord.gg/rkfmXMBkYd', 'Discord', ICON.chat, true));
-  menu.addEventListener('click', e => e.stopPropagation());
-  help.addEventListener('click', e => {
-    e.stopPropagation();
-    menu.hidden = !menu.hidden;
-    help.setAttribute('aria-expanded', String(!menu.hidden));
-    document.documentElement.classList.toggle('help-open', !menu.hidden);
-  });
-  const closeHelp = () => { if (!menu.hidden) { menu.hidden = true; help.setAttribute('aria-expanded', 'false'); document.documentElement.classList.remove('help-open'); } };
-  document.addEventListener('click', closeHelp);
-  window.addEventListener('scroll', closeHelp, { passive: true });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeHelp(); });
-  helpWrap.append(help, menu);
+  const howto = link('/how-to-order', 'How to order', ICON.box, ['how-to-order']);
+  const reviews = link('/reviews', 'Reviews', ICON.star, ['reviews']);
+  const faq = link('/faq', 'FAQ', ICON.help, ['faq']);
 
   // The profile button (js/profile.js) moves into this slot on phones / tablets
   const slot = document.createElement('div');
   slot.className = 'tabbar__profile';
 
-  bar.append(seg, reviews, helpWrap, slot);
+  bar.append(seg, howto, reviews, faq, slot);
   bar.addEventListener('dragstart', e => e.preventDefault());   // its links can't be dragged out
   document.body.append(bar);
   document.documentElement.classList.add('has-tabbar');
 
   document.addEventListener('localechange', () => {
     seg.querySelectorAll('.tabbar__opt').forEach((a, i) => { a.textContent = t(i ? 'Women' : 'Men'); });
+    howto.setAttribute('aria-label', t('How to order'));
     reviews.setAttribute('aria-label', t('Reviews'));
-    help.setAttribute('aria-label', t('Help'));
-    menu.querySelectorAll('.profile-menu__title').forEach((el, i) => { el.textContent = t(['How to order', 'FAQ', 'Discord'][i]); });
+    faq.setAttribute('aria-label', t('FAQ'));
   });
 })();
