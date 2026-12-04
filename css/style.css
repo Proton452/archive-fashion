@@ -5413,3 +5413,61 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
   .faq__chat-btn:hover { background: var(--text); }
   .faq__help-btns .faq__discord-btn:hover { background: #fff; color: var(--text); }
 }
+
+/* ================================================================================
+   REVIEWS FROM data/reviews.json (js/reviews.js), 2026-12-04
+   ================================================================================ */
+/* Photo of a review: a button that opens it bigger */
+.review-card__photo--zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; font: inherit; }
+/* Text reviews (no photo) and grey skeletons until real Trustpilot reviews are pasted */
+.review-card--skeleton .review-card__stars { color: rgba(36, 27, 25, 0.12); }
+.review-card--skeleton .review-card__text, .review-card--skeleton strong { color: rgba(36, 27, 25, 0.3); }
+.review-card--skeleton .review-card__avatar { background: rgba(36, 27, 25, 0.06); }
+/* Lightbox for review photos: page dimmed, the photo big, ✕ in the corner */
+.review-lightbox { position: fixed; inset: 0; z-index: 600; display: flex; align-items: center; justify-content: center; padding: 4vh 4vw; background: rgba(13, 13, 13, 0.6); opacity: 0; transition: opacity 0.2s ease; cursor: zoom-out; }
+.review-lightbox.is-open { opacity: 1; }
+.review-lightbox[hidden] { display: none; }
+.review-lightbox__img { max-width: 100%; max-height: 100%; border-radius: 18px; box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.5); cursor: default; }
+.review-lightbox__close { position: absolute; top: max(16px, env(safe-area-inset-top)); right: 16px; width: 42px; height: 42px; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.92); color: var(--text); cursor: pointer; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.4); }
+[dir="rtl"] .review-lightbox__close { right: auto; left: 16px; }
+@media (prefers-reduced-motion: reduce) { .review-lightbox { transition: none; } }
+
+/* How to order: the 45 s video's place (skeleton until it exists), centred above the steps */
+.howto-video { max-width: 720px; margin: 0 auto 2.5rem; padding: 0 var(--pad-x); }
+.video-placeholder--skeleton { aspect-ratio: 16 / 9; }
+
+/* How to order: band of real reviews moving slowly (text only). Cards like the product cards, no blur
+   (nothing to blur behind them, and moving blurs made scrolling stutter). Two rows in opposite
+   directions on computers, one on phones; each row is its cards twice, moved by half its width */
+.reviews-strip { margin: 0 auto 2.75rem; }
+.reviews-strip__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem 1.25rem; padding: 0 var(--pad-x); margin-bottom: 1rem; }
+.reviews-strip__head .page-hero__sub { margin: 0; }
+.reviews-strip__all { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 500; color: var(--text); text-decoration: underline; text-decoration-color: rgba(36, 27, 25, 0.3); text-underline-offset: 3px; }
+@media (hover: hover) { .reviews-strip__all:hover { text-decoration-color: var(--text); } }
+.rstrip { display: flex; flex-direction: column; gap: 12px; }
+.rstrip__row { overflow: hidden; direction: ltr; padding: 6px 0 14px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%); }
+.rstrip__track { display: flex; width: max-content; animation: rstrip-left 55s linear infinite; }
+.rstrip__row--2 .rstrip__track { animation-name: rstrip-right; animation-duration: 62s; }
+.rstrip__group { display: flex; gap: 12px; padding-right: 12px; }
+@keyframes rstrip-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes rstrip-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.rstrip:hover .rstrip__track, .rstrip:focus-within .rstrip__track, .rstrip__row:active .rstrip__track { animation-play-state: paused; }
+.rstrip__card { flex: 0 0 300px; height: 142px; margin: 0; padding: 14px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px;
+  background: rgba(255, 255, 255, 0.8); border-radius: 18px; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(60, 20, 20, 0.04), 0 10px 22px -14px rgba(60, 20, 20, 0.18); }
+[dir="rtl"] .rstrip__card { direction: rtl; }
+.rstrip__stars { font-size: 0.8rem; letter-spacing: 1px; color: var(--tp-ink, #4A4342); }
+.rstrip__stars .review-card__star-empty { opacity: 0.3; }
+.rstrip__text { flex: 0 0 auto; margin: 0 0 auto; max-height: 4.5em; font-size: 13px; line-height: 1.5; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }   /* 3 lines, never over the name */
+.rstrip__card figcaption { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text); }
+.rstrip__card--skeleton .rstrip__stars { color: rgba(36, 27, 25, 0.12); }
+.rstrip__card--skeleton .rstrip__text, .rstrip__card--skeleton figcaption { color: rgba(36, 27, 25, 0.3); }
+@media (max-width: 768px) {
+  .rstrip__row--2 { display: none; }   /* phones: one row */
+  .rstrip__card { flex-basis: 260px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rstrip__track { animation: none; }
+  .rstrip__row { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .rstrip__group[aria-hidden="true"] { display: none; }
+}

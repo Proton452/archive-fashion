@@ -14,6 +14,7 @@
     ['.chat-panel, .chat-bubble, [class*="chat-teaser"]', 'chat'],
     ['[class*="locale"]', 'language_picker'],
     ['.jersey-popup', 'jersey_popup'],
+    ['.reviews-strip', 'reviews_strip'],
     ['.nav__mobile', 'menu_mobile'],
     ['.nav', 'menu'],
     ['.gender-switch', 'hero'],

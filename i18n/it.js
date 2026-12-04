@@ -1,5 +1,10 @@
 /* Generated translations — English text → it. Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
+ "Verified buyer": "Acquirente verificato",
+ "Enlarge photo": "Ingrandisci la foto",
+ "See all reviews": "Vedi tutte le recensioni",
+ "Video tutorial coming soon": "Video tutorial in arrivo",
+ "Customer reviews": "Recensioni dei clienti",
  "Lovio | Trending picks at the lowest prices": "Lovio | Tendenze ai prezzi più bassi",
  "Lovio | Trending women's picks at the lowest prices": "Lovio | Tendenze donna ai prezzi più bassi",
  "Men": "Uomo",

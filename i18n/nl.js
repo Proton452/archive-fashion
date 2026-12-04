@@ -1,5 +1,10 @@
 /* Generated translations — English text → nl. Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
+ "Verified buyer": "Geverifieerde koper",
+ "Enlarge photo": "Foto vergroten",
+ "See all reviews": "Alle reviews bekijken",
+ "Video tutorial coming soon": "Videotutorial komt binnenkort",
+ "Customer reviews": "Klantreviews",
  "Lovio | Trending picks at the lowest prices": "Lovio | Trends voor de laagste prijzen",
  "Lovio | Trending women's picks at the lowest prices": "Lovio | Damestrends voor de laagste prijzen",
  "Men": "Heren",

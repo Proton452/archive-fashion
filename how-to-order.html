@@ -74,6 +74,24 @@
       <p class="page-hero__sub">Your first order in 6 simple steps.</p>
     </div>
 
+    <!-- Video tutorial (45 s): skeleton until the video exists. To publish it, replace the placeholder
+         with the iframe (see the commented PC / phone versions in the aside below) -->
+    <div class="howto-video">
+      <div class="video-placeholder video-placeholder--skeleton">
+        <div class="video-placeholder__btn">▶</div>
+        <p>Video tutorial coming soon</p>
+      </div>
+    </div>
+
+    <!-- Real reviews moving slowly, text only (data/reviews.json, js/reviews.js) -->
+    <section class="reviews-strip" aria-label="Customer reviews">
+      <div class="reviews-strip__head">
+        <p class="page-hero__sub"><a class="hero__tp-badge" href="https://www.trustpilot.com/review/lovegobuy.com" target="_blank" rel="noopener noreferrer" data-trustpilot><span class="hero__tp-stars">★★★★<span class="hero__tp-half">★</span></span><strong class="hero__tp-score">4.3</strong><span class="hero__tp-count">from 725+ reviews on Trustpilot</span></a></p>
+        <a href="/reviews" class="reviews-strip__all"><span>See all reviews</span><svg class="btn-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="rstrip" id="reviewsStrip"></div>
+    </section>
+
     <!-- STEPS -->
     <section class="how-to-order" id="how-to-order">
       <div class="how-to-order__inner">
@@ -160,13 +178,6 @@
             <iframe src="https://www.youtube.com/embed/PHONE_VIDEO_ID" title="How to order on Lovegobuy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
           </div>
           -->
-          <div class="how-to-order__video">
-            <div class="video-placeholder">
-              <div class="video-placeholder__btn">▶</div>
-              <p>Full video tutorial — coming soon</p>
-            </div>
-          </div>
-
           <div class="order-aside__ctas">
             <a href="https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED" target="_blank" rel="noopener noreferrer" class="btn btn--primary"><span>Get up to 500€ off shipping</span><svg class="btn-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <a href="/faq" class="btn btn--ghost">Still have questions? Read the FAQ</a>
@@ -201,6 +212,7 @@
   <script src="js/partner.js"></script>
   <script src="js/nav.js"></script>
   <script src="js/track.js"></script>
+  <script src="js/reviews.js" defer></script>
   <script src="js/scroll-nav.js" defer></script>
   <script src="js/chat.js" defer></script>
   <script src="js/clicks.js" defer></script>
