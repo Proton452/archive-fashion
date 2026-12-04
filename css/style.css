@@ -5652,3 +5652,17 @@ select.collab__input:invalid { color: var(--text-muted); }
 .steps-card__star { color: var(--tp-ink, #4A4342); }
 @media (max-width: 768px) { .steps-card__proof { font-size: 10.5px; } }
 @media (max-width: 400px) { .steps-card__proof { font-size: 10px; } }
+
+/* Computers with a narrow window (mouse, 600–1023 px): the bar sits at the top, on the logo's line,
+   instead of at the bottom like on phones (user: "on a computer it should be at the top"). Phones and
+   tablets (touch) keep it at the bottom; under 600 px it's phone sized, so it stays at the bottom too */
+@media (min-width: 600px) and (max-width: 1023px) and (hover: hover) and (pointer: fine) {
+  .tabbar { top: 15px; bottom: auto; left: auto; right: var(--pad-x); translate: none; width: min(440px, calc(100vw - 2 * var(--pad-x) - 190px)); }
+  [dir="rtl"] .tabbar { right: auto; left: var(--pad-x); }
+  .nav-hidden .tabbar { transform: translateY(calc(-100% - 40px)); }
+  .tabbar .profile-menu { top: calc(100% + 10px); bottom: auto; }
+  body { padding-bottom: 0; }
+  .chat-bubble, .nav-hidden .chat-bubble { bottom: 1.5rem; }
+  .chat-teaser, .nav-hidden .chat-teaser { bottom: calc(1.5rem + 5px); }
+  .back-to-top, .nav-hidden .back-to-top { bottom: calc(1.5rem + 56px + 12px); }
+}
