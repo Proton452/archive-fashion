@@ -1,5 +1,6 @@
 /* Generated translations — English text → es. Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
+ "4.3": "4,3",
  "Read more": "Leer más",
  "Show less": "Mostrar menos",
  "\"There are many types of items and the customer support is the best, they always help me when I have a problem. I recommended it to all my friends and they all liked it, thank you\"": "«Hay muchos tipos de artículos y la atención al cliente es la mejor, siempre me ayudan cuando tengo un problema. Se lo recomendé a todos mis amigos y a todos les gustó, gracias»",
@@ -40,7 +41,7 @@ window.I18N_DICT = {
  "for way less": "por mucho menos",
  "Shipped worldwide via Lovegobuy": "Envío a todo el mundo a través de Lovegobuy",
  "How it works": "Cómo funciona",
- "from 725+ reviews on Trustpilot": "según 725+ opiniones en Trustpilot",
+ "from 725+ reviews on Trustpilot": "según +725 opiniones en Trustpilot",
  "Best Sellers": "Más vendidos",
  "International": "Selecciones",
  "Other clubs": "Otros clubes",
