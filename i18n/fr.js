@@ -3,7 +3,7 @@ window.I18N_DICT = {
  "Sign up and unlock your bonus": "Inscris-toi et débloque ton bonus",
  "First order?": "Première commande ?",
  "Pick and pay for your item": "Choisis et paie ton article",
- "Check the photos, then pay shipping": "Vérifie les photos, puis paie la livraison",
+ "Check the photos, then pay shipping": "Vérifie les photos, puis paie l'envoi",
  "Your order in 3 steps": "Ta commande en 3 étapes",
  "Trustpilot · 725+ reviews": "Trustpilot · +725 avis",
  "Your first order in 7 simple steps": "Ta première commande en 7 étapes simples",
