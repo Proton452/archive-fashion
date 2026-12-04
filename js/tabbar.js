@@ -1,4 +1,4 @@
-/* ─── Bottom tab bar (phones and tablets < 1024 px; computers only under 840 px, then at the top) ───
+/* ─── Bottom tab bar (phones and tablets < 1024 px; computer windows under 840 px) ───
    Replaces the burger menu: a floating glass bar under the thumb with the Men | Women
    switch (the two most important buttons), then How to order and Reviews as direct icons,
    and the profile icon (js/profile.js moves itself here; its menu holds the FAQ on phones).
