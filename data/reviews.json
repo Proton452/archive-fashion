@@ -202,13 +202,12 @@
    "strip": true
   },
   {
-   "todo": true,
-   "name": "",
-   "country": "",
-   "rating": 0,
-   "text": "",
+   "name": "Emad S.",
+   "country": "Saudi Arabia",
+   "rating": 5,
+   "text": "\"There are many types of items and the customer support is the best, they always help me when I have a problem. I recommended it to all my friends and they all liked it, thank you\"",
    "type": "text",
-   "strip": false
+   "strip": true
   },
   {
    "todo": true,

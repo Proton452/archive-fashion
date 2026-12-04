@@ -1,5 +1,7 @@
 /* Generated translations — English text → pt. Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
+ "\"There are many types of items and the customer support is the best, they always help me when I have a problem. I recommended it to all my friends and they all liked it, thank you\"": "«Há muitos tipos de artigos e o apoio ao cliente é o melhor, ajudam-me sempre quando tenho um problema. Recomendei a todos os meus amigos e todos gostaram, obrigado»",
+ "Saudi Arabia": "Arábia Saudita",
  "\"Great experience, quick delivery and high quality items\"": "«Ótima experiência, entrega rápida e artigos de grande qualidade»",
  "\"Item just as described, shipping came super fast and in a box! Really happy.\"": "«Artigo tal como descrito, o envio chegou super rápido e numa caixa! Muito contente.»",
  "\"Very fast shipping and all the stuff was in great shape\"": "«Envio muito rápido e tudo chegou em ótimo estado»",
