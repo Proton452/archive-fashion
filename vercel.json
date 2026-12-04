@@ -10,6 +10,7 @@
     { "src": "/how-to-order", "dest": "/how-to-order.html" },
     { "src": "/legal", "dest": "/legal.html" },
     { "src": "/collab", "dest": "/collab.html" },
+    { "src": "/go", "dest": "/go.html" },
     { "src": "/women/([^/]+)", "dest": "/women.html" },
     { "src": "/reviews/([^/]+)", "dest": "/reviews.html" },
     { "src": "/faq/([^/]+)", "dest": "/faq.html" },

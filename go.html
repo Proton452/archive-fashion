@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Lovio</title>
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=2">
+  <!-- Short stop before Lovegobuy, on the first item clicked in a visit (js/go.js; web designer's idea):
+       says where the visitor is going and answers the "is it a scam?" worry, then goes on.
+       Only lovegobuy.com addresses are followed (else back to the home page). Light on purpose: no
+       site scripts, its own texts in the 7 languages. -->
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { display: grid; place-items: center; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #241B19;
+      background: radial-gradient(120% 80% at 50% 0%, #F7DADA 0%, #FBF1F0 45%, #F6F3F2 100%); -webkit-font-smoothing: antialiased; }
+    .go { text-align: center; padding: 24px; max-width: 420px; }
+    .go__logo { width: 64px; height: auto; margin-bottom: 18px; }
+    .go__title { margin: 0 0 8px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .go__sub { margin: 0 0 22px; font-size: 15px; line-height: 1.45; color: #736A69; }
+    .go__bar { width: 160px; height: 4px; margin: 0 auto; border-radius: 99px; background: rgba(36, 27, 25, 0.1); overflow: hidden; }
+    .go__bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: #EB2D2A; animation: go 1.5s ease-in-out forwards; }
+    @keyframes go { to { width: 100%; } }
+    @media (prefers-reduced-motion: reduce) { .go__bar span { animation: none; width: 100%; } }
+    .go__link { display: inline-block; margin-top: 22px; font-size: 13px; color: #736A69; }
+  </style>
+</head>
+<body>
+  <main class="go">
+    <img class="go__logo" src="/assets/lovio-mark-132.png" alt="Lovio" width="64" height="55">
+    <p class="go__title" id="goTitle">Taking you to Lovegobuy…</p>
+    <p class="go__sub" id="goSub">You'll see the real photos before it ships.</p>
+    <div class="go__bar" aria-hidden="true"><span></span></div>
+    <a class="go__link" id="goLink" href="/">Continue</a>
+  </main>
+  <script>
+    (function () {
+      var T = {
+        en: ['Taking you to Lovegobuy…', "You'll see the real photos before it ships.", 'Continue'],
+        fr: ['On t’emmène sur Lovegobuy…', 'Tu verras les vraies photos avant l’envoi.', 'Continuer'],
+        es: ['Te llevamos a Lovegobuy…', 'Verás las fotos reales antes del envío.', 'Continuar'],
+        pt: ['Estamos a levar-te para a Lovegobuy…', 'Vais ver as fotos reais antes do envio.', 'Continuar'],
+        de: ['Wir bringen dich zu Lovegobuy…', 'Du siehst die echten Fotos vor dem Versand.', 'Weiter'],
+        it: ['Ti portiamo su Lovegobuy…', 'Vedrai le foto reali prima della spedizione.', 'Continua'],
+        nl: ['We brengen je naar Lovegobuy…', 'Je ziet de echte foto’s vóór verzending.', 'Doorgaan'],
+        ar: ['ننقلك إلى Lovegobuy…', 'سترى الصور الحقيقية قبل الشحن.', 'متابعة']
+      };
+      var lang = null;
+      try { lang = localStorage.getItem('lang'); } catch (e) {}
+      if (!T[lang]) lang = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').slice(0, 2).toLowerCase();
+      if (!T[lang]) lang = 'en';
+      document.documentElement.lang = lang;
+      if (lang === 'ar') document.documentElement.dir = 'rtl';
+      document.getElementById('goTitle').textContent = T[lang][0];
+      document.getElementById('goSub').textContent = T[lang][1];
+      document.getElementById('goLink').textContent = T[lang][2];
+
+      // Only Lovegobuy addresses (https): anything else goes back to the home page
+      var to = '/';
+      try {
+        var u = new URL(new URLSearchParams(location.search).get('u') || '');
+        if (u.protocol === 'https:' && /(^|\.)lovegobuy\.com$/.test(u.hostname)) to = u.href;
+      } catch (e) {}
+      document.getElementById('goLink').href = to;
+      setTimeout(function () { location.replace(to); }, 1500);
+    })();
+  </script>
+</body>
+</html>
