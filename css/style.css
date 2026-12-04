@@ -5528,3 +5528,5 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 @media (max-width: 1100px) { .reviews__texts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 860px) { .reviews__texts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; } }
 @media (max-width: 560px) { .reviews__texts { grid-template-columns: minmax(0, 1fr); } }
+.review-card__author { display: flex; align-items: center; gap: 6px; }
+.review-card__author strong { font-size: 14px; color: var(--text); }

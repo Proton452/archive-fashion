@@ -28,7 +28,6 @@
     n = Math.max(0, Math.min(5, n | 0));
     return '★'.repeat(n) + (n < 5 ? '<span class="review-card__star-empty">' + '★'.repeat(5 - n) + '</span>' : '');
   };
-  const initials = name => name.replace(/\./g, '').split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
   // Round country flags drawn for the site (same on every device: Apple's emoji flags can't be copied, and
   // Windows has no emoji flags), next to the country name for a touch of colour (user)
   const F = (body) => '<svg class="cflag" viewBox="0 0 20 20" aria-hidden="true"><clipPath id="cf"><circle cx="10" cy="10" r="10"/></clipPath><g clip-path="url(#cf)">' + body + '</g><circle cx="10" cy="10" r="9.6" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".8"/></svg>';
@@ -51,9 +50,9 @@
   // Flag alone (everyone knows them, user); the country's name is kept for screen readers and on hover
   const flagOf = c => FLAG_SVG[c] ? '<span class="cflag-wrap" role="img" aria-label="' + esc(t(c)) + '" title="' + esc(t(c)) + '">' + FLAG_SVG[c] + '</span>' : (c ? esc(t(c)) : '');
   const country = r => (r.country ? ' ' + flagOf(r.country) : '');
-  const author = r => '<div class="review-card__author"><div class="review-card__avatar">' + esc(initials(r.name)) + '</div>' +
-    '<div><strong>' + esc(r.name) + '</strong><span><span class="review-card__check">✓</span> ' +
-    esc(r.country ? t('Verified buyer ·') : t('Verified buyer')) + country(r) + '</span></div></div>';
+  // Name in bold + flag, like the How to order band. No "Verified buyer" / tick (the reviews come from
+  // Trustpilot: Lovio can't claim each one bought through it), no initials avatar (added nothing), user
+  const author = r => '<div class="review-card__author"><strong>' + esc(r.name) + '</strong>' + country(r) + '</div>';
 
   function wallCard(r) {
     let media = '';
@@ -70,7 +69,7 @@
   }
   const wallSkeleton = () => '<div class="review-card review-card--text review-card--skeleton" aria-hidden="true">' +
     '<div class="review-card__stars">★★★★★</div><p class="review-card__text">…</p>' +
-    '<div class="review-card__author"><div class="review-card__avatar"></div><div><strong>…</strong></div></div></div>';
+    '<div class="review-card__author"><strong>…</strong></div></div>';
 
   function stripCard(r) {
     if (!r) return '<figure class="rstrip__card rstrip__card--skeleton" aria-hidden="true"><div class="rstrip__stars">★★★★★</div><p class="rstrip__text">…</p><figcaption><strong>…</strong></figcaption></figure>';
