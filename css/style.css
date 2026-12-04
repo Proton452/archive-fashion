@@ -5692,12 +5692,3 @@ select.collab__input:invalid { color: var(--text-muted); }
   .tabbar__opt { font-weight: 500; color: rgba(36, 27, 25, 0.6); }
   .tabbar__opt.is-active { color: var(--text); }
 }
-/* Men | Women as wide as its words (was half the bar: with no grey track, a big empty space showed
-   between "Women" and the icons, user). The 3 icons share the rest evenly. */
-@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
-  .tabbar__seg { flex: none; }
-  .tabbar__opt { padding: 0 18px; }
-  .tabbar > .tabbar__icon, .tabbar > .tabbar__profile { flex: 1 1 auto; justify-content: center; }
-}
-@media (max-width: 380px) { .tabbar__opt { padding: 0 14px; } }
-@media (max-width: 350px) { .tabbar__opt { padding: 0 10px; } }
