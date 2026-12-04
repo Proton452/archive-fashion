@@ -1,5 +1,8 @@
 /* Generated translations — English text → nl. Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
+ "Your order in 3 steps": "Je bestelling in 3 stappen",
+ "Check the photos, then ship": "Check de foto's, verzend dan",
+ "Trustpilot · 725+ reviews": "Trustpilot · 725+ reviews",
  "Your first order in 7 simple steps": "Je eerste bestelling in 7 eenvoudige stappen",
  "Sign up for free with our link to unlock up to 500€ in shipping coupons. Without our link, you won't get the bonus.": "Meld je gratis aan via onze link om tot 500€ aan verzendcoupons te ontgrendelen. Zonder onze link krijg je de bonus niet.",
  "Browse the catalog, search for a brand or filter by category until you find what you want.": "Blader door de catalogus, zoek een merk of filter op categorie tot je vindt wat je wilt.",

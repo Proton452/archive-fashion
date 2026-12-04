@@ -29,6 +29,7 @@
       '<p class="steps-card__eyebrow"></p>' +
       '<p class="steps-card__title"></p>' +
       '<ol class="steps-card__list"><li></li><li></li><li></li></ol>' +
+      '<p class="steps-card__proof"><span class="steps-card__star" aria-hidden="true">★</span> <strong></strong> <span></span></p>' +
       '<a class="steps-card__cta btn btn--primary" target="_blank" rel="noopener noreferrer" data-track="Steps card signup"></a>' +
       '<a class="steps-card__more" href="/how-to-order" data-track="Steps card how it works"></a>';
     el.querySelector('.steps-card__cta').addEventListener('click', () => {
@@ -40,11 +41,14 @@
 
   function fill(el) {
     el.querySelector('.steps-card__eyebrow').textContent = t('New to Lovegobuy?');
-    el.querySelector('.steps-card__title').textContent = t('Order in 3 steps');
+    el.querySelector('.steps-card__title').textContent = t('Your order in 3 steps');
     const li = el.querySelectorAll('.steps-card__list li');
     li[0].textContent = t('Sign up with our link');
     li[1].textContent = t('Pick your item and size');
-    li[2].textContent = t('Check the QC photos, then ship');
+    li[2].textContent = t('Check the photos, then ship');
+    // Proof (web designer): the same Trustpilot score and count as everywhere else on the site
+    el.querySelector('.steps-card__proof strong').textContent = t('4.3');
+    el.querySelector('.steps-card__proof span:last-child').textContent = t('Trustpilot · 725+ reviews');
     const cta = el.querySelector('.steps-card__cta');
     cta.textContent = t('Get up to 500€ off shipping');
     cta.insertAdjacentHTML('beforeend', ARROW_SVG);

@@ -1,5 +1,8 @@
 /* Generated translations — English text → pt. Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
+ "Your order in 3 steps": "A tua encomenda em 3 passos",
+ "Check the photos, then ship": "Vê as fotos e envia",
+ "Trustpilot · 725+ reviews": "Trustpilot · +725 avaliações",
  "Your first order in 7 simple steps": "A tua primeira encomenda em 7 passos simples",
  "Sign up for free with our link to unlock up to 500€ in shipping coupons. Without our link, you won't get the bonus.": "Regista-te grátis com o nosso link para desbloquear até 500€ em cupões de envio. Sem o nosso link, não tens o bónus.",
  "Browse the catalog, search for a brand or filter by category until you find what you want.": "Explora o catálogo, pesquisa uma marca ou filtra por categoria até encontrares o que queres.",
