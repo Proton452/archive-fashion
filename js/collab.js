@@ -11,13 +11,6 @@
   const opened = Date.now();
   let current = 0;
 
-  // The site's translation leaves form fields alone: the choices of the list are translated here
-  const options = [...form.querySelectorAll('option')];
-  options.forEach(o => { o.dataset.en = o.textContent; });
-  const translateOptions = () => options.forEach(o => { o.textContent = t(o.dataset.en); });
-  translateOptions();
-  document.addEventListener('localechange', translateOptions);
-
   const errorEl = () => steps[current].querySelector('[data-error]');
   function showError(msg, field) {
     const el = errorEl();
@@ -59,7 +52,12 @@
       const link = f.link.value.trim();
       if (link && !/^https?:\/\//i.test(link)) f.link.value = 'https://' + link;   // "tiktok.com/@me" is fine too
       if (!f.link.value.trim() || !f.link.checkValidity()) { showError(t('Please enter the link to your profile.'), f.link); return false; }
-      if (!f.views.value) { showError(t('Please fill in all the fields.'), f.views); return false; }
+      if (!checked('views').length) {
+        const g = document.getElementById('collabViews');
+        g.classList.add('is-invalid');
+        showError(t('Choose your average views.'), g.querySelector('input'));
+        return false;
+      }
       return true;
     }
     if (!checked('interest').length) {
@@ -95,7 +93,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          platforms: checked('platforms'), link: f.link.value, views: f.views.value,
+          platforms: checked('platforms'), link: f.link.value, views: checked('views')[0],
           interest: checked('interest')[0], email: f.email.value, country: f.country.value,
           message: f.message.value, website: f.website.value, consent: f.consent.checked,
           elapsed: Date.now() - opened, lang: (window.I18N && I18N.lang) || 'en',
@@ -103,7 +101,7 @@
       });
       const data = await r.json().catch(() => ({}));
       if (!r.ok || !data.ok) throw new Error(data.error || 'Sending failed. Please try again in a moment.');
-      if (typeof gtag === 'function') gtag('event', 'collab_request', { platforms: checked('platforms').join(' '), views: f.views.value, interest: checked('interest')[0], transport_type: 'beacon' });
+      if (typeof gtag === 'function') gtag('event', 'collab_request', { platforms: checked('platforms').join(' '), views: checked('views')[0], interest: checked('interest')[0], transport_type: 'beacon' });
       const slug = sessionStorage.getItem('partnerSlug');
       location.assign('/collab/thanks' + (slug ? '/' + slug : ''));
     } catch (err) {

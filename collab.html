@@ -74,7 +74,7 @@
 
     <div class="page-hero">
       <h1 class="page-hero__title">Let's create together</h1>
-      <p class="page-hero__sub collab__sub">Get paid to create. Join the Lovio creator program.</p>
+      <p class="page-hero__sub collab__sub">Get paid to create. Join the Lovio creator program in about 1 minute</p>
     </div>
 
     <section class="collab">
@@ -99,19 +99,20 @@
             </div>
             <label class="collab__field collab__field--wide">
               <span class="collab__label">Link to your main profile</span>
+              <span class="collab__hint">The account where you'll post the most</span>
               <input class="collab__input" name="link" type="url" maxlength="300" inputmode="url" placeholder="https://" required>
             </label>
-            <label class="collab__field collab__field--wide">
-              <span class="collab__label">Average views per video</span>
-              <select class="collab__input" name="views" required>
-                <option value="" disabled selected>Choose</option>
-                <option value="&lt; 1k">Under 1k</option>
-                <option value="1k – 10k">1k to 10k</option>
-                <option value="10k – 50k">10k to 50k</option>
-                <option value="50k – 100k">50k to 100k</option>
-                <option value="100k +">Over 100k</option>
-              </select>
-            </label>
+            <div class="collab__field collab__field--wide" role="group" aria-labelledby="collabViewsLabel">
+              <span class="collab__label" id="collabViewsLabel">Average views per video</span>
+              <span class="collab__hint">Over the last 30 days</span>
+              <div class="collab__chips" id="collabViews">
+                <label class="collab__chip"><input type="radio" name="views" value="< 1k"><span>Under 1k</span></label>
+                <label class="collab__chip"><input type="radio" name="views" value="1k – 5k"><span>1k to 5k</span></label>
+                <label class="collab__chip"><input type="radio" name="views" value="5k – 20k"><span>5k to 20k</span></label>
+                <label class="collab__chip"><input type="radio" name="views" value="20k – 100k"><span>20k to 100k</span></label>
+                <label class="collab__chip"><input type="radio" name="views" value="100k +"><span>Over 100k</span></label>
+              </div>
+            </div>
           </div>
           <p class="collab__error" data-error role="alert" hidden></p>
           <button class="btn btn--primary collab__submit" type="button" data-next><span>Next</span></button>
@@ -130,6 +131,7 @@
             </div>
             <label class="collab__field">
               <span class="collab__label">Email</span>
+              <span class="collab__hint">So we can reply to your request</span>
               <input class="collab__input" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required>
             </label>
             <label class="collab__field">

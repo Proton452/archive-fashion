@@ -5704,6 +5704,7 @@ select.collab__input:invalid { color: var(--text-muted); }
 .collab__step-head { display: flex; flex-direction: column; gap: 2px; padding: 0; margin: 0 0 16px; }
 .collab__step-num { font-size: 12.5px; font-weight: 500; color: var(--text-muted); }
 .collab__step-title { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+.collab__hint { margin-top: -3px; font-size: 12.5px; line-height: 1.4; color: var(--text-muted); }   /* grey help line under a question (idea from the BeatLink form) */
 .collab__chips { display: flex; flex-wrap: wrap; gap: 8px; border-radius: 16px; }
 .collab__chips.is-invalid { outline: 2px solid rgba(217, 59, 54, 0.5); outline-offset: 4px; }
 .collab__chip { position: relative; cursor: pointer; }

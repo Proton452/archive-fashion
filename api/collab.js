@@ -7,7 +7,7 @@
    request look sent, without saving it. */
 
 const PLATFORMS = ['TikTok', 'Instagram', 'YouTube', 'X', 'Snapchat', 'Other'];
-const VIEWS = ['< 1k', '1k – 10k', '10k – 50k', '50k – 100k', '100k +'];   // average views per video (sets the price better than followers)
+const VIEWS = ['< 1k', '1k – 5k', '5k – 20k', '20k – 100k', '100k +'];   // average views per video, last 30 days (sets the price better than followers; finer at the bottom, where most creators are)
 const INTERESTS = ['Commission', 'Paid videos', 'Both'];
 
 const clean = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
