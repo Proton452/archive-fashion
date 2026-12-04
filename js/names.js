@@ -25,7 +25,7 @@
     'dress':            ['Robe',                    'Vestido',                    'Vestido',                  'Kleid',              'Vestito',                   'Jurk',               'فستان'],
     'short skirt':      ['Jupe courte',             'Falda corta',                'Saia curta',               'Kurzer Rock',        'Gonna corta',               'Korte rok',          'تنورة قصيرة'],
     'shirt':            ['Chemise',                 'Camisa',                     'Camisa',                   'Hemd',               'Camicia',                   'Overhemd',           'قميص'],
-    'long sleeves':     ['T-shirt manches longues', 'Camiseta de manga larga',    'Camiseta manga longa',     'Longsleeve',         'Maglia a maniche lunghe',   'Longsleeve',         'تيشيرت بأكمام طويلة'],
+    'long sleeves':     ['Longsleeve', 'Camiseta de manga larga',    'Camiseta manga longa',     'Longsleeve',         'Maglia a maniche lunghe',   'Longsleeve',         'تيشيرت بأكمام طويلة'],
     'polo':             ['Polo',                    'Polo',                       'Polo',                     'Poloshirt',          'Polo',                      'Polo',               'بولو'],
     'sweater':          ['Pull',                    'Suéter',                     'Suéter',                   'Pullover',           'Maglione',                  'Trui',               'كنزة'],
     'jacket':           ['Veste',                   'Chaqueta',                   'Jaqueta',                  'Jacke',              'Giacca',                    'Jas',                'جاكيت'],
