@@ -8,8 +8,8 @@
    /reviews (#reviewsWall): the photo and video cards, then the text reviews, then skeletons. A photo
    opens bigger in a lightbox; a video loads YouTube only when its play button is clicked.
    /how-to-order (#reviewsStrip): text-only cards (stars, excerpt, name, flag) moving slowly, two rows
-   in opposite directions on computers, one row on phones; paused on hover, focus or touch; still
-   under "reduce motion". */
+   in opposite directions on computers, one row on phones, looping forever; paused on hover, focus or
+   touch; still under "reduce motion". */
 (function () {
   const wall = document.getElementById('reviewsWall');
   const strip = document.getElementById('reviewsStrip');
@@ -69,11 +69,20 @@
       const items = data.filter(r => isReal(r) && r.strip);
       while (items.length < STRIP_TOTAL) items.push(null);   // skeletons until the band is filled
       const rows = [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)];
+      // Each row loops forever without a gap: its cards are repeated until one copy is wider than the
+      // widest screens (card 300 px + 12 px gap), then that copy is doubled and moved by half
+      const minCards = Math.ceil(Math.max(window.innerWidth, 1920) * 1.2 / 312);
       strip.innerHTML = rows.map((row, i) => {
-        const group = row.map(stripCard).join('');
+        let cards = row.slice();
+        while (cards.length && cards.length < minCards) cards = cards.concat(row);
+        const group = cards.map(stripCard).join('');
         return '<div class="rstrip__row rstrip__row--' + (i + 1) + '"><div class="rstrip__track">' +
           '<div class="rstrip__group">' + group + '</div><div class="rstrip__group" aria-hidden="true">' + group + '</div></div></div>';
       }).join('');
+      strip.querySelectorAll('.rstrip__track').forEach((tr, i) => {   // same slow speed with 8 or 30 cards
+        const n = tr.querySelector('.rstrip__group').children.length;
+        tr.style.animationDuration = Math.round(n * (i ? 9.8 : 8.8)) + 's';   // about 35 px per second: slow, readable
+      });
     }
   }
 
