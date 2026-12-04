@@ -12,7 +12,7 @@
   const ICON = {
     star: svg('<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9Z"/>'),
     help: svg('<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4M12 16.6v.2"/>'),
-    box:  svg('<path d="M4 8 12 4l8 4v8l-8 4-8-4Z"/><path d="m4 8 8 4 8-4M12 12v8"/>'),
+    steps: svg('<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>'),   // Lucide list-checks: How to order (steps; works with or without the video)
     chat: svg('<path d="M8 6.5c2.6-.8 5.4-.8 8 0 1.8 2.6 2.7 5.6 2.5 9-1.4 1.1-3 1.9-4.6 2.3l-.9-1.6M8 6.5c-1.8 2.6-2.7 5.6-2.5 9 1.4 1.1 3 1.9 4.6 2.3l.9-1.6M8.5 15c2.3.9 4.7.9 7 0"/>'),
     chev: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>',
   };
@@ -65,7 +65,7 @@
     if (pages.includes(page)) a.classList.add('is-active');
     return a;
   };
-  const howto = link('/how-to-order', 'How to order', ICON.box, ['how-to-order']);
+  const howto = link('/how-to-order', 'How to order', ICON.steps, ['how-to-order']);
   const reviews = link('/reviews', 'Reviews', ICON.star, ['reviews']);
 
   // The profile button (js/profile.js) moves into this slot on phones / tablets
