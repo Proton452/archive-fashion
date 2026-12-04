@@ -107,11 +107,54 @@
         return '<div class="rstrip__row rstrip__row--' + (i + 1) + '"><div class="rstrip__track">' +
           '<div class="rstrip__group">' + group + '</div><div class="rstrip__group" aria-hidden="true">' + group + '</div></div></div>';
       }).join('');
-      strip.querySelectorAll('.rstrip__track').forEach((tr, i) => {   // same slow speed with 8 or 30 cards
-        const n = tr.querySelector('.rstrip__group').children.length;
-        tr.style.animationDuration = Math.round(n * (i ? 9.8 : 8.8)) + 's';   // about 35 px per second: slow, readable
-      });
+      startBand();
     }
+  }
+
+  // ─── Band motion, driven here (not a CSS animation) ───
+  // Safari runs CSS animations on the graphics card with its own clock; after a while it drifted from the
+  // page's, and pausing on hover snapped the cards back (user). One clock now: each frame moves the rows a
+  // little; hover / touch / keyboard focus eases the speed down to a stop, then back up. Rows only move
+  // while on screen; nothing moves under "reduce motion" (the CSS makes them scrollable instead)
+  const SPEED = 35;                 // px per second: slow, readable
+  const rowsState = [];
+  let raf = 0, last = 0, held = false, visible = true;
+  function startBand() {
+    rowsState.length = 0;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    strip.querySelectorAll('.rstrip__row').forEach((row, i) => {
+      const track = row.querySelector('.rstrip__track');
+      const group = track.querySelector('.rstrip__group');
+      rowsState.push({ row, track, group, dir: i % 2 ? 1 : -1, x: 0, v: SPEED * (i % 2 ? 1.1 : 1) });
+    });
+    if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
+  }
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;   // a hidden tab doesn't make the rows jump
+    last = now;
+    if (!visible) return;
+    rowsState.forEach((s, i) => {
+      if (!s.row.offsetWidth) return;                              // the 2nd row is hidden on phones
+      const w = s.group.offsetWidth;                               // one copy of the cards (the track holds two)
+      if (!w) return;
+      const target = held ? 0 : SPEED * (i % 2 ? 1.1 : 1);
+      s.v += (target - s.v) * Math.min(1, dt * 6);                 // eases to a stop / back up in ~0.5 s
+      s.x = (s.x + s.v * dt) % w;
+      const tx = s.dir < 0 ? -s.x : s.x - w;                       // row 1 goes left, row 2 right
+      s.track.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,0,0)';
+    });
+  }
+  if (strip) {
+    const hold = on => () => { held = on; };
+    strip.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') held = true; });
+    strip.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') held = false; });
+    strip.addEventListener('touchstart', hold(true), { passive: true });
+    strip.addEventListener('touchend', hold(false), { passive: true });
+    strip.addEventListener('touchcancel', hold(false), { passive: true });
+    strip.addEventListener('focusin', hold(true));
+    strip.addEventListener('focusout', hold(false));
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(strip);
   }
 
   fetch('/data/reviews.json')

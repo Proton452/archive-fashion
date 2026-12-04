@@ -5512,3 +5512,6 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 /* How to order, computers: the video's top lines up with the "Create your Lovegobuy account" card (that card
    is raised by 0.4rem, the right column wasn't: 6-7 px apart, user) */
 @media (min-width: 901px) { .order-aside { margin-top: -0.4rem; } }
+/* The band now moves from js/reviews.js (one clock: Safari's CSS animation drifted and jumped back on
+   hover); no CSS animation, the transform is set each frame */
+.rstrip__track { animation: none; will-change: transform; }
