@@ -5471,3 +5471,9 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
   .rstrip__row { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .rstrip__group[aria-hidden="true"] { display: none; }
 }
+/* Safari counted each band card as wide as its text on one line (the row became ~10 000 px instead of
+   ~3 700), so the loop moved too far and left empty stretches (user). A fixed width on the card itself
+   makes every browser count 300 px (260 on phones) */
+.rstrip__card { width: 300px; min-width: 300px; max-width: 300px; flex: none; overflow: hidden; }
+.rstrip__group { width: max-content; }
+@media (max-width: 768px) { .rstrip__card { width: 260px; min-width: 260px; max-width: 260px; } }
