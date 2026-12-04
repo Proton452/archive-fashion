@@ -5691,3 +5691,38 @@ select.collab__input:invalid { color: var(--text-muted); }
   .tabbar__opt { font-weight: 500; color: rgba(36, 27, 25, 0.6); }
   .tabbar__opt.is-active { color: var(--text); }
 }
+
+/* ─── /collab in 2 steps (2026-12-04, user): perks under the title, progress, platform / interest chips,
+   Back + Send, then /collab/thanks ─── */
+.collab__sub { text-wrap: balance; }   /* not "Lovio" alone on the 2nd line */
+.collab__perks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin: 14px 0 0; padding: 0; list-style: none; }
+.collab__perks li { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--text); }
+.collab__perks svg { width: 16px; height: 16px; flex: none; color: var(--accent); }
+.collab__progress { display: flex; gap: 6px; margin-bottom: 18px; }
+.collab__progress span { flex: 1; height: 4px; border-radius: 99px; background: rgba(36, 27, 25, 0.1); transition: background 0.3s; }
+.collab__progress span.is-on { background: var(--text); }
+.collab__step { margin: 0; padding: 0; border: 0; min-width: 0; }
+.collab__step[hidden] { display: none; }
+.collab__step-head { display: flex; flex-direction: column; gap: 2px; padding: 0; margin: 0 0 16px; }
+.collab__step-num { font-size: 12.5px; font-weight: 500; color: var(--text-muted); }
+.collab__step-title { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+.collab__chips { display: flex; flex-wrap: wrap; gap: 8px; border-radius: 16px; }
+.collab__chips.is-invalid { outline: 2px solid rgba(217, 59, 54, 0.5); outline-offset: 4px; }
+.collab__chip { position: relative; cursor: pointer; }
+.collab__chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.collab__chip span { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; font-size: 14.5px; font-weight: 500;
+  color: rgba(36, 27, 25, 0.75); background: #fff; border: 1px solid rgba(36, 27, 25, 0.14); transition: background 0.15s, color 0.15s, border-color 0.15s; }
+.collab__chip input:checked + span { background: var(--text); border-color: var(--text); color: #fff; }
+.collab__chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(36, 27, 25, 0.18); }
+@media (hover: hover) { .collab__chip:hover input:not(:checked) + span { border-color: rgba(36, 27, 25, 0.4); color: var(--text); } }
+.collab__actions { display: flex; gap: 10px; margin-top: 18px; }
+.collab__actions .collab__submit { flex: 1; margin-top: 0; }
+.collab__back { flex: none; justify-content: center; padding-left: 22px; padding-right: 22px; }
+/* Thank-you page */
+.collab--thanks { box-sizing: border-box; min-height: calc(100svh - 120px); padding-top: calc(var(--nav-top) + var(--nav-h) + clamp(1.5rem, 6vh, 4rem)); }   /* footer at the bottom of the screen, not halfway up */
+.collab__done-actions .btn { min-width: 200px; justify-content: center; }
+.collab__done { max-width: 460px; }
+.collab__done-icon { display: inline-grid; place-items: center; width: 52px; height: 52px; margin-bottom: 14px; border-radius: 50%; background: var(--text); color: #fff; }
+.collab__done-icon svg { width: 26px; height: 26px; }
+h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
+.collab__done-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }

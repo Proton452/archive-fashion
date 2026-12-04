@@ -12,7 +12,7 @@
    Each request then adds a row; the header row is written the first time.
    After changing this script: Deploy > Manage deployments > edit > Version "New version". */
 
-const HEADERS = ['Date', 'Name', 'Email', 'Platform', 'Profile link', 'Followers', 'Country', 'Message', 'Site language', 'Status'];
+const HEADERS = ['Date', 'Email', 'Platforms', 'Profile link', 'Avg views / video', 'Interested in', 'Country', 'Message', 'Site language', 'Status'];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -25,7 +25,7 @@ function doPost(e) {
       sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
       sheet.setFrozenRows(1);
     }
-    sheet.appendRow([new Date(d.date), d.name, d.email, d.platform, d.link, d.followers, d.country, d.message, d.lang, 'New']);
+    sheet.appendRow([new Date(d.date), d.email, d.platforms, d.link, d.views, d.interest, d.country, d.message, d.lang, 'New']);
     return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService.createTextOutput(JSON.stringify({ ok: false })).setMimeType(ContentService.MimeType.JSON);
