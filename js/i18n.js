@@ -26,10 +26,23 @@
   const html = document.documentElement;
 
   let lang = 'en';
+  let saved = null;
   try {
-    const saved = localStorage.getItem(STORE_KEY);
+    saved = localStorage.getItem(STORE_KEY);
     if (LANGS.some(l => l.code === saved)) lang = saved;
+    else saved = null;
   } catch (e) {}
+  // First visit (no language chosen yet): the device's language when the site has it (user, 2026-12-04;
+  // English by default before). Goes by language, not country: fr-BE / fr-CH → French, nl-BE → Dutch,
+  // de-CH / de-AT → German, it-CH → Italian, pt-BR → Portuguese… The first of the visitor's preferred
+  // languages that the site has wins (English included). Not saved: a choice in the menu is, and wins
+  if (!saved) {
+    const prefs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for (const p of prefs) {
+      const code = String(p).toLowerCase().split('-')[0];
+      if (LANGS.some(l => l.code === code)) { lang = code; break; }
+    }
+  }
   const info = code => LANGS.find(l => l.code === code);
 
   function setDocLang() {
