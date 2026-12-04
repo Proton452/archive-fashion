@@ -13,8 +13,8 @@
   const DISCORD_URL = 'https://discord.gg/5EhjDVZ2x7';
   // Texts follow the site language (js/i18n.js) and are re-read on each render,
   // so a language switch updates the open chat without a reload
-  const BOT_NAME = 'Philippe';
-  // First answer of a conversation: "Philippe joined the chat", then a greeting for the time of day
+  const BOT_NAME = 'Philippe R.';   // header and "joined" line; he introduces himself by first name (user)
+  // First answer of a conversation: "Philippe R. joined the chat", then a greeting for the time of day
   // ("Bonsoir, je suis Philippe, l'assistant Lovio."), then the answer (user)
   const HELLO = {   // [morning, afternoon, evening] and the hours they start
     en: [['Good morning', 'Good afternoon', 'Good evening'], [12, 18]],
@@ -296,7 +296,7 @@
   }
 
   function renderMessage(m) {
-    if (m.role === 'event') return el('div', 'chat-event', t('Philippe joined the chat'));
+    if (m.role === 'event') return el('div', 'chat-event', t('Philippe R. joined the chat'));
     const row = el('div', 'chat-msg chat-msg--' + (m.role === 'user' ? 'user' : 'bot') + (m.error ? ' chat-msg--error' : ''));
     blocksOf(m).forEach(b => row.append(blockEl(b, m.role)));
     return row;
@@ -318,7 +318,7 @@
   const SEEN_MS = 600;         // "Read" appears under the question during the pause (iMessage style)
   let seen = true;             // the latest question has been "read"
   let justSeen = false;        // fade "Read" in only on the render that shows it first
-  const JOIN_MS = 700;          // first message: "Philippe joined the chat" shows after this, the rest follows
+  const JOIN_MS = 700;          // first message: "Philippe R. joined the chat" shows after this, the rest follows
   function startPhases(join) {
     const d = join ? JOIN_MS + 500 : 0;
     seen = false;
