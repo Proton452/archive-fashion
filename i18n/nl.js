@@ -390,5 +390,4 @@ window.I18N_DICT = {
  "Where will you post?": "Waar ga je posten?",
  "Get paid to create. It takes about 1 minute": "Maak content en word ervoor betaald. Duurt ongeveer 1 minuut",
  "Your username": "Je gebruikersnaam",
- "So we know what to call you": "Zodat we weten hoe we je moeten noemen",
 };

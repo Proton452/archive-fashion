@@ -392,5 +392,4 @@ window.I18N_DICT = {
  "Where will you post?": "Où vas-tu publier ?",
  "Get paid to create. It takes about 1 minute": "Crée du contenu, on te rémunère. Ça prend environ 1 minute",
  "Your username": "Ton pseudo",
- "So we know what to call you": "Pour savoir comment t'appeler",
 };
