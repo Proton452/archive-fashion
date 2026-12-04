@@ -442,6 +442,12 @@
     early = new MutationObserver(list => {
       const dict = window.I18N_DICT;
       if (!dict) return;
+      // Tab title too, as soon as the dictionary is there: it waited for DOMContentLoaded and the tab
+      // showed the English title for a moment on every refresh (user)
+      if (originalTitle === null && document.title) {
+        originalTitle = document.title;
+        if (dict[norm(originalTitle)]) document.title = dict[norm(originalTitle)];
+      }
       list.forEach(m => m.addedNodes.forEach(n => {
         if (n.nodeType === 3 || (n.nodeType === 1 && document.body && document.body.contains(n))) translateNode(n, dict);
       }));
