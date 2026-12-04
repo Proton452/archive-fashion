@@ -154,7 +154,7 @@
           </label>
           <label class="collab__q">
             <span class="collab__label">Country</span>
-            <input class="collab__input" name="country" type="text" maxlength="60" autocomplete="country-name" required>
+            <select class="collab__input" name="country" id="collabCountry" autocomplete="country" required><option value="" disabled selected>Choose</option></select>
           </label>
           <label class="collab__q">
             <span class="collab__label">Message <em>(optional)</em></span>
@@ -165,7 +165,7 @@
           <div class="collab__q">
             <label class="collab__opt collab__opt--consent">
               <input type="checkbox" name="consent" required>
-              <span>I'll show #ad on every collab, with no fake reviews or false promises, and I agree that Lovio uses this information to reply to me, as explained in <a href="/legal">Privacy &amp; Terms</a>.</span>
+              <span>I agree that Lovio uses this information to reply to me, as explained in <a href="/legal">Privacy &amp; Terms</a>.</span>
             </label>
           </div>
           <p class="collab__error" data-error role="alert" hidden></p>

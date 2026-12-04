@@ -376,7 +376,6 @@ window.I18N_DICT = {
  "Please tick the box to send your request.": "Marca la casilla para enviar tu solicitud.",
  "Request sent | Lovio": "Solicitud enviada | Lovio",
  "Interested in working with us? Get paid to create.": "<strong>¿Quieres trabajar con nosotros?</strong> Cobra por crear contenido.",
- "I'll show #ad on every collab, with no fake reviews or false promises, and I agree that Lovio uses this information to reply to me, as explained in Privacy & Terms.": "Mostraré #ad en cada colaboración, sin reseñas ni promesas falsas, y acepto que Lovio use esta información para responderme, como se explica en <a href=\"/legal\">Privacidad y condiciones</a>.",
  "Lovio (loviofind.com) lists products available on Lovegobuy and links to them. We don't sell, make or ship any products. We only ask for your username and email if you send a collab request.": "Lovio (loviofind.com) recopila productos disponibles en Lovegobuy y enlaza a ellos. No vendemos, fabricamos ni enviamos ningún producto. Solo te pedimos tu nombre de usuario y tu correo si envías una solicitud de colaboración.",
  "Collab requests: if you fill in the form on the Collab page, your username, email, platforms, profile link, average views, what interests you, country and message are saved in a Google Sheet so we can reply to you.": "<strong>Solicitudes de colaboración:</strong> si rellenas el formulario de la página Collab, tu nombre de usuario, correo, plataformas, enlace a tu perfil, visualizaciones medias, lo que te interesa, país y mensaje se guardan en una hoja de Google Sheets para poder responderte.",
  "Over the last 30 days": "En los últimos 30 días",
@@ -390,4 +389,7 @@ window.I18N_DICT = {
  "Get paid to create. It takes about 1 minute": "Crea contenido y te pagamos. Te llevará alrededor de 1 minuto",
  "Your username": "Tu nombre de usuario",
  "Links to your profiles": "Enlaces a tus perfiles",
+ "I agree that Lovio uses this information to reply to me, as explained in Privacy & Terms.": "Acepto que Lovio use esta información para responderme, como se explica en <a href=\"/legal\">Privacidad y condiciones</a>.",
+ "Choose": "Elegir",
+ "Choose your country.": "Elige tu país.",
 };

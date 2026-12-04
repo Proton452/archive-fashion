@@ -10,6 +10,23 @@
   const opened = Date.now();
   let current = 0;
 
+  // Country list (user: choose, not type), names in the site's language by the browser (Intl.DisplayNames),
+  // sorted for that language; the Sheet gets the English name
+  const COUNTRIES = 'AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HK HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI XK KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG KP MK NO OM PK PW PS PA PG PY PE PH PL PT PR QA RE RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA KR SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW GP MQ GF YT NC PF'.split(' ');
+  const countrySel = document.getElementById('collabCountry');
+  const countryName = (code, lang) => { try { return new Intl.DisplayNames([lang], { type: 'region' }).of(code) || code; } catch (e) { return code; } };
+  function fillCountries() {
+    const lang = (window.I18N && I18N.lang) || 'en';
+    const picked = countrySel.value;
+    const list = COUNTRIES.map(c => [c, countryName(c, lang)]).sort((a, b) => a[1].localeCompare(b[1], lang));
+    countrySel.innerHTML = '';
+    countrySel.add(new Option(t('Choose'), '', true, !picked));
+    countrySel.options[0].disabled = true;
+    list.forEach(([c, n]) => countrySel.add(new Option(n, c, false, c === picked)));
+  }
+  fillCountries();
+  document.addEventListener('localechange', fillCountries);
+
   const errorEl = () => steps[current].querySelector('[data-error]');
   function showError(msg, field) {
     const el = errorEl();
@@ -69,7 +86,7 @@
       return false;
     }
     if (!f.email.value.trim() || !f.email.checkValidity()) { showError(t('Please enter a valid email.'), f.email); return false; }
-    if (!f.country.value.trim()) { showError(t('Please fill in all the fields.'), f.country); return false; }
+    if (!f.country.value) { showError(t('Choose your country.'), f.country); return false; }
     if (!f.consent.checked) { showError(t('Please tick the box to send your request.'), f.consent); return false; }
     return true;
   }
@@ -107,7 +124,7 @@
         body: JSON.stringify({
           username: f.username.value, platforms: checked('platforms'),
           links: Object.fromEntries(checked('platforms').map(p => [p, f['link_' + p].value])), views: checked('views')[0],
-          interest: checked('interest')[0], email: f.email.value, country: f.country.value,
+          interest: checked('interest')[0], email: f.email.value, country: countryName(f.country.value, 'en'),
           message: f.message.value, website: f.website.value, consent: f.consent.checked,
           elapsed: Date.now() - opened, lang: (window.I18N && I18N.lang) || 'en',
         }),

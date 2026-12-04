@@ -377,7 +377,6 @@ window.I18N_DICT = {
  "Please tick the box to send your request.": "Coche la case pour envoyer ta demande.",
  "Request sent | Lovio": "Demande envoyée | Lovio",
  "Interested in working with us? Get paid to create.": "<strong>Envie de collaborer avec nous ?</strong> Crée du contenu, on te rémunère.",
- "I'll show #ad on every collab, with no fake reviews or false promises, and I agree that Lovio uses this information to reply to me, as explained in Privacy & Terms.": "J'afficherai #ad sur chaque collab, sans faux avis ni fausse promesse, et j'accepte que Lovio utilise ces informations pour me répondre, comme expliqué dans <a href=\"/legal\">Conditions et confidentialité</a>.",
  "Lovio (loviofind.com) lists products available on Lovegobuy and links to them. We don't sell, make or ship any products. We only ask for your username and email if you send a collab request.": "Lovio (loviofind.com) répertorie des produits disponibles sur Lovegobuy et renvoie vers eux. Nous ne vendons, ne fabriquons et n'expédions aucun produit. Nous demandons ton pseudo et ton e-mail seulement si tu envoies une demande de collab.",
  "Collab requests: if you fill in the form on the Collab page, your username, email, platforms, profile link, average views, what interests you, country and message are saved in a Google Sheet so we can reply to you.": "<strong>Demandes de collab :</strong> si tu remplis le formulaire de la page Collab, ton pseudo, ton e-mail, tes plateformes, le lien de ton profil, tes vues moyennes, ce qui t'intéresse, ton pays et ton message sont enregistrés dans un Google Sheet pour qu'on puisse te répondre.",
  "Over the last 30 days": "Sur les 30 derniers jours",
@@ -391,4 +390,7 @@ window.I18N_DICT = {
  "Get paid to create. It takes about 1 minute": "Crée du contenu, on te rémunère. Ça prend environ 1 minute",
  "Your username": "Ton pseudo",
  "Links to your profiles": "Liens de tes profils",
+ "I agree that Lovio uses this information to reply to me, as explained in Privacy & Terms.": "J'accepte que Lovio utilise ces informations pour me répondre, comme expliqué dans <a href=\"/legal\">Conditions et confidentialité</a>.",
+ "Choose": "Choisir",
+ "Choose your country.": "Choisis ton pays.",
 };

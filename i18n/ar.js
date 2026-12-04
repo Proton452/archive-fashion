@@ -380,7 +380,6 @@ window.I18N_DICT = {
  "Please tick the box to send your request.": "ضع علامة في المربع لإرسال طلبك.",
  "Request sent | Lovio": "تم إرسال الطلب | Lovio",
  "Interested in working with us? Get paid to create.": "<strong>هل تريد العمل معنا؟</strong> احصل على أجر مقابل صناعة المحتوى.",
- "I'll show #ad on every collab, with no fake reviews or false promises, and I agree that Lovio uses this information to reply to me, as explained in Privacy & Terms.": "سأضع #ad على كل تعاون، دون تقييمات مزيفة أو وعود كاذبة، وأوافق على أن تستخدم Lovio هذه المعلومات للرد عليّ، كما هو موضح في <a href=\"/legal\">الخصوصية والشروط</a>.",
  "Lovio (loviofind.com) lists products available on Lovegobuy and links to them. We don't sell, make or ship any products. We only ask for your username and email if you send a collab request.": "يعرض Lovio (loviofind.com) منتجات متوفرة على Lovegobuy ويحيل إليها. نحن لا نبيع أي منتج ولا نصنعه ولا نشحنه. ولا نطلب اسم المستخدم وبريدك الإلكتروني إلا إذا أرسلت طلب تعاون.",
  "Collab requests: if you fill in the form on the Collab page, your username, email, platforms, profile link, average views, what interests you, country and message are saved in a Google Sheet so we can reply to you.": "<strong>طلبات التعاون:</strong> إذا ملأت النموذج في صفحة Collab، يتم حفظ اسم المستخدم وبريدك الإلكتروني ومنصاتك ورابط حسابك ومتوسط مشاهداتك وما يهمك وبلدك ورسالتك في جدول Google Sheets حتى نتمكن من الرد عليك.",
  "Over the last 30 days": "خلال آخر 30 يومًا",
@@ -394,4 +393,7 @@ window.I18N_DICT = {
  "Get paid to create. It takes about 1 minute": "اصنع المحتوى وسندفع لك. يستغرق حوالي دقيقة واحدة",
  "Your username": "اسم المستخدم الخاص بك",
  "Links to your profiles": "روابط حساباتك",
+ "I agree that Lovio uses this information to reply to me, as explained in Privacy & Terms.": "أوافق على أن تستخدم Lovio هذه المعلومات للرد عليّ، كما هو موضح في <a href=\"/legal\">الخصوصية والشروط</a>.",
+ "Choose": "اختر",
+ "Choose your country.": "اختر بلدك.",
 };
