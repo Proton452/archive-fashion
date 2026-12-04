@@ -5544,7 +5544,7 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
     padding: 6px;
     box-shadow: inset 0 1px 0 #fff, 0 8px 30px -8px rgba(60, 20, 20, 0.22);
   }
-  .tabbar .profile-menu .profile-menu__row { color: rgba(36, 27, 25, 0.6); border-radius: 999px; padding: 11px 14px; font-size: 15px; }
+  .tabbar .profile-menu .profile-menu__row { color: var(--text); border-radius: 999px; padding: 11px 14px; font-size: 15px; }   /* black: no hover on a phone to turn grey into black, grey looked disabled (user) */
   .tabbar .profile-menu .profile-menu__icon { color: inherit; }
   .tabbar .profile-menu .profile-menu__icon--red { color: var(--accent); }
   .tabbar .profile-menu .profile-menu__value,
