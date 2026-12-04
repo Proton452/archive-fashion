@@ -5207,6 +5207,7 @@ input:focus, textarea:focus, [contenteditable="true"] { -webkit-user-select: tex
    legal page's subtitle, user): the page's frame isn't selectable, only its texts are */
 main { -webkit-user-select: none; user-select: none; }
 main :is(h1, h2, h3, h4, p, li, dt, dd, blockquote, figcaption, td, th, address):not(.product-card *, button *, .btn *, .steps-card *) { -webkit-user-select: text; user-select: text; }
+.hero__tp-badge, .hero__tp-badge * { -webkit-user-select: none; user-select: none; }   /* Trustpilot stars + score: a link, not text to select (user) */
 
 /* Page change to Reviews / FAQ / How to order / Legal: the view transition ends at once. During it the
    browser shows a picture of the new page, and Safari's picture lagged the title's rise: when the real
@@ -5692,12 +5693,9 @@ select.collab__input:invalid { color: var(--text-muted); }
   .tabbar__opt.is-active { color: var(--text); }
 }
 
-/* ─── /collab in 2 steps (2026-12-04, user): perks under the title, progress, platform / interest chips,
+/* ─── /collab in 2 steps (2026-12-04, user): progress, platform / interest chips,
    Back + Send, then /collab/thanks ─── */
 .collab__sub { text-wrap: balance; }   /* not "Lovio" alone on the 2nd line */
-.collab__perks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin: 14px 0 0; padding: 0; list-style: none; }
-.collab__perks li { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--text); }
-.collab__perks svg { width: 16px; height: 16px; flex: none; color: var(--accent); }
 .collab__progress { display: flex; gap: 6px; margin-bottom: 18px; }
 .collab__progress span { flex: 1; height: 4px; border-radius: 99px; background: rgba(36, 27, 25, 0.1); transition: background 0.3s; }
 .collab__progress span.is-on { background: var(--text); }
