@@ -5674,8 +5674,8 @@ select.collab__input:invalid { color: var(--text-muted); }
 
 /* Phone bottom bar in the same glass as the computer links pill (user: "on dirait pas les mêmes"):
    same white (0.62), same fine white edge and soft shadow (was 0.72 white, a dark hairline and a
-   heavier shadow), same blur as the pill was given. Men | Women: no grey track any more (the
-   computer pill has none), the white thumb with the computer pill's shadow. */
+   heavier shadow), same blur as the pill was given. Men | Women keeps its grey track (user),
+   the white thumb gets the computer pill's shadow. */
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .tabbar {
     background: rgba(255, 255, 255, 0.62);
