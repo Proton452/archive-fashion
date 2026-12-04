@@ -6,7 +6,7 @@
    Spam: a hidden field people don't see ("website") and a minimum time on the page; both make the
    request look sent, without saving it. */
 
-const PLATFORMS = ['TikTok', 'Instagram', 'Snapchat', 'YouTube', 'Reddit', 'X', 'Other'];
+const PLATFORMS = ['TikTok', 'Instagram', 'Snapchat', 'YouTube', 'Reddit', 'X', 'Discord', 'Other'];
 const VIEWS = ['< 1k', '1k – 5k', '5k – 20k', '20k – 100k', '100k +'];   // average views per video, last 30 days (sets the price better than followers; finer at the bottom, where most creators are)
 const INTERESTS = ['Commission', 'Paid videos', 'Both'];
 
