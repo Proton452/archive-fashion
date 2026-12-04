@@ -69,7 +69,7 @@ window.I18N_DICT = {
  "Loading collection": "Chargement de la collection",
  "No items found": "Aucun article trouvé",
  "Show all items": "Voir tous les articles",
- "Interested in working with us? Get paid to create. 100+ creators already partnered.": "<strong>Envie d'une collab avec nous ?</strong> Crée du contenu, on te rémunère. +100 créateurs sont déjà partenaires.",
+ "Interested in working with us? Get paid to create. 100+ creators already partnered.": "<strong>Envie de collaborer avec nous ?</strong> Crée du contenu, on te rémunère. +100 créateurs sont déjà partenaires.",
  "Open a collab ticket": "Ouvrir un ticket collab",
  "Footer navigation": "Navigation du pied de page",
  "Lovio \u00b7 All rights reserved": "Lovio · Tous droits réservés",
