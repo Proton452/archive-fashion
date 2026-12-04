@@ -9,10 +9,12 @@
   const LANGS = ['fr', 'es', 'pt', 'de', 'it', 'nl', 'ar'];
   const KIND_FIRST = { fr: 1, es: 1, pt: 1, it: 1, ar: 1 };
   //                      fr                         es                            pt                          de                    it                           nl                    ar
+  // "Hoodie" in the data also names crew-neck sweatshirts (no hood, e.g. item 7806064757): translated with
+  // the neutral word for sweatshirt, right either way (user)
   const D = {
     't-shirt':          ['T-shirt',                 'Camiseta',                   'Camiseta',                 'T-Shirt',            'T-shirt',                   'T-shirt',            'تيشيرت'],
-    'hoodie':           ['Sweat à capuche',         'Sudadera con capucha',       'Moletom com capuz',        'Hoodie',             'Felpa con cappuccio',       'Hoodie',             'هودي'],
-    'zipper hoodie':    ['Sweat zippé à capuche',   'Sudadera con cremallera',    'Moletom com zíper',        'Zip-Hoodie',         'Felpa con zip',             'Vest met capuchon',  'هودي بسحاب'],
+    'hoodie': ['Sweat', 'Sudadera', 'Moletom', 'Sweatshirt', 'Felpa', 'Sweater', 'سويت شيرت'],
+    'zipper hoodie': ['Sweat zippé', 'Sudadera con cremallera', 'Moletom com zíper', 'Sweatjacke', 'Felpa con zip', 'Sweatvest', 'سويت شيرت بسحاب'],
     'shorts':           ['Short',                   'Pantalón corto',             'Bermuda',                  'Shorts',             'Pantaloncini',              'Korte broek',        'شورت'],
     'set':              ['Ensemble',                'Conjunto',                   'Conjunto',                 'Set',                'Completo',                  'Set',                'طقم'],
     'tracksuit':        ['Survêtement',             'Chándal',                    'Agasalho',                 'Trainingsanzug',     'Tuta',                      'Trainingspak',       'بدلة رياضية'],
