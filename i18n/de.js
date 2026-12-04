@@ -1,5 +1,8 @@
 /* Generated translations — English text → de. Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
+ "Philippe joined the chat": "Philippe ist dem Chat beigetreten",
+ "Philippe is typing…": "Philippe schreibt…",
+ ", I'm Philippe, the Lovio assistant.": ", ich bin Philippe, der Lovio-Assistent.",
  "Guide": "Guide",
  "4.3": "4,3",
  "Read more": "Weiterlesen",

@@ -13,6 +13,26 @@
   const DISCORD_URL = 'https://discord.gg/5EhjDVZ2x7';
   // Texts follow the site language (js/i18n.js) and are re-read on each render,
   // so a language switch updates the open chat without a reload
+  const BOT_NAME = 'Philippe';
+  // First answer of a conversation: "Philippe joined the chat", then a greeting for the time of day
+  // ("Bonsoir, je suis Philippe, l'assistant Lovio."), then the answer (user)
+  const HELLO = {   // [morning, afternoon, evening] and the hours they start
+    en: [['Good morning', 'Good afternoon', 'Good evening'], [12, 18]],
+    fr: [['Bonjour', 'Bonjour', 'Bonsoir'], [12, 18]],
+    es: [['Buenos días', 'Buenas tardes', 'Buenas noches'], [13, 20]],
+    pt: [['Bom dia', 'Boa tarde', 'Boa noite'], [12, 19]],
+    de: [['Guten Morgen', 'Guten Tag', 'Guten Abend'], [11, 18]],
+    it: [['Buongiorno', 'Buongiorno', 'Buonasera'], [13, 17]],
+    nl: [['Goedemorgen', 'Goedemiddag', 'Goedenavond'], [12, 18]],
+    ar: [['صباح الخير', 'مساء الخير', 'مساء الخير'], [12, 18]],
+  };
+  function greeting() {
+    const [words, [noon, eve]] = HELLO[(window.I18N && I18N.lang) || 'en'] || HELLO.en;
+    const h = new Date().getHours();
+    const w = h >= 4 && h < noon ? words[0] : h >= noon && h < eve ? words[1] : words[2];
+    return w + t(", I'm Philippe, the Lovio assistant.");
+  }
+  let greetBlock = null;   // set while the first answer of a conversation is on its way
   const welcomeText = () => t("Hi! I can help you find items, explain how to order, or track your package. Ask me in any language.");
   // Big one-tap questions on the empty chat: the things people get stuck on
   const suggestions = () => [t('How do I order?'), t('How do I get the 500€ coupons?'), t('Is the quality good?')];
@@ -171,8 +191,10 @@
     bubble.setAttribute('aria-label', t('Open chat assistant'));
     bubble.title = t('Lovio assistant');   // the name shows on hover (computers)
     panel.setAttribute('aria-label', t('Lovio assistant'));
-    titleEl.textContent = t('Lovio assistant');   // no "AI" (user)
-    subtitleEl.textContent = t('Online');
+    // The assistant is called Philippe (user); "Lovio assistant" stays under the name: an assistant,
+    // not a person (the EU AI Act asks that people know they're talking to an AI)
+    titleEl.textContent = t(BOT_NAME);   // فيليب in Arabic
+    subtitleEl.textContent = t('Lovio assistant') + ' · ' + t('Online');
     resetBtn.title = t('New chat');
     resetBtn.setAttribute('aria-label', t('New chat'));
     closeBtn.setAttribute('aria-label', t('Close chat'));
@@ -274,6 +296,7 @@
   }
 
   function renderMessage(m) {
+    if (m.role === 'event') return el('div', 'chat-event', t('Philippe joined the chat'));
     const row = el('div', 'chat-msg chat-msg--' + (m.role === 'user' ? 'user' : 'bot') + (m.error ? ' chat-msg--error' : ''));
     blocksOf(m).forEach(b => row.append(blockEl(b, m.role)));
     return row;
@@ -295,18 +318,21 @@
   const SEEN_MS = 600;         // "Read" appears under the question during the pause (iMessage style)
   let seen = true;             // the latest question has been "read"
   let justSeen = false;        // fade "Read" in only on the render that shows it first
-  function startPhases() {
+  const JOIN_MS = 700;          // first message: "Philippe joined the chat" shows after this, the rest follows
+  function startPhases(join) {
+    const d = join ? JOIN_MS + 500 : 0;
     seen = false;
-    phaseTimers.push(setTimeout(() => { seen = true; justSeen = true; render(); justSeen = false; }, SEEN_MS));
+    if (join) phaseTimers.push(setTimeout(() => { state.messages.push({ role: 'event' }); save(); render(); }, JOIN_MS));
+    phaseTimers.push(setTimeout(() => { seen = true; justSeen = true; render(); justSeen = false; }, SEEN_MS + d));
     phase = 'reading';
     pendingBlocks = null;
-    releaseAt = Date.now() + READ_MS + TYPING_MIN_MS;
-    phaseTimers.push(setTimeout(() => { if (phase === 'reading') { phase = 'typing'; render(); } }, READ_MS));
+    releaseAt = Date.now() + READ_MS + TYPING_MIN_MS + d;
+    phaseTimers.push(setTimeout(() => { if (phase === 'reading') { phase = 'typing'; render(); } }, READ_MS + d));
     phaseTimers.push(setTimeout(() => {
       if (!sending) return;
       phase = 'live';
-      if (pendingBlocks) { const bl = pendingBlocks; pendingBlocks = null; updateLive(bl); }
-    }, READ_MS + TYPING_MIN_MS));
+      if (pendingBlocks) { const bl = pendingBlocks; pendingBlocks = null; updateLive(greetBlock ? bl.slice(1) : bl); }
+    }, READ_MS + TYPING_MIN_MS + d));
   }
   function stopPhases() { phaseTimers.splice(0).forEach(clearTimeout); phase = null; pendingBlocks = null; seen = true; }
   const replyTurn = () => new Promise(done => setTimeout(done, Math.max(0, releaseAt - Date.now())));
@@ -321,6 +347,7 @@
   let waitingNext = false;
   let paceWaiters = [];
   function updateLive(blocks) {
+    if (greetBlock) blocks = [greetBlock].concat(blocks);
     if (phase !== 'live') { pendingBlocks = blocks; return; }   // not its turn yet
     liveTarget = blocks;
     if (!liveShown && blocks.length) liveShown = 1;
@@ -402,8 +429,8 @@
       });
       welcome.append(quick);
       list.append(welcome);
-    } else {
-      list.append(renderMessage({ role: 'model', text: welcomeText() }));
+    } else if (!greetBlock && !state.messages.some(m => m.role === 'event')) {
+      list.append(renderMessage({ role: 'model', text: welcomeText() }));   // conversations saved before the join line
     }
 
     state.messages.forEach(m => list.append(renderMessage(m)));
@@ -432,7 +459,7 @@
       const dots = el('div', 'chat-msg__bubble chat-typing');
       dots.setAttribute('role', 'status');
       // "Lovio is typing…" next to the bouncing dots, like a messaging app (user)
-      dots.append(el('span'), el('span'), el('span'), el('em', 'chat-typing__text', t('Lovio is typing…')));
+      dots.append(el('span'), el('span'), el('span'), el('em', 'chat-typing__text', t('Philippe is typing…')));
       typing.append(dots);
       list.append(typing);
     }
@@ -588,11 +615,13 @@
     text = String(text || '').trim().slice(0, 500);
     if (!text || sending || userCount() >= MAX_USER_MESSAGES) return;
 
+    const join = !state.messages.length;   // first message of the conversation
+    greetBlock = join ? { type: 'text', text: greeting() } : null;
     state.messages.push({ role: 'user', text });
     input.value = '';
     fitInput();
     sending = true;
-    startPhases();
+    startPhases(join);
     save();
     render();
     track('chat_message');
@@ -612,14 +641,17 @@
       if (!r.ok || data.error) throw new Error(data.error || 'error');
       await replyTurn();   // a fast reply still waits for the reading / typing moments
       if (data.blocks && data.blocks.length) { phase = 'live'; updateLive(data.blocks); await paceDone(); }   // its messages one after the other
-      state.messages.push({ role: 'model', text: data.text || '', blocks: data.blocks || [] });
+      if (greetBlock && !state.messages.some(m => m.role === 'event')) state.messages.push({ role: 'event' });   // very fast reply
+      state.messages.push({ role: 'model', text: data.text || '', blocks: (greetBlock ? [greetBlock] : []).concat(data.blocks || []) });
     } catch (err) {
       const msg = err.message && err.message !== 'error' && err.message !== 'Failed to fetch'
         ? t(err.message)
         : t('Connection failed. Please try again.');
       await replyTurn();
+      if (greetBlock && !state.messages.some(m => m.role === 'event')) state.messages.push({ role: 'event' });
       state.messages.push({ role: 'model', text: msg, error: true });
     } finally {
+      greetBlock = null;
       stopPhases();
       resetPace();
       sending = false;

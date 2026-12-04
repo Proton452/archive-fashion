@@ -5592,3 +5592,7 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 @media (max-width: 350px) { .tabbar__opt { font-size: 13px; padding: 0 2px; } .tabbar__label { font-size: 9.5px; } }
 /* A page title without a line under it (FAQ, user): the questions come closer */
 .page-hero:not(:has(.page-hero__sub)) { padding-bottom: 0.5rem; }
+/* Chat: "Philippe joined the chat", a small centred line between the messages (user) */
+.chat-event { align-self: center; margin: 2px auto; font-size: 12px; color: var(--text-muted); text-align: center; animation: chat-event-in 0.3s ease both; }
+@keyframes chat-event-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .chat-event { animation: none; } }
