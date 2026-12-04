@@ -1,4 +1,4 @@
-/* /collab: 2-step form (user). Step 1 = their content (username, platforms, profile link, views), step 2 = how
+/* /collab: 2-step form (user). Step 1 = their content (username, platforms, one link per platform, views), step 2 = how
    to reach them (what interests them, email, country, message, #ad + privacy box). Each step is checked
    before going on, pointing at the first field to fix. Sent to api/collab.js (a row in the Google
    Sheet), then on to /collab/thanks. */
@@ -48,9 +48,12 @@
         showError(t('Choose at least one platform.'), g.querySelector('input'));
         return false;
       }
-      const link = f.link.value.trim();
-      if (link && !/^https?:\/\//i.test(link)) f.link.value = 'https://' + link;   // "tiktok.com/@me" is fine too
-      if (!f.link.value.trim() || !f.link.checkValidity()) { showError(t('Please enter the link to your profile.'), f.link); return false; }
+      for (const p of checked('platforms')) {
+        const input = f['link_' + p];
+        const v = input.value.trim();
+        if (v && !/^https?:\/\//i.test(v)) input.value = 'https://' + v;   // "tiktok.com/@me" is fine too
+        if (!input.value.trim() || !input.checkValidity()) { showError(t('Please enter the link to your profile.'), input); return false; }
+      }
       if (!checked('views').length) {
         const g = document.getElementById('collabViews');
         g.classList.add('is-invalid');
@@ -70,6 +73,16 @@
     if (!f.consent.checked) { showError(t('Please tick the box to send your request.'), f.consent); return false; }
     return true;
   }
+
+  // A link field for each platform ticked, in the list's order
+  const linksBox = document.getElementById('collabLinks');
+  function showLinks() {
+    const on = checked('platforms');
+    linksBox.querySelectorAll('.collab__link').forEach(row => { row.hidden = !on.includes(row.dataset.platform); });
+    linksBox.hidden = !on.length;
+  }
+  form.addEventListener('change', e => { if (e.target.name === 'platforms') showLinks(); });
+  showLinks();   // back button / restored form
 
   form.querySelector('[data-next]').addEventListener('click', () => { if (checkStep(0)) go(1); });
   form.querySelector('[data-back]').addEventListener('click', () => go(0));
@@ -92,7 +105,8 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          username: f.username.value, platforms: checked('platforms'), link: f.link.value, views: checked('views')[0],
+          username: f.username.value, platforms: checked('platforms'),
+          links: Object.fromEntries(checked('platforms').map(p => [p, f['link_' + p].value])), views: checked('views')[0],
           interest: checked('interest')[0], email: f.email.value, country: f.country.value,
           message: f.message.value, website: f.website.value, consent: f.consent.checked,
           elapsed: Date.now() - opened, lang: (window.I18N && I18N.lang) || 'en',

@@ -6,7 +6,7 @@
    Spam: a hidden field people don't see ("website") and a minimum time on the page; both make the
    request look sent, without saving it. */
 
-const PLATFORMS = ['TikTok', 'Instagram', 'YouTube', 'X', 'Snapchat', 'Other'];
+const PLATFORMS = ['TikTok', 'Instagram', 'Snapchat', 'YouTube', 'Reddit', 'X', 'Other'];
 const VIEWS = ['< 1k', '1k – 5k', '5k – 20k', '20k – 100k', '100k +'];   // average views per video, last 30 days (sets the price better than followers; finer at the bottom, where most creators are)
 const INTERESTS = ['Commission', 'Paid videos', 'Both'];
 
@@ -22,11 +22,12 @@ module.exports = async (req, res) => {
   if (body.website || Number(body.elapsed) < 3000) { res.status(200).json({ ok: true }); return; }   // bot
 
   const platforms = Array.isArray(body.platforms) ? [...new Set(body.platforms.map(p => clean(p, 20)))] : [];
+  const links = body.links && typeof body.links === 'object' ? body.links : {};
+  const linkList = platforms.map(p => [p, clean(links[p], 300)]);   // one link per platform ticked
   const d = {
     username:  clean(body.username, 60),
     email:     clean(body.email, 120),
     platforms: platforms.join(', '),
-    link:      clean(body.link, 300),
     views:     clean(body.views, 20),
     interest:  clean(body.interest, 20),
     country:   clean(body.country, 60),
@@ -34,7 +35,7 @@ module.exports = async (req, res) => {
     lang:      clean(body.lang, 5),
   };
   const ok = d.username && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) && platforms.length && platforms.every(p => PLATFORMS.includes(p)) &&
-    /^https?:\/\/\S+\.\S+/.test(d.link) && VIEWS.includes(d.views) && INTERESTS.includes(d.interest) && d.country && body.consent === true;
+    linkList.every(([, l]) => /^https?:\/\/\S+\.\S+/.test(l)) && VIEWS.includes(d.views) && INTERESTS.includes(d.interest) && d.country && body.consent === true;
   if (!ok) { res.status(400).json({ error: 'Please check the form.' }); return; }
 
   const url = process.env.COLLAB_SHEET_URL;
@@ -42,7 +43,7 @@ module.exports = async (req, res) => {
 
   const row = {
     date: new Date().toISOString(),
-    username: cell(d.username), email: cell(d.email), platforms: d.platforms, link: cell(d.link), views: d.views,
+    username: cell(d.username), email: cell(d.email), platforms: d.platforms, links: linkList.map(([p, l]) => p + ': ' + l).join('\n'), views: d.views,
     interest: d.interest, country: cell(d.country), message: cell(d.message), lang: d.lang,
   };
   const controller = new AbortController();

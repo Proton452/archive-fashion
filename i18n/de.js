@@ -365,7 +365,6 @@ window.I18N_DICT = {
  "Step 2 of 2": "Schritt 2 von 2",
  "Your content": "Dein Content",
  "How to reach you": "Damit wir dir antworten können",
- "Link to your main profile": "Link zu deinem Hauptprofil",
  "Average views per video": "Durchschnittliche Aufrufe pro Video",
  "Next": "Weiter",
  "Back": "Zurück",
@@ -381,7 +380,6 @@ window.I18N_DICT = {
  "I'll show #ad on every collab, with no fake reviews or false promises, and I agree that Lovio uses this information to reply to me, as explained in Privacy & Terms.": "Ich kennzeichne jede Kooperation mit #ad, ohne Fake-Bewertungen oder falsche Versprechen, und bin einverstanden, dass Lovio diese Angaben nutzt, um mir zu antworten, wie in <a href=\"/legal\">Datenschutz & AGB</a> erklärt.",
  "Lovio (loviofind.com) lists products available on Lovegobuy and links to them. We don't sell, make or ship any products. We only ask for your username and email if you send a collab request.": "Lovio (loviofind.com) listet auf Lovegobuy erhältliche Produkte auf und verlinkt sie. Wir verkaufen, produzieren und versenden keine Produkte. Nach deinem Benutzernamen und deiner E-Mail fragen wir nur, wenn du eine Kooperationsanfrage sendest.",
  "Collab requests: if you fill in the form on the Collab page, your username, email, platforms, profile link, average views, what interests you, country and message are saved in a Google Sheet so we can reply to you.": "<strong>Kooperationsanfragen:</strong> Wenn du das Formular auf der Collab-Seite ausfüllst, werden dein Benutzername, deine E-Mail, deine Plattformen, dein Profil-Link, deine durchschnittlichen Aufrufe, was dich interessiert, dein Land und deine Nachricht in einem Google Sheet gespeichert, damit wir dir antworten können.",
- "The account where you'll post the most": "Das Konto, auf dem du am meisten posten wirst",
  "Over the last 30 days": "In den letzten 30 Tagen",
  "So we can reply to your request": "Damit wir dir zu deiner Anfrage antworten können",
  "Choose your average views.": "Wähle deine durchschnittlichen Aufrufe.",
@@ -392,4 +390,5 @@ window.I18N_DICT = {
  "Where will you post?": "Wo wirst du posten?",
  "Get paid to create. It takes about 1 minute": "Erstelle Content und werde dafür bezahlt. Dauert etwa 1 Minute",
  "Your username": "Dein Benutzername",
+ "Links to your profiles": "Links zu deinen Profilen",
 };

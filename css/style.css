@@ -5708,6 +5708,10 @@ select.collab__input:invalid { color: var(--text-muted); }
 .collab__q .collab__label em { font-weight: 400; }
 .collab__hint { font-size: 14px; line-height: 1.45; color: var(--text-muted); }
 .collab__q .collab__input { margin-top: 10px; }
+.collab__link { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.collab__link[hidden] { display: none; }
+.collab__link-name { flex: none; width: 84px; font-size: 15px; color: var(--text); }
+.collab__q .collab__link .collab__input { margin-top: 0; flex: 1; }
 .collab__options { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; border-radius: 12px; }
 .collab__options--2col { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
 .collab__options.is-invalid { outline: 2px solid rgba(217, 59, 54, 0.45); outline-offset: 6px; }
@@ -5759,3 +5763,5 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
    gets a little darker so you still see where you type */
 .collab__input:focus { border-color: rgba(36, 27, 25, 0.28); box-shadow: none; }
 .collab__input.is-invalid:focus { border-color: #D93B36; }
+/* Arabic: links and emails are written left to right (the example "tiktok.com/@…" showed reversed) */
+[dir="rtl"] .collab__input[type=url], [dir="rtl"] .collab__input[type=email] { direction: ltr; text-align: right; }

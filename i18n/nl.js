@@ -363,7 +363,6 @@ window.I18N_DICT = {
  "Step 2 of 2": "Stap 2 van 2",
  "Your content": "Jouw content",
  "How to reach you": "Om je te antwoorden",
- "Link to your main profile": "Link naar je hoofdprofiel",
  "Average views per video": "Gemiddelde weergaven per video",
  "Next": "Volgende",
  "Back": "Terug",
@@ -379,7 +378,6 @@ window.I18N_DICT = {
  "I'll show #ad on every collab, with no fake reviews or false promises, and I agree that Lovio uses this information to reply to me, as explained in Privacy & Terms.": "Ik zet #ad bij elke samenwerking, zonder nepreviews of valse beloftes, en ik ga ermee akkoord dat Lovio deze gegevens gebruikt om me te antwoorden, zoals uitgelegd in <a href=\"/legal\">Privacy en voorwaarden</a>.",
  "Lovio (loviofind.com) lists products available on Lovegobuy and links to them. We don't sell, make or ship any products. We only ask for your username and email if you send a collab request.": "Lovio (loviofind.com) toont producten die op Lovegobuy te koop zijn en linkt ernaar. We verkopen, maken of verzenden geen producten. We vragen alleen om je gebruikersnaam en e-mail als je een samenwerkingsverzoek stuurt.",
  "Collab requests: if you fill in the form on the Collab page, your username, email, platforms, profile link, average views, what interests you, country and message are saved in a Google Sheet so we can reply to you.": "<strong>Samenwerkingsverzoeken:</strong> als je het formulier op de Collab-pagina invult, worden je gebruikersnaam, e-mail, platforms, profiellink, gemiddelde weergaven, wat je interesseert, land en bericht opgeslagen in een Google Sheet zodat we je kunnen antwoorden.",
- "The account where you'll post the most": "Het account waarop je het meest gaat posten",
  "Over the last 30 days": "Over de afgelopen 30 dagen",
  "So we can reply to your request": "Om je te antwoorden over je aanvraag",
  "Choose your average views.": "Kies je gemiddelde weergaven.",
@@ -390,4 +388,5 @@ window.I18N_DICT = {
  "Where will you post?": "Waar ga je posten?",
  "Get paid to create. It takes about 1 minute": "Maak content en word ervoor betaald. Duurt ongeveer 1 minuut",
  "Your username": "Je gebruikersnaam",
+ "Links to your profiles": "Links naar je profielen",
 };

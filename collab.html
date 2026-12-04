@@ -96,17 +96,24 @@
             <div class="collab__options collab__options--2col" id="collabPlatforms">
                 <label class="collab__opt"><input type="checkbox" name="platforms" value="TikTok"><span>TikTok</span></label>
                 <label class="collab__opt"><input type="checkbox" name="platforms" value="Instagram"><span>Instagram</span></label>
-                <label class="collab__opt"><input type="checkbox" name="platforms" value="YouTube"><span>YouTube</span></label>
-                <label class="collab__opt"><input type="checkbox" name="platforms" value="X"><span>X</span></label>
                 <label class="collab__opt"><input type="checkbox" name="platforms" value="Snapchat"><span>Snapchat</span></label>
+                <label class="collab__opt"><input type="checkbox" name="platforms" value="YouTube"><span>YouTube</span></label>
+                <label class="collab__opt"><input type="checkbox" name="platforms" value="Reddit"><span>Reddit</span></label>
+                <label class="collab__opt"><input type="checkbox" name="platforms" value="X"><span>X</span></label>
                 <label class="collab__opt"><input type="checkbox" name="platforms" value="Other"><span>Other</span></label>
             </div>
           </div>
-          <label class="collab__q">
-            <span class="collab__label">Link to your main profile</span>
-            <span class="collab__hint">The account where you'll post the most</span>
-            <input class="collab__input" name="link" type="url" maxlength="300" inputmode="url" placeholder="https://" required>
-          </label>
+          <!-- One link per platform ticked above (user), shown as soon as it is ticked (js/collab.js) -->
+          <div class="collab__q collab__links" id="collabLinks" hidden>
+            <span class="collab__label">Links to your profiles</span>
+            <label class="collab__link" data-platform="TikTok" hidden><span class="collab__link-name">TikTok</span><input class="collab__input" name="link_TikTok" type="url" maxlength="300" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="tiktok.com/@…"></label>
+            <label class="collab__link" data-platform="Instagram" hidden><span class="collab__link-name">Instagram</span><input class="collab__input" name="link_Instagram" type="url" maxlength="300" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="instagram.com/…"></label>
+            <label class="collab__link" data-platform="Snapchat" hidden><span class="collab__link-name">Snapchat</span><input class="collab__input" name="link_Snapchat" type="url" maxlength="300" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="snapchat.com/add/…"></label>
+            <label class="collab__link" data-platform="YouTube" hidden><span class="collab__link-name">YouTube</span><input class="collab__input" name="link_YouTube" type="url" maxlength="300" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="youtube.com/@…"></label>
+            <label class="collab__link" data-platform="Reddit" hidden><span class="collab__link-name">Reddit</span><input class="collab__input" name="link_Reddit" type="url" maxlength="300" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="reddit.com/user/…"></label>
+            <label class="collab__link" data-platform="X" hidden><span class="collab__link-name">X</span><input class="collab__input" name="link_X" type="url" maxlength="300" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="x.com/…"></label>
+            <label class="collab__link" data-platform="Other" hidden><span class="collab__link-name">Other</span><input class="collab__input" name="link_Other" type="url" maxlength="300" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://…"></label>
+          </div>
           <div class="collab__q" role="group" aria-labelledby="collabViewsLabel">
             <span class="collab__label" id="collabViewsLabel">Average views per video</span>
             <span class="collab__hint">Over the last 30 days</span>

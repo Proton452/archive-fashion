@@ -368,7 +368,6 @@ window.I18N_DICT = {
  "Step 2 of 2": "الخطوة 2 من 2",
  "Your content": "محتواك",
  "How to reach you": "لكي نرد عليك",
- "Link to your main profile": "رابط حسابك الرئيسي",
  "Average views per video": "متوسط المشاهدات لكل فيديو",
  "Next": "التالي",
  "Back": "رجوع",
@@ -384,7 +383,6 @@ window.I18N_DICT = {
  "I'll show #ad on every collab, with no fake reviews or false promises, and I agree that Lovio uses this information to reply to me, as explained in Privacy & Terms.": "سأضع #ad على كل تعاون، دون تقييمات مزيفة أو وعود كاذبة، وأوافق على أن تستخدم Lovio هذه المعلومات للرد عليّ، كما هو موضح في <a href=\"/legal\">الخصوصية والشروط</a>.",
  "Lovio (loviofind.com) lists products available on Lovegobuy and links to them. We don't sell, make or ship any products. We only ask for your username and email if you send a collab request.": "يعرض Lovio (loviofind.com) منتجات متوفرة على Lovegobuy ويحيل إليها. نحن لا نبيع أي منتج ولا نصنعه ولا نشحنه. ولا نطلب اسم المستخدم وبريدك الإلكتروني إلا إذا أرسلت طلب تعاون.",
  "Collab requests: if you fill in the form on the Collab page, your username, email, platforms, profile link, average views, what interests you, country and message are saved in a Google Sheet so we can reply to you.": "<strong>طلبات التعاون:</strong> إذا ملأت النموذج في صفحة Collab، يتم حفظ اسم المستخدم وبريدك الإلكتروني ومنصاتك ورابط حسابك ومتوسط مشاهداتك وما يهمك وبلدك ورسالتك في جدول Google Sheets حتى نتمكن من الرد عليك.",
- "The account where you'll post the most": "الحساب الذي ستنشر عليه أكثر",
  "Over the last 30 days": "خلال آخر 30 يومًا",
  "So we can reply to your request": "لكي نرد عليك بخصوص طلبك",
  "Choose your average views.": "اختر متوسط مشاهداتك.",
@@ -395,4 +393,5 @@ window.I18N_DICT = {
  "Where will you post?": "أين ستنشر؟",
  "Get paid to create. It takes about 1 minute": "اصنع المحتوى وسندفع لك. يستغرق حوالي دقيقة واحدة",
  "Your username": "اسم المستخدم الخاص بك",
+ "Links to your profiles": "روابط حساباتك",
 };
