@@ -153,6 +153,10 @@
   }
   function close() { if (open) setOpen(false); }
 
+  // Word under the profile icon in the bottom bar. Arabic: the short "my account" (the word for profile is
+  // long and squeezed the Men | Women switch on small phones)
+  const tabWord = () => (window.I18N && I18N.lang === 'ar' ? 'حسابي' : t('Profile'));
+
   function place() {
     const pill = document.querySelector('.nav__pill');
     const right = document.querySelector('.nav__right');
@@ -164,6 +168,9 @@
       if (pill) pill.classList.remove('has-profile');   // phones / tablets: in the bottom tab bar
       sep.remove();
       document.querySelector('.tabbar__profile').append(btn);
+      const trig = btn.querySelector('.profile-btn__trigger');   // "Profile" under the icon in the bottom bar
+      if (trig && !trig.querySelector('.tabbar__label')) trig.insertAdjacentHTML('beforeend', '<span class="tabbar__label"></span>');
+      if (trig) trig.querySelector('.tabbar__label').textContent = tabWord();
       btn.classList.remove('profile-btn--in-pill');
     } else if (right) {
       if (pill) pill.classList.remove('has-profile');
@@ -215,6 +222,7 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     window.addEventListener('scroll', close, { passive: true });
     document.addEventListener('localechange', () => {
+      const lab = btn.querySelector('.tabbar__label'); if (lab) lab.textContent = tabWord();
       trigger.setAttribute('aria-label', t('Profile'));
       if (open) build();
     });

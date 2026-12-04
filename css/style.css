@@ -5579,3 +5579,14 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 /* Phones: Men and Women titles break at the same place, 3 lines each ("Football jerseys & / trending
    finds / for way less", "Women's fits & / trending finds / for way less"), in every language (user) */
 @media (max-width: 600px) { .hero__title .hero__nowrap { display: block; } }
+
+/* Bottom bar: a small word under each icon (Guide, Reviews, Profile), like an iPhone tab bar (user).
+   The cells take the width of their word; the Men | Women switch takes the rest */
+.tabbar__label { display: none; }
+@media (max-width: 1023px) {
+  .tabbar__icon, .tabbar__profile .profile-btn__trigger { width: auto; min-width: 44px; height: 50px; padding: 0 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 16px; }
+  .tabbar__icon svg, .tabbar__profile .profile-btn__trigger svg { width: 22px; height: 22px; flex-shrink: 0; }
+  .tabbar__label { display: block; font-family: var(--sans); font-size: 10.5px; font-weight: 500; line-height: 1; white-space: nowrap; color: inherit; }
+}
+@media (max-width: 380px) { .tabbar__label { font-size: 10px; } .tabbar__icon, .tabbar__profile .profile-btn__trigger { min-width: 40px; padding: 0 3px; } }
+@media (max-width: 350px) { .tabbar__opt { font-size: 13px; padding: 0 2px; } .tabbar__label { font-size: 9.5px; } }

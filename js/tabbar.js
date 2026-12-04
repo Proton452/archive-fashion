@@ -59,14 +59,19 @@
   };
   // How to order and Reviews as direct icons (user, 2026-12-04): one tap opens the page. Was a "?" menu
   // with How to order, FAQ and Discord; the FAQ is now in the profile menu, Discord is gone from the bar
-  const link = (href, label, ic, pages) => {
+  // Each icon has a small word under it, like an iPhone tab bar (user): "Guide", "Reviews" (and
+  // "Profile" under the profile button, js/profile.js)
+  const link = (href, label, ic, word, pages) => {
     const a = icon('link', label, ic);
     a.href = href;
+    a.insertAdjacentHTML('beforeend', '<span class="tabbar__label"></span>');
+    a.querySelector('.tabbar__label').textContent = t(word);
+    a.dataset.word = word;
     if (pages.includes(page)) a.classList.add('is-active');
     return a;
   };
-  const howto = link('/how-to-order', 'How to order', ICON.steps, ['how-to-order']);
-  const reviews = link('/reviews', 'Reviews', ICON.star, ['reviews']);
+  const howto = link('/how-to-order', 'How to order', ICON.steps, 'Guide', ['how-to-order']);
+  const reviews = link('/reviews', 'Reviews', ICON.star, 'Reviews', ['reviews']);
 
   // The profile button (js/profile.js) moves into this slot on phones / tablets
   const slot = document.createElement('div');
@@ -81,5 +86,6 @@
     seg.querySelectorAll('.tabbar__opt').forEach((a, i) => { a.textContent = t(i ? 'Women' : 'Men'); });
     howto.setAttribute('aria-label', t('How to order'));
     reviews.setAttribute('aria-label', t('Reviews'));
+    [howto, reviews].forEach(a => { a.querySelector('.tabbar__label').textContent = t(a.dataset.word); });
   });
 })();

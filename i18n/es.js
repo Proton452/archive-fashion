@@ -1,5 +1,6 @@
 /* Generated translations — English text → es. Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
+ "Guide": "Guía",
  "4.3": "4,3",
  "Read more": "Leer más",
  "Show less": "Mostrar menos",
