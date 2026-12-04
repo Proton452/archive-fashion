@@ -855,7 +855,7 @@ a.reviews__tp-inline {
 /* Men / Women switch at the top of the hero: shown only while the nav links are in the burger menu */
 .gender-switch { display: none; }
 
-@media (max-width: 1023px) {
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .gender-switch {
     position: relative;
     display: inline-grid;
@@ -994,7 +994,7 @@ a.reviews__tp-inline {
    where the nav links sit in the burger menu. Stays reachable while scrolling the items */
 .cat-page-link { display: none; }
 
-@media (max-width: 1023px) {
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .cat-page-link {
     display: block;
     flex-shrink: 0;
@@ -2587,7 +2587,7 @@ a.reviews__tp-inline {
 
 /* Nav links move to the burger menu before they collide with the language button
    and the sign-up button (longer in French, German, Portuguese…) */
-@media (max-width: 1023px) {
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .nav { grid-template-columns: 1fr auto; }
   .nav__center { display: none; }
   .nav__burger { display: flex; }
@@ -3840,7 +3840,7 @@ a.reviews__tp-inline {
 }
 
 /* Men / Women switch (phones): iOS segmented control, white thumb instead of the red outline */
-@media (max-width: 1023px) {
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .gender-switch {
     background: var(--track);
     border: 0;
@@ -3995,7 +3995,7 @@ a.reviews__tp-inline {
   border-bottom: 0;
   box-shadow: none;
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
   :root { --nav-top: 22px; }
   .nav { padding-left: 48px; padding-right: 48px; }
   .hero { padding-top: calc(var(--nav-h) + 3.5rem); }
@@ -4065,7 +4065,7 @@ body:has(.nav__mobile.is-open) .nav {
   transition: opacity 0.3s;
 }
 .shop-bar.is-stuck::before { opacity: 1; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
 
 }
 
@@ -4090,7 +4090,7 @@ body:has(.nav__mobile.is-open) .nav {
 }
 body:not(:has(#shopBar)) .nav.is-scrolled::before,
 .bar-hidden .nav::before { opacity: 1; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
 
 }
 
@@ -4114,7 +4114,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 /* ── Breathing room above the top bar (logo, buttons): --nav-top on every page and size.
    The bar sits that far from the top; everything placed under the bar follows. ── */
 :root { --nav-top: 14px; }
-@media (min-width: 1024px) { :root { --nav-top: 22px; } }
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) { :root { --nav-top: 22px; } }
 .nav { top: var(--nav-top); }
 .hero, .page-hero { margin-top: var(--nav-top); }
 .shop-bar { top: calc(var(--nav-h) + var(--nav-top)); }
@@ -4132,7 +4132,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
    transforms are animated (GPU, no re-layout at each frame) and nothing in the page moves:
    --nav-top itself never changes, so the content below doesn't jump. ── */
 :root { --compact-shift: -8px; --compact-scale: 0.82; }
-@media (min-width: 1024px) { :root { --compact-shift: -12px; --compact-scale: 0.77; } }
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) { :root { --compact-shift: -12px; --compact-scale: 0.77; } }
 .nav { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s, box-shadow 0.3s; }
 .shop-bar { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s, box-shadow 0.3s; }
 .nav__brand {
@@ -4198,7 +4198,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 
 /* Links pill on smaller computers too (Mac Safari windows, 13" laptops): from 1024 px instead of
    1280, tighter between 1024 and 1279 so logo, pill, gear and Sign up all fit, in every language */
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 1024px) and (max-width: 1279px), (min-width: 840px) and (max-width: 1279px) and (hover: hover) and (pointer: fine) {
   .nav { padding-left: 28px; padding-right: 28px; gap: 12px; }
   .nav__link { padding: 0 14px; }
   .nav__cta { padding: 0 16px; font-size: 0.82rem; }
@@ -4210,7 +4210,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
    ================================================================================ */
 /* Computers: no right-hand group any more (Sign up and the gear moved into the profile
    menu); the links pill goes to the right, like Cinejoy's */
-@media (min-width: 1024px) {
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
   .nav { grid-template-columns: 1fr auto; }
   .nav__right { display: none; }
   .nav__center { justify-content: flex-end; }
@@ -4263,7 +4263,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   .profile-btn--in-pill .profile-btn__trigger:hover { color: var(--text); background: transparent; }   /* like the links: darker, no circle */
 }
 .profile-open .profile-btn--in-pill .profile-btn__trigger { color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 12px -2px rgba(60,20,20,.14); }
-@media (max-width: 1023px) {
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .profile-btn__trigger { width: 40px; height: 40px; }
 }
 
@@ -4285,7 +4285,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 }
 .profile-menu[hidden] { display: none; }
 @keyframes profile-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
-@media (max-width: 1023px) {
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .profile-menu { position: fixed; top: calc(var(--nav-h) + var(--nav-top) + 4px); left: 12px; right: 12px; width: auto; }
 }
 .profile-menu__row {
@@ -4326,7 +4326,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 [dir="rtl"] .profile-menu { right: auto; left: -8px; }
 [dir="rtl"] .profile-menu__row > svg:last-child { transform: scaleX(-1); }
 /* Phones / tablets: the profile icon is a round glass button like the burger next to it */
-@media (max-width: 1023px) {
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .profile-btn__trigger { background: var(--capsule); box-shadow: var(--capsule-edge); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
 }
 
@@ -4359,7 +4359,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
    BOTTOM TAB BAR (phones / tablets < 1024 px, js/tabbar.js) — replaces the burger
    ================================================================================ */
 .tabbar { display: none; }
-@media (max-width: 1023px) {
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   :root { --tabbar-h: 60px; --tabbar-gap: 10px; }
   .nav__burger, .nav__mobile { display: none !important; }
   .gender-switch, .cat-page-link { display: none !important; }   /* Men / Women live in the bar now */
@@ -4463,7 +4463,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 /* A menu of the tab bar is open: the chat button steps aside, the menu is solid */
 .help-open .chat-bubble, .help-open .chat-teaser,
 .profile-open .chat-bubble, .profile-open .chat-teaser { opacity: 0; pointer-events: none; }
-@media (max-width: 1023px) { .tabbar .profile-menu { background: rgba(255, 255, 255, 0.98); } }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .tabbar .profile-menu { background: rgba(255, 255, 255, 0.98); } }
 
 /* White pill of the links bar as its own element (js/scroll-nav.js): it slides to the clicked
    link at once (the link only had a white background: it jumped, then the page change made it grow) */
@@ -4486,7 +4486,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 /* Computers: the profile icon is added to the links pill by js/profile.js. Safari shows the page
    before that script runs: the pill was 50 px narrower for a moment, then grew. Its place is kept
    empty until the icon is there (.has-profile, set by js/profile.js; `:has()` was updated late in Safari) (gap 4 + divider 1 + its margins 8 + gap 4 + icon 40 + 2; measure again if they change) */
-@media (min-width: 1024px) {
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
   .nav__pill:not(.has-profile)::after { content: ''; flex: none; width: 55px; height: 40px; }
 }
 /* Page change: what is the same on both pages (bar with the logo, "the same quality for less",
@@ -4528,7 +4528,7 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
   transform-origin: top right;
 }
 .profile-menu.is-closing { opacity: 0; transform: translateY(-4px) scale(0.98); transition: opacity 0.14s, transform 0.14s; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
   /* right edge on the bar's right edge, a small gap under it */
   .profile-btn--in-pill .profile-menu { top: calc(100% + 15px); right: -9px; }
   [dir="rtl"] .profile-btn--in-pill .profile-menu { right: auto; left: -9px; transform-origin: top left; }
@@ -4551,7 +4551,7 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
    Cinejoy's: on the pink glass it looked pinkish and blurry next to the crisp white pill */
 .profile-open .profile-btn--in-pill .profile-btn__trigger { color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14); }
 /* Phones / tablets: the same list, full width above the tab bar, rows big enough for a thumb */
-@media (max-width: 1023px) {
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .profile-menu, .tabbar .profile-menu { width: auto; background: #fff; }   /* solid: products showed faintly through it */
   .profile-menu__row { padding: 12px 12px; font-size: 15px; }
 }
@@ -4571,7 +4571,7 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
 [dir="rtl"] .profile-menu--floating { transform-origin: top left; }
 
 /* Smaller, like Cinejoy's: as wide as its longest line (not a fixed 290 px), tighter rows */
-@media (min-width: 1024px) {
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
   .profile-menu.profile-menu--floating { width: max-content; min-width: 220px; padding: 6px; border-radius: 24px; }   /* rounder: the hover pill is fully round like the bar's */
   .profile-menu--floating .profile-menu__row { gap: 10px; padding: 9px 13px; border-radius: 999px; font-size: 14px; }   /* same text size as the bar's links, 36 px rows: easy with a mouse, no wasted room */
   .profile-menu--floating .profile-menu__icon { width: 18px; height: 18px; }
@@ -4583,7 +4583,7 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
 }
 /* Computer menu reads like the bar: grey text (same as the links), black on hover, with the
    bar's white pill behind the row under the mouse */
-@media (min-width: 1024px) {
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
   .profile-menu--floating .profile-menu__row { color: rgba(36, 27, 25, 0.6); transition: background-color 0.15s, color 0.15s, box-shadow 0.15s; }
   .profile-menu--floating .profile-menu__icon { color: inherit; }
   .profile-menu--floating .profile-menu__icon--red { color: var(--accent); }
@@ -4607,7 +4607,7 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
 }
 /* Computers: cards are ~310 px wide, the 14 px name looked small under the big photo. Phones keep
    14 px (175 px cards: bigger would cut more names) */
-@media (min-width: 1024px) {
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
   .product-card__name { font-size: 15px; }    /* 15.5 looked too big to the user; the price keeps its 1.05rem (16.8 px) */
 }
 /* Top bar, bottom tab bar and their menus can't be selected or dragged with the mouse (logo,
@@ -4757,7 +4757,7 @@ html::-webkit-scrollbar-corner, body::-webkit-scrollbar-corner { background: rgb
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
-@media (max-width: 1023px) {   /* phones: the products run close to the edges, keep the blur full width */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {   /* phones: the products run close to the edges, keep the blur full width */
   .shop-bar::before { -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%); }
   .nav::before { -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%); }
 }
@@ -4842,7 +4842,7 @@ html:not(.from-switch)::view-transition-new(root) { animation: none; }
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0,0,0,.55) 60%, rgba(0,0,0,.18) 82%, transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0,0,0,.55) 60%, rgba(0,0,0,.18) 82%, transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
 }
-@media (max-width: 1023px) {
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .shop-bar::before, .nav::before {
     -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0,0,0,.55) 60%, rgba(0,0,0,.18) 82%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 0%, #000 30%, rgba(0,0,0,.55) 60%, rgba(0,0,0,.18) 82%, transparent 100%);
@@ -4878,7 +4878,7 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
   -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 110px), rgba(0,0,0,.55) calc(100% - 66px), rgba(0,0,0,.18) calc(100% - 26px), transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 110px), rgba(0,0,0,.55) calc(100% - 66px), rgba(0,0,0,.18) calc(100% - 26px), transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
 }
-@media (max-width: 1023px) {
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .nav::before { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 110px), rgba(0,0,0,.55) calc(100% - 66px), rgba(0,0,0,.18) calc(100% - 26px), transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 110px), rgba(0,0,0,.55) calc(100% - 66px), rgba(0,0,0,.18) calc(100% - 26px), transparent 100%); }
 }
 /* The tabs + search bar sits above the nav's blur layer (which now reaches under it), so the blur is
@@ -4899,7 +4899,7 @@ body:has(.shop-bar.is-stuck) .nav::before { height: calc(var(--nav-top) + var(--
 html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:has(.shop-bar.is-stuck) .nav::before,
 .nav::before { height: calc(100% + var(--nav-top) + 70px); }
 .nav::before { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 78px), rgba(0,0,0,.8) calc(100% - 64px), rgba(0,0,0,.55) calc(100% - 47px), rgba(0,0,0,.32) calc(100% - 31px), rgba(0,0,0,.14) calc(100% - 15px), transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 78px), rgba(0,0,0,.8) calc(100% - 64px), rgba(0,0,0,.55) calc(100% - 47px), rgba(0,0,0,.32) calc(100% - 31px), rgba(0,0,0,.14) calc(100% - 15px), transparent 100%), linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%); }
-@media (max-width: 1023px) { .nav::before { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 78px), rgba(0,0,0,.8) calc(100% - 64px), rgba(0,0,0,.55) calc(100% - 47px), rgba(0,0,0,.32) calc(100% - 31px), rgba(0,0,0,.14) calc(100% - 15px), transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 78px), rgba(0,0,0,.8) calc(100% - 64px), rgba(0,0,0,.55) calc(100% - 47px), rgba(0,0,0,.32) calc(100% - 31px), rgba(0,0,0,.14) calc(100% - 15px), transparent 100%); } }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .nav::before { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 78px), rgba(0,0,0,.8) calc(100% - 64px), rgba(0,0,0,.55) calc(100% - 47px), rgba(0,0,0,.32) calc(100% - 31px), rgba(0,0,0,.14) calc(100% - 15px), transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 78px), rgba(0,0,0,.8) calc(100% - 64px), rgba(0,0,0,.55) calc(100% - 47px), rgba(0,0,0,.32) calc(100% - 31px), rgba(0,0,0,.14) calc(100% - 15px), transparent 100%); } }
 
 
 /* ================================================================================
@@ -5387,7 +5387,7 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 .reviews__cta a, .reviews__cta-buttons a { text-decoration: none; }
 /* Phones, bottom bar: the current page (Reviews star, Help "?") and an open menu shown like the top bar's
    current link, a white pill with a black icon, instead of red on pink (old style) */
-@media (max-width: 1023px) {
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .tabbar__icon.is-active, .help-open .tabbar__help .tabbar__icon, .profile-open .tabbar__profile .profile-btn__trigger {
     color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14);
   }
@@ -5534,7 +5534,7 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 /* Phones / tablets: the profile menu in the bottom bar looks like the computer one (user): white (no
    glass: see below), rounder corners, grey text with the value / hint lighter, no divider lines
    (a small gap groups the rows), the current choice in black. Rows stay finger-sized (44 px) */
-@media (max-width: 1023px) {
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .tabbar .profile-menu, .profile-menu:not(.profile-menu--floating) {
     /* nearly opaque: inside the bottom bar the blur can't work (the bar stops it), and at 62 % the
        products showed through the text */
@@ -5557,7 +5557,7 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 }
 /* Bottom bar with 4 icons (How to order, Reviews, FAQ, profile): slightly smaller icon buttons so the
    Men | Women switch keeps room for its words (at 320 px "HerrenDamen" ran together) */
-@media (max-width: 1023px) {
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .tabbar__icon, .tabbar__profile .profile-btn__trigger { width: 44px; height: 46px; }   /* 2 icons + profile now (FAQ moved into the profile menu) */
   .tabbar__opt { padding: 0 6px; white-space: nowrap; }
 }
@@ -5566,13 +5566,13 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 }
 /* Phones: the profile menu is as wide as its content (like on computers), right-aligned above the profile
    button, instead of the bar's full width (user) */
-@media (max-width: 1023px) {
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .tabbar .profile-menu { left: auto; right: 0; width: max-content; min-width: 240px; max-width: calc(100vw - 24px); }
   [dir="rtl"] .tabbar .profile-menu { right: auto; left: 0; }
 }
 /* Arabic (right to left): Men sits on the right, so the switch's white thumb starts on the right and
    slides left for Women (it stayed on the left: it showed "Women" active on the Men page) */
-@media (max-width: 1023px) {
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   [dir="rtl"] .tabbar__thumb { left: auto; right: 3px; }
   [dir="rtl"] .tabbar__seg.is-second .tabbar__thumb { translate: -100% 0; }
 }
@@ -5583,7 +5583,7 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 /* Bottom bar: a small word under each icon (Guide, Reviews, Profile), like an iPhone tab bar (user).
    The cells take the width of their word; the Men | Women switch takes the rest */
 .tabbar__label { display: none; }
-@media (max-width: 1023px) {
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .tabbar__icon, .tabbar__profile .profile-btn__trigger { width: auto; min-width: 44px; height: 50px; padding: 0 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 16px; }
   .tabbar__icon svg, .tabbar__profile .profile-btn__trigger svg { width: 22px; height: 22px; flex-shrink: 0; }
   .tabbar__label { display: block; font-family: var(--sans); font-size: 10.5px; font-weight: 500; line-height: 1; white-space: nowrap; color: inherit; }
@@ -5653,10 +5653,10 @@ select.collab__input:invalid { color: var(--text-muted); }
 @media (max-width: 768px) { .steps-card__proof { font-size: 10.5px; } }
 @media (max-width: 400px) { .steps-card__proof { font-size: 10px; } }
 
-/* Computers with a narrow window (mouse, 600–1023 px): the bar sits at the top, on the logo's line,
+/* Computers with a narrow window (mouse, 600–839 px, too narrow for the computer links pill): the bar sits at the top, on the logo's line,
    instead of at the bottom like on phones (user: "on a computer it should be at the top"). Phones and
    tablets (touch) keep it at the bottom; under 600 px it's phone sized, so it stays at the bottom too */
-@media (min-width: 600px) and (max-width: 1023px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 600px) and (max-width: 839px) and (hover: hover) and (pointer: fine) {
   .tabbar { top: 15px; bottom: auto; left: auto; right: var(--pad-x); translate: none; width: min(440px, calc(100vw - 2 * var(--pad-x) - 190px)); }
   [dir="rtl"] .tabbar { right: auto; left: var(--pad-x); }
   .nav-hidden .tabbar { transform: translateY(calc(-100% - 40px)); }
@@ -5665,4 +5665,10 @@ select.collab__input:invalid { color: var(--text-muted); }
   .chat-bubble, .nav-hidden .chat-bubble { bottom: 1.5rem; }
   .chat-teaser, .nav-hidden .chat-teaser { bottom: calc(1.5rem + 5px); }
   .back-to-top, .nav-hidden .back-to-top { bottom: calc(1.5rem + 56px + 12px); }
+}
+/* Computers, narrow window (840–1023 px): the computer's links pill, tighter so it fits next to the
+   logo in every language (user: a narrow window keeps the computer's links, not the phone's bar) */
+@media (min-width: 840px) and (max-width: 1023px) and (hover: hover) and (pointer: fine) {
+  .nav { padding-left: 20px; padding-right: 20px; gap: 10px; }
+  .nav__link { padding: 0 10px; font-size: 0.84rem; }
 }

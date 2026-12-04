@@ -12,6 +12,9 @@
   const isCatalog = () => !!document.getElementById('productsGrid');   // read late: this runs before the grid is parsed
   const DEFAULT_CODE = '500EUROSOFFERED';
   const SIGNUP = 'https://www.lovegobuy.com/login/signup/?invite_code=';
+  // Computer layout (links pill at the top): wide screens, and computers (mouse) from 840 px: a narrow
+  // window keeps the computer's links, not the phone's bottom bar (user). Same as css/style.css
+  const DESK = '(min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine)';
 
   const svg = (d, w) => '<svg viewBox="0 0 24 24" width="' + (w || 19) + '" height="' + (w || 19) + '" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
   const ICON = {
@@ -94,7 +97,7 @@
     }
     // Phones / tablets: the FAQ lives here (the bottom bar keeps How to order and Reviews; user). On
     // computers it's in the top bar already
-    if (window.matchMedia('(max-width: 1023px)').matches) {
+    if (!window.matchMedia(DESK).matches) {
       const q = document.createElement('a');
       q.className = 'profile-menu__row';
       q.href = '/faq';
@@ -160,7 +163,7 @@
   function place() {
     const pill = document.querySelector('.nav__pill');
     const right = document.querySelector('.nav__right');
-    if (window.matchMedia('(min-width: 1024px)').matches && pill) {
+    if (window.matchMedia(DESK).matches && pill) {
       pill.append(sep, btn);
       btn.classList.add('profile-btn--in-pill');
       pill.classList.add('has-profile');   // its empty placeholder goes (css)
@@ -216,7 +219,7 @@
     sep.className = 'nav__pill-sep';
     sep.setAttribute('aria-hidden', 'true');
     place();
-    window.matchMedia('(min-width: 1024px)').addEventListener('change', () => { close(); place(); });
+    window.matchMedia(DESK).addEventListener('change', () => { close(); place(); });
     window.addEventListener('resize', close, { passive: true });
     document.addEventListener('click', close);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
