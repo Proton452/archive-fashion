@@ -1,5 +1,6 @@
 /* Generated translations — English text → nl. Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
+ "Sign up and unlock your bonus": "Meld je aan en ontgrendel je bonus",
  "First order?": "Eerste bestelling?",
  "Pick and pay for your item": "Kies en betaal je artikel",
  "Check the photos, then pay shipping": "Check de foto's, betaal dan verzending",
@@ -371,6 +372,5 @@ window.I18N_DICT = {
   "Get up to 500€ off shipping": "Tot 500 € korting op verzending",
   "Help": "Help",
   "Order in 3 steps": "Bestel in 3 stappen",
-  "Sign up with our link": "Meld je aan via onze link",
   "Check the QC photos, then ship": "Check de QC-foto's, verzend",
 };

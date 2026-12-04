@@ -1,5 +1,6 @@
 /* Generated translations — English text → fr. Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
+ "Sign up and unlock your bonus": "Inscris-toi et débloque ton bonus",
  "First order?": "Première commande ?",
  "Pick and pay for your item": "Choisis et paie ton article",
  "Check the photos, then pay shipping": "Vérifie les photos, puis paie la livraison",
@@ -373,6 +374,5 @@ window.I18N_DICT = {
   "Get up to 500€ off shipping": "Jusqu'à 500 € offerts sur la livraison",
   "Help": "Aide",
   "Order in 3 steps": "Commande en 3 étapes",
-  "Sign up with our link": "Inscris-toi via notre lien",
   "Check the QC photos, then ship": "Vérifie les photos QC et expédie",
 };

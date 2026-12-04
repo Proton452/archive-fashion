@@ -43,7 +43,7 @@
     el.querySelector('.steps-card__eyebrow').textContent = t('First order?');
     el.querySelector('.steps-card__title').textContent = t('Your order in 3 steps');
     const li = el.querySelectorAll('.steps-card__list li');
-    li[0].textContent = t('Sign up with our link');
+    li[0].textContent = t('Sign up and unlock your bonus');
     li[1].textContent = t('Pick and pay for your item');
     li[2].textContent = t('Check the photos, then pay shipping');
     // Proof (web designer): written like the home page's Trustpilot line (no "·", user)
