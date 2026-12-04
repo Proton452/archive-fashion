@@ -5478,3 +5478,10 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 .rstrip__group { width: max-content; }
 @media (max-width: 768px) { .rstrip__card { width: 260px; min-width: 260px; max-width: 260px; } }
 .rstrip__country { color: var(--text-muted); font-weight: 400; }
+/* Round country flags (js/reviews.js) before the country name */
+.cflag { display: inline-block; width: 14px; height: 14px; margin-right: 4px; vertical-align: -2px; flex-shrink: 0; }
+[dir="rtl"] .cflag { margin-right: 0; margin-left: 4px; }
+.rstrip__country { display: inline-flex; align-items: center; }
+.rstrip__country .cflag { vertical-align: 0; }
+.cflag-wrap { display: inline-flex; vertical-align: -2px; }
+.cflag-wrap .cflag { margin: 0; width: 15px; height: 15px; vertical-align: 0; }

@@ -28,9 +28,26 @@
     return '★'.repeat(n) + (n < 5 ? '<span class="review-card__star-empty">' + '★'.repeat(5 - n) + '</span>' : '');
   };
   const initials = name => name.replace(/\./g, '').split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
-  // Country as a word in grey ("Verified buyer · France"), not a drawn flag (looked cheap) nor an emoji
-  // flag (Windows shows "FR" in a box instead)
-  const country = r => (r.country ? ' ' + esc(t(r.country)) : '');
+  // Round country flags drawn for the site (same on every device: Apple's emoji flags can't be copied, and
+  // Windows has no emoji flags), next to the country name for a touch of colour (user)
+  const F = (body) => '<svg class="cflag" viewBox="0 0 20 20" aria-hidden="true"><clipPath id="cf"><circle cx="10" cy="10" r="10"/></clipPath><g clip-path="url(#cf)">' + body + '</g><circle cx="10" cy="10" r="9.6" fill="none" stroke="rgba(0,0,0,.12)" stroke-width=".8"/></svg>';
+  const V3 = (a, b, c) => F('<rect width="7" height="20" fill="' + a + '"/><rect x="6.67" width="6.67" height="20" fill="' + b + '"/><rect x="13.33" width="6.67" height="20" fill="' + c + '"/>');
+  const H3 = (a, b, c) => F('<rect width="20" height="7" fill="' + a + '"/><rect y="6.67" width="20" height="6.67" fill="' + b + '"/><rect y="13.33" width="20" height="6.67" fill="' + c + '"/>');
+  const FLAG_SVG = {
+    France: V3('#002395', '#fff', '#ED2939'),
+    Italy: V3('#009246', '#fff', '#CE2B37'),
+    Belgium: V3('#000', '#FDDA24', '#EF3340'),
+    Netherlands: H3('#AE1C28', '#fff', '#21468B'),
+    Germany: H3('#000', '#DD0000', '#FFCE00'),
+    Spain: F('<rect width="20" height="20" fill="#AA151B"/><rect y="5" width="20" height="10" fill="#F1BF00"/>'),
+    Poland: F('<rect width="20" height="10" fill="#fff"/><rect y="10" width="20" height="10" fill="#DC143C"/>'),
+    'United States': F('<rect width="20" height="20" fill="#fff"/>' + [0, 2, 4, 6, 8, 10, 12].map(i => '<rect y="' + (i * 20 / 13).toFixed(2) + '" width="20" height="' + (20 / 13).toFixed(2) + '" fill="#B22234"/>').join('') + '<rect width="10" height="10.77" fill="#3C3B6E"/><g fill="#fff"><circle cx="3" cy="3" r=".7"/><circle cx="6" cy="3" r=".7"/><circle cx="4.5" cy="5.4" r=".7"/><circle cx="3" cy="7.8" r=".7"/><circle cx="6" cy="7.8" r=".7"/></g>'),
+    'United Kingdom': F('<rect width="20" height="20" fill="#012169"/><path d="M0 0L20 20M20 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L20 20M20 0L0 20" stroke="#C8102E" stroke-width="1.4"/><path d="M10 0v20M0 10h20" stroke="#fff" stroke-width="6"/><path d="M10 0v20M0 10h20" stroke="#C8102E" stroke-width="3.4"/>'),
+    'Saudi Arabia': F('<rect width="20" height="20" fill="#006C35"/><path d="M5.5 8.2h9M6.5 6.6h7" stroke="#fff" stroke-width="1" stroke-linecap="round"/><path d="M5 12.6h9.5" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/><circle cx="14.6" cy="12.6" r=".7" fill="#fff"/>'),
+  };
+  // Flag alone (everyone knows them, user); the country's name is kept for screen readers and on hover
+  const flagOf = c => FLAG_SVG[c] ? '<span class="cflag-wrap" role="img" aria-label="' + esc(t(c)) + '" title="' + esc(t(c)) + '">' + FLAG_SVG[c] + '</span>' : (c ? esc(t(c)) : '');
+  const country = r => (r.country ? ' ' + flagOf(r.country) : '');
   const author = r => '<div class="review-card__author"><div class="review-card__avatar">' + esc(initials(r.name)) + '</div>' +
     '<div><strong>' + esc(r.name) + '</strong><span><span class="review-card__check">✓</span> ' +
     esc(r.country ? t('Verified buyer ·') : t('Verified buyer')) + country(r) + '</span></div></div>';
@@ -56,7 +73,7 @@
     if (!r) return '<figure class="rstrip__card rstrip__card--skeleton" aria-hidden="true"><div class="rstrip__stars">★★★★★</div><p class="rstrip__text">…</p><figcaption><strong>…</strong></figcaption></figure>';
     return '<figure class="rstrip__card"><div class="rstrip__stars">' + stars(r.rating) + '</div>' +
       '<p class="rstrip__text">' + esc(t(r.text)) + '</p><figcaption><strong>' + esc(r.name) + '</strong>' +
-      (r.country ? '<span class="rstrip__country">' + esc(t(r.country)) + '</span>' : '') + '</figcaption></figure>';   // no dot before the country: bold black name, grey country already tell them apart (user)
+      (r.country ? '<span class="rstrip__country">' + flagOf(r.country) + '</span>' : '') + '</figcaption></figure>';   // no dot before the country: bold black name, grey country already tell them apart (user)
   }
 
   let data = [];
