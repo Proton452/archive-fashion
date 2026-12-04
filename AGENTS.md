@@ -127,7 +127,7 @@ archive-fashion/
 - Pays = drapeau rond dessiné dans js/reviews.js (`FLAG_SVG`, 10 pays ; ajouter un pays = une ligne), seul, sans le nom (choix de l'utilisateur : plus de couleur ; nom gardé en aria-label / title). Pas d'emoji drapeau (Windows n'en a pas) ni d'images Apple (droits). Bande : les avis TEXTE `strip: true` d'abord ; les avis photo / vidéo ne la complètent que tant qu'il n'y a pas 12 avis texte (leur force est l'image, sur /reviews).
 - Ajouter un avis : le coller TEL QUEL depuis Trustpilot dans un emplacement vide (retirer `"todo": true`), `strip: true` pour la bande (10 à 15 visés). Jamais d'avis inventé ou réécrit. Un nouveau texte a besoin d'une ligne dans chaque i18n/<lang>.js (sinon il reste en anglais).
 - Photo d'avis = bouton qui ouvre une visionneuse (✕, Échap, clic à côté) ; vidéo = YouTube chargé seulement au clic. Pas de flou sur la bande (rien derrière, et les flous qui bougent faisaient saccader).
-- How to order : emplacement de la vidéo de 45 s en haut (`.howto-video`, squelette « Video tutorial coming soon » à remplacer par l'iframe), puis la bande, puis les étapes.
+- How to order : la bande d'avis juste sous le titre, puis les étapes ; l'emplacement de la vidéo de 45 s (squelette « Video tutorial coming soon », à remplacer par l'iframe) est dans la colonne de droite, au-dessus du bouton « Get up to 500€ off shipping » (déplacé du haut de page à la demande de l'utilisateur ; sur téléphone il vient après les étapes).
 
 ## Page légale — legal.html
 
