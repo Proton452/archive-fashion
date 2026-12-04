@@ -1,5 +1,6 @@
 /* Generated translations — English text → nl. Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
+ "{name} left the chat": "{name} heeft de chat verlaten",
  "{name} joined the chat": "{name} neemt deel aan de chat",
  "{name} is typing…": "{name} is aan het typen…",
  ", I'm {name}, the Lovio assistant.": ", ik ben {name}, de assistent van Lovio.",

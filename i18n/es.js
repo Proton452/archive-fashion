@@ -1,5 +1,6 @@
 /* Generated translations — English text → es. Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
+ "{name} left the chat": "{name} ha salido del chat",
  "{name} joined the chat": "{name} se ha unido al chat",
  "{name} is typing…": "{name} está escribiendo…",
  ", I'm {name}, the Lovio assistant.": ", soy {name}, el asistente de Lovio.",

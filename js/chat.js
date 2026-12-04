@@ -16,15 +16,17 @@
   // Assistants' names (user): a new one "joins" when the visitor writes after 20 minutes without
   // messages. Full name in the header and the "joined" line, first name elsewhere. "Lovio assistant"
   // always shows under the name, and the assistant says it's an AI if asked (api/chat.js)
-  const AGENTS = [
+  const AGENTS = [   // mixed origins for a site in 7 languages (user); none of the reviewers' names
     { first: 'Philippe', full: 'Philippe R.', ar: 'فيليب ر.', arFirst: 'فيليب' },
     { first: 'Zalya',    full: 'Zalya H.',    ar: 'زاليا ه.', arFirst: 'زاليا', f: true },
-    { first: 'Inès',     full: 'Inès D.',     ar: 'إيناس د.', arFirst: 'إيناس', f: true },
-    { first: 'Karim',    full: 'Karim B.',    ar: 'كريم ب.', arFirst: 'كريم' },
-    { first: 'Julien',   full: 'Julien F.',   ar: 'جوليان ف.', arFirst: 'جوليان' },
-    { first: 'Nora',     full: 'Nora S.',     ar: 'نورا س.', arFirst: 'نورا', f: true },
-    { first: 'Mehdi',    full: 'Mehdi K.',    ar: 'مهدي ك.', arFirst: 'مهدي' },
-    { first: 'Camille',  full: 'Camille T.',  ar: 'كاميل ت.', arFirst: 'كاميل', f: true },
+    { first: 'Marco',    full: 'Marco B.',    ar: 'ماركو ب.', arFirst: 'ماركو' },
+    { first: 'Elena',    full: 'Elena V.',    ar: 'إيلينا ف.', arFirst: 'إيلينا', f: true },
+    { first: 'Jonas',    full: 'Jonas K.',    ar: 'يوناس ك.', arFirst: 'يوناس' },
+    { first: 'Amira',    full: 'Amira S.',    ar: 'أميرة س.', arFirst: 'أميرة', f: true },
+    { first: 'Diego',    full: 'Diego M.',    ar: 'دييغو م.', arFirst: 'دييغو' },
+    { first: 'Nina',     full: 'Nina D.',     ar: 'نينا د.', arFirst: 'نينا', f: true },
+    { first: 'Omar',     full: 'Omar H.',     ar: 'عمر ه.', arFirst: 'عمر' },
+    { first: 'Sara',     full: 'Sara L.',     ar: 'سارة ل.', arFirst: 'سارة', f: true },
   ];
   const AGENT_KEY = 'lgf-chat-agent';
   const AGENT_MS = 20 * 60 * 1000;
@@ -39,6 +41,15 @@
       do { nextAgent = Math.floor(Math.random() * AGENTS.length); } while (nextAgent === prev);
     }
     return nextAgent;
+  }
+  // After 20 minutes without messages, the conversation ends with "X left the chat" (seen when the chat
+  // is opened again); the next message brings a new assistant in
+  function markLeft() {
+    const last = state.messages[state.messages.length - 1];
+    if (!state.messages.length || !agentState || agentFresh() || (last && last.role === 'event' && last.kind === 'leave')) return false;
+    state.messages.push({ role: 'event', kind: 'leave', agent: agentState.i });
+    save();
+    return true;
   }
   function touchAgent(i) {
     agentState = { i, at: Date.now() };
@@ -337,7 +348,7 @@
   }
 
   function renderMessage(m) {
-    if (m.role === 'event') { const i = AGENTS[m.agent] ? m.agent : 0; return el('div', 'chat-event', tn('{name} joined the chat', i, fullName(i))); }
+    if (m.role === 'event') { const i = AGENTS[m.agent] ? m.agent : 0; return el('div', 'chat-event', tn(m.kind === 'leave' ? '{name} left the chat' : '{name} joined the chat', i, fullName(i))); }
     const row = el('div', 'chat-msg chat-msg--' + (m.role === 'user' ? 'user' : 'bot') + (m.error ? ' chat-msg--error' : ''));
     blocksOf(m).forEach(b => row.append(blockEl(b, m.role)));
     return row;
@@ -546,7 +557,7 @@
   }
 
   function setOpen(open, animate = true) {
-    if (open) applyTexts();   // after 20 minutes the header already shows who will answer next
+    if (open) { markLeft(); applyTexts(); render(); }   // after 20 minutes: "X left the chat", and the header shows who will answer next
     state.open = open;
     save();
     clearTimeout(closeTimer);
@@ -660,6 +671,7 @@
     if (!text || sending || userCount() >= MAX_USER_MESSAGES) return;
 
     // A new assistant joins on the first message, and after 20 minutes without messages
+    markLeft();   // the chat stayed open past the 20 minutes
     const join = !state.messages.length || !agentFresh();
     const ag = agentNow();
     touchAgent(ag);
