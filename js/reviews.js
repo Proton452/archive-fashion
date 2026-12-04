@@ -43,7 +43,9 @@
     Poland: F('<rect width="20" height="10" fill="#fff"/><rect y="10" width="20" height="10" fill="#DC143C"/>'),
     'United States': F('<rect width="20" height="20" fill="#fff"/>' + [0, 2, 4, 6, 8, 10, 12].map(i => '<rect y="' + (i * 20 / 13).toFixed(2) + '" width="20" height="' + (20 / 13).toFixed(2) + '" fill="#B22234"/>').join('') + '<rect width="10" height="10.77" fill="#3C3B6E"/><g fill="#fff"><circle cx="3" cy="3" r=".7"/><circle cx="6" cy="3" r=".7"/><circle cx="4.5" cy="5.4" r=".7"/><circle cx="3" cy="7.8" r=".7"/><circle cx="6" cy="7.8" r=".7"/></g>'),
     'United Kingdom': F('<rect width="20" height="20" fill="#012169"/><path d="M0 0L20 20M20 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L20 20M20 0L0 20" stroke="#C8102E" stroke-width="1.4"/><path d="M10 0v20M0 10h20" stroke="#fff" stroke-width="6"/><path d="M10 0v20M0 10h20" stroke="#C8102E" stroke-width="3.4"/>'),
-    'Saudi Arabia': F('<rect width="20" height="20" fill="#006C35"/><path d="M5.5 8.2h9M6.5 6.6h7" stroke="#fff" stroke-width="1" stroke-linecap="round"/><path d="M5 12.6h9.5" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/><circle cx="14.6" cy="12.6" r=".7" fill="#fff"/>'),
+    // Saudi Arabia: the white inscription in Arabic script (real text, unreadable at this size but it
+    // looks like the flag's calligraphy) above a sabre, on green
+    'Saudi Arabia': F('<rect width="20" height="20" fill="#006C35"/><text x="10" y="10.4" fill="#fff" font-size="3.9" text-anchor="middle" font-family="Geeza Pro, Noto Naskh Arabic, Traditional Arabic, Arial, sans-serif" direction="rtl">لا إله إلا الله</text><path d="M5.2 13.4h8.6" stroke="#fff" stroke-width=".9" stroke-linecap="round"/><path d="M13.8 12.5v1.8" stroke="#fff" stroke-width=".8" stroke-linecap="round"/>'),
   };
   // Flag alone (everyone knows them, user); the country's name is kept for screen readers and on hover
   const flagOf = c => FLAG_SVG[c] ? '<span class="cflag-wrap" role="img" aria-label="' + esc(t(c)) + '" title="' + esc(t(c)) + '">' + FLAG_SVG[c] + '</span>' : (c ? esc(t(c)) : '');
