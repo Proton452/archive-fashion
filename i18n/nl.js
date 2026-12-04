@@ -1,5 +1,7 @@
 /* Generated translations — English text → nl. Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
+ "Read more": "Lees meer",
+ "Show less": "Minder tonen",
  "\"There are many types of items and the customer support is the best, they always help me when I have a problem. I recommended it to all my friends and they all liked it, thank you\"": "\"Er zijn veel soorten artikelen en de klantenservice is de beste, ze helpen me altijd als ik een probleem heb. Ik heb het aan al mijn vrienden aangeraden en ze vonden het allemaal geweldig, bedankt\"",
  "Saudi Arabia": "Saoedi-Arabië",
  "\"Great experience, quick delivery and high quality items\"": "\"Geweldige ervaring, snelle levering en artikelen van hoge kwaliteit\"",

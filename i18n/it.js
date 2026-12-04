@@ -1,5 +1,7 @@
 /* Generated translations — English text → it. Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
+ "Read more": "Leggi tutto",
+ "Show less": "Mostra meno",
  "\"There are many types of items and the customer support is the best, they always help me when I have a problem. I recommended it to all my friends and they all liked it, thank you\"": "«Ci sono tanti tipi di articoli e l'assistenza clienti è la migliore, mi aiutano sempre quando ho un problema. L'ho consigliato a tutti i miei amici e a tutti è piaciuto, grazie»",
  "Saudi Arabia": "Arabia Saudita",
  "\"Great experience, quick delivery and high quality items\"": "«Ottima esperienza, consegna veloce e articoli di alta qualità»",

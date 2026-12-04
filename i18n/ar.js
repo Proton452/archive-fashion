@@ -1,5 +1,7 @@
 /* Generated translations — English text → ar. Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
+ "Read more": "اقرأ المزيد",
+ "Show less": "عرض أقل",
  "\"There are many types of items and the customer support is the best, they always help me when I have a problem. I recommended it to all my friends and they all liked it, thank you\"": "«هناك أنواع كثيرة من المنتجات وخدمة العملاء هي الأفضل، يساعدونني دائمًا عندما تواجهني مشكلة. نصحت به كل أصدقائي وأعجبهم جميعًا، شكرًا»",
  "Saudi Arabia": "السعودية",
  "\"Great experience, quick delivery and high quality items\"": "«تجربة رائعة وتوصيل سريع ومنتجات عالية الجودة»",

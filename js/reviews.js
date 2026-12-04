@@ -66,7 +66,7 @@
     }
     return '<div class="review-card' + (media ? '' : ' review-card--text') + '">' + media +
       '<div class="review-card__stars">' + stars(r.rating) + '</div>' +
-      '<p class="review-card__text">' + esc(t(r.text)) + '</p>' + author(r) + '</div>';
+      '<p class="review-card__text">' + esc(t(r.text)) + '</p>' + (media ? '' : '<button type="button" class="review-card__more" hidden>' + esc(t('Read more')) + '</button>') + author(r) + '</div>';
   }
   const wallSkeleton = () => '<div class="review-card review-card--text review-card--skeleton" aria-hidden="true">' +
     '<div class="review-card__stars">★★★★★</div><p class="review-card__text">…</p>' +
@@ -85,10 +85,17 @@
       const media = data.filter(r => isReal(r) && r.type !== 'text');
       const texts = data.filter(r => isReal(r) && r.type === 'text');
       const empty = Math.min(SKELETON_WALL, data.filter(r => !isReal(r) && r.type === 'text').length);
-      const cell = html => '<div class="reviews__cell">' + html + '</div>';   // the spacing sits on this plain wrapper: margins spill across columns
+      const cell = html => html;   // plain grid now (cards in rows)
       const textHtml = texts.map(r => (textsBox ? cell(wallCard(r)) : wallCard(r))).join('') + Array.from({ length: texts.length ? 0 : empty }, () => (textsBox ? cell(wallSkeleton()) : wallSkeleton())).join('');
       wall.innerHTML = media.map(wallCard).join('') + (textsBox ? '' : textHtml);
-      if (textsBox) textsBox.innerHTML = textHtml;
+      if (textsBox) {
+        textsBox.innerHTML = textHtml;
+        // "Read more" only on the reviews cut at 5 lines; a click opens / closes the full text
+        requestAnimationFrame(() => textsBox.querySelectorAll('.review-card').forEach(c => {
+          const p = c.querySelector('.review-card__text'), btn = c.querySelector('.review-card__more');
+          if (p && btn) btn.hidden = p.scrollHeight <= p.clientHeight + 2;
+        }));
+      }
     }
     if (strip) {
       // Text reviews first (short, about ordering worries); photo / video reviews only fill the band
@@ -162,6 +169,14 @@
     .then(d => { data = (d && d.reviews) || []; render(); })
     .catch(() => {});
   document.addEventListener('localechange', render);
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest && e.target.closest('.review-card__more');
+    if (!btn) return;
+    const card = btn.closest('.review-card');
+    const open = card.classList.toggle('is-expanded');
+    btn.textContent = t(open ? 'Show less' : 'Read more');
+  });
 
   // Videos: YouTube is loaded only when the play button is clicked (one plays at a time)
   document.addEventListener('click', e => {
