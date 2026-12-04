@@ -310,7 +310,7 @@ module.exports = async (req, res) => {
   const siteLang = LANG_NAMES[body.lang] || 'English';
   // Name of the assistant shown in the chat (js/chat.js changes it after 20 minutes without messages);
   // only names from the list are accepted
-  const AGENT_NAMES = ['Philippe', 'Zalya', 'Marco', 'Elena', 'Jonas', 'Amira', 'Diego', 'Nina', 'Omar', 'Sara'];
+  const AGENT_NAMES = ['Philippe', 'Zalya', 'Marco', 'Elena', 'Jonas', 'Amira', 'Diego', 'Nina', 'Omar', 'Sara', 'Yusuf', 'Clara', 'Tiago', 'Hana', 'Milan'];
   const agentName = AGENT_NAMES.includes(body.agent) ? body.agent : 'Philippe';
   const systemText = SYSTEM_PROMPT.split('{{NAME}}').join(agentName) + `
 

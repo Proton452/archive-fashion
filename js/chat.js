@@ -27,6 +27,11 @@
     { first: 'Nina',     full: 'Nina D.',     ar: 'نينا د.', arFirst: 'نينا', f: true },
     { first: 'Omar',     full: 'Omar H.',     ar: 'عمر ه.', arFirst: 'عمر' },
     { first: 'Sara',     full: 'Sara L.',     ar: 'سارة ل.', arFirst: 'سارة', f: true },
+    { first: 'Yusuf',    full: 'Yusuf K.',    ar: 'يوسف ك.', arFirst: 'يوسف' },
+    { first: 'Clara',    full: 'Clara M.',    ar: 'كلارا م.', arFirst: 'كلارا', f: true },
+    { first: 'Tiago',    full: 'Tiago S.',    ar: 'تياغو س.', arFirst: 'تياغو' },
+    { first: 'Hana',     full: 'Hana B.',     ar: 'هناء ب.', arFirst: 'هناء', f: true },
+    { first: 'Milan',    full: 'Milan V.',    ar: 'ميلان ف.', arFirst: 'ميلان' },
   ];
   const AGENT_KEY = 'lgf-chat-agent';
   const AGENT_MS = 20 * 60 * 1000;
