@@ -5702,7 +5702,6 @@ select.collab__input:invalid { color: var(--text-muted); }
 .collab__step[hidden] { display: none; }
 .collab__step-head { display: flex; flex-direction: column; gap: 4px; padding: 0; margin: 0 0 4px; }
 .collab__step-title { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
-.collab__step-time { font-size: 14px; color: var(--text-muted); }
 .collab__q { display: flex; flex-direction: column; gap: 4px; padding: 22px 0; min-width: 0; }
 .collab__q ~ .collab__q { border-top: 1px solid rgba(36, 27, 25, 0.08); }   /* ~ not +: the hidden bot field sits between two questions */
 .collab__q .collab__label { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }

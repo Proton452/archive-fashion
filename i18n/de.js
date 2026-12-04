@@ -388,8 +388,7 @@ window.I18N_DICT = {
  "1k to 5k": "1k bis 5k",
  "5k to 20k": "5k bis 20k",
  "20k to 100k": "20k bis 100k",
- "Get paid to create": "Erstelle Content und werde dafür bezahlt",
- "It takes about 1 minute": "Dauert etwa 1 Minute",
  "Choose one or more": "Wähle eine oder mehrere",
  "Where will you post?": "Wo wirst du posten?",
+ "Get paid to create. It takes about 1 minute": "Erstelle Content und werde dafür bezahlt. Dauert etwa 1 Minute",
 };
