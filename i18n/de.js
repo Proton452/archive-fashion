@@ -99,7 +99,7 @@ window.I18N_DICT = {
  "Ask on Discord": "Auf Discord fragen",
  "See the full ordering guide": "Zur kompletten Bestellanleitung",
  "Read the FAQ": "Zu den FAQ",
- "Hi, how can I help?": "Hi, wie kann ich helfen?",
+ "Hi, how can I help?": "Hallo, wie kann ich dir helfen?",
  "Conversation limit reached, start a new chat": "Limit erreicht, starte einen neuen Chat",
  "Connection failed. Please try again.": "Verbindung fehlgeschlagen. Bitte versuch es noch einmal.",
  "Questions? I'm here to help": "Fragen? Ich bin für dich da",
