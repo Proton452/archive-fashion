@@ -5578,7 +5578,7 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 }
 /* Phones: Men and Women titles break at the same place, 3 lines each ("Football jerseys & / trending
    finds / for way less", "Women's fits & / trending finds / for way less"), in every language (user) */
-@media (max-width: 600px) { .hero__title .hero__nowrap { display: block; } }
+@media (max-width: 600px) { .hero__title .hero__nowrap { display: block; } .hero__title .hero__nowrap + br { display: none; } }   /* the block already ends the line: the <br> after it made an empty line */
 
 /* Bottom bar: a small word under each icon (Guide, Reviews, Profile), like an iPhone tab bar (user).
    The cells take the width of their word; the Men | Women switch takes the rest */
