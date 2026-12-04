@@ -5768,3 +5768,5 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
 /* A field to fix: red border only. The extra light-red ring showed up again on leaving the field
    (2 red circles, user) */
 .collab__input.is-invalid, .collab__input.is-invalid:focus { border-color: #D93B36; box-shadow: none; }
+/* Thank-you page: the thanks line easier to read (user: "on voit pas trop thanks") */
+.collab--thanks .collab__done-text { font-size: 16px; color: rgba(36, 27, 25, 0.72); margin: 2px 0 22px; }

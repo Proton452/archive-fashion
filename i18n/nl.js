@@ -250,7 +250,6 @@ window.I18N_DICT = {
  "I still have questions, where can I ask?": "Ik heb nog vragen, waar kan ik die stellen?",
  "You can ask the Lovio assistant at any time: tap the chat button at the bottom of the page. For anything else, join our Discord community. Hundreds of members have already ordered and share their experience, and our team is there to help you at every step.": "Je kunt de Lovio-assistent altijd iets vragen: tik op de chatknop onderaan de pagina. Voor al het andere kun je lid worden van onze Discord-community. Honderden leden hebben al besteld en delen hun ervaring, en ons team helpt je bij elke stap.",
  "Ask Lovio assistant": "Vraag de Lovio-assistent",
- "Join the Discord": "Word lid van de Discord",
  "See how to order": "Bekijk hoe je bestelt",
  "How to Order | Lovio": "Zo bestel je | Lovio",
  "Create your Lovegobuy account": "Maak je Lovegobuy-account aan",
