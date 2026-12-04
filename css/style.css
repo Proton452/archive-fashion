@@ -5750,3 +5750,8 @@ select.collab__input:invalid { color: var(--text-muted); }
 .collab__done-icon svg { width: 26px; height: 26px; }
 h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
 .collab__done-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+/* Collab Next / Send / Discord in black, not red (user: red looked "pas pro"; red stays the Lovegobuy
+   sign-up button only, like the black "Apply to collab" button) */
+.btn.collab__dark { background: var(--text); color: #fff; border-color: var(--text); box-shadow: 0 1px 2px rgba(36, 27, 25, 0.12); }
+@media (hover: hover) { .btn.collab__dark:hover { background: #3a2e2b; border-color: #3a2e2b; color: #fff; box-shadow: 0 1px 2px rgba(36, 27, 25, 0.12); transform: none; } }
+.btn.collab__dark:active { background: #3a2e2b; }
