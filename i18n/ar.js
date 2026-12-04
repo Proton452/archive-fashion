@@ -1,5 +1,6 @@
 /* Generated translations — English text → ar. Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
+ "Collab": "تعاون",
  "Collab | Lovio": "Collab | Lovio",
  "Let's create together": "لنصنع المحتوى معًا",
  "Get paid to create. 100+ creators already partnered.": "اصنع المحتوى وسندفع لك. أكثر من 100 صانع محتوى شركاء معنا بالفعل.",

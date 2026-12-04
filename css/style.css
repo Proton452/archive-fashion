@@ -5643,3 +5643,6 @@ select.collab__input:invalid { color: var(--text-muted); }
 .collab-strip__btn { border-radius: 999px; padding: 10px 20px; font-size: 0.85rem; letter-spacing: -0.01em;
   background: var(--capsule); box-shadow: var(--capsule-edge); border: 0; color: var(--text); }
 @media (hover: hover) { .collab-strip__btn:hover { background: #fff; color: var(--text); border-color: transparent; box-shadow: var(--capsule-edge); } }
+/* Collab strip button in black, so creators notice it (user); not red: red is the sign-up button */
+.collab-strip__btn { background: var(--text); color: #fff; box-shadow: 0 6px 16px -8px rgba(36, 27, 25, 0.6); }
+@media (hover: hover) { .collab-strip__btn:hover { background: #3a2e2b; color: #fff; box-shadow: 0 6px 16px -8px rgba(36, 27, 25, 0.6); } }
