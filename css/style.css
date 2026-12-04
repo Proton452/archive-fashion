@@ -5687,3 +5687,8 @@ select.collab__input:invalid { color: var(--text-muted); }
   .tabbar__seg { background: transparent; }
   .tabbar__thumb { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14); }
 }
+/* Men | Women on phones: same weight and grey as the computer links (500, 0.6), a bit bigger for the thumb */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .tabbar__opt { font-weight: 500; color: rgba(36, 27, 25, 0.6); }
+  .tabbar__opt.is-active { color: var(--text); }
+}
