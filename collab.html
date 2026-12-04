@@ -74,85 +74,95 @@
 
     <div class="page-hero">
       <h1 class="page-hero__title">Let's create together</h1>
-      <p class="page-hero__sub collab__sub">Get paid to create. Join the Lovio creator program in about 1 minute</p>
+      <p class="page-hero__sub collab__sub">Get paid to create</p>
     </div>
 
     <section class="collab">
       <!-- 2 steps (user): 1 = their content (easy, no email yet), 2 = how to reach them, then
-           /collab/thanks. Sent to api/collab.js, saved as a row in a Google Sheet (js/collab.js) -->
+           /collab/thanks. Sent to api/collab.js, saved as a row in a Google Sheet (js/collab.js).
+           Layout after the BeatLink form the user liked (light version): one question per block,
+           big questions with a grey help line, real checkboxes / radio buttons, progress at the bottom -->
       <form class="collab__card" id="collabForm" novalidate>
-        <div class="collab__progress" aria-hidden="true"><span class="is-on"></span><span></span></div>
 
         <fieldset class="collab__step" data-step="1">
-          <legend class="collab__step-head"><span class="collab__step-num">Step 1 of 2</span><span class="collab__step-title">Your content</span></legend>
-          <div class="collab__grid">
-            <div class="collab__field collab__field--wide" role="group" aria-labelledby="collabPlatformsLabel">
-              <span class="collab__label" id="collabPlatformsLabel">Where will you post? <em>(one or more)</em></span>
-              <div class="collab__chips" id="collabPlatforms">
-              <label class="collab__chip"><input type="checkbox" name="platforms" value="TikTok"><span>TikTok</span></label>
-              <label class="collab__chip"><input type="checkbox" name="platforms" value="Instagram"><span>Instagram</span></label>
-              <label class="collab__chip"><input type="checkbox" name="platforms" value="YouTube"><span>YouTube</span></label>
-              <label class="collab__chip"><input type="checkbox" name="platforms" value="X"><span>X</span></label>
-              <label class="collab__chip"><input type="checkbox" name="platforms" value="Snapchat"><span>Snapchat</span></label>
-              <label class="collab__chip"><input type="checkbox" name="platforms" value="Other"><span>Other</span></label>
-              </div>
+          <legend class="collab__step-head"><span class="collab__step-title">Your content</span><span class="collab__step-time">It takes about 1 minute</span></legend>
+          <div class="collab__q" role="group" aria-labelledby="collabPlatformsLabel">
+            <span class="collab__label" id="collabPlatformsLabel">Where will you post?</span>
+            <span class="collab__hint">Choose one or more</span>
+            <div class="collab__options collab__options--2col" id="collabPlatforms">
+                <label class="collab__opt"><input type="checkbox" name="platforms" value="TikTok"><span>TikTok</span></label>
+                <label class="collab__opt"><input type="checkbox" name="platforms" value="Instagram"><span>Instagram</span></label>
+                <label class="collab__opt"><input type="checkbox" name="platforms" value="YouTube"><span>YouTube</span></label>
+                <label class="collab__opt"><input type="checkbox" name="platforms" value="X"><span>X</span></label>
+                <label class="collab__opt"><input type="checkbox" name="platforms" value="Snapchat"><span>Snapchat</span></label>
+                <label class="collab__opt"><input type="checkbox" name="platforms" value="Other"><span>Other</span></label>
             </div>
-            <label class="collab__field collab__field--wide">
-              <span class="collab__label">Link to your main profile</span>
-              <span class="collab__hint">The account where you'll post the most</span>
-              <input class="collab__input" name="link" type="url" maxlength="300" inputmode="url" placeholder="https://" required>
-            </label>
-            <div class="collab__field collab__field--wide" role="group" aria-labelledby="collabViewsLabel">
-              <span class="collab__label" id="collabViewsLabel">Average views per video</span>
-              <span class="collab__hint">Over the last 30 days</span>
-              <div class="collab__chips" id="collabViews">
-                <label class="collab__chip"><input type="radio" name="views" value="< 1k"><span>Under 1k</span></label>
-                <label class="collab__chip"><input type="radio" name="views" value="1k – 5k"><span>1k to 5k</span></label>
-                <label class="collab__chip"><input type="radio" name="views" value="5k – 20k"><span>5k to 20k</span></label>
-                <label class="collab__chip"><input type="radio" name="views" value="20k – 100k"><span>20k to 100k</span></label>
-                <label class="collab__chip"><input type="radio" name="views" value="100k +"><span>Over 100k</span></label>
-              </div>
+          </div>
+          <label class="collab__q">
+            <span class="collab__label">Link to your main profile</span>
+            <span class="collab__hint">The account where you'll post the most</span>
+            <input class="collab__input" name="link" type="url" maxlength="300" inputmode="url" placeholder="https://" required>
+          </label>
+          <div class="collab__q" role="group" aria-labelledby="collabViewsLabel">
+            <span class="collab__label" id="collabViewsLabel">Average views per video</span>
+            <span class="collab__hint">Over the last 30 days</span>
+            <div class="collab__options" id="collabViews">
+                <label class="collab__opt"><input type="radio" name="views" value="< 1k"><span>Under 1k</span></label>
+                <label class="collab__opt"><input type="radio" name="views" value="1k – 5k"><span>1k to 5k</span></label>
+                <label class="collab__opt"><input type="radio" name="views" value="5k – 20k"><span>5k to 20k</span></label>
+                <label class="collab__opt"><input type="radio" name="views" value="20k – 100k"><span>20k to 100k</span></label>
+                <label class="collab__opt"><input type="radio" name="views" value="100k +"><span>Over 100k</span></label>
             </div>
           </div>
           <p class="collab__error" data-error role="alert" hidden></p>
-          <button class="btn btn--primary collab__submit" type="button" data-next><span>Next</span></button>
+          <div class="collab__foot">
+            <div class="collab__buttons">
+              <button class="btn btn--primary collab__submit" type="button" data-next><span>Next</span></button>
+            </div>
+            <div class="collab__progress" aria-hidden="true"><span style="width: 50%"></span></div>
+            <span class="collab__step-num">Step 1 of 2</span>
+          </div>
         </fieldset>
 
         <fieldset class="collab__step" data-step="2" hidden>
-          <legend class="collab__step-head"><span class="collab__step-num">Step 2 of 2</span><span class="collab__step-title">How to reach you</span></legend>
-          <div class="collab__grid">
-            <div class="collab__field collab__field--wide" role="group" aria-labelledby="collabInterestLabel">
-              <span class="collab__label" id="collabInterestLabel">What interests you?</span>
-              <div class="collab__chips" id="collabInterest">
-              <label class="collab__chip"><input type="radio" name="interest" value="Commission"><span>Commission on sales</span></label>
-              <label class="collab__chip"><input type="radio" name="interest" value="Paid videos"><span>Paid videos</span></label>
-              <label class="collab__chip"><input type="radio" name="interest" value="Both"><span>Both</span></label>
-              </div>
+          <legend class="collab__step-head"><span class="collab__step-title">How to reach you</span></legend>
+          <div class="collab__q" role="group" aria-labelledby="collabInterestLabel">
+            <span class="collab__label" id="collabInterestLabel">What interests you?</span>
+            <div class="collab__options" id="collabInterest">
+                <label class="collab__opt"><input type="radio" name="interest" value="Commission"><span>Commission on sales</span></label>
+                <label class="collab__opt"><input type="radio" name="interest" value="Paid videos"><span>Paid videos</span></label>
+                <label class="collab__opt"><input type="radio" name="interest" value="Both"><span>Both</span></label>
             </div>
-            <label class="collab__field">
-              <span class="collab__label">Email</span>
-              <span class="collab__hint">So we can reply to your request</span>
-              <input class="collab__input" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required>
-            </label>
-            <label class="collab__field">
-              <span class="collab__label">Country</span>
-              <input class="collab__input" name="country" type="text" maxlength="60" autocomplete="country-name" required>
-            </label>
-            <label class="collab__field collab__field--wide">
-              <span class="collab__label">Message <em>(optional)</em></span>
-              <textarea class="collab__input collab__textarea" name="message" maxlength="1000" rows="3" placeholder="Your content, your ideas, anything you'd like us to know"></textarea>
-            </label>
-            <!-- Not shown to people: bots fill it in -->
-            <input class="collab__trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
           </div>
-          <label class="collab__consent">
-            <input type="checkbox" name="consent" required>
-            <span>I'll show #ad on every collab, with no fake reviews or false promises, and I agree that Lovio uses this information to reply to me, as explained in <a href="/legal">Privacy &amp; Terms</a>.</span>
+          <label class="collab__q">
+            <span class="collab__label">Email</span>
+            <span class="collab__hint">So we can reply to your request</span>
+            <input class="collab__input" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required>
           </label>
+          <label class="collab__q">
+            <span class="collab__label">Country</span>
+            <input class="collab__input" name="country" type="text" maxlength="60" autocomplete="country-name" required>
+          </label>
+          <label class="collab__q">
+            <span class="collab__label">Message <em>(optional)</em></span>
+            <textarea class="collab__input collab__textarea" name="message" maxlength="1000" rows="3" placeholder="Your content, your ideas, anything you'd like us to know"></textarea>
+          </label>
+          <!-- Not shown to people: bots fill it in -->
+          <input class="collab__trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="collab__q">
+            <label class="collab__opt collab__opt--consent">
+              <input type="checkbox" name="consent" required>
+              <span>I'll show #ad on every collab, with no fake reviews or false promises, and I agree that Lovio uses this information to reply to me, as explained in <a href="/legal">Privacy &amp; Terms</a>.</span>
+            </label>
+          </div>
           <p class="collab__error" data-error role="alert" hidden></p>
-          <div class="collab__actions">
-            <button class="btn btn--ghost collab__back" type="button" data-back><span>Back</span></button>
-            <button class="btn btn--primary collab__submit" type="submit"><span>Send my request</span></button>
+          <div class="collab__foot">
+            <div class="collab__buttons">
+              <button class="btn btn--ghost collab__back" type="button" data-back><span>Back</span></button>
+              <button class="btn btn--primary collab__submit" type="submit"><span>Send my request</span></button>
+            </div>
+            <div class="collab__progress" aria-hidden="true"><span style="width: 100%"></span></div>
+            <span class="collab__step-num">Step 2 of 2</span>
           </div>
         </fieldset>
       </form>

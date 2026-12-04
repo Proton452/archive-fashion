@@ -6,7 +6,6 @@
   const form = document.getElementById('collabForm');
   if (!form) return;
   const steps = [...form.querySelectorAll('.collab__step')];
-  const bars = [...form.querySelectorAll('.collab__progress span')];
   const t = s => (window.t || (x => x))(s);
   const opened = Date.now();
   let current = 0;
@@ -16,13 +15,13 @@
     const el = errorEl();
     el.textContent = msg;
     el.hidden = false;
-    if (field) { field.classList.add('is-invalid'); field.focus({ preventScroll: true }); field.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    if (field) { field.classList.add('is-invalid'); field.focus({ preventScroll: true }); (field.closest('.collab__q') || field).scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   }
   function clearError(e) {
     const f = e.target;
     f.classList.remove('is-invalid');
-    const group = f.closest('.collab__chips');
-    if (group) group.classList.remove('is-invalid');
+    const group = f.closest('.collab__options');
+    if (group) { group.classList.remove('is-invalid'); group.querySelectorAll('.is-invalid').forEach(i => i.classList.remove('is-invalid')); }
     errorEl().hidden = true;
   }
   form.addEventListener('input', clearError);
@@ -32,7 +31,6 @@
     steps[current].hidden = true;
     current = i;
     steps[i].hidden = false;
-    bars.forEach((b, n) => b.classList.toggle('is-on', n <= i));
     form.scrollIntoView({ behavior: 'smooth', block: 'start' });
     const first = steps[i].querySelector('input:not([type=hidden]):not(.collab__trap), select, textarea');
     if (first && matchMedia('(hover: hover) and (pointer: fine)').matches) first.focus({ preventScroll: true });   // no keyboard popping up on phones
