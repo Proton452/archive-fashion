@@ -5638,3 +5638,8 @@ select.collab__input:invalid { color: var(--text-muted); }
 .collab__done-title { font-size: 1.3rem; font-weight: 700; color: var(--text); margin: 0 0 6px; }
 .collab__done-text { color: var(--text-muted); margin: 0 0 18px; }
 @media (max-width: 560px) { .collab__grid { grid-template-columns: 1fr; } }
+/* Collab strip button: a white pill like the site's other buttons ("See how to order"), not an 8 px
+   rectangle (user); no arrow (only the red sign-up button has one); hover changes colour only */
+.collab-strip__btn { border-radius: 999px; padding: 10px 20px; font-size: 0.85rem; letter-spacing: -0.01em;
+  background: var(--capsule); box-shadow: var(--capsule-edge); border: 0; color: var(--text); }
+@media (hover: hover) { .collab-strip__btn:hover { background: #fff; color: var(--text); border-color: transparent; box-shadow: var(--capsule-edge); } }
