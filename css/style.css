@@ -5765,3 +5765,6 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
 .collab__input.is-invalid:focus { border-color: #D93B36; }
 /* Arabic: links and emails are written left to right (the example "tiktok.com/@…" showed reversed) */
 [dir="rtl"] .collab__input[type=url], [dir="rtl"] .collab__input[type=email] { direction: ltr; text-align: right; }
+/* A field to fix: red border only. The extra light-red ring showed up again on leaving the field
+   (2 red circles, user) */
+.collab__input.is-invalid, .collab__input.is-invalid:focus { border-color: #D93B36; box-shadow: none; }
