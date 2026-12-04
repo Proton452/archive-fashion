@@ -23,6 +23,7 @@
     coins: svg('<circle cx="9" cy="9" r="5.5"/><path d="M14.6 9.6A5.5 5.5 0 1 1 9.6 14.6"/>'),
     chev:  svg('<path d="m9 6 6 6-6 6"/>', 15),
     back:  svg('<path d="m15 6-6 6 6 6"/>', 17),
+    faq:   svg('<path d="M20 11.5a8 7.5 0 0 1-11.6 6.7L4 19.5l1.2-3.8A8 7.5 0 1 1 20 11.5Z"/><path d="M10 9.4a2.1 2.1 0 1 1 2.9 1.9c-.5.2-.9.7-.9 1.2v.3M12 15.2v.1"/>'),
     check: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   };
   const CURRENCY_NAMES = { EUR: 'Euro', USD: 'Dollar', GBP: 'Pound', PLN: 'Złoty', CNY: 'Yuan' };   // as in js/i18n.js
@@ -90,6 +91,17 @@
       const c = row(ICON.coins, t('Currency'), '', Prices.CURRENCIES[cur].symbol + ' ' + cur, 'more');
       c.addEventListener('click', () => { lockWidth(); view = 'cur'; build(); });
       menu.append(line(), g, c);
+    }
+    // Phones / tablets: the FAQ lives here (the bottom bar keeps How to order and Reviews; user). On
+    // computers it's in the top bar already
+    if (window.matchMedia('(max-width: 1023px)').matches) {
+      const q = document.createElement('a');
+      q.className = 'profile-menu__row';
+      q.href = '/faq';
+      q.innerHTML = '<span class="profile-menu__icon">' + ICON.faq + '</span><span class="profile-menu__text"><span class="profile-menu__title"></span></span>' + ICON.chev;
+      q.querySelector('.profile-menu__title').textContent = t('FAQ');
+      q.addEventListener('click', () => close());
+      menu.append(line(), q);
     }
   }
 

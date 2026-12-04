@@ -5558,11 +5558,10 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 /* Bottom bar with 4 icons (How to order, Reviews, FAQ, profile): slightly smaller icon buttons so the
    Men | Women switch keeps room for its words (at 320 px "HerrenDamen" ran together) */
 @media (max-width: 1023px) {
-  .tabbar__icon, .tabbar__profile .profile-btn__trigger { width: 42px; height: 46px; }
+  .tabbar__icon, .tabbar__profile .profile-btn__trigger { width: 44px; height: 46px; }   /* 2 icons + profile now (FAQ moved into the profile menu) */
   .tabbar__opt { padding: 0 6px; white-space: nowrap; }
 }
 @media (max-width: 380px) {
-  .tabbar__icon, .tabbar__profile .profile-btn__trigger { width: 36px; }
   .tabbar__opt { font-size: 14px; padding: 0 4px; }
 }
 /* Phones: the profile menu is as wide as its content (like on computers), right-aligned above the profile
