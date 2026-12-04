@@ -5477,3 +5477,4 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 .rstrip__card { width: 300px; min-width: 300px; max-width: 300px; flex: none; overflow: hidden; }
 .rstrip__group { width: max-content; }
 @media (max-width: 768px) { .rstrip__card { width: 260px; min-width: 260px; max-width: 260px; } }
+.rstrip__country { color: var(--text-muted); font-weight: 400; }

@@ -124,6 +124,7 @@ archive-fashion/
 ## Avis clients — data/reviews.json + js/reviews.js (2026-12-04)
 
 - Une seule source pour /reviews (grille `#reviewsWall` : vidéos et photos, puis avis texte, puis 4 cartes squelettes « … » tant qu'il n'y a pas d'avis texte) et /how-to-order (bande `#reviewsStrip` qui défile lentement, texte seul, 2 rangées en sens inverse sur ordi, 1 sur téléphone, pause au survol / toucher, immobile si « réduire les animations » ; complétée par des squelettes jusqu'à 12 cartes).
+- Pays écrit en gris (« Verified buyer · France », « Hugo B. · France »), traduit, au lieu des petits drapeaux dessinés (moches) ou emoji (Windows affiche « FR » dans une boîte). Bande : les avis TEXTE `strip: true` d'abord ; les avis photo / vidéo ne la complètent que tant qu'il n'y a pas 12 avis texte (leur force est l'image, sur /reviews).
 - Ajouter un avis : le coller TEL QUEL depuis Trustpilot dans un emplacement vide (retirer `"todo": true`), `strip: true` pour la bande (10 à 15 visés). Jamais d'avis inventé ou réécrit. Un nouveau texte a besoin d'une ligne dans chaque i18n/<lang>.js (sinon il reste en anglais).
 - Photo d'avis = bouton qui ouvre une visionneuse (✕, Échap, clic à côté) ; vidéo = YouTube chargé seulement au clic. Pas de flou sur la bande (rien derrière, et les flous qui bougent faisaient saccader).
 - How to order : emplacement de la vidéo de 45 s en haut (`.howto-video`, squelette « Video tutorial coming soon » à remplacer par l'iframe), puis la bande, puis les étapes.
