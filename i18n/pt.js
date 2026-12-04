@@ -1,7 +1,9 @@
 /* Generated translations — English text → pt. Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
+ "First order?": "Primeira encomenda?",
+ "Pick and pay for your item": "Escolhe e paga o artigo",
+ "Check the photos, then pay shipping": "Vê as fotos e paga o envio",
  "Your order in 3 steps": "A tua encomenda em 3 passos",
- "Check the photos, then ship": "Vê as fotos e envia",
  "Trustpilot · 725+ reviews": "Trustpilot · +725 avaliações",
  "Your first order in 7 simple steps": "A tua primeira encomenda em 7 passos simples",
  "Sign up for free with our link to unlock up to 500€ in shipping coupons. Without our link, you won't get the bonus.": "Regista-te grátis com o nosso link para desbloquear até 500€ em cupões de envio. Sem o nosso link, não tens o bónus.",
@@ -369,9 +371,7 @@ window.I18N_DICT = {
   "Up to 500€ off shipping": "Até 500 € de desconto no envio",
   "Get up to 500€ off shipping": "Até 500 € de desconto no envio",
   "Help": "Ajuda",
-  "New to Lovegobuy?": "Novo na Lovegobuy?",
   "Order in 3 steps": "Encomende em 3 passos",
   "Sign up with our link": "Cadastre-se com o nosso link",
-  "Pick your item and size": "Escolha artigo e tamanho",
   "Check the QC photos, then ship": "Confira as fotos QC e envie",
 };

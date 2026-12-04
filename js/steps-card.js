@@ -1,4 +1,4 @@
-/* ─── "New to Lovegobuy?" card in the catalog (Men / Women) ───────────────────
+/* ─── "First order?" card in the catalog (Men / Women) ───────────────────
    One card in the grid, in place of the 12th item, on the All tab without a search: how to
    order in 3 steps, the signup button (500€ coupons) and a link to the full guide. Seen by
    anyone who scrolls, without pushing the catalog down (sections under / above the catalog
@@ -40,15 +40,16 @@
   }
 
   function fill(el) {
-    el.querySelector('.steps-card__eyebrow').textContent = t('New to Lovegobuy?');
+    el.querySelector('.steps-card__eyebrow').textContent = t('First order?');
     el.querySelector('.steps-card__title').textContent = t('Your order in 3 steps');
     const li = el.querySelectorAll('.steps-card__list li');
     li[0].textContent = t('Sign up with our link');
-    li[1].textContent = t('Pick your item and size');
-    li[2].textContent = t('Check the photos, then ship');
-    // Proof (web designer): the same Trustpilot score and count as everywhere else on the site
+    li[1].textContent = t('Pick and pay for your item');
+    li[2].textContent = t('Check the photos, then pay shipping');
+    // Proof (web designer): written like the home page's Trustpilot line (no "·", user)
+    // Steps 2 and 3 say there are two payments, item then shipping: what surprises new customers (user)
     el.querySelector('.steps-card__proof strong').textContent = t('4.3');
-    el.querySelector('.steps-card__proof span:last-child').textContent = t('Trustpilot · 725+ reviews');
+    el.querySelector('.steps-card__proof span:last-child').textContent = t('from 725+ reviews on Trustpilot');
     const cta = el.querySelector('.steps-card__cta');
     cta.textContent = t('Get up to 500€ off shipping');
     cta.insertAdjacentHTML('beforeend', ARROW_SVG);
