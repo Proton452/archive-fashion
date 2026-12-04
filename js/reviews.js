@@ -56,7 +56,7 @@
     if (!r) return '<figure class="rstrip__card rstrip__card--skeleton" aria-hidden="true"><div class="rstrip__stars">★★★★★</div><p class="rstrip__text">…</p><figcaption><strong>…</strong></figcaption></figure>';
     return '<figure class="rstrip__card"><div class="rstrip__stars">' + stars(r.rating) + '</div>' +
       '<p class="rstrip__text">' + esc(t(r.text)) + '</p><figcaption><strong>' + esc(r.name) + '</strong>' +
-      (r.country ? '<span class="rstrip__country">' + esc(t(r.country)) + '</span>' : '')   // no dot: bold black name, grey country already tell them apart (user) + '</figcaption></figure>';
+      (r.country ? '<span class="rstrip__country">' + esc(t(r.country)) + '</span>' : '') + '</figcaption></figure>';   // no dot before the country: bold black name, grey country already tell them apart (user)
   }
 
   let data = [];
