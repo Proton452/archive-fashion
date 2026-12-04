@@ -14,6 +14,7 @@
 (function () {
   const wall = document.getElementById('reviewsWall');
   const strip = document.getElementById('reviewsStrip');
+  const textsBox = document.getElementById('reviewsTexts');   // text reviews on /reviews (columns)
   if (!wall && !strip) return;
 
   const t = s => (window.t ? window.t(s) : s);
@@ -84,7 +85,10 @@
       const media = data.filter(r => isReal(r) && r.type !== 'text');
       const texts = data.filter(r => isReal(r) && r.type === 'text');
       const empty = Math.min(SKELETON_WALL, data.filter(r => !isReal(r) && r.type === 'text').length);
-      wall.innerHTML = media.map(wallCard).join('') + texts.map(wallCard).join('') + Array.from({ length: texts.length ? 0 : empty }, wallSkeleton).join('');
+      const cell = html => '<div class="reviews__cell">' + html + '</div>';   // the spacing sits on this plain wrapper: margins spill across columns
+      const textHtml = texts.map(r => (textsBox ? cell(wallCard(r)) : wallCard(r))).join('') + Array.from({ length: texts.length ? 0 : empty }, () => (textsBox ? cell(wallSkeleton()) : wallSkeleton())).join('');
+      wall.innerHTML = media.map(wallCard).join('') + (textsBox ? '' : textHtml);
+      if (textsBox) textsBox.innerHTML = textHtml;
     }
     if (strip) {
       // Text reviews first (short, about ordering worries); photo / video reviews only fill the band

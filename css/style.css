@@ -5485,3 +5485,30 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 .rstrip__country .cflag { vertical-align: 0; }
 .cflag-wrap { display: inline-flex; vertical-align: -2px; }
 .cflag-wrap .cflag { margin: 0; width: 15px; height: 15px; vertical-align: 0; }
+
+/* Review cards redone like the product cards (user found them ugly): no hover effect at all (no red
+   outline, no lift), the photo / video runs to the card's edges, text a bit bigger and darker, the
+   "Verified buyer" tick in grey */
+.review-card { padding: 0; gap: 0; overflow: hidden; border: 0; transform: none; transition: none; }
+@media (hover: hover) { .review-card:hover { border-color: transparent; transform: none; } }
+.review-card__photo { margin: 0; border-radius: 0; }
+.review-card__stars { margin: 16px 18px 8px; font-size: 0.85rem; }
+.review-card__text { margin: 0 18px 16px; font-size: 14px; line-height: 1.55; color: rgba(36, 27, 25, 0.78); }
+.review-card__author { margin: auto 18px 16px; }
+.review-card__author strong { font-size: 14px; }
+.review-card__check { color: rgba(36, 27, 25, 0.45); font-weight: 600; }
+.review-card__avatar { width: 32px; height: 32px; font-size: 0.68rem; }
+/* Text reviews under the photo / video ones: columns (masonry), each card only as tall as its text, so
+   short reviews leave no empty space (in a grid they took the height of the longest in their row) */
+.reviews__texts { column-count: 4; column-gap: 1.25rem; margin-top: 1.25rem; }
+.reviews__texts .review-card { display: flex; width: 100%; margin: 0 0 1.25rem; break-inside: avoid; }
+.reviews__texts .review-card__author { margin-top: 0; }
+@media (max-width: 1100px) { .reviews__texts { column-count: 3; } }
+@media (max-width: 860px) { .reviews__texts { column-count: 2; column-gap: 0.75rem; } .reviews__texts .review-card { margin-bottom: 0.75rem; } }
+@media (max-width: 560px) { .reviews__texts { column-count: 1; } }
+.reviews__cell { break-inside: avoid; padding-bottom: 1.25rem; }   /* spacing on a plain wrapper: card margins spilled to the next column's top (columns started 10-13 px apart) */
+.reviews__texts .review-card { margin: 0; }
+@media (max-width: 860px) { .reviews__cell { padding-bottom: 0.75rem; } }
+/* How to order, computers: the video's top lines up with the "Create your Lovegobuy account" card (that card
+   is raised by 0.4rem, the right column wasn't: 6-7 px apart, user) */
+@media (min-width: 901px) { .order-aside { margin-top: -0.4rem; } }
