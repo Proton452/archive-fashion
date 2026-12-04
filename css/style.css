@@ -5590,3 +5590,5 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 }
 @media (max-width: 380px) { .tabbar__label { font-size: 10px; } .tabbar__icon, .tabbar__profile .profile-btn__trigger { min-width: 40px; padding: 0 3px; } }
 @media (max-width: 350px) { .tabbar__opt { font-size: 13px; padding: 0 2px; } .tabbar__label { font-size: 9.5px; } }
+/* A page title without a line under it (FAQ, user): the questions come closer */
+.page-hero:not(:has(.page-hero__sub)) { padding-bottom: 0.5rem; }
