@@ -1,6 +1,6 @@
 /* Generated translations — English text → pt. Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
- "Sign up and unlock your bonus": "Regista-te e desbloqueia o teu bónus",
+ "Sign up and unlock your bonus": "Regista-te e desbloqueia o bónus",
  "First order?": "Primeira encomenda?",
  "Pick and pay for your item": "Escolhe e paga o artigo",
  "Check the photos, then pay shipping": "Vê as fotos e paga o envio",
@@ -95,7 +95,7 @@ window.I18N_DICT = {
  "for way less": "por muito menos",
  "Shipped worldwide via Lovegobuy": "Envio para todo o mundo através da Lovegobuy",
  "How it works": "Como funciona",
- "from 725+ reviews on Trustpilot": "segundo +725 avaliações no Trustpilot",
+ "from 725+ reviews on Trustpilot": "em +725 avaliações no Trustpilot",
  "Best Sellers": "Mais vendidos",
  "International": "Seleções",
  "Other clubs": "Outros clubes",
