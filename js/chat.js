@@ -295,6 +295,7 @@
     discord: 'Ask on Discord',
     howto:   'See the full ordering guide',
     faq:     'Read the FAQ',
+    collab:  'Apply to collab',
   };
 
   // Site pages keep the creator slug (/faq/football) like the rest of the site
@@ -307,8 +308,8 @@
   function actionButton(kind) {
     const a = el('a', 'chat-action chat-action--' + kind, t(BUTTON_LABELS[kind]));
     if (kind === 'signup') a.insertAdjacentHTML('beforeend', ARROW_SVG);
-    if (kind === 'faq' || kind === 'howto') {
-      a.href = sitePath(kind === 'faq' ? 'faq' : 'how-to-order');
+    if (kind === 'faq' || kind === 'howto' || kind === 'collab') {
+      a.href = sitePath(kind === 'faq' ? 'faq' : kind === 'collab' ? 'collab' : 'how-to-order');
       a.addEventListener('click', () => track('chat_page_link', { page: kind }));
       return a;
     }

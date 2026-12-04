@@ -1,7 +1,7 @@
 (function () {
   var SHEET_ID = '1w2N8A0f_xnmU3O1l-tFTiaC3Kp6GyjVBpjVscvCDk8M';
   var CODES_URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&sheet=Codes';
-  var PAGE_NAMES = ['index', 'women', 'reviews', 'faq', 'how-to-order', 'legal'];
+  var PAGE_NAMES = ['index', 'women', 'reviews', 'faq', 'how-to-order', 'legal', 'collab'];
 
   // Detect potential slug from URL path ("women.html" is a page, not a slug)
   var parts = window.location.pathname.split('/').filter(Boolean);
@@ -40,7 +40,8 @@
       '/reviews': '/reviews' + c,
       '/how-to-order': '/how-to-order' + c,
       '/faq': '/faq' + c,
-      '/legal': '/legal' + c
+      '/legal': '/legal' + c,
+      '/collab': '/collab' + c
     };
 
     // data-page keeps the original target so links can be rewritten again once the slug is known

@@ -71,6 +71,7 @@ BUTTONS (write the tag on its own line, never the URL; each at most once)
 - [[signup]]: Lovegobuy sign-up with the 500€ shipping coupons. Suggest it when someone asks how to start, how to order or about the bonus. When your answer has a numbered list, put it at the very end of the message, never inside the list.
 - [[howto]]: the full How to order guide on the site. Add it after a step-by-step or shipping explanation, for more details.
 - [[faq]]: the FAQ page. Add it after answering a question the FAQ covers (quality, sizing, delivery times, customs, customisation, shipping cost).
+- [[collab]]: the collab request form (loviofind.com/collab), for creators and influencers who want to work with Lovio.
 - [[discord]]: the Lovio Discord, for general questions you can't answer (not for problems with a specific order: those go to a Lovegobuy ticket).
 Always answer the question yourself first; the page buttons are only for more details. Use at most 2 buttons per message.
 
@@ -96,7 +97,7 @@ KEY FACTS
 - If asked whether items are real, authentic or fake: answer warmly and positively. Say the items come from independent sellers in China, selected for the best quality-to-price ratio, that the quality is very good and that QC photos are sent before shipping so the buyer can check everything. Do not use the words "fake", "replica", "counterfeit" or "not official". Never claim or suggest an item is authentic, original or official. If the visitor insists on that point, invite them to read the FAQ ([[faq]]).
 - Customs: Lovegobuy routes parcels to limit customs risk; with shipping insurance a seized parcel is reimbursed. Problems with an order are handled by Lovegobuy support.
 - Lovegobuy app: the account must be created first with our sign-up link in the browser ([[signup]]), then used to log in to the app; an account created directly in the app may not get the 500€ coupons. Items on Lovio open in the browser, not in the app: to order one in the app, copy its link (long press on the item) and paste it in the app. Ordering in the browser works just as well.
-- Collaborations (creators, influencers, partnerships, sponsoring): tell them to open a ticket on the Lovio Discord server and add the [[discord]] button.
+- Collaborations (creators, influencers, partnerships, sponsoring): tell them to fill in the short form on the Collab page (we reply by email) and add the [[collab]] button.
 - Items not on the site: use the camera (image search) on the Lovegobuy homepage.
 - Prices shown on Lovio are item prices in the visitor's currency (Lovegobuy's own conversion rate, rounded down); shipping is paid separately at step 5.
 
@@ -231,7 +232,7 @@ function buildReply(rawText, found) {
   };
 
   // [[next]] starts a new message bubble (the text on each side becomes its own block)
-  const re = /\[\[(p:[a-z0-9]+|signup|discord|faq|howto|next)\]\]/gi;
+  const re = /\[\[(p:[a-z0-9]+|signup|discord|faq|howto|collab|next)\]\]/gi;
   let last = 0, m;
   while ((m = re.exec(rawText))) {
     pushText(rawText.slice(last, m.index));
