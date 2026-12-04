@@ -5514,7 +5514,7 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 @media (min-width: 901px) { .order-aside { margin-top: -0.4rem; } }
 /* The band now moves from js/reviews.js (one clock: Safari's CSS animation drifted and jumped back on
    hover); no CSS animation, the transform is set each frame */
-.rstrip__track { animation: none; will-change: transform; }
+.rstrip__track, .rstrip__row--2 .rstrip__track { animation: none; will-change: transform; }   /* row 2's old CSS animation (more specific) was still running on computers */
 
 /* Text reviews in a tidy grid (the masonry columns looked messy, user): same 4 columns as the photo /
    video cards, cards of a row the same height, long texts cut at 5 lines with "Read more" */
