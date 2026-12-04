@@ -5565,3 +5565,15 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
   .tabbar__icon, .tabbar__profile .profile-btn__trigger { width: 36px; }
   .tabbar__opt { font-size: 14px; padding: 0 4px; }
 }
+/* Phones: the profile menu is as wide as its content (like on computers), right-aligned above the profile
+   button, instead of the bar's full width (user) */
+@media (max-width: 1023px) {
+  .tabbar .profile-menu { left: auto; right: 0; width: max-content; min-width: 240px; max-width: calc(100vw - 24px); }
+  [dir="rtl"] .tabbar .profile-menu { right: auto; left: 0; }
+}
+/* Arabic (right to left): Men sits on the right, so the switch's white thumb starts on the right and
+   slides left for Women (it stayed on the left: it showed "Women" active on the Men page) */
+@media (max-width: 1023px) {
+  [dir="rtl"] .tabbar__thumb { left: auto; right: 3px; }
+  [dir="rtl"] .tabbar__seg.is-second .tabbar__thumb { translate: -100% 0; }
+}
