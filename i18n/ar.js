@@ -13,7 +13,7 @@ window.I18N_DICT = {
  "For now, you only pay for the item. The seller sends it to the Lovegobuy warehouse, usually in 2 to 5 days. Customisation (name, number, patch) adds 1 to 2 weeks.": "في الوقت الحالي تدفع ثمن المنتج فقط. يرسله البائع إلى مستودع Lovegobuy، عادةً خلال 2 إلى 5 أيام. الطباعة (اسم، رقم، شعار) تضيف أسبوعًا إلى أسبوعين.",
  "Choose your shipping line and apply your coupons. Allow about 10 days depending on the line. You can add Lovegobuy's parcel insurance as an option.": "اختر خط الشحن وطبّق كوبوناتك. احسب حوالي 10 أيام حسب الخط. يمكنك إضافة تأمين الطرد من Lovegobuy اختياريًا.",
  "Check the photos of your item": "تحقق من صور منتجك",
- "At the warehouse, Lovegobuy takes real photos of your item. If you don't like it or there's a defect, you can get a refund before it ships.": "في المستودع، تلتقط Lovegobuy صورًا حقيقية لمنتجك. إذا لم يعجبك أو كان به عيب، يمكنك استرداد أموالك قبل الشحن.",
+ "At the warehouse, Lovegobuy takes real photos of your item. If you don't like it or there's a defect, you can get a refund before paying for shipping.": "في المستودع، تلتقط Lovegobuy صورًا حقيقية لمنتجك. إذا لم يعجبك أو كان به عيب، يمكنك استرداد أموالك قبل دفع الشحن.",
  "Collab": "تعاون",
  "Collab | Lovio": "Collab | Lovio",
  "Let's create together": "لنصنع المحتوى معًا",

@@ -1,5 +1,5 @@
 /* First item ever clicked on this device (localStorage; user: once, not every visit), 2 s: Lovegobuy opens through /go (go.html), a short stop that says where
-   the visitor is going ("Taking you to Lovegobuy… You'll see the real photos before it ships."), then
+   the visitor is going ("Taking you to Lovegobuy… You'll see the real photos before paying for shipping"), then
    goes on (web designer's idea; user: first click only, then straight to Lovegobuy).
    Works on every link to a Lovegobuy product (catalog cards, Photos window, chat, jersey pop-up):
    after the page's own handlers, if the click still opens the link, its address is swapped for this

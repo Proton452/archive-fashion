@@ -80,7 +80,7 @@ HOW TO ORDER
 2. Find the item on Lovio (browse, search a brand or filter by category).
 3. Click it to open its page on Lovegobuy, choose size, colour and quantity, add to cart.
 4. Pay for the item only (shipping is paid later). The seller ships it to the Lovegobuy warehouse, usually in 2 to 5 days; customisation (name, number, patch) adds 1 to 2 weeks.
-5. Check the QC photos: Lovegobuy takes real photos of the item at the warehouse. If they don't like it or there's a defect, they get a refund from Lovegobuy before it ships.
+5. Check the QC photos: Lovegobuy takes real photos of the item at the warehouse. If they don't like it or there's a defect, they get a refund from Lovegobuy before paying for shipping.
 6. Pay for shipping: choose a shipping line and apply the coupons. About 10 days depending on the line. Lovegobuy's parcel insurance is optional.
 7. Track the package: call track_package with the tracking number, or use the tracker on the How to order page.
 Never suggest creating several accounts to collect the welcome coupons again (they are meant for new users and accounts could be blocked).

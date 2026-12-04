@@ -13,7 +13,7 @@ window.I18N_DICT = {
  "For now, you only pay for the item. The seller sends it to the Lovegobuy warehouse, usually in 2 to 5 days. Customisation (name, number, patch) adds 1 to 2 weeks.": "Voorlopig betaal je alleen het artikel. De verkoper stuurt het naar het Lovegobuy-magazijn, meestal in 2 tot 5 dagen. Bedrukking (naam, nummer, patch) kost 1 tot 2 weken extra.",
  "Choose your shipping line and apply your coupons. Allow about 10 days depending on the line. You can add Lovegobuy's parcel insurance as an option.": "Kies je verzendlijn en gebruik je coupons. Reken op ongeveer 10 dagen, afhankelijk van de lijn. Je kunt optioneel de pakketverzekering van Lovegobuy toevoegen.",
  "Check the photos of your item": "Controleer de foto's van je artikel",
- "At the warehouse, Lovegobuy takes real photos of your item. If you don't like it or there's a defect, you can get a refund before it ships.": "In het magazijn maakt Lovegobuy echte foto's van je artikel. Vind je het niet mooi of is er een defect, dan krijg je vóór verzending je geld terug.",
+ "At the warehouse, Lovegobuy takes real photos of your item. If you don't like it or there's a defect, you can get a refund before paying for shipping.": "In het magazijn maakt Lovegobuy echte foto's van je artikel. Vind je het niet mooi of is er een defect, dan krijg je je geld terug voordat je de verzending betaalt.",
  "Collab | Lovio": "Collab | Lovio",
  "Let's create together": "Laten we samen creëren",
  "Get paid to create. 100+ creators already partnered.": "Maak content en word ervoor betaald. Al 100+ creators werken met ons samen.",
