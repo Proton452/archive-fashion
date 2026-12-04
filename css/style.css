@@ -5530,3 +5530,28 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 @media (max-width: 560px) { .reviews__texts { grid-template-columns: minmax(0, 1fr); } }
 .review-card__author { display: flex; align-items: center; gap: 6px; }
 .review-card__author strong { font-size: 14px; color: var(--text); }
+
+/* Phones / tablets: the profile menu in the bottom bar looks like the computer one (user): white (no
+   glass: see below), rounder corners, grey text with the value / hint lighter, no divider lines
+   (a small gap groups the rows), the current choice in black. Rows stay finger-sized (44 px) */
+@media (max-width: 1023px) {
+  .tabbar .profile-menu, .profile-menu:not(.profile-menu--floating) {
+    /* nearly opaque: inside the bottom bar the blur can't work (the bar stops it), and at 62 % the
+       products showed through the text */
+    background: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 24px;
+    padding: 6px;
+    box-shadow: inset 0 1px 0 #fff, 0 8px 30px -8px rgba(60, 20, 20, 0.22);
+  }
+  .tabbar .profile-menu .profile-menu__row { color: rgba(36, 27, 25, 0.6); border-radius: 999px; padding: 11px 14px; font-size: 15px; }
+  .tabbar .profile-menu .profile-menu__icon { color: inherit; }
+  .tabbar .profile-menu .profile-menu__icon--red { color: var(--accent); }
+  .tabbar .profile-menu .profile-menu__value,
+  .tabbar .profile-menu .profile-menu__text small,
+  .tabbar .profile-menu .profile-menu__row > svg:last-child { color: rgba(36, 27, 25, 0.42); }
+  .tabbar .profile-menu .profile-menu__back,
+  .tabbar .profile-menu .profile-menu__choice.is-on { color: var(--text); }
+  .tabbar .profile-menu .profile-menu__sep { height: 0; margin: 3px 0; background: none; }
+  .tabbar .profile-menu .profile-menu__row:active { background: #fff; color: var(--text); }
+}
