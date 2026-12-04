@@ -37,7 +37,7 @@ window.I18N_DICT = {
  "Open menu": "Abrir el menú",
  "Football jerseys &": "Camisetas de fútbol y",
  "trending finds": "hallazgos en tendencia",
- "Women's fits & trending finds": "Looks de mujer y hallazgos en tendencia",
+ "Women's fits &": "Looks de mujer y",
  "for way less": "por mucho menos",
  "Shipped worldwide via Lovegobuy": "Envío a todo el mundo a través de Lovegobuy",
  "How it works": "Cómo funciona",

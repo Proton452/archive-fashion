@@ -5577,3 +5577,6 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
   [dir="rtl"] .tabbar__thumb { left: auto; right: 3px; }
   [dir="rtl"] .tabbar__seg.is-second .tabbar__thumb { translate: -100% 0; }
 }
+/* Phones: Men and Women titles break at the same place, 3 lines each ("Football jerseys & / trending
+   finds / for way less", "Women's fits & / trending finds / for way less"), in every language (user) */
+@media (max-width: 600px) { .hero__title .hero__nowrap { display: block; } }

@@ -36,7 +36,7 @@ window.I18N_DICT = {
  "Open menu": "فتح القائمة",
  "Football jerseys &": "قمصان كرة القدم و",
  "trending finds": "أحدث الصيحات",
- "Women's fits & trending finds": "إطلالات نسائية وأحدث الصيحات",
+ "Women's fits &": "إطلالات نسائية و",
  "for way less": "بسعر أقل بكثير",
  "Shipped worldwide via Lovegobuy": "الشحن إلى جميع أنحاء العالم عبر Lovegobuy",
  "How it works": "كيف يعمل",
