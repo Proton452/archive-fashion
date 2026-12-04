@@ -9,7 +9,7 @@ window.I18N_DICT = {
  "Click the item and you'll land on its Lovegobuy page. Choose your size, colour and quantity, then add it to your cart.": "Clique sur l'article et tu arrives sur sa page Lovegobuy. Choisis ta taille, ta couleur et la quantité, puis ajoute-le au panier.",
  "For now, you only pay for the item. The seller sends it to the Lovegobuy warehouse, usually in 2 to 5 days. Customisation (name, number, patch) adds 1 to 2 weeks.": "Pour l'instant, tu paies seulement l'article. Le vendeur l'envoie à l'entrepôt Lovegobuy, en général en 2 à 5 jours. Un flocage (nom, numéro, patch) ajoute 1 à 2 semaines.",
  "Choose your shipping line and apply your coupons. Allow about 10 days depending on the line. You can add Lovegobuy's parcel insurance as an option.": "Choisis ta ligne de livraison et applique tes coupons. Compte environ 10 jours selon la ligne choisie. Tu peux ajouter l'assurance colis de Lovegobuy, en option.",
- "Check your QC photos": "Vérifie tes photos QC",
+ "Check the photos of your item": "Vérifie les photos de ton article",
  "At the warehouse, Lovegobuy takes real photos of your item. Look at them before shipping: if something's wrong, you see it before the parcel leaves and can contact Lovegobuy support.": "À l'entrepôt, Lovegobuy prend de vraies photos de ton article. Regarde-les avant d'expédier : si quelque chose ne va pas, tu le vois avant que le colis parte et tu peux contacter le support Lovegobuy.",
  "Collab | Lovio": "Collab | Lovio",
  "Let's create together": "Créons ensemble",

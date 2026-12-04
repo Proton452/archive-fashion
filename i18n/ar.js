@@ -9,7 +9,7 @@ window.I18N_DICT = {
  "Click the item and you'll land on its Lovegobuy page. Choose your size, colour and quantity, then add it to your cart.": "اضغط على المنتج وستصل إلى صفحته على Lovegobuy. اختر المقاس واللون والكمية، ثم أضفه إلى السلة.",
  "For now, you only pay for the item. The seller sends it to the Lovegobuy warehouse, usually in 2 to 5 days. Customisation (name, number, patch) adds 1 to 2 weeks.": "في الوقت الحالي تدفع ثمن المنتج فقط. يرسله البائع إلى مستودع Lovegobuy، عادةً خلال 2 إلى 5 أيام. الطباعة (اسم، رقم، شعار) تضيف أسبوعًا إلى أسبوعين.",
  "Choose your shipping line and apply your coupons. Allow about 10 days depending on the line. You can add Lovegobuy's parcel insurance as an option.": "اختر خط الشحن وطبّق كوبوناتك. احسب حوالي 10 أيام حسب الخط. يمكنك إضافة تأمين الطرد من Lovegobuy اختياريًا.",
- "Check your QC photos": "تحقق من صور QC",
+ "Check the photos of your item": "تحقق من صور منتجك",
  "At the warehouse, Lovegobuy takes real photos of your item. Look at them before shipping: if something's wrong, you see it before the parcel leaves and can contact Lovegobuy support.": "في المستودع، تلتقط Lovegobuy صورًا حقيقية لمنتجك. راجعها قبل الشحن: إذا كان هناك خطأ، ستراه قبل خروج الطرد ويمكنك التواصل مع دعم Lovegobuy.",
  "Collab": "تعاون",
  "Collab | Lovio": "Collab | Lovio",
