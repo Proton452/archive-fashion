@@ -5755,3 +5755,7 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
 .btn.collab__dark { background: var(--text); color: #fff; border-color: var(--text); box-shadow: 0 1px 2px rgba(36, 27, 25, 0.12); }
 @media (hover: hover) { .btn.collab__dark:hover { background: #3a2e2b; border-color: #3a2e2b; color: #fff; box-shadow: 0 1px 2px rgba(36, 27, 25, 0.12); transform: none; } }
 .btn.collab__dark:active { background: #3a2e2b; }
+/* Collab fields while typing: no dark ring around them (user: "un cercle noir", moche); the border only
+   gets a little darker so you still see where you type */
+.collab__input:focus { border-color: rgba(36, 27, 25, 0.28); box-shadow: none; }
+.collab__input.is-invalid:focus { border-color: #D93B36; }
