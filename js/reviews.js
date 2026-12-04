@@ -123,6 +123,7 @@
   // little; hover / touch / keyboard focus eases the speed down to a stop, then back up. Rows only move
   // while on screen; nothing moves under "reduce motion" (the CSS makes them scrollable instead)
   const SPEED = 35;                 // px per second: slow, readable
+  const DPR = window.devicePixelRatio || 1;
   const rowsState = [];
   let raf = 0, last = 0, held = false, visible = true;
   function startBand() {
@@ -131,31 +132,43 @@
     strip.querySelectorAll('.rstrip__row').forEach((row, i) => {
       const track = row.querySelector('.rstrip__track');
       const group = track.querySelector('.rstrip__group');
-      rowsState.push({ row, track, group, dir: i % 2 ? 1 : -1, x: 0, v: SPEED * (i % 2 ? 1.1 : 1) });
+      rowsState.push({ row, track, group, dir: i % 2 ? 1 : -1, x: 0, v: SPEED * (i % 2 ? 1.1 : 1), w: 0, on: false });
     });
+    measure();
     if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
   }
+  // Sizes are read once (and when the window changes), not every frame: reading them 60 times a second
+  // made iPhones stutter while the page scrolled
+  function measure() {
+    rowsState.forEach(s => { s.on = s.row.offsetWidth > 0; s.w = s.group.offsetWidth; });
+  }
+  addEventListener('resize', () => { if (rowsState.length) measure(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (rowsState.length) measure(); });
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;   // a hidden tab doesn't make the rows jump
     last = now;
     if (!visible) return;
     rowsState.forEach((s, i) => {
-      if (!s.row.offsetWidth) return;                              // the 2nd row is hidden on phones
-      const w = s.group.offsetWidth;                               // one copy of the cards (the track holds two)
-      if (!w) return;
+      if (!s.on || !s.w) return;                                   // the 2nd row is hidden on phones
+      const w = s.w;                                               // one copy of the cards (the track holds two)
       const target = held ? 0 : SPEED * (i % 2 ? 1.1 : 1);
       s.v += (target - s.v) * Math.min(1, dt * 6);                 // eases to a stop / back up in ~0.5 s
       s.x = (s.x + s.v * dt) % w;
-      const tx = s.dir < 0 ? -s.x : s.x - w;                       // row 1 goes left, row 2 right
-      s.track.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,0,0)';
+      let tx = s.dir < 0 ? -s.x : s.x - w;                         // row 1 goes left, row 2 right
+      tx = Math.round(tx * DPR) / DPR;                             // on whole screen pixels: the text doesn't shimmer
+      s.track.style.transform = 'translate3d(' + tx + 'px,0,0)';
     });
   }
   if (strip) {
     const hold = on => () => { held = on; };
     strip.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') held = true; });
     strip.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') held = false; });
-    strip.addEventListener('touchstart', hold(true), { passive: true });
+    // Touch: a finger resting on the band stops it (to read); a finger scrolling the page over it
+    // doesn't (the band kept braking and restarting while the page was scrolled, user)
+    let tx0 = 0, ty0 = 0;
+    strip.addEventListener('touchstart', e => { held = true; tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY; }, { passive: true });
+    strip.addEventListener('touchmove', e => { const t0 = e.touches[0]; if (held && Math.hypot(t0.clientX - tx0, t0.clientY - ty0) > 8) held = false; }, { passive: true });
     strip.addEventListener('touchend', hold(false), { passive: true });
     strip.addEventListener('touchcancel', hold(false), { passive: true });
     strip.addEventListener('focusin', hold(true));
