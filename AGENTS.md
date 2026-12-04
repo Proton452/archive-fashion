@@ -218,3 +218,5 @@ Le sheet doit être partagé en « Lecture pour tous avec le lien ».
 - Proposer d'abord les idées (surtout design), attendre validation avant de coder
 - Animations subtiles uniquement (CSS pur, performance prioritaire)
 - Aucune librairie UI, aucun framework
+
+- **Noms d'articles traduits** (2026-12-04, demandé par l'utilisateur) : `js/names.js` traduit seulement le type d'article (« Sweater » → « Pull »), la marque reste. Ordre : type d'abord en fr/es/pt/it/ar (« Pull Ralph Lauren »), marque d'abord en de/nl. Types ambigus (hat, suit) et noms de modèles (Dunk Low) non traduits. La recherche trouve les deux (« pull » et « sweater »). Pour ajouter un type : une ligne dans le tableau `D`.

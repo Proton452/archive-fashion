@@ -360,7 +360,7 @@ function searchScorer(query) {
   const found = (text, padded, term) => term.length >= 3 ? text.includes(term) : padded.includes(' ' + term + ' ');
 
   return p => {
-    const text   = normalizeBrand((p.name || '') + ' ' + (p.brand || ''));
+    const text   = normalizeBrand((p.name || '') + ' ' + (p.brand || '') + ' ' + (window.localName ? localName(p.name || '', p.brand, p.article) : ''));
     const padded = ' ' + text + ' ';
     let hits = 0;
     groups.forEach(g => { if (g.some(t => found(text, padded, t))) hits++; });
@@ -648,7 +648,7 @@ function appendNextBatch(size = PAGE_SIZE, more = false) {   // more: other chun
   batch.forEach((p, i) => {
     const globalIdx = batchStart + i;
     const name    = p.name    || '';
-    const displayName = formatName(name);
+    const displayName = window.localName ? localName(name, p.brand, p.article, formatName) : formatName(name);   // kind of item translated (js/names.js)
     const brand   = p.brand   || '';
     const price   = p.price   || '';
     const image   = cloudinaryOptimize(
@@ -862,6 +862,8 @@ document.addEventListener('localechange', () => {
   grid.querySelectorAll('.product-card').forEach(card => {
     const priceEl = card.querySelector('.product-card__price');
     if (priceEl && card._product) priceEl.textContent = card._product.price;
+    const nameEl = card.querySelector('.product-card__name'), cp = card._product;
+    if (nameEl && cp && window.localName) { const dn = localName(cp.name || '', cp.brand, cp.article, formatName); nameEl.textContent = dn; nameEl.dataset.tooltip = dn; }
   });
   generateFilterDropdown();   // chips + Category menu labels
   if (!emptyState.hidden && allProducts.length) showEmptyState();
