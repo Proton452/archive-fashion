@@ -382,8 +382,8 @@ window.I18N_DICT = {
  "Request sent | Lovio": "تم إرسال الطلب | Lovio",
  "Interested in working with us? Get paid to create.": "<strong>هل تريد العمل معنا؟</strong> احصل على أجر مقابل صناعة المحتوى.",
  "I'll show #ad on every collab, with no fake reviews or false promises, and I agree that Lovio uses this information to reply to me, as explained in Privacy & Terms.": "سأضع #ad على كل تعاون، دون تقييمات مزيفة أو وعود كاذبة، وأوافق على أن تستخدم Lovio هذه المعلومات للرد عليّ، كما هو موضح في <a href=\"/legal\">الخصوصية والشروط</a>.",
- "Lovio (loviofind.com) lists products available on Lovegobuy and links to them. We don't sell, make or ship any products. We only ask for your email if you send a collab request.": "يعرض Lovio (loviofind.com) منتجات متوفرة على Lovegobuy ويحيل إليها. نحن لا نبيع أي منتج ولا نصنعه ولا نشحنه. ولا نطلب بريدك الإلكتروني إلا إذا أرسلت طلب تعاون.",
- "Collab requests: if you fill in the form on the Collab page, your email, platforms, profile link, average views, what interests you, country and message are saved in a Google Sheet so we can reply to you.": "<strong>طلبات التعاون:</strong> إذا ملأت النموذج في صفحة Collab، يتم حفظ بريدك الإلكتروني ومنصاتك ورابط حسابك ومتوسط مشاهداتك وما يهمك وبلدك ورسالتك في جدول Google Sheets حتى نتمكن من الرد عليك.",
+ "Lovio (loviofind.com) lists products available on Lovegobuy and links to them. We don't sell, make or ship any products. We only ask for your username and email if you send a collab request.": "يعرض Lovio (loviofind.com) منتجات متوفرة على Lovegobuy ويحيل إليها. نحن لا نبيع أي منتج ولا نصنعه ولا نشحنه. ولا نطلب اسم المستخدم وبريدك الإلكتروني إلا إذا أرسلت طلب تعاون.",
+ "Collab requests: if you fill in the form on the Collab page, your username, email, platforms, profile link, average views, what interests you, country and message are saved in a Google Sheet so we can reply to you.": "<strong>طلبات التعاون:</strong> إذا ملأت النموذج في صفحة Collab، يتم حفظ اسم المستخدم وبريدك الإلكتروني ومنصاتك ورابط حسابك ومتوسط مشاهداتك وما يهمك وبلدك ورسالتك في جدول Google Sheets حتى نتمكن من الرد عليك.",
  "The account where you'll post the most": "الحساب الذي ستنشر عليه أكثر",
  "Over the last 30 days": "خلال آخر 30 يومًا",
  "So we can reply to your request": "لكي نرد عليك بخصوص طلبك",
@@ -394,4 +394,6 @@ window.I18N_DICT = {
  "Choose one or more": "اختر منصة أو أكثر",
  "Where will you post?": "أين ستنشر؟",
  "Get paid to create. It takes about 1 minute": "اصنع المحتوى وسندفع لك. يستغرق حوالي دقيقة واحدة",
+ "Your username": "اسم المستخدم الخاص بك",
+ "So we know what to call you": "لكي نعرف كيف نناديك",
 };

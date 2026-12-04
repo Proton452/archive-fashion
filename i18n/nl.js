@@ -377,8 +377,8 @@ window.I18N_DICT = {
  "Request sent | Lovio": "Aanvraag verstuurd | Lovio",
  "Interested in working with us? Get paid to create.": "<strong>Wil je met ons samenwerken?</strong> Word betaald om te creëren.",
  "I'll show #ad on every collab, with no fake reviews or false promises, and I agree that Lovio uses this information to reply to me, as explained in Privacy & Terms.": "Ik zet #ad bij elke samenwerking, zonder nepreviews of valse beloftes, en ik ga ermee akkoord dat Lovio deze gegevens gebruikt om me te antwoorden, zoals uitgelegd in <a href=\"/legal\">Privacy en voorwaarden</a>.",
- "Lovio (loviofind.com) lists products available on Lovegobuy and links to them. We don't sell, make or ship any products. We only ask for your email if you send a collab request.": "Lovio (loviofind.com) toont producten die op Lovegobuy te koop zijn en linkt ernaar. We verkopen, maken of verzenden geen producten. We vragen alleen om je e-mail als je een samenwerkingsverzoek stuurt.",
- "Collab requests: if you fill in the form on the Collab page, your email, platforms, profile link, average views, what interests you, country and message are saved in a Google Sheet so we can reply to you.": "<strong>Samenwerkingsverzoeken:</strong> als je het formulier op de Collab-pagina invult, worden je e-mail, platforms, profiellink, gemiddelde weergaven, wat je interesseert, land en bericht opgeslagen in een Google Sheet zodat we je kunnen antwoorden.",
+ "Lovio (loviofind.com) lists products available on Lovegobuy and links to them. We don't sell, make or ship any products. We only ask for your username and email if you send a collab request.": "Lovio (loviofind.com) toont producten die op Lovegobuy te koop zijn en linkt ernaar. We verkopen, maken of verzenden geen producten. We vragen alleen om je gebruikersnaam en e-mail als je een samenwerkingsverzoek stuurt.",
+ "Collab requests: if you fill in the form on the Collab page, your username, email, platforms, profile link, average views, what interests you, country and message are saved in a Google Sheet so we can reply to you.": "<strong>Samenwerkingsverzoeken:</strong> als je het formulier op de Collab-pagina invult, worden je gebruikersnaam, e-mail, platforms, profiellink, gemiddelde weergaven, wat je interesseert, land en bericht opgeslagen in een Google Sheet zodat we je kunnen antwoorden.",
  "The account where you'll post the most": "Het account waarop je het meest gaat posten",
  "Over the last 30 days": "Over de afgelopen 30 dagen",
  "So we can reply to your request": "Om je te antwoorden over je aanvraag",
@@ -389,4 +389,6 @@ window.I18N_DICT = {
  "Choose one or more": "Kies er een of meer",
  "Where will you post?": "Waar ga je posten?",
  "Get paid to create. It takes about 1 minute": "Maak content en word ervoor betaald. Duurt ongeveer 1 minuut",
+ "Your username": "Je gebruikersnaam",
+ "So we know what to call you": "Zodat we weten hoe we je moeten noemen",
 };

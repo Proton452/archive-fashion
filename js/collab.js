@@ -1,4 +1,4 @@
-/* /collab: 2-step form (user). Step 1 = their content (platforms, profile link, views), step 2 = how
+/* /collab: 2-step form (user). Step 1 = their content (username, platforms, profile link, views), step 2 = how
    to reach them (what interests them, email, country, message, #ad + privacy box). Each step is checked
    before going on, pointing at the first field to fix. Sent to api/collab.js (a row in the Google
    Sheet), then on to /collab/thanks. */
@@ -41,6 +41,7 @@
 
   function checkStep(i) {
     if (i === 0) {
+      if (!f.username.value.trim()) { showError(t('Please fill in all the fields.'), f.username); return false; }
       if (!checked('platforms').length) {
         const g = document.getElementById('collabPlatforms');
         g.classList.add('is-invalid');
@@ -91,7 +92,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          platforms: checked('platforms'), link: f.link.value, views: checked('views')[0],
+          username: f.username.value, platforms: checked('platforms'), link: f.link.value, views: checked('views')[0],
           interest: checked('interest')[0], email: f.email.value, country: f.country.value,
           message: f.message.value, website: f.website.value, consent: f.consent.checked,
           elapsed: Date.now() - opened, lang: (window.I18N && I18N.lang) || 'en',

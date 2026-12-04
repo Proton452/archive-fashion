@@ -378,8 +378,8 @@ window.I18N_DICT = {
  "Request sent | Lovio": "Pedido enviado | Lovio",
  "Interested in working with us? Get paid to create.": "<strong>Queres trabalhar connosco?</strong> Recebe para criar conteúdo.",
  "I'll show #ad on every collab, with no fake reviews or false promises, and I agree that Lovio uses this information to reply to me, as explained in Privacy & Terms.": "Vou mostrar #ad em cada colaboração, sem avaliações nem promessas falsas, e aceito que a Lovio use estas informações para me responder, como explicado em <a href=\"/legal\">Privacidade e termos</a>.",
- "Lovio (loviofind.com) lists products available on Lovegobuy and links to them. We don't sell, make or ship any products. We only ask for your email if you send a collab request.": "O Lovio (loviofind.com) lista produtos disponíveis na Lovegobuy e liga para eles. Não vendemos, fabricamos nem enviamos nenhum produto. Só pedimos o teu e-mail se enviares um pedido de colaboração.",
- "Collab requests: if you fill in the form on the Collab page, your email, platforms, profile link, average views, what interests you, country and message are saved in a Google Sheet so we can reply to you.": "<strong>Pedidos de colaboração:</strong> se preencheres o formulário da página Collab, o teu e-mail, plataformas, link do perfil, visualizações médias, o que te interessa, país e mensagem são guardados numa folha do Google Sheets para te podermos responder.",
+ "Lovio (loviofind.com) lists products available on Lovegobuy and links to them. We don't sell, make or ship any products. We only ask for your username and email if you send a collab request.": "O Lovio (loviofind.com) lista produtos disponíveis na Lovegobuy e liga para eles. Não vendemos, fabricamos nem enviamos nenhum produto. Só pedimos o teu nome de utilizador e e-mail se enviares um pedido de colaboração.",
+ "Collab requests: if you fill in the form on the Collab page, your username, email, platforms, profile link, average views, what interests you, country and message are saved in a Google Sheet so we can reply to you.": "<strong>Pedidos de colaboração:</strong> se preencheres o formulário da página Collab, o teu nome de utilizador, e-mail, plataformas, link do perfil, visualizações médias, o que te interessa, país e mensagem são guardados numa folha do Google Sheets para te podermos responder.",
  "The account where you'll post the most": "A conta onde vais publicar mais",
  "Over the last 30 days": "Nos últimos 30 dias",
  "So we can reply to your request": "Para te respondermos sobre o teu pedido",
@@ -390,4 +390,6 @@ window.I18N_DICT = {
  "Choose one or more": "Escolhe uma ou mais",
  "Where will you post?": "Onde vais publicar?",
  "Get paid to create. It takes about 1 minute": "Cria conteúdo e nós pagamos-te. Demora cerca de 1 minuto",
+ "Your username": "O teu nome de utilizador",
+ "So we know what to call you": "Para sabermos como te chamar",
 };

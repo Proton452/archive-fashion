@@ -1,7 +1,7 @@
 /* Collab requests from /collab (user, 2026-12-04): the form's answers become a row in a Google Sheet.
    The Sheet's Apps Script (scripts/collab-sheet.gs) is published as a web app; its address goes in the
    Vercel env var COLLAB_SHEET_URL. Nothing is stored here.
-   2 steps since 2026-12-04 (user): no name; several platforms; average views instead of followers;
+   2 steps since 2026-12-04 (user): a username, not a real name; several platforms; average views instead of followers;
    what interests them (commission / paid videos / both); one box for #ad + privacy.
    Spam: a hidden field people don't see ("website") and a minimum time on the page; both make the
    request look sent, without saving it. */
@@ -23,6 +23,7 @@ module.exports = async (req, res) => {
 
   const platforms = Array.isArray(body.platforms) ? [...new Set(body.platforms.map(p => clean(p, 20)))] : [];
   const d = {
+    username:  clean(body.username, 60),
     email:     clean(body.email, 120),
     platforms: platforms.join(', '),
     link:      clean(body.link, 300),
@@ -32,7 +33,7 @@ module.exports = async (req, res) => {
     message:   clean(body.message, 1000),
     lang:      clean(body.lang, 5),
   };
-  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) && platforms.length && platforms.every(p => PLATFORMS.includes(p)) &&
+  const ok = d.username && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) && platforms.length && platforms.every(p => PLATFORMS.includes(p)) &&
     /^https?:\/\/\S+\.\S+/.test(d.link) && VIEWS.includes(d.views) && INTERESTS.includes(d.interest) && d.country && body.consent === true;
   if (!ok) { res.status(400).json({ error: 'Please check the form.' }); return; }
 
@@ -41,7 +42,7 @@ module.exports = async (req, res) => {
 
   const row = {
     date: new Date().toISOString(),
-    email: cell(d.email), platforms: d.platforms, link: cell(d.link), views: d.views,
+    username: cell(d.username), email: cell(d.email), platforms: d.platforms, link: cell(d.link), views: d.views,
     interest: d.interest, country: cell(d.country), message: cell(d.message), lang: d.lang,
   };
   const controller = new AbortController();

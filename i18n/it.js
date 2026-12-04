@@ -378,8 +378,8 @@ window.I18N_DICT = {
  "Request sent | Lovio": "Richiesta inviata | Lovio",
  "Interested in working with us? Get paid to create.": "<strong>Vuoi lavorare con noi?</strong> Fatti pagare per creare contenuti.",
  "I'll show #ad on every collab, with no fake reviews or false promises, and I agree that Lovio uses this information to reply to me, as explained in Privacy & Terms.": "Mostrerò #ad in ogni collaborazione, senza recensioni né promesse false, e accetto che Lovio usi queste informazioni per rispondermi, come spiegato in <a href=\"/legal\">Privacy e termini</a>.",
- "Lovio (loviofind.com) lists products available on Lovegobuy and links to them. We don't sell, make or ship any products. We only ask for your email if you send a collab request.": "Lovio (loviofind.com) elenca prodotti disponibili su Lovegobuy e rimanda a essi. Non vendiamo, produciamo né spediamo alcun prodotto. Chiediamo la tua email solo se invii una richiesta di collaborazione.",
- "Collab requests: if you fill in the form on the Collab page, your email, platforms, profile link, average views, what interests you, country and message are saved in a Google Sheet so we can reply to you.": "<strong>Richieste di collaborazione:</strong> se compili il modulo della pagina Collab, la tua email, le piattaforme, il link al profilo, le visualizzazioni medie, cosa ti interessa, il paese e il messaggio vengono salvati in un Google Sheet per poterti rispondere.",
+ "Lovio (loviofind.com) lists products available on Lovegobuy and links to them. We don't sell, make or ship any products. We only ask for your username and email if you send a collab request.": "Lovio (loviofind.com) elenca prodotti disponibili su Lovegobuy e rimanda a essi. Non vendiamo, produciamo né spediamo alcun prodotto. Chiediamo il tuo nickname e la tua email solo se invii una richiesta di collaborazione.",
+ "Collab requests: if you fill in the form on the Collab page, your username, email, platforms, profile link, average views, what interests you, country and message are saved in a Google Sheet so we can reply to you.": "<strong>Richieste di collaborazione:</strong> se compili il modulo della pagina Collab, il tuo nickname, la tua email, le piattaforme, il link al profilo, le visualizzazioni medie, cosa ti interessa, il paese e il messaggio vengono salvati in un Google Sheet per poterti rispondere.",
  "The account where you'll post the most": "L'account su cui pubblicherai di più",
  "Over the last 30 days": "Negli ultimi 30 giorni",
  "So we can reply to your request": "Per risponderti sulla tua richiesta",
@@ -390,4 +390,6 @@ window.I18N_DICT = {
  "Choose one or more": "Scegline una o più",
  "Where will you post?": "Dove pubblicherai?",
  "Get paid to create. It takes about 1 minute": "Crea contenuti e ti paghiamo. Ci vuole circa 1 minuto",
+ "Your username": "Il tuo nickname",
+ "So we know what to call you": "Per sapere come chiamarti",
 };
