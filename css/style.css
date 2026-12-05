@@ -5797,6 +5797,11 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
 @media (max-width: 599px) and (max-width: 839px), (max-width: 599px) and (hover: none), (max-width: 599px) and (pointer: coarse) {
   .tabbar { left: 12%; right: 12%; }   /* 76 % wide: below Safari's ~80 % (see the iPhone Safari note above) */
   .tabbar__opt { font-size: 14px; }
+  /* Shorter bar: the 3 icons closer together so Men | Women gets the room back (user: "Homme et Femme
+     étaient plus étirés avant") */
+  .tabbar { gap: 0; padding: 5px; }
+  .tabbar__icon, .tabbar__profile .profile-btn__trigger { min-width: 36px; padding: 0 2px; }
+  .tabbar__label { font-size: 10px; }
 }
 @media (max-width: 340px) { .tabbar { left: 12px; right: 12px; } }   /* 320 px phones: Men | Women and the icons need the full width (FR / PT / DE / ES overflowed at 76 %); Safari's band may show there */
 /* Phones, scrolled: the tabs + search bar sits 12 px closer to the small logo (25 px between them looked
