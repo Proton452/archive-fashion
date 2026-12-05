@@ -96,6 +96,16 @@
       c.addEventListener('click', () => { lockWidth(); view = 'cur'; build(); });
       menu.append(line(), g, c);
     }
+    // Collab, one line (user: before the FAQ, no second line), for the few creators who look for it
+    // (user: only for those interested); the catalog's infinite scroll means almost nobody reaches
+    // the "Apply to collab" button at the bottom
+    const k = document.createElement('a');
+    k.className = 'profile-menu__row';
+    k.href = '/collab';
+    k.innerHTML = '<span class="profile-menu__icon">' + ICON.cam + '</span><span class="profile-menu__text"><span class="profile-menu__title"></span></span>' + ICON.chev;
+    k.querySelector('.profile-menu__title').textContent = t('Creator collab');
+    k.addEventListener('click', () => close());
+    menu.append(line(), k);
     // Phones / tablets: the FAQ lives here (the bottom bar keeps How to order and Reviews; user). On
     // computers it's in the top bar already
     if (!window.matchMedia(DESK).matches) {
@@ -105,18 +115,8 @@
       q.innerHTML = '<span class="profile-menu__icon">' + ICON.faq + '</span><span class="profile-menu__text"><span class="profile-menu__title"></span></span>' + ICON.chev;
       q.querySelector('.profile-menu__title').textContent = t('FAQ');
       q.addEventListener('click', () => close());
-      menu.append(line(), q);
+      menu.append(q);
     }
-    // Collab: last, for the few creators who look for it (user: only for those interested); the
-    // catalog's infinite scroll means almost nobody reaches the "Apply to collab" button at the bottom
-    const k = document.createElement('a');
-    k.className = 'profile-menu__row';
-    k.href = '/collab';
-    k.innerHTML = '<span class="profile-menu__icon">' + ICON.cam + '</span><span class="profile-menu__text"><span class="profile-menu__title"></span><small></small></span>' + ICON.chev;
-    k.querySelector('.profile-menu__title').textContent = t('Collab');
-    k.querySelector('small').textContent = t('For creators');
-    k.addEventListener('click', () => close());
-    menu.append(window.matchMedia(DESK).matches ? line() : '', k);
   }
 
   function buildChoice() {
