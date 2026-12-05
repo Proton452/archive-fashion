@@ -5787,7 +5787,7 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .bar-hidden .shop-bar, .nav-hidden .shop-bar { transform: translateY(calc(-1 * (var(--header-h, 170px) + var(--nav-top) + 60px))); }
   .shop-bar { transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease, background-color 0.3s, box-shadow 0.3s, visibility 0s linear 0s; }
-  .bar-hidden .shop-bar, .nav-hidden .shop-bar { visibility: hidden; transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease, background-color 0.3s, box-shadow 0.3s, visibility 0s linear 0.28s; }   /* hidden as soon as its fade (0.28 s) ends: Safari changes its top band only then (user: the band lagged behind) */
+  .bar-hidden .shop-bar, .nav-hidden .shop-bar { visibility: hidden; transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.15s ease, background-color 0.3s, box-shadow 0.3s, visibility 0s linear 0.15s; }   /* going away: quicker fade (0.15 s) and hidden right after, Safari only drops its top band once the bar is hidden (user: the band lagged when the bars left) */   /* hidden as soon as its fade (0.28 s) ends: Safari changes its top band only then (user: the band lagged behind) */
   .tabbar { box-shadow: inset 0 1px 0 #fff, 0 2px 10px -4px rgba(60, 20, 20, 0.2), 0 6px 18px -12px rgba(60, 20, 20, 0.2);
     transition: transform 0.38s var(--ease-slide), bottom 0.38s var(--ease-slide), opacity 0.3s, visibility 0s linear 0s; }
   .nav-hidden .tabbar, html.chat-open .tabbar { visibility: hidden; transition: transform 0.38s var(--ease-slide), bottom 0.38s var(--ease-slide), opacity 0.3s, visibility 0s linear 0.38s; }
