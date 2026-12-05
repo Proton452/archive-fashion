@@ -5795,7 +5795,7 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
      followed it in one jump halfway through sliding away ("descend en 2 coups", user) */
 }
 @media (max-width: 599px) and (max-width: 839px), (max-width: 599px) and (hover: none), (max-width: 599px) and (pointer: coarse) {
-  .tabbar { left: 12%; right: 12%; }   /* 76 % wide: below Safari's ~80 % (see the iPhone Safari note above) */
+  .tabbar { left: 10.5%; right: 10.5%; }   /* 79 % wide (76 % before, user wanted it longer): just below Safari's ~80 % (see the iPhone Safari note above). If the pink band comes back: 12 % */
   .tabbar__opt { font-size: 14px; }
   /* Shorter bar: the 3 icons closer together so Men | Women gets the room back (user: "Homme et Femme
      étaient plus étirés avant") */
