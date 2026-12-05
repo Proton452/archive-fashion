@@ -5807,3 +5807,8 @@ html.edge-11 .back-to-top { display: none !important; }
     transition: transform 0.38s var(--ease-slide), opacity 0.3s, visibility 0s linear 0s; }
   .nav-hidden .tabbar, html.chat-open .tabbar { visibility: hidden; transition: transform 0.38s var(--ease-slide), opacity 0.3s, visibility 0s linear 0.38s; }
 }
+/* Round 3 (user: the pink bottom band shows only while the Men | Women bar is visible):
+   12 = bar 24 px from the bottom, 13 = 34 px, 14 = narrower bar (76 % of the width) at 14 px */
+html.edge-12 { --tabbar-gap: 24px; }
+html.edge-13 { --tabbar-gap: 34px; }
+@media (max-width: 599px) { html.edge-14 .tabbar { left: 12%; right: 12%; } html.edge-14 .tabbar__opt { font-size: 14px; } }
