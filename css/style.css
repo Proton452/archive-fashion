@@ -5821,17 +5821,9 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
    bar (user: "pour Lovio aussi"). Its transition already had opacity 0.28 s */
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .nav > * { transition: opacity 0.28s ease, transform 0.38s cubic-bezier(0.4, 0, 0.2, 1); }   /* transform kept: the logo shrinks on scroll (.nav-compact) */
-  /* Going away, the logo fades more slowly (0.45 s): Safari drops its top band a moment after the tabs
-     bar is hidden, and the logo was gone before the band ("Lovio disparaît d'abord, le rectangle après") */
-  .nav-hidden .nav > * { transition: opacity 0.4s linear, transform 0.38s cubic-bezier(0.4, 0, 0.2, 1); }
   .nav-hidden .nav > * { opacity: 0; }   /* its content only: fading .nav itself also faded its blur layer (::before), and Safari redrew that blur late ("le flou a de la latence", user) */
 }
 /* Phones: the stuck tabs + search bar is position: fixed (js/scroll-nav.js markStuck, .is-fixed), its
    place kept by .shop-bar-spacer: a stuck sticky bar made iPhone Safari paint its top band, late */
 .shop-bar.is-fixed { position: fixed; left: 0; right: 0; }
-/* …and the top bar itself slides away a bit more slowly (0.5 s, starting gently; coming back stays 0.38 s),
-   else the logo left the screen before Safari's band went anyway */
-@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
-  .nav-hidden .nav { transition: transform 0.5s cubic-bezier(0.45, 0, 0.7, 0.2), opacity 0.28s ease, background-color 0.3s, box-shadow 0.3s; }
-  .nav-hidden .shop-bar { transition: transform 0.5s cubic-bezier(0.45, 0, 0.7, 0.2), opacity 0.28s ease, background-color 0.3s, box-shadow 0.3s, visibility 0s linear 0.28s; }
 }
