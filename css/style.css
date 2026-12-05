@@ -5811,9 +5811,9 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
 }
 /* Phones: the bottom bar also fades while it slides away (and back). The user's screen recording showed
    iPhone Safari freezing fixed elements while it shrinks its address bar (~0.15 s), then the bar jumping
-   to its new place and finishing its slide: "descend en 2 coups". Faded by then, the jump doesn't show */
+   to its new place and finishing its slide: "descend en 2 coups". Faded by then, the jump doesn't show. 0.38 s / 0.22 s felt a bit fast (user): 0.45 s slide, 0.28 s fade */
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .nav-hidden .tabbar { opacity: 0; }
-  .tabbar { transition: transform 0.38s var(--ease-slide), opacity 0.22s ease, visibility 0s linear 0s; }
-  .nav-hidden .tabbar, html.chat-open .tabbar { transition: transform 0.38s var(--ease-slide), opacity 0.22s ease, visibility 0s linear 0.38s; }
+  .tabbar { transition: transform 0.45s var(--ease-slide), opacity 0.28s ease, visibility 0s linear 0s; }
+  .nav-hidden .tabbar, html.chat-open .tabbar { transition: transform 0.45s var(--ease-slide), opacity 0.28s ease, visibility 0s linear 0.45s; }
 }
