@@ -391,5 +391,4 @@ window.I18N_DICT = {
  "Choose your country.": "اختر بلدك.",
  "Free account on Lovegobuy, our partner": "حساب مجاني على Lovegobuy، شريكنا",
  "Create your free Lovegobuy account": "أنشئ حسابك المجاني على Lovegobuy",
- "Creator collab": "تعاون صنّاع المحتوى",
 };

@@ -386,5 +386,4 @@ window.I18N_DICT = {
  "Choose your country.": "Kies je land.",
  "Free account on Lovegobuy, our partner": "Gratis account bij Lovegobuy, onze partner",
  "Create your free Lovegobuy account": "Gratis Lovegobuy-account maken",
- "Creator collab": "Creator-collab",
 };

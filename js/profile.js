@@ -103,7 +103,7 @@
     k.className = 'profile-menu__row';
     k.href = '/collab';
     k.innerHTML = '<span class="profile-menu__icon">' + ICON.cam + '</span><span class="profile-menu__text"><span class="profile-menu__title"></span></span>' + ICON.chev;
-    k.querySelector('.profile-menu__title').textContent = t('Creator collab');
+    k.querySelector('.profile-menu__title').textContent = t('Collab');
     k.addEventListener('click', () => close());
     menu.append(line(), k);
     // Phones / tablets: the FAQ lives here (the bottom bar keeps How to order and Reviews; user). On
