@@ -6,7 +6,6 @@ window.I18N_DICT = {
  "Your order in 3 steps": "Je bestelling in 3 stappen",
  "Trustpilot · 725+ reviews": "Trustpilot · 725+ reviews",
  "Your first order in 7 simple steps": "Je eerste bestelling in 7 eenvoudige stappen",
- "Sign up for free with our link to unlock up to 500€ in shipping coupons. Without our link, you won't get the bonus.": "Meld je gratis aan via onze link om tot 500€ aan verzendcoupons te ontgrendelen. Zonder onze link krijg je de bonus niet.",
  "Browse the catalog, search for a brand or filter by category until you find what you want.": "Blader door de catalogus, zoek een merk of filter op categorie tot je vindt wat je wilt.",
  "Click the item and you'll land on its Lovegobuy page. Choose your size, colour and quantity, then add it to your cart.": "Klik op het artikel en je komt op de Lovegobuy-pagina. Kies je maat, kleur en aantal en voeg het toe aan je winkelwagen.",
  "For now, you only pay for the item. The seller sends it to the Lovegobuy warehouse, usually in 2 to 5 days. Customisation (name, number, patch) adds 1 to 2 weeks.": "Voorlopig betaal je alleen het artikel. De verkoper stuurt het naar het Lovegobuy-magazijn, meestal in 2 tot 5 dagen. Bedrukking (naam, nummer, patch) kost 1 tot 2 weken extra.",
@@ -386,4 +385,5 @@ window.I18N_DICT = {
  "Choose your country.": "Kies je land.",
  "Free account on Lovegobuy, our partner": "Gratis account bij Lovegobuy, onze partner",
  "Create your account via the button": "Maak je account via de knop",
+ "Sign up for free via the button below to unlock up to 500€ in shipping coupons. Without this button, you won't get the bonus.": "Meld je gratis aan via de knop hieronder om tot 500€ aan verzendcoupons te ontgrendelen. Zonder deze knop krijg je de bonus niet.",
 };

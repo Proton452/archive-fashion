@@ -6,7 +6,6 @@ window.I18N_DICT = {
  "Your order in 3 steps": "A tua encomenda em 3 passos",
  "Trustpilot · 725+ reviews": "Trustpilot · +725 avaliações",
  "Your first order in 7 simple steps": "A tua primeira encomenda em 7 passos simples",
- "Sign up for free with our link to unlock up to 500€ in shipping coupons. Without our link, you won't get the bonus.": "Regista-te grátis com o nosso link para desbloquear até 500€ em cupões de envio. Sem o nosso link, não tens o bónus.",
  "Browse the catalog, search for a brand or filter by category until you find what you want.": "Explora o catálogo, pesquisa uma marca ou filtra por categoria até encontrares o que queres.",
  "Click the item and you'll land on its Lovegobuy page. Choose your size, colour and quantity, then add it to your cart.": "Clica no artigo e chegas à sua página na Lovegobuy. Escolhe o tamanho, a cor e a quantidade, e adiciona-o ao carrinho.",
  "For now, you only pay for the item. The seller sends it to the Lovegobuy warehouse, usually in 2 to 5 days. Customisation (name, number, patch) adds 1 to 2 weeks.": "Por agora, só pagas o artigo. O vendedor envia-o para o armazém da Lovegobuy, normalmente em 2 a 5 dias. A personalização (nome, número, patch) acrescenta 1 a 2 semanas.",
@@ -387,4 +386,5 @@ window.I18N_DICT = {
  "Choose your country.": "Escolhe o teu país.",
  "Free account on Lovegobuy, our partner": "Conta grátis na Lovegobuy, a nossa parceira",
  "Create your account via the button": "Cria a tua conta pelo botão",
+ "Sign up for free via the button below to unlock up to 500€ in shipping coupons. Without this button, you won't get the bonus.": "Regista-te grátis pelo botão abaixo para desbloquear até 500€ em cupões de envio. Sem passar por este botão, não tens o bónus.",
 };
