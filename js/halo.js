@@ -6,9 +6,6 @@
    Same method as ScaleLab's BackdropCanvas, tinted with the logo's colours.
    Redrawn only when the width changes or the height changes a lot (a phone's
    address bar showing / hiding must not redraw at every scroll). */
-// TEMPORARY (2026-12-05): ?edge=1…5 hides one suspect at a time, to find what makes iPhone Safari
-// (iOS 26) paint solid bands at the top and bottom (see the end of css/style.css). Remove once found.
-try { const edge = new URLSearchParams(location.search).get('edge'); if (edge) document.documentElement.classList.add('edge-' + edge); } catch (e) {}
 (function () {
   const BASE = [247, 245, 245];                     // --page
   const POOLS = [                                   // x, y, spread x, spread y (fractions of the screen), colour, strength
