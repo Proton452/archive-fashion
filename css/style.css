@@ -5829,3 +5829,18 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
 /* FAQ « 500€ bonus » answer: its own sign-up button, so the text can say « via the button below » (user) */
 .faq-item__cta { padding: 0 1.5rem 1.25rem; }
 .faq-item__cta .btn { max-width: 100%; }
+/* Phones: the "Order in 3 steps" card never makes its row taller than the product cards (user: its row
+   was longer, by 7 to 36 px in French / German in Safari). contain: size = the row takes the product
+   cards' height and the card stretches to it; its content is tightened below to fit */
+@media (max-width: 768px) {
+  .collection__grid > .steps-card { contain: size layout style; overflow: hidden; gap: 5px; padding: 11px 10px; }
+  .steps-card__more { display: none; }   /* "How it works →": the Guide is in the bottom bar */
+}
+@media (max-width: 400px) {
+  .collection__grid > .steps-card { gap: 4px; }
+  .steps-card__eyebrow { display: none; }   /* "First order?": the title says it */
+  .steps-card__list { gap: 3px; }
+  .steps-card__list li { line-height: 1.2; }
+  .steps-card__cta.btn { padding: 6px 5px; line-height: 1.2; }
+}
+@media (max-width: 340px) { .steps-card__proof { display: none; } }   /* 320 px phones */
