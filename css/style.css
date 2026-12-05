@@ -5826,4 +5826,6 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
 /* Phones: the stuck tabs + search bar is position: fixed (js/scroll-nav.js markStuck, .is-fixed), its
    place kept by .shop-bar-spacer: a stuck sticky bar made iPhone Safari paint its top band, late */
 .shop-bar.is-fixed { position: fixed; left: 0; right: 0; }
-}
+/* FAQ « 500€ bonus » answer: its own sign-up button, so the text can say « via the button below » (user) */
+.faq-item__cta { padding: 0 1.5rem 1.25rem; }
+.faq-item__cta .btn { max-width: 100%; }

@@ -232,7 +232,6 @@ window.I18N_DICT = {
  "Why are there no logos on the product photos?": "لماذا لا توجد شعارات في صور المنتجات؟",
  "Sellers remove logos from their photos to avoid being banned from the marketplace. This is standard practice. When you receive your item, the logo will be there exactly as expected.": "يزيل البائعون الشعارات من صورهم لتجنّب حظرهم من السوق. هذه ممارسة شائعة. عندما تستلم منتجك، سيكون الشعار موجودًا تمامًا كما تتوقع.",
  "What is the 500€ bonus and how do I use it?": "ما هي مكافأة 500€ وكيف أستخدمها؟",
- "When you sign up on Lovegobuy using our referral link, you receive 500€ in shipping coupons. These are applied directly to offset your shipping costs. You must use our specific link for the bonus to activate, the standard signup page won't include it.": "عندما تسجّل في Lovegobuy عبر رابط الإحالة الخاص بنا، تحصل على قسائم شحن بقيمة 500€. تُطبَّق مباشرةً لتخفيض تكاليف الشحن. يجب استخدام رابطنا لتفعيل المكافأة، فصفحة التسجيل العادية لا تتضمنها.",
  "How does sizing work?": "كيف أختار المقاس؟",
  "For football jerseys, sizing is European so you can order your usual size. Always check the seller's size guide just in case. You can tell it is Chinese sizing when sizes start at M and go up to 3XL, 4XL and beyond. In that case, use the table below to find your size. When between two sizes, always size up.": "قمصان كرة القدم بمقاسات أوروبية، لذا يمكنك طلب مقاسك المعتاد. تحقّق دائمًا من دليل المقاسات لدى البائع احتياطًا. تعرف أن المقاسات صينية عندما تبدأ من M وتصل إلى 3XL و4XL وما فوق. في هذه الحالة استخدم الجدول أدناه. وإذا كنت بين مقاسين فاختر الأكبر دائمًا.",
  "Asian to European size conversion": "تحويل المقاسات الآسيوية إلى الأوروبية",
@@ -391,4 +390,5 @@ window.I18N_DICT = {
  "Free account on Lovegobuy, our partner": "حساب مجاني على Lovegobuy، شريكنا",
  "Create your account via the button": "أنشئ حسابك عبر الزر",
  "Sign up for free via the button below to unlock up to 500€ in shipping coupons. Without this button, you won't get the bonus.": "سجّل مجانًا عبر الزر أدناه لتحصل على ما يصل إلى 500€ من قسائم الشحن. بدون هذا الزر لن تحصل على المكافأة.",
+ "When you sign up on Lovegobuy via the button below, you receive up to 500€ in shipping coupons. They are applied directly to lower your shipping costs. Sign up via this button for the bonus to activate: the standard signup page doesn't include it.": "عند التسجيل في Lovegobuy عبر الزر أدناه، تحصل على ما يصل إلى 500 € من قسائم الشحن. تُطبَّق مباشرةً لتخفيض تكاليف الشحن. سجّل عبر هذا الزر لتفعيل المكافأة: صفحة التسجيل العادية لا تتضمنها.",
 };
