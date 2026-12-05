@@ -5844,3 +5844,8 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
   .steps-card__cta.btn { padding: 6px 5px; line-height: 1.2; }
 }
 @media (max-width: 340px) { .steps-card__proof { display: none; } }   /* 320 px phones */
+/* "Your order in 3 steps" on one line (user), sized from the card's width (cqi = 1 % of its content
+   width): fits in French / Spanish / Italian / Dutch / Arabic; the longest (German, Portuguese) may still
+   take 2 lines rather than get tiny */
+.steps-card { container-type: inline-size; }
+.steps-card__title { font-size: clamp(12px, 7.7cqi, 21px); }
