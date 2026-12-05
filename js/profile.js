@@ -26,6 +26,7 @@
     coins: svg('<circle cx="9" cy="9" r="5.5"/><path d="M14.6 9.6A5.5 5.5 0 1 1 9.6 14.6"/>'),
     chev:  svg('<path d="m9 6 6 6-6 6"/>', 15),
     back:  svg('<path d="m15 6-6 6 6 6"/>', 17),
+    cam:   svg('<rect x="3" y="7" width="13" height="11" rx="2.5"/><path d="m16 11 4.5-2.5v8L16 14"/>'),
     faq:   svg('<path d="M20 11.5a8 7.5 0 0 1-11.6 6.7L4 19.5l1.2-3.8A8 7.5 0 1 1 20 11.5Z"/><path d="M10 9.4a2.1 2.1 0 1 1 2.9 1.9c-.5.2-.9.7-.9 1.2v.3M12 15.2v.1"/>'),
     check: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   };
@@ -106,6 +107,16 @@
       q.addEventListener('click', () => close());
       menu.append(line(), q);
     }
+    // Collab: last, for the few creators who look for it (user: only for those interested); the
+    // catalog's infinite scroll means almost nobody reaches the "Apply to collab" button at the bottom
+    const k = document.createElement('a');
+    k.className = 'profile-menu__row';
+    k.href = '/collab';
+    k.innerHTML = '<span class="profile-menu__icon">' + ICON.cam + '</span><span class="profile-menu__text"><span class="profile-menu__title"></span><small></small></span>' + ICON.chev;
+    k.querySelector('.profile-menu__title').textContent = t('Collab');
+    k.querySelector('small').textContent = t('For creators');
+    k.addEventListener('click', () => close());
+    menu.append(window.matchMedia(DESK).matches ? line() : '', k);
   }
 
   function buildChoice() {
