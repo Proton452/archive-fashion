@@ -4360,7 +4360,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
    ================================================================================ */
 .tabbar { display: none; }
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
-  :root { --tabbar-h: 60px; --tabbar-gap: 10px; }
+  :root { --tabbar-h: 60px; --tabbar-gap: 14px; }
   .nav__burger, .nav__mobile { display: none !important; }
   .gender-switch, .cat-page-link { display: none !important; }   /* Men / Women live in the bar now */
   .tabbar {
@@ -5796,7 +5796,9 @@ html.edge-11 .back-to-top { display: none !important; }
    - Top: the tabs + search bar, once hidden on scroll, stayed invisible right at the top edge. Hidden now
      goes 60 px further up and becomes visibility: hidden once it has slid away.
    - Bottom: the Men | Women bar's shadow reached the bottom edge (0 8px 30px). Now a shorter shadow that
-     stops before the edge, and the bar is visibility: hidden once slid away or under the chat. */
+     stops before the edge, and the bar is visibility: hidden once slid away or under the chat. Then (user: a pink
+     band still showed while the bar is visible) the bar sits 14 px from the bottom instead of 10 (WebKit counts
+     elements within ~10 px of the edge). */
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .bar-hidden .shop-bar, .nav-hidden .shop-bar { transform: translateY(calc(-1 * (var(--header-h, 170px) + var(--nav-top) + 60px))); }
   .shop-bar { transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease, background-color 0.3s, box-shadow 0.3s, visibility 0s linear 0s; }
