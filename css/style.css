@@ -5845,3 +5845,15 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
    take 2 lines rather than get tiny */
 .steps-card { container-type: inline-size; }
 .steps-card__title { font-size: clamp(12px, 7.7cqi, 21px); }
+/* Sign-up buttons in two parts (user: « 500 € offerts » alone looked like a scam, and nothing said it
+   was a sign-up): « Sign up » then « Up to 500€ in shipping coupons » under it, smaller; on computers the
+   hero button puts both on one line with a dot between */
+.btn-two { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; line-height: 1.15; text-align: center; }
+.btn-two__main { font-weight: 700; }
+.btn-two__sub { font-size: 0.8em; font-weight: 500; opacity: 0.92; }
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .hero__ctas .btn-two { flex-direction: row; align-items: baseline; gap: 0.45em; }
+  .hero__ctas .btn-two__sub { font-size: 1em; }
+  .hero__ctas .btn-two__main::after { content: "·"; margin-left: 0.45em; font-weight: 500; }
+}
+@media (max-width: 767px) { .hero__ctas .btn--two { width: 100%; } }   /* phones: full width like the old one-line button */

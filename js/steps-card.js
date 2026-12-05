@@ -51,7 +51,10 @@
     el.querySelector('.steps-card__proof strong').textContent = t('4.3');
     el.querySelector('.steps-card__proof span:last-child').textContent = t('from 725+ reviews on Trustpilot');
     const cta = el.querySelector('.steps-card__cta');
-    cta.textContent = t('Get up to 500€ off shipping');
+    // Two lines (user): the action, then what you get (« 500 € offerts » alone looked like a scam)
+    cta.innerHTML = '<span class="btn-two"><span class="btn-two__main"></span><span class="btn-two__sub"></span></span>';
+    cta.querySelector('.btn-two__main').textContent = t('Sign up');
+    cta.querySelector('.btn-two__sub').textContent = t('Up to 500€ in shipping coupons');
     cta.insertAdjacentHTML('beforeend', ARROW_SVG);
     cta.href = SIGNUP + (window.PARTNER_CODE || '500EUROSOFFERED');
     const more = el.querySelector('.steps-card__more');
