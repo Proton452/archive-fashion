@@ -4360,7 +4360,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
    ================================================================================ */
 .tabbar { display: none; }
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
-  :root { --tabbar-h: 60px; --tabbar-gap: 10px; --sab: max(0px, calc(env(safe-area-inset-bottom, 0px) - 14px)); }   /* --sab: the iPhone's bottom safe area minus 14 px: with viewport-fit=cover the full inset put the bar too high (user) */
+  :root { --tabbar-h: 60px; --tabbar-gap: 10px; --sab: env(safe-area-inset-bottom, 0px); }   /* --sab: the iPhone's bottom safe area (0 in Safari without viewport-fit=cover). viewport-fit=cover was tried for the Safari bands: it put the bar too high and made it slide away in two steps (the safe area changes while Safari's bar shrinks), so it was removed (user, 2026-12-05) */
   .nav__burger, .nav__mobile { display: none !important; }
   .gender-switch, .cat-page-link { display: none !important; }   /* Men / Women live in the bar now */
   .tabbar {
