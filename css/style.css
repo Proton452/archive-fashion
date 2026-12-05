@@ -5774,3 +5774,11 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
    without understanding why; a note before the click instead of a waiting screen after it) */
 .hero__cta-note { flex-basis: 100%; order: 3; margin: -4px 0 0; font-size: 13px; line-height: 1.4; color: var(--text-muted); text-align: center; }   /* in .hero__ctas: own row under both buttons on computers */
 @media (max-width: 767px) { .hero__cta-note { order: 1; margin: -6px 0 2px; } .hero__ctas .btn--ghost { order: 2; } }   /* phones: right under the red button, before "How it works" */
+/* TEMPORARY test (2026-12-05, js/halo.js ?edge=…): which element makes iPhone Safari paint solid bands?
+   1 = no halo canvas, 2 = no blur veil under the top bar, 3 = no bottom bar / chat / back-to-top,
+   4 = white page background (is the band colour taken from it?), 5 = 1 + 2 + 3 together */
+html.edge-1 .halo-bg, html.edge-5 .halo-bg { display: none; }
+html.edge-2 .nav::before, html.edge-2 .shop-bar::before, html.edge-5 .nav::before, html.edge-5 .shop-bar::before { display: none; }
+html.edge-3 .tabbar, html.edge-3 .chat-bubble, html.edge-3 .chat-teaser, html.edge-3 .back-to-top,
+html.edge-5 .tabbar, html.edge-5 .chat-bubble, html.edge-5 .chat-teaser, html.edge-5 .back-to-top { display: none !important; }
+html.edge-4, html.edge-4.at-bottom { background-color: #fff; }
