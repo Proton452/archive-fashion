@@ -58,7 +58,9 @@
     if (!tab) return;
     tab.click();
     const bar = document.getElementById('shopBar');
-    if (bar) window.scrollTo({ top: Math.max(0, bar.offsetTop - 8), behavior: 'smooth' });
+    // the bar's place in the page (its spacer while it is position: fixed on phones, js/scroll-nav.js)
+    const spot = bar && (bar.classList.contains('is-fixed') ? bar.nextElementSibling : bar);
+    if (spot) window.scrollTo({ top: Math.max(0, spot.getBoundingClientRect().top + window.scrollY - 8), behavior: 'smooth' });
   }
 
   // Main list, or the list of languages / currencies in the same menu (like iOS / Cinejoy:

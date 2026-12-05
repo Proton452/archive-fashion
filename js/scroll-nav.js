@@ -108,10 +108,34 @@
 
   // Shop bar stuck under the nav (products scroll under it): it gets its frosted glass
   // (.is-stuck); at rest in the page it stays clear over the halo
+  // Phones: once stuck, the bar switches from position: sticky to position: fixed, with an empty
+  // spacer of its height keeping its place in the page. iPhone Safari treats a stuck sticky bar as
+  // the page's header and paints its own top band from it, always a little late (user, 2026-12-05);
+  // a fixed bar this far from the top edge isn't taken. Computers keep plain sticky.
+  const PHONE_LAYOUT = window.matchMedia('(max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse)');
+  let spacer = null;
+  if (shopBar) {
+    spacer = document.createElement('div');
+    spacer.className = 'shop-bar-spacer';
+    spacer.setAttribute('aria-hidden', 'true');
+    shopBar.after(spacer);   // after, not before: canHide() reads the element just before the bar (the hero)
+    if (window.ResizeObserver) new ResizeObserver(() => {
+      if (shopBar.classList.contains('is-fixed')) spacer.style.height = shopBar.offsetHeight + 'px';
+    }).observe(shopBar);
+  }
   function markStuck() {
     if (!shopBar) return;
-    const top = shopBar.getBoundingClientRect().top;
-    setClass(shopBar, 'is-stuck', top <= parseFloat(getComputedStyle(shopBar).top) + 1);
+    const fixed = shopBar.classList.contains('is-fixed');
+    const stickTop = parseFloat(getComputedStyle(shopBar).top) || 0;
+    // where the bar would be in the page: its own spot, or the spacer's while it is fixed
+    const top = (fixed ? spacer : shopBar).getBoundingClientRect().top;
+    const stuck = top <= stickTop + 1;
+    setClass(shopBar, 'is-stuck', stuck);
+    const wantFixed = stuck && PHONE_LAYOUT.matches;
+    if (wantFixed !== fixed) {
+      spacer.style.height = wantFixed ? shopBar.offsetHeight + 'px' : '';
+      setClass(shopBar, 'is-fixed', wantFixed);
+    }
   }
 
   window.addEventListener('scroll', () => {

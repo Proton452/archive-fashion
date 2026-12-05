@@ -5823,3 +5823,6 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
   .nav > * { transition: opacity 0.28s ease, transform 0.38s cubic-bezier(0.4, 0, 0.2, 1); }   /* transform kept: the logo shrinks on scroll (.nav-compact) */
   .nav-hidden .nav > * { opacity: 0; }   /* its content only: fading .nav itself also faded its blur layer (::before), and Safari redrew that blur late ("le flou a de la latence", user) */
 }
+/* Phones: the stuck tabs + search bar is position: fixed (js/scroll-nav.js markStuck, .is-fixed), its
+   place kept by .shop-bar-spacer: a stuck sticky bar made iPhone Safari paint its top band, late */
+.shop-bar.is-fixed { position: fixed; left: 0; right: 0; }
