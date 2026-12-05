@@ -749,7 +749,7 @@
   });
 
   // ─── Teaser: nudge next to the bubble until the visitor opens the chat ───
-  // Two triggers: a timer (8s, 3s on the help pages) and coming back from Lovegobuy,
+  // Two triggers: a timer (8s after the first scroll, 3s on the help pages) and coming back from Lovegobuy,
   // where people get stuck. Stays up until the chat is opened (then never again) or
   // dismissed with × (the timer one then stops for this visit).
   const OPENED_KEY    = 'lgf-chat-opened';        // localStorage: chat opened once
@@ -857,7 +857,18 @@
   if (teaserAllowed('timer')) {
     // Already shown earlier this visit: bring it back quickly on the next page
     const delay = flag(sessionStorage, SHOWN_KEY) ? 1500 : onHelpPage ? 3000 : 8000;
-    teaserTimer = setTimeout(showTeaser, delay, 'timer');
+    if (onHelpPage) teaserTimer = setTimeout(showTeaser, delay, 'timer');
+    else {
+      // Shop pages: not before the visitor has scrolled a little (user: it came up on a page nobody
+      // had even started to look at). The delay counts from the first real scroll
+      const start = () => {
+        if (window.scrollY < 300) return;
+        window.removeEventListener('scroll', start);
+        teaserTimer = setTimeout(showTeaser, delay, 'timer');
+      };
+      window.addEventListener('scroll', start, { passive: true });
+      start();
+    }
   }
 
   // Back from Lovegobuy after a few seconds there. Links open it in a new tab, but in-app
