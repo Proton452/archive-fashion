@@ -1,6 +1,5 @@
 /* Generated translations — English text → es. Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
- "Sign up and unlock your bonus": "Regístrate y desbloquea tu bono",
  "First order?": "¿Primer pedido?",
  "Pick and pay for your item": "Elige y paga tu artículo",
  "Check the photos, then pay shipping": "Revisa las fotos y paga el envío",
@@ -386,4 +385,6 @@ window.I18N_DICT = {
  "I agree that Lovio uses this information to reply to me, as explained in Privacy & Terms.": "Acepto que Lovio use esta información para responderme, como se explica en <a href=\"/legal\">Privacidad y condiciones</a>.",
  "Choose": "Elegir",
  "Choose your country.": "Elige tu país.",
+ "Free account on Lovegobuy, our partner": "Cuenta gratis en Lovegobuy, nuestro socio",
+ "Create your free Lovegobuy account": "Crea tu cuenta gratis en Lovegobuy",
 };

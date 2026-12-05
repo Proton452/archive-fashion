@@ -5770,3 +5770,7 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
 .collab__input.is-invalid, .collab__input.is-invalid:focus { border-color: #D93B36; box-shadow: none; }
 /* Thank-you page: the thanks line easier to read (user: "on voit pas trop thanks") */
 .collab--thanks .collab__done-text { font-size: 16px; color: rgba(36, 27, 25, 0.72); margin: 2px 0 22px; }
+/* Under the sign-up button: says where it goes before the click (user: people land on Lovegobuy
+   without understanding why; a note before the click instead of a waiting screen after it) */
+.hero__cta-note { flex-basis: 100%; order: 3; margin: -4px 0 0; font-size: 13px; line-height: 1.4; color: var(--text-muted); text-align: center; }   /* in .hero__ctas: own row under both buttons on computers */
+@media (max-width: 767px) { .hero__cta-note { order: 1; margin: -6px 0 2px; } .hero__ctas .btn--ghost { order: 2; } }   /* phones: right under the red button, before "How it works" */
