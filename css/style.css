@@ -5782,3 +5782,11 @@ html.edge-2 .nav::before, html.edge-2 .shop-bar::before, html.edge-5 .nav::befor
 html.edge-3 .tabbar, html.edge-3 .chat-bubble, html.edge-3 .chat-teaser, html.edge-3 .back-to-top,
 html.edge-5 .tabbar, html.edge-5 .chat-bubble, html.edge-5 .chat-teaser, html.edge-5 .back-to-top { display: none !important; }
 html.edge-4, html.edge-4.at-bottom { background-color: #fff; }
+/* Round 2 (user: 3 and 5 remove the bottom band, the top band stays): 6 = no top bar (logo),
+   7 = no tabs / search bar, 8 = 6 + 7, 9 = only the Men | Women bar hidden, 10 = only the chat bubble,
+   11 = only the back-to-top arrow */
+html.edge-6 .nav, html.edge-8 .nav { display: none !important; }
+html.edge-7 .shop-bar, html.edge-8 .shop-bar { display: none !important; }
+html.edge-9 .tabbar { display: none !important; }
+html.edge-10 .chat-bubble, html.edge-10 .chat-teaser { display: none !important; }
+html.edge-11 .back-to-top { display: none !important; }
