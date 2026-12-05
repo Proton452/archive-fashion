@@ -3996,7 +3996,7 @@ a.reviews__tp-inline {
   box-shadow: none;
 }
 @media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
-  :root { --nav-top: 22px; }
+  :root { --nav-top: calc(22px + env(safe-area-inset-top, 0px)); }
   .nav { padding-left: 48px; padding-right: 48px; }
   .hero { padding-top: calc(var(--nav-h) + 3.5rem); }
 }
@@ -4113,8 +4113,8 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 
 /* ── Breathing room above the top bar (logo, buttons): --nav-top on every page and size.
    The bar sits that far from the top; everything placed under the bar follows. ── */
-:root { --nav-top: 14px; }
-@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) { :root { --nav-top: 22px; } }
+:root { --nav-top: calc(14px + env(safe-area-inset-top, 0px)); }   /* + the notch / status bar when the page goes under it (viewport-fit=cover) */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) { :root { --nav-top: calc(22px + env(safe-area-inset-top, 0px)); } }
 .nav { top: var(--nav-top); }
 .hero, .page-hero { margin-top: var(--nav-top); }
 .shop-bar { top: calc(var(--nav-h) + var(--nav-top)); }
