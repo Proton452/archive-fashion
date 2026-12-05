@@ -384,7 +384,7 @@ window.I18N_DICT = {
  "Choose": "Scegli",
  "Choose your country.": "Scegli il tuo paese.",
  "Free account on Lovegobuy, our partner": "Account gratuito su Lovegobuy, il nostro partner",
- "Create your account via the button": "Crea l'account dal pulsante",
  "Sign up for free via the button below to unlock up to 500€ in shipping coupons. Without this button, you won't get the bonus.": "Iscriviti gratis con il pulsante qui sotto per sbloccare fino a 500€ di coupon sulla spedizione. Senza passare da questo pulsante, non avrai il bonus.",
  "When you sign up on Lovegobuy via the button below, you receive up to 500€ in shipping coupons. They are applied directly to lower your shipping costs. Sign up via this button for the bonus to activate: the standard signup page doesn't include it.": "Quando ti iscrivi su Lovegobuy con il pulsante qui sotto, ricevi fino a 500 € di coupon sulla spedizione. Si applicano direttamente per abbassare le spese di spedizione. Iscriviti con questo pulsante per attivare il bonus: la pagina di iscrizione normale non lo include.",
+ "Create your account": "Crea il tuo account",
 };
