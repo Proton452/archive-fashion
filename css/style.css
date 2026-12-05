@@ -5817,3 +5817,8 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
   .tabbar { transition: transform 0.45s var(--ease-slide), opacity 0.28s ease, visibility 0s linear 0s; }
   .nav-hidden .tabbar, html.chat-open .tabbar { transition: transform 0.45s var(--ease-slide), opacity 0.28s ease, visibility 0s linear 0.45s; }
 }
+/* Phones: the top bar (logo) fades too while it slides away, like the tabs bar under it and the bottom
+   bar (user: "pour Lovio aussi"). Its transition already had opacity 0.28 s */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .nav-hidden .nav { opacity: 0; }
+}
