@@ -383,7 +383,6 @@ window.I18N_DICT = {
  "I agree that Lovio uses this information to reply to me, as explained in Privacy & Terms.": "Aceito que a Lovio use estas informações para me responder, como explicado em <a href=\"/legal\">Privacidade e termos</a>.",
  "Choose": "Escolher",
  "Choose your country.": "Escolhe o teu país.",
- "Free account on Lovegobuy, our partner": "Conta grátis na Lovegobuy, a nossa parceira",
  "Sign up for free via the button below to unlock up to 500€ in shipping coupons. Without this button, you won't get the bonus.": "Regista-te grátis pelo botão abaixo para desbloquear até 500€ em cupões de envio. Sem passar por este botão, não tens o bónus.",
  "When you sign up on Lovegobuy via the button below, you receive up to 500€ in shipping coupons. They are applied directly to lower your shipping costs. Sign up via this button for the bonus to activate: the standard signup page doesn't include it.": "Quando te registas na Lovegobuy pelo botão abaixo, recebes até 500 € em cupões de envio. São aplicados diretamente para baixar os teus custos de envio. Regista-te por este botão para ativar o bónus: a página de registo normal não o inclui.",
  "Create your account": "Cria a tua conta",

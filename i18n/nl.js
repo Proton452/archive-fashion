@@ -382,7 +382,6 @@ window.I18N_DICT = {
  "I agree that Lovio uses this information to reply to me, as explained in Privacy & Terms.": "Ik ga ermee akkoord dat Lovio deze gegevens gebruikt om me te antwoorden, zoals uitgelegd in <a href=\"/legal\">Privacy en voorwaarden</a>.",
  "Choose": "Kies",
  "Choose your country.": "Kies je land.",
- "Free account on Lovegobuy, our partner": "Gratis account bij Lovegobuy, onze partner",
  "Sign up for free via the button below to unlock up to 500€ in shipping coupons. Without this button, you won't get the bonus.": "Meld je gratis aan via de knop hieronder om tot 500€ aan verzendcoupons te ontgrendelen. Zonder deze knop krijg je de bonus niet.",
  "When you sign up on Lovegobuy via the button below, you receive up to 500€ in shipping coupons. They are applied directly to lower your shipping costs. Sign up via this button for the bonus to activate: the standard signup page doesn't include it.": "Als je je via de knop hieronder aanmeldt bij Lovegobuy, krijg je tot 500 € aan verzendcoupons. Ze worden direct van je verzendkosten afgetrokken. Meld je via deze knop aan om de bonus te activeren: de gewone aanmeldpagina bevat hem niet.",
  "Create your account": "Maak je account aan",
