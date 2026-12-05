@@ -5856,4 +5856,5 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
   .hero__ctas .btn-two__sub { font-size: 1em; }
   .hero__ctas .btn-two__main::after { content: "·"; margin-left: 0.45em; font-weight: 500; }
 }
-@media (max-width: 767px) { .hero__ctas .btn--two { width: 100%; } }   /* phones: full width like the old one-line button */
+.hero__ctas .btn--two { justify-content: center; }
+@media (max-width: 600px) { .hero__ctas { width: 100%; } .hero__ctas .btn--two { width: 100%; } }   /* phones only: full width like the old one-line button (wider windows keep its own width) */
