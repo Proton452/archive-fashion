@@ -5799,3 +5799,8 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
   .tabbar__opt { font-size: 14px; }
 }
 @media (max-width: 340px) { .tabbar { left: 12px; right: 12px; } }   /* 320 px phones: Men | Women and the icons need the full width (FR / PT / DE / ES overflowed at 76 %); Safari's band may show there */
+/* Phones, scrolled: the tabs + search bar sits 12 px closer to the small logo (25 px between them looked
+   too big, user 2026-12-05; now ≈ 13 px) */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .nav-compact:not(.nav-hidden):not(.bar-hidden) .shop-bar { transform: translateY(calc(var(--compact-shift) - 12px)); }
+}
