@@ -1,3 +1,4 @@
 .vercel
 .env
 videos/
+.claude/settings.local.json
