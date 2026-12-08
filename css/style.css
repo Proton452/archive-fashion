@@ -5885,6 +5885,8 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
   transition: opacity 0.22s var(--ease-out), translate 0.22s var(--ease-out);
 }
 .copy-note.is-visible { opacity: 1; translate: -50% 0; }
+.copy-note { border: 0; font-family: inherit; line-height: 1.2; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.copy-note.is-tap.is-visible { pointer-events: auto; }   /* the phone refused the copy: one tap on the pill copies */
 .copy-note svg { flex-shrink: 0; }
 @media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) { .copy-note { bottom: 28px; } }
 @media (prefers-reduced-motion: reduce) { .copy-note { transition: opacity 0.15s; translate: -50% 0; } .product-card.is-copy-ready { transition: none; } }

@@ -390,4 +390,5 @@ window.I18N_DICT = {
  "Up to 500\u20ac in shipping coupons": "Fino a 500 € di coupon spedizione",
  "Link copied": "Link copiato",
  "Couldn't copy the link": "Impossibile copiare il link",
+ "Tap to copy the link": "Tocca per copiare il link",
 };

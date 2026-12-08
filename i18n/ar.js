@@ -394,4 +394,5 @@ window.I18N_DICT = {
  "Up to 500\u20ac in shipping coupons": "حتى 500 € من قسائم الشحن",
  "Link copied": "تم نسخ الرابط",
  "Couldn't copy the link": "تعذّر نسخ الرابط",
+ "Tap to copy the link": "اضغط لنسخ الرابط",
 };

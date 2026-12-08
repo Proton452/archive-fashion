@@ -61,46 +61,74 @@
     }
   }, true);
 
+  // Copy right inside the finger's gesture: the old way first (synchronous, works in Safari and the
+  // in-app browsers that block the Clipboard API), then the Clipboard API. If the phone still refuses,
+  // the note becomes a "Tap to copy" button: a plain tap always counts as the visitor's own gesture.
   function copy(text, c) {
-    const done = ok => {
-      note(ok ? t('Link copied') : t("Couldn't copy the link"));
-      if (ok && typeof gtag === 'function') {
+    const done = () => {
+      note(t('Link copied'));
+      if (typeof gtag === 'function') {
         const p = c._product || {};
         gtag('event', 'copy_link', { transport_type: 'beacon', item_name: p.name || '', item_brand: p.brand || '' });
       }
     };
+    if (legacyCopy(text)) return done();
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => done(true), () => done(fallback(text)));
-    } else done(fallback(text));
+      navigator.clipboard.writeText(text).then(done, () => offerTap(text, done));
+    } else offerTap(text, done);
   }
 
-  // Older in-app browsers without the Clipboard API
-  function fallback(text) {
-    const ta = document.createElement('textarea');
-    ta.value = text; ta.setAttribute('readonly', '');
-    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none;';
-    document.body.appendChild(ta);
-    ta.select(); ta.setSelectionRange(0, text.length);
+  // execCommand('copy') with a real selection (Safari refuses an empty one) on a selectable span:
+  // the site makes fields and the page frame unselectable, so the span says so itself
+  function legacyCopy(text) {
+    const span = document.createElement('span');
+    span.textContent = text;
+    span.style.cssText = 'position:fixed;top:0;left:0;white-space:pre;opacity:0;pointer-events:none;' +
+      '-webkit-user-select:text;user-select:text;';
+    const onCopy = e => { if (e.clipboardData) { e.clipboardData.setData('text/plain', text); e.preventDefault(); } };
+    document.body.appendChild(span);
+    document.addEventListener('copy', onCopy, true);
+    const sel = window.getSelection(), range = document.createRange();
     let ok = false;
-    try { ok = document.execCommand('copy'); } catch (err) {}
-    ta.remove();
+    try {
+      sel.removeAllRanges(); range.selectNodeContents(span); sel.addRange(range);
+      ok = document.execCommand('copy');
+    } catch (err) {}
+    document.removeEventListener('copy', onCopy, true);
+    try { sel.removeAllRanges(); } catch (err) {}
+    span.remove();
     return ok;
   }
 
+  function offerTap(text, done) {
+    note(t('Tap to copy the link'), true);
+    el.onclick = () => {
+      el.onclick = null;
+      if (legacyCopy(text)) return done();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, () => note(t("Couldn't copy the link")));
+      } else note(t("Couldn't copy the link"));
+    };
+  }
+
   let el = null, hideTimer = 0;
-  function note(msg) {
+  const CHECK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  const LINK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
+  function note(msg, tap) {
     if (!el) {
-      el = document.createElement('div');
+      el = document.createElement('button');
+      el.type = 'button';
       el.className = 'copy-note';
-      el.setAttribute('role', 'status');
       el.setAttribute('aria-live', 'polite');
       document.body.appendChild(el);
     }
-    el.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span></span>';
+    if (!tap) el.onclick = null;
+    el.classList.toggle('is-tap', !!tap);
+    el.innerHTML = (tap ? LINK : CHECK) + '<span></span>';
     el.lastChild.textContent = msg;
     void el.offsetWidth;
     el.classList.add('is-visible');
     clearTimeout(hideTimer);
-    hideTimer = setTimeout(() => el.classList.remove('is-visible'), 1800);
+    hideTimer = setTimeout(() => { el.classList.remove('is-visible'); el.onclick = null; }, tap ? 5000 : 1800);
   }
 })();
