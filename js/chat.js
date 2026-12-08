@@ -124,6 +124,8 @@
   }
 
   function withPartnerCode(url) {
+    // A product link without the invite code (pasted that way in the Google Sheet) still gets it
+    if (/lovegobuy\.com\/product/.test(url) && !/[?&]invite_code=/.test(url)) url += (url.includes('?') ? '&' : '?') + 'invite_code=500EUROSOFFERED';
     const code = window.PARTNER_CODE;
     return code ? url.replace(/invite_code=[^&\s]+/, 'invite_code=' + code) : url;
   }

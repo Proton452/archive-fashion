@@ -888,6 +888,8 @@ function appendNextBatch(size = PAGE_SIZE, more = false) {   // more: other chun
 
     var cardHref = link;
     if (link) {
+      // A product link pasted without the invite code in the Google Sheet still earns it (cards, long-press copy)
+      if (/lovegobuy\.com\/product/.test(cardHref) && !/[?&]invite_code=/.test(cardHref)) cardHref += (cardHref.includes('?') ? '&' : '?') + 'invite_code=500EUROSOFFERED';
       if (window.PARTNER_CODE) cardHref = cardHref.replace(/invite_code=[^&\s]+/, 'invite_code=' + window.PARTNER_CODE);
       card.href   = cardHref;
       card.target = '_blank';
