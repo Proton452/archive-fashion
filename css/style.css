@@ -5890,3 +5890,15 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
 .copy-note svg { flex-shrink: 0; }
 @media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) { .copy-note { bottom: 28px; } }
 @media (prefers-reduced-motion: reduce) { .copy-note { transition: opacity 0.15s; translate: -50% 0; } .product-card.is-copy-ready { transition: none; } }
+/* iPhone / iPad (only Safari knows -webkit-touch-callout): holding a product card opens Apple's own
+   link menu, with "Copy Link" (the card's href, so the partner invite code stays). Safari refuses the
+   site's own copy after a long press (js/copy-link.js steps aside there). The photo lets the finger
+   through to the link, so the menu is the link's (Open, Copy Link, Share…), never "Save Image".
+   Heart, Photos badge and style thumbnails keep no menu */
+@supports (-webkit-touch-callout: none) {
+  a.product-card, a.product-card .product-card__image, a.product-card .product-card__info,
+  a.product-card .product-card__name, a.product-card .product-card__row, a.product-card .product-card__price { -webkit-touch-callout: default; }
+  a.product-card .product-card__image img { pointer-events: none; }
+  a.product-card .product-card__fav, a.product-card .product-card__photos, a.product-card .card-styles,
+  a.product-card .card-styles * { -webkit-touch-callout: none; }
+}

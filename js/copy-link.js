@@ -1,4 +1,4 @@
-/* Phones / tablets: hold a product card ~0.5 s to copy its Lovegobuy link instead of opening it
+/* Android phones / tablets: hold a product card ~0.5 s to copy its Lovegobuy link instead of opening it
    (user: visitors who order in the Lovegobuy app copy the link to paste it there; on a computer the
    right click already does it). The copied link is the card's own href, so it keeps the partner
    invite code (js/partner.js). The phone's own long-press menu stays off on cards (no "Save image",
@@ -6,6 +6,10 @@
    The copy happens when the finger lifts (touchend lets the page write to the clipboard; a timer
    alone doesn't, Safari refuses it). Heart, Photos badge and style thumbnails keep their own taps. */
 (function () {
+  // iPhone / iPad: Safari never lets a page write to the clipboard after a long press (only right after
+  // a tap), and on the user's iPhone even "Tap to copy" was refused. There the cards get Apple's own link
+  // menu instead ("Copy Link"…, css/style.css, same @supports test), so this script stays out of the way.
+  if (window.CSS && CSS.supports && CSS.supports('-webkit-touch-callout', 'none')) return;
   const HOLD_MS = 500, MOVE_PX = 10;
   const SKIP = '.product-card__fav, .product-card__photos, .card-styles';
   let card = null, timer = 0, ready = false, x = 0, y = 0, blockClickUntil = 0;
