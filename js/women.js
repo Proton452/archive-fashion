@@ -204,6 +204,19 @@ function revealRow(card) {
   });
 }
 
+// Scroll stopped: a row only just peeking in at the bottom (under the fade's 8 % / -32 px line) fades in
+// too, otherwise a strip stayed empty at the bottom of the screen although its cards were there (user)
+let peekTimer;
+window.addEventListener('scroll', () => { clearTimeout(peekTimer); peekTimer = setTimeout(revealPeeking, 150); }, { passive: true });
+function revealPeeking() {
+  const H = window.innerHeight;
+  for (const el of grid.querySelectorAll('.fade-in:not(.is-visible)')) {
+    const r = el.getBoundingClientRect();
+    if (r.top >= H) break;            // cards are in reading order: the rest is lower down
+    if (r.bottom > 0) revealRow(el);
+  }
+}
+
 const preloadObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
