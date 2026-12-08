@@ -5858,3 +5858,33 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
 }
 .hero__ctas .btn--two { justify-content: center; }
 @media (max-width: 600px) { .hero__ctas .btn--two { width: auto; padding-left: 28px; padding-right: 22px; } }   /* phones: as wide as its text (full width left the two short lines lost in a long red bar, user) */
+
+/* Hold a product card on a phone = copy its Lovegobuy link (js/copy-link.js): the card springs back a
+   little when the hold is long enough, then a small "Link copied" pill shows above the tab bar */
+.product-card.is-copy-ready { scale: 1.02; transition: scale 0.18s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.copy-note {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tabbar-gap, 0px) + var(--tabbar-h, 0px) + var(--sab, 0px) + 16px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 80vw;
+  padding: 0.62rem 1.1rem 0.62rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(36, 27, 25, 0.92);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 10px 26px -10px rgba(36, 27, 25, 0.45);
+  opacity: 0;
+  translate: -50% 8px;
+  pointer-events: none;
+  transition: opacity 0.22s var(--ease-out), translate 0.22s var(--ease-out);
+}
+.copy-note.is-visible { opacity: 1; translate: -50% 0; }
+.copy-note svg { flex-shrink: 0; }
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) { .copy-note { bottom: 28px; } }
+@media (prefers-reduced-motion: reduce) { .copy-note { transition: opacity 0.15s; translate: -50% 0; } .product-card.is-copy-ready { transition: none; } }

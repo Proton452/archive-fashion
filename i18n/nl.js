@@ -387,4 +387,6 @@ window.I18N_DICT = {
  "Create your account": "Maak je account aan",
  "Sign up": "Meld je aan",
  "Up to 500\u20ac in shipping coupons": "Tot 500 € aan verzendcoupons",
+ "Link copied": "Link gekopieerd",
+ "Couldn't copy the link": "Kan de link niet kopiëren",
 };

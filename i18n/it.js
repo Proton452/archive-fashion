@@ -388,4 +388,6 @@ window.I18N_DICT = {
  "Create your account": "Crea il tuo account",
  "Sign up": "Iscriviti",
  "Up to 500\u20ac in shipping coupons": "Fino a 500 € di coupon spedizione",
+ "Link copied": "Link copiato",
+ "Couldn't copy the link": "Impossibile copiare il link",
 };

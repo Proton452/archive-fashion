@@ -389,4 +389,6 @@ window.I18N_DICT = {
  "Create your account": "Erstelle dein Konto",
  "Sign up": "Registrieren",
  "Up to 500\u20ac in shipping coupons": "Bis zu 500 € Versandgutscheine",
+ "Link copied": "Link kopiert",
+ "Couldn't copy the link": "Link konnte nicht kopiert werden",
 };
