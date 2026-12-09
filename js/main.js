@@ -211,6 +211,14 @@ searchInput.addEventListener('input', e => {
 });
 
 // ─── Sort by Price ───────────────────────────────
+// Phones show the Price button as "€ ↕" (currency symbol + arrows, no word: Category keeps its word,
+// it matters more, user): the symbol follows the chosen currency
+function setSortSymbol() {
+  if (window.Prices) sortBtn.dataset.cur = Prices.CURRENCIES[Prices.current()].symbol;
+}
+setSortSymbol();
+document.addEventListener('localechange', setSortSymbol);
+
 sortBtn.addEventListener('click', () => {
   const chevron = sortBtn.querySelector('.toolbar__sort-chevron');
   if (sortOrder === null) {

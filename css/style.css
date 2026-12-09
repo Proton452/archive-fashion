@@ -5924,3 +5924,11 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
 @media (prefers-reduced-motion: reduce) {
   .hero__ctas .btn--two.is-shining::before, .steps-card__cta.is-shining::before { animation: none; }
 }
+
+/* Phones: the Price button becomes "€ ↕" (currency symbol from js/main.js / women.js + the arrows),
+   without the word, so the search field gets the room; "Category" keeps its word (it matters more,
+   user). The word stays in the button for screen readers (font-size 0). Computers unchanged */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .toolbar__sort { font-size: 0; gap: 3px; padding: 0 12px 0 13px; }
+  .toolbar__sort::before { content: attr(data-cur); font-size: 14px; font-weight: 600; line-height: 1; }
+}
