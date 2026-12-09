@@ -391,4 +391,5 @@ window.I18N_DICT = {
  "Tap to copy the link": "Tik om de link te kopiëren",
  "Confirmation email: after a collab request, we send one email to the address you gave, to confirm we received it.": "<strong>Bevestigingsmail:</strong> na een samenwerkingsverzoek sturen we één e-mail naar het adres dat je opgaf, om te bevestigen dat we het hebben ontvangen.",
  "Zoho Mail: confirmation email for collab requests": "<strong>Zoho Mail</strong>: bevestigingsmail voor samenwerkingsverzoeken",
+ "Sending…": "Bezig met verzenden…",
 };

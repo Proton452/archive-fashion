@@ -5634,7 +5634,14 @@ select.collab__input:invalid { color: var(--text-muted); }
 .collab__consent a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
 .collab__error { margin: 14px 0 0; font-size: 13.5px; color: #C8322D; }
 .collab__submit { width: 100%; justify-content: center; margin-top: 18px; }
-.collab__submit.is-sending { opacity: 0.6; pointer-events: none; }
+.collab__submit.is-sending { pointer-events: none; opacity: 0.85; gap: 10px; }
+.collab__submit.is-sending::before {   /* small spinner before "Sending…" (the button used to look frozen) */
+  content: ''; flex: none; width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.35); border-top-color: #fff;
+  animation: collab-spin 0.7s linear infinite;
+}
+@keyframes collab-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .collab__submit.is-sending::before { animation-duration: 1.6s; } }
 .collab__done { text-align: center; outline: none; }
 .collab__done-title { font-size: 1.3rem; font-weight: 700; color: var(--text); margin: 0 0 6px; }
 .collab__done-text { color: var(--text-muted); margin: 0 0 18px; }

@@ -102,8 +102,13 @@ module.exports = async (req, res) => {
     const to = d.email.toLowerCase();
     if (mayMail(ip, to)) {
       const m = confirmEmail(d.username, d.lang);
-      await sendMail({ to: d.email, subject: m.subject, text: m.text, html: m.html })
+      const mail = sendMail({ to: d.email, subject: m.subject, text: m.text, html: m.html })
         .catch(err => console.error('collab confirmation email:', err.message));
+      // Answer right away and let Vercel finish the email after the response (waitUntil, the same hook
+      // @vercel/functions uses); where it doesn't exist (local tests), wait for the email first
+      const ctx = globalThis[Symbol.for('@vercel/request-context')];
+      const waitUntil = ctx && ctx.get && ctx.get() && ctx.get().waitUntil;
+      if (typeof waitUntil === 'function') waitUntil(mail); else await mail;
     }
     res.status(200).json({ ok: true });
   } catch (e) {

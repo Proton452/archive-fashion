@@ -109,8 +109,14 @@
     errorEl().hidden = true;
     if (!checkStep(1)) return;
 
+    // Visible "working" state (user, 2026-12-09: the button looked frozen): spinner + "Sending…"
+    const label = btn.querySelector('span');
+    const idle = label.textContent;
+    const reset = () => { btn.disabled = false; btn.classList.remove('is-sending'); label.textContent = idle; btn.removeAttribute('aria-busy'); };
     btn.disabled = true;
     btn.classList.add('is-sending');
+    btn.setAttribute('aria-busy', 'true');
+    label.textContent = t('Sending…');
     try {
       const r = await fetch('/api/collab', {
         method: 'POST',
@@ -130,10 +136,11 @@
       location.assign('/collab/thanks' + (slug ? '/' + slug : ''));
     } catch (err) {
       showError(t(err.message === 'Failed to fetch' ? 'Sending failed. Please try again in a moment.' : err.message));
-      btn.disabled = false;
-      btn.classList.remove('is-sending');
+      reset();
     }
+    resetSend = reset;
   });
+  let resetSend = null;
   // Coming back with the browser's back button: the button works again
-  addEventListener('pageshow', () => { btn.disabled = false; btn.classList.remove('is-sending'); });
+  addEventListener('pageshow', () => { if (resetSend) resetSend(); else { btn.disabled = false; btn.classList.remove('is-sending'); } });
 })();
