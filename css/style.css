@@ -5902,3 +5902,25 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
   a.product-card .product-card__fav, a.product-card .product-card__photos, a.product-card .card-styles,
   a.product-card .card-styles * { -webkit-touch-callout: none; }
 }
+
+/* Sign-up buttons: a light sheen crosses the red once on arrival, then every 6 s, only while the
+   button is on screen (.is-shining, js/shine.js). Clipped to the pill; the red shadow stays outside */
+.hero__ctas .btn--two, .steps-card__cta { position: relative; overflow: hidden; isolation: isolate; }
+.hero__ctas .btn--two::before, .steps-card__cta::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4) 50%, transparent);
+  transform: skewX(-20deg);
+  translate: -140% 0;
+  pointer-events: none;
+}
+.hero__ctas .btn--two.is-shining::before, .steps-card__cta.is-shining::before { animation: btn-shine 6s 0.9s ease-in-out infinite; }
+@keyframes btn-shine {
+  0%        { translate: -140% 0; }
+  16%, 100% { translate: 320% 0; }   /* ~1 s across, then a pause */
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__ctas .btn--two.is-shining::before, .steps-card__cta.is-shining::before { animation: none; }
+}

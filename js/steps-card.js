@@ -57,6 +57,7 @@
     cta.querySelector('.btn-two__sub').textContent = t('Up to 500€ in shipping coupons');
     cta.insertAdjacentHTML('beforeend', ARROW_SVG);
     cta.href = SIGNUP + (window.PARTNER_CODE || '500EUROSOFFERED');
+    if (window.Shine) Shine.observe(cta);   // light sheen across the button (js/shine.js)
     const more = el.querySelector('.steps-card__more');
     more.textContent = t('How it works');
     more.insertAdjacentHTML('beforeend', ARROW_SVG);
