@@ -293,7 +293,7 @@
   }
 
   const BUTTON_LABELS = {   // English; shown through t()
-    signup:  'Sign up for up to 500€ off shipping',
+    signup:  'Create my account (up to 500€ in shipping coupons)',
     discord: 'Ask on Discord',
     howto:   'See the full ordering guide',
     faq:     'Read the FAQ',
@@ -404,6 +404,10 @@
   // bubble waits a moment with "Lovio is typing…" under the previous one; a product card or a button
   // follows its text quickly. A block is complete once the next one exists, so pacing never cuts text
   const NEXT_BUBBLE_MS = 1100, NEXT_ITEM_MS = 350;
+  // After "Hello, I'm Philippe, the Lovio assistant." a real pause (nothing), then "typing…", then the
+  // answer: it came right after the greeting (user). Long answers stay quick: real assistants paste them
+  const GREET_PAUSE_MS = 1300, AFTER_GREET_TYPING_MS = 1700;
+  let greetPaused = false;
   let liveTarget = [];   // every block received so far
   let liveShown = 0;     // how many are on screen
   let paceTimer = null;
@@ -421,6 +425,12 @@
     if (paceTimer) return;
     if (liveShown >= liveTarget.length) { paceWaiters.splice(0).forEach(f => f()); return; }
     const nextIsText = liveTarget[liveShown].type === 'text';
+    const afterGreet = greetBlock && liveShown === 1 && nextIsText;
+    if (afterGreet && !greetPaused) {   // quiet moment after the greeting, no "typing…" yet
+      greetPaused = true;
+      paceTimer = setTimeout(() => { paceTimer = null; pace(); }, GREET_PAUSE_MS);
+      return;
+    }
     if (nextIsText && !waitingNext) { waitingNext = true; render(); }   // "typing…" under the last bubble
     paceTimer = setTimeout(() => {
       paceTimer = null;
@@ -430,10 +440,10 @@
       renderLive(liveTarget.slice(0, liveShown));
       if (wasWaiting) render();
       pace();
-    }, nextIsText ? NEXT_BUBBLE_MS : NEXT_ITEM_MS);
+    }, afterGreet ? AFTER_GREET_TYPING_MS : nextIsText ? NEXT_BUBBLE_MS : NEXT_ITEM_MS);
   }
   const paceDone = () => new Promise(done => { if (!paceTimer && liveShown >= liveTarget.length) done(); else paceWaiters.push(done); });
-  function resetPace() { clearTimeout(paceTimer); paceTimer = null; liveTarget = []; liveShown = 0; waitingNext = false; paceWaiters.splice(0).forEach(f => f()); }
+  function resetPace() { clearTimeout(paceTimer); paceTimer = null; greetPaused = false; liveTarget = []; liveShown = 0; waitingNext = false; paceWaiters.splice(0).forEach(f => f()); }
 
   function renderLive(blocks) {
     const first = !live;
