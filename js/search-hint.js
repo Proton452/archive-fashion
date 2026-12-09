@@ -18,7 +18,7 @@
   const WOMEN = /^\/women/.test(location.pathname);
   const BRANDS = WOMEN
     ? ['Prada', 'Louis Vuitton', 'Ralph Lauren', 'Moncler', 'Alo', 'Chanel']
-    : ['Stone Island', 'Nike TN', 'Moncler', 'Jordan 4', 'Corteiz', 'Canada Goose', 'Dior B30'];
+    : ['Stone Island', 'Nike TN', 'Moncler', 'Jordan 4', 'Acne Studios', 'Canada Goose', 'Prada', 'Dior B30', 'Margiela'];
   // Computers, after "Search" in each language
   const GENERIC = {
     en: ['a brand…', 'an item…'],        fr: ['une marque…', 'un article…'],
