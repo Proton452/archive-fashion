@@ -4,7 +4,7 @@
    Vercel env vars: ZOHO_SMTP_USER (the Zoho mailbox the site logs in with), ZOHO_SMTP_PASS (its
    password, or better a Zoho app password), optional ZOHO_SMTP_FROM (sender address when it's an alias
    of that mailbox, e.g. login contact@, send as no-reply@; default = ZOHO_SMTP_USER), optional
-   ZOHO_SMTP_HOST (default smtp.zoho.eu: EU data centre, MX = mx.zoho.eu). SMTP needs a paid Zoho plan
+   ZOHO_SMTP_HOST (default smtppro.zoho.eu: Zoho's server for organisation (own domain) accounts, EU data centre; smtp.zoho.eu is for personal accounts). SMTP needs a paid Zoho plan
    (Mail Lite or above; Forever Free has no SMTP). SPF + DKIM for loviofind.com are set for Zoho.
    Text and HTML are base64-encoded (UTF-8 safe, no line starting with a dot). */
 const tls = require('tls');
@@ -17,7 +17,7 @@ const word = s => '=?UTF-8?B?' + b64(s) + '?=';   // non-ASCII header text (subj
 function sendMail({ to, subject, text, html, fromName = 'Lovio', timeoutMs = 6000 }) {
   const user = process.env.ZOHO_SMTP_USER, pass = process.env.ZOHO_SMTP_PASS;
   const from = process.env.ZOHO_SMTP_FROM || user;
-  const host = process.env.ZOHO_SMTP_HOST || 'smtp.zoho.eu';
+  const host = process.env.ZOHO_SMTP_HOST || 'smtppro.zoho.eu';
   if (!user || !pass) return Promise.reject(new Error('mail not configured'));
   if (/[\r\n<>]/.test(to)) return Promise.reject(new Error('bad address'));
 
