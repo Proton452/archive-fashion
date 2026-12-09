@@ -347,6 +347,7 @@ const SYNONYM_GROUPS = [
   ['mm6','margiela'],
   ['nb','new balance'],
   ['af1','air force 1'],
+  ['tn','air max plus','requin'],   // Nike TN = Air Max Plus ("requin" in France)
   ['aj','air jordan'],
   ['fog','fear of god'],
 ];
