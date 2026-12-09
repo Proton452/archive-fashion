@@ -1,23 +1,32 @@
-/* Search bar (Men / Women): while it's empty and not in use, its placeholder cycles through real
-   searches that give plenty of results ("Search…", then "Search Stone Island", "Search Nike TN"…),
-   so visitors see what the catalog holds and get an idea to type (user, 2026-12-09). "Search" stays
-   still, only the brand after it changes (user). Computers only: on phones "Search" + a brand doesn't
-   fit (French, iPhone 14: 2 examples out of 13), and the user preferred a plain "Search…" there.
-   Examples were checked in the site's own search (30+ results each, "Nike TN" via the tn alias).
-   Brand / model names only: nothing to translate. The new text slides up into place, iOS-like.
-   Runs only while the field is on screen, stops as soon as it's focused or holds text; plain swap
-   with "reduce motion". The real placeholder stays in the field (translated by js/i18n.js), only made
-   transparent while the hint shows. */
+/* Search bar (Men / Women): while it's empty and not in use, example searches are "typed" in place of
+   the placeholder, letter by letter, then erased like a held backspace, then the next one (user,
+   2026-12-09). Starts on "Search…" for 1.5 s (first glance says what the field is; it's also what
+   shows before this script runs), then brands that give plenty of results in the site's own search.
+   - Phones: the brand alone ("Stone Island": "Search Stone Island" doesn't fit, 14 letters or so),
+     "Search…" again every 3 brands.
+   - Computers: "Search" stays still, only what follows is typed: " Stone Island", " Nike TN"… and every
+     3 brands " a brand…" / " an item…" (translated below; the prefix is the site's own "Search…").
+   No blinking caret (it would look like the field is really being typed in); grey placeholder colour.
+   Runs only while the field is on screen, stops as soon as it's focused or holds text; plain swaps
+   every 4 s with "reduce motion". The real placeholder stays in the field (translated by js/i18n.js),
+   made transparent while the hint shows. Examples: brand / model names only, nothing to translate. */
 (function () {
   const input = document.getElementById('searchInput');
   const wrap = input && input.closest('.toolbar__search-wrapper');
   if (!wrap) return;
 
   const WOMEN = /^\/women/.test(location.pathname);
-  const EXAMPLES = WOMEN
+  const BRANDS = WOMEN
     ? ['Prada', 'Louis Vuitton', 'Ralph Lauren', 'Moncler', 'Alo', 'Chanel']
     : ['Stone Island', 'Nike TN', 'Moncler', 'Jordan 4', 'Corteiz', 'Canada Goose', 'Dior B30'];
-  const STEP_MS = 4000;   // 2.6 s was too fast (user)
+  // Computers, after "Search" in each language
+  const GENERIC = {
+    en: ['a brand…', 'an item…'],        fr: ['une marque…', 'un article…'],
+    es: ['una marca…', 'un artículo…'],  pt: ['uma marca…', 'um artigo…'],
+    it: ['un marchio…', 'un articolo…'], de: ['nach einer Marke…', 'nach einem Artikel…'],
+    nl: ['een merk…', 'een artikel…'],   ar: ['عن ماركة…', 'عن منتج…'],
+  };
+  const TYPE_MS = 75, ERASE_MS = 38, HOLD_MS = 2200, GAP_MS = 350, FIRST_MS = 1500, STILL_MS = 4000;
   const phone = window.matchMedia('(max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse)');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   const t = s => (window.t ? window.t(s) : s);
@@ -29,57 +38,75 @@
   wrap.appendChild(hint);
   const base = hint.firstChild, text = hint.lastChild;
 
-  let step = 0, timer = 0, onScreen = false;
+  const searchWord = () => t('Search…').replace(/\s*(…|\.\.\.)\s*$/, '');
+  const lang = () => (document.documentElement.lang || 'en').slice(0, 2);
 
-  // Same font and left edge as the field's own placeholder
+  // The loop of texts typed after the fixed part. Phones: no fixed part, "Search…" is typed too.
+  function items() {
+    const list = [];
+    const gen = GENERIC[lang()] || GENERIC.en;
+    BRANDS.forEach((b, i) => {
+      if (i % 3 === 0) list.push(phone.matches ? t('Search…') : (i === 0 ? '…' : ' ' + gen[(i / 3 - 1) % gen.length]));
+      list.push(phone.matches ? b : ' ' + b);
+    });
+    return list;
+  }
+
+  // Same font and edges as the field's own placeholder
   function fit() {
     const cs = getComputedStyle(input);
     hint.style.fontSize = cs.fontSize;
     hint.style.paddingLeft = cs.paddingLeft;
     hint.style.paddingRight = cs.paddingRight;
+    base.textContent = phone.matches ? '' : searchWord();
   }
 
-  // "Search" (still) + "…" or "\u00a0Stone Island" (the part that changes)
-  function label(i) {
-    return i === 0 ? '…' : '\u00a0' + EXAMPLES[(i - 1) % EXAMPLES.length];
-  }
-  function setBase() { base.textContent = t('Search…').replace(/\s*(…|\.\.\.)\s*$/, ''); }
+  let run = 0, onScreen = false;
+  const wait = (ms, id) => new Promise(res => setTimeout(() => res(id === run), ms));
 
-  const active = () => !phone.matches && onScreen && !input.value && document.activeElement !== input;
-
-  function render(animate) {
-    const next = label(step);
-    if (!animate || still.matches) { text.textContent = next; return; }
-    text.classList.add('is-out');
-    setTimeout(() => {
-      text.textContent = next;
-      text.classList.remove('is-out');
-      text.classList.add('is-in');
-      void text.offsetWidth;            // start below, then slide up into place
-      text.classList.remove('is-in');
-    }, 300);
+  async function loop(id) {
+    let list = items(), i = 0;
+    text.textContent = list[0];
+    if (!(await wait(FIRST_MS, id))) return;
+    for (;;) {
+      const next = list[(i + 1) % list.length];
+      if (still.matches) {
+        if (!(await wait(STILL_MS - FIRST_MS, id))) return;
+        text.textContent = next;
+      } else {
+        // erase like a held backspace, then type the next one
+        while (text.textContent.length) {
+          text.textContent = text.textContent.slice(0, -1);
+          if (!(await wait(ERASE_MS, id))) return;
+        }
+        if (!(await wait(GAP_MS, id))) return;
+        for (let k = 1; k <= next.length; k++) {
+          text.textContent = next.slice(0, k);
+          if (!(await wait(TYPE_MS, id))) return;
+        }
+        if (!(await wait(HOLD_MS, id))) return;
+      }
+      i = (i + 1) % list.length;
+      if (i === 0) list = items();
+      if (still.matches && !(await wait(FIRST_MS, id))) return;
+    }
   }
 
-  function tick() {
-    if (!active()) return;
-    step = (step + 1) % (EXAMPLES.length + 1);
-    render(true);
-    timer = setTimeout(tick, STEP_MS);
-  }
+  const active = () => onScreen && !input.value && document.activeElement !== input;
 
   function update() {
-    clearTimeout(timer);
+    run++;
     const on = active();
     hint.classList.toggle('is-on', on);
     input.classList.toggle('has-hint', on);
-    if (on) { render(false); timer = setTimeout(tick, STEP_MS); }
+    if (on) { fit(); loop(run); }
   }
 
   new IntersectionObserver(es => { onScreen = es[0].isIntersecting; update(); }).observe(wrap);
   input.addEventListener('focus', update);
   input.addEventListener('blur', update);
   input.addEventListener('input', update);
-  document.addEventListener('localechange', () => { fit(); setBase(); render(false); });
-  window.addEventListener('resize', () => { fit(); update(); }, { passive: true });
-  fit(); setBase();
+  document.addEventListener('localechange', update);
+  let rz;
+  window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(update, 200); }, { passive: true });
 })();

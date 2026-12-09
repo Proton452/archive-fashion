@@ -5933,8 +5933,8 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
   .toolbar__sort::before { content: attr(data-cur); font-size: 14px; font-weight: 600; line-height: 1; }
 }
 
-/* Search bar: example searches cycle in place of the placeholder while the field is empty and not in
-   use (js/search-hint.js). Same font / padding as the placeholder (set by the script); slides up */
+/* Search bar: example searches are typed / erased in place of the placeholder while the field is
+   empty and not in use (js/search-hint.js). Same font / padding as the placeholder (set by the script) */
 .search-hint {
   position: absolute;
   inset: 0;
@@ -5945,19 +5945,10 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
   pointer-events: none;
   font-family: var(--sans);
   color: rgba(36, 27, 25, 0.45);
-  white-space: nowrap;
+  white-space: pre;
   opacity: 0;
 }
 .search-hint.is-on { opacity: 1; }
 .search-hint__base { flex: none; }
-.search-hint__text {
-  display: block;
-  min-width: 0;
-  white-space: pre;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition: transform 0.3s var(--ease-out), opacity 0.3s var(--ease-out);
-}
-.search-hint__text.is-out { transform: translateY(-65%); opacity: 0; }
-.search-hint__text.is-in { transform: translateY(65%); opacity: 0; transition: none; }
+.search-hint__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .toolbar__search.has-hint::placeholder { color: transparent; }
