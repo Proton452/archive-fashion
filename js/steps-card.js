@@ -54,7 +54,9 @@
     // Two lines (user): the action, then what you get (« 500 € offerts » alone looked like a scam)
     cta.innerHTML = '<span class="btn-two"><span class="btn-two__main"></span><span class="btn-two__sub"></span></span>';
     cta.querySelector('.btn-two__main').textContent = t('Sign up');
-    cta.querySelector('.btn-two__sub').textContent = t('Up to 500€ in shipping coupons');
+    // Amount in bold (the translations carry <strong>; English adds it here)
+    const sub = t('Up to 500€ in shipping coupons');
+    cta.querySelector('.btn-two__sub').innerHTML = /<strong>/.test(sub) ? sub : sub.replace('500€', '<strong>500€</strong>');
     cta.insertAdjacentHTML('beforeend', ARROW_SVG);
     cta.href = SIGNUP + (window.PARTNER_CODE || '500EUROSOFFERED');
     if (window.Shine) Shine.observe(cta);   // light sheen across the button (js/shine.js)

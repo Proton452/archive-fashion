@@ -5952,3 +5952,6 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
 .search-hint__base { flex: none; }
 .search-hint__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .toolbar__search.has-hint::placeholder { color: transparent; }
+
+/* "Up to **500€** in shipping coupons": the amount in bold, so the eye lands on it (user, 2026-12-09) */
+.btn-two__sub strong { font-weight: 700; }

@@ -388,7 +388,7 @@ window.I18N_DICT = {
  "When you sign up on Lovegobuy via the button below, you receive up to 500€ in shipping coupons. They are applied directly to lower your shipping costs. Sign up via this button for the bonus to activate: the standard signup page doesn't include it.": "Wenn du dich über den Button unten bei Lovegobuy registrierst, bekommst du bis zu 500 € Versandgutscheine. Sie werden direkt von deinen Versandkosten abgezogen. Registriere dich über diesen Button, damit der Bonus aktiv wird: Die normale Anmeldeseite enthält ihn nicht.",
  "Create your account": "Erstelle dein Konto",
  "Sign up": "Registrieren",
- "Up to 500\u20ac in shipping coupons": "Bis zu 500 € Versandgutscheine",
+ "Up to 500\u20ac in shipping coupons": "Bis zu <strong>500 €</strong> Versandgutscheine",
  "Link copied": "Link kopiert",
  "Couldn't copy the link": "Link konnte nicht kopiert werden",
  "Tap to copy the link": "Tippen, um den Link zu kopieren",
