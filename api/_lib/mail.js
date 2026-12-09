@@ -14,7 +14,8 @@ const b64 = s => Buffer.from(s, 'utf8').toString('base64');
 const wrap = s => s.replace(/.{1,76}/g, '$&\r\n');
 const word = s => '=?UTF-8?B?' + b64(s) + '?=';   // non-ASCII header text (subject, sender name)
 
-function sendMail({ to, subject, text, html, fromName = 'Lovio', timeoutMs = 6000 }) {
+// inline: images embedded in the email, [{ cid, type, base64, name }], used as <img src="cid:…">
+function sendMail({ to, subject, text, html, inline = [], fromName = 'Lovio', timeoutMs = 6000 }) {
   const user = process.env.ZOHO_SMTP_USER, pass = process.env.ZOHO_SMTP_PASS;
   const from = process.env.ZOHO_SMTP_FROM || user;
   const host = process.env.ZOHO_SMTP_HOST || 'smtppro.zoho.eu';
@@ -22,16 +23,8 @@ function sendMail({ to, subject, text, html, fromName = 'Lovio', timeoutMs = 600
   if (/[\r\n<>]/.test(to)) return Promise.reject(new Error('bad address'));
 
   const boundary = 'lovio-' + crypto.randomBytes(8).toString('hex');
-  const message = [
-    `From: ${word(fromName)} <${from}>`,
-    `To: <${to}>`,
-    `Subject: ${word(subject)}`,
-    `Date: ${new Date().toUTCString()}`,
-    `Message-ID: <${crypto.randomBytes(12).toString('hex')}@loviofind.com>`,
-    'MIME-Version: 1.0',
-    'Auto-Submitted: auto-replied',
-    `Content-Type: multipart/alternative; boundary="${boundary}"`,
-    '',
+  const related = 'lovio-rel-' + crypto.randomBytes(8).toString('hex');
+  const alternative = [
     `--${boundary}`,
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: base64',
@@ -43,6 +36,35 @@ function sendMail({ to, subject, text, html, fromName = 'Lovio', timeoutMs = 600
     '',
     wrap(b64(html)),
     `--${boundary}--`,
+  ];
+  // text + html as alternatives; with embedded images, both wrapped in multipart/related
+  const body = !inline.length ? alternative : [
+    `--${related}`,
+    `Content-Type: multipart/alternative; boundary="${boundary}"`,
+    '',
+    ...alternative,
+    ...inline.flatMap(img => [
+      `--${related}`,
+      `Content-Type: ${img.type}; name="${img.name}"`,
+      'Content-Transfer-Encoding: base64',
+      `Content-ID: <${img.cid}>`,
+      `Content-Disposition: inline; filename="${img.name}"`,
+      '',
+      wrap(img.base64),
+    ]),
+    `--${related}--`,
+  ];
+  const message = [
+    `From: ${word(fromName)} <${from}>`,
+    `To: <${to}>`,
+    `Subject: ${word(subject)}`,
+    `Date: ${new Date().toUTCString()}`,
+    `Message-ID: <${crypto.randomBytes(12).toString('hex')}@loviofind.com>`,
+    'MIME-Version: 1.0',
+    'Auto-Submitted: auto-generated',
+    inline.length ? `Content-Type: multipart/related; boundary="${related}"` : `Content-Type: multipart/alternative; boundary="${boundary}"`,
+    '',
+    ...body,
     '',
   ].join('\r\n');
 

@@ -7,6 +7,7 @@
    Once saved, the creator gets a "we got your request" email from no-reply@loviofind.com (below). */
 
 const { sendMail } = require('./_lib/mail');
+const LOGO = require('./_lib/email-logo');
 
 // "We got your request" email (casual but clean, wording chosen with the user 2026-12-09), with the
 // Lovio logo (assets/lovio-email-logo.png, PNG: mail apps don't show SVG), in the site language the creator used (user, 2026-12-09). From
@@ -31,7 +32,7 @@ function confirmEmail(name, lang) {
   const p = t => `<p style="margin:0 0 14px">${t}</p>`;
   const html = `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:24px;background:#F7F5F5">
 <div dir="${rtl ? 'rtl' : 'ltr'}" style="max-width:480px;margin:0 auto;background:#fff;border-radius:18px;padding:28px 26px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Arial,sans-serif;font-size:15px;line-height:1.55;color:#241B19">
-<img src="https://loviofind.com/assets/lovio-email-logo.png" width="138" height="35" alt="Lovio" style="display:block;border:0;outline:none;margin:0 0 24px">
+<img src="cid:lovio-logo" width="138" height="35" alt="Lovio" style="display:block;border:0;outline:none;margin:0 0 24px">
 ${p(esc(hi))}${c.body.map(b => p(esc(b))).join('')}${p(esc(c.bye) + '<br>' + esc(c.team))}
 <p style="margin:22px 0 0"><a href="https://loviofind.com" style="color:#EB2D2A;font-weight:600;text-decoration:none">loviofind.com</a></p>
 <p style="margin:18px 0 0;font-size:12px;color:#8A8180">${esc(c.auto)}</p>
@@ -102,7 +103,8 @@ module.exports = async (req, res) => {
     const to = d.email.toLowerCase();
     if (mayMail(ip, to)) {
       const m = confirmEmail(d.username, d.lang);
-      const mail = sendMail({ to: d.email, subject: m.subject, text: m.text, html: m.html })
+      const mail = sendMail({ to: d.email, subject: m.subject, text: m.text, html: m.html,
+        inline: [{ cid: 'lovio-logo', type: 'image/png', name: 'lovio.png', base64: LOGO }] })
         .catch(err => console.error('collab confirmation email:', err.message));
       // Answer right away and let Vercel finish the email after the response (waitUntil, the same hook
       // @vercel/functions uses); where it doesn't exist (local tests), wait for the email first
