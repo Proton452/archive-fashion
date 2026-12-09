@@ -5949,12 +5949,14 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
   opacity: 0;
 }
 .search-hint.is-on { opacity: 1; }
+.search-hint__base { flex: none; }
 .search-hint__text {
   display: block;
   min-width: 0;
+  white-space: pre;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: transform 0.22s var(--ease-out), opacity 0.22s var(--ease-out);
+  transition: transform 0.3s var(--ease-out), opacity 0.3s var(--ease-out);
 }
 .search-hint__text.is-out { transform: translateY(-65%); opacity: 0; }
 .search-hint__text.is-in { transform: translateY(65%); opacity: 0; transition: none; }

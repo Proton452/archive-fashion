@@ -1,7 +1,8 @@
 /* Search bar (Men / Women): while it's empty and not in use, its placeholder cycles through real
    searches that give plenty of results ("Search…", then "Search Stone Island", "Search Nike TN"…),
-   so visitors see what the catalog holds and get an idea to type (user, 2026-12-09). Phones show the
-   example alone ("Stone Island"): "Search Stone Island" doesn't fit in the field there.
+   so visitors see what the catalog holds and get an idea to type (user, 2026-12-09). "Search" stays
+   still, only the brand after it changes (user). Computers only: on phones "Search" + a brand doesn't
+   fit (French, iPhone 14: 2 examples out of 13), and the user preferred a plain "Search…" there.
    Examples were checked in the site's own search (30+ results each, "Nike TN" via the tn alias).
    Brand / model names only: nothing to translate. The new text slides up into place, iOS-like.
    Runs only while the field is on screen, stops as soon as it's focused or holds text; plain swap
@@ -16,7 +17,7 @@
   const EXAMPLES = WOMEN
     ? ['Prada', 'Louis Vuitton', 'Ralph Lauren', 'Moncler', 'Alo', 'Chanel']
     : ['Stone Island', 'Nike TN', 'Moncler', 'Jordan 4', 'Corteiz', 'Canada Goose', 'Dior B30'];
-  const STEP_MS = 2600;
+  const STEP_MS = 4000;   // 2.6 s was too fast (user)
   const phone = window.matchMedia('(max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse)');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   const t = s => (window.t ? window.t(s) : s);
@@ -24,9 +25,9 @@
   const hint = document.createElement('span');
   hint.className = 'search-hint';
   hint.setAttribute('aria-hidden', 'true');
-  hint.innerHTML = '<span class="search-hint__text"></span>';
+  hint.innerHTML = '<span class="search-hint__base"></span><span class="search-hint__text"></span>';
   wrap.appendChild(hint);
-  const text = hint.firstChild;
+  const base = hint.firstChild, text = hint.lastChild;
 
   let step = 0, timer = 0, onScreen = false;
 
@@ -38,14 +39,13 @@
     hint.style.paddingRight = cs.paddingRight;
   }
 
+  // "Search" (still) + "…" or "\u00a0Stone Island" (the part that changes)
   function label(i) {
-    const base = t('Search…');
-    if (i === 0) return base;
-    const ex = EXAMPLES[(i - 1) % EXAMPLES.length];
-    return phone.matches ? ex : base.replace(/\s*(…|\.\.\.)\s*$/, '') + ' ' + ex;
+    return i === 0 ? '…' : '\u00a0' + EXAMPLES[(i - 1) % EXAMPLES.length];
   }
+  function setBase() { base.textContent = t('Search…').replace(/\s*(…|\.\.\.)\s*$/, ''); }
 
-  const active = () => onScreen && !input.value && document.activeElement !== input;
+  const active = () => !phone.matches && onScreen && !input.value && document.activeElement !== input;
 
   function render(animate) {
     const next = label(step);
@@ -57,7 +57,7 @@
       text.classList.add('is-in');
       void text.offsetWidth;            // start below, then slide up into place
       text.classList.remove('is-in');
-    }, 220);
+    }, 300);
   }
 
   function tick() {
@@ -79,7 +79,7 @@
   input.addEventListener('focus', update);
   input.addEventListener('blur', update);
   input.addEventListener('input', update);
-  document.addEventListener('localechange', () => { fit(); render(false); });
-  window.addEventListener('resize', () => { fit(); render(false); }, { passive: true });
-  fit();
+  document.addEventListener('localechange', () => { fit(); setBase(); render(false); });
+  window.addEventListener('resize', () => { fit(); update(); }, { passive: true });
+  fit(); setBase();
 })();
