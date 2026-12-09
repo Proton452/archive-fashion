@@ -394,4 +394,6 @@ window.I18N_DICT = {
  "Link copied": "تم نسخ الرابط",
  "Couldn't copy the link": "تعذّر نسخ الرابط",
  "Tap to copy the link": "اضغط لنسخ الرابط",
+ "Confirmation email: after a collab request, we send one email to the address you gave, to confirm we received it.": "<strong>بريد التأكيد:</strong> بعد طلب التعاون، نرسل رسالة واحدة إلى العنوان الذي قدّمته لتأكيد استلامه.",
+ "Zoho Mail: confirmation email for collab requests": "<strong>Zoho Mail</strong>: بريد تأكيد طلبات التعاون",
 };

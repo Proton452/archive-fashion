@@ -3,7 +3,52 @@
    Vercel env var COLLAB_SHEET_URL. Nothing is stored here.
    2 steps since 2026-12-04 (user): a username, not a real name; several platforms; average views instead of followers; one box for #ad + privacy.
    Spam: a hidden field people don't see ("website") and a minimum time on the page; both make the
-   request look sent, without saving it. */
+   request look sent, without saving it.
+   Once saved, the creator gets a "we got your request" email from no-reply@loviofind.com (below). */
+
+const { sendMail } = require('./_lib/mail');
+
+// "We got your request" email, in the site language the creator used (user, 2026-12-09). From
+// no-reply@loviofind.com (Zoho, api/_lib/mail.js). Fixed text + their username only: never their
+// message, so the form can't be used to send someone else words from our address.
+const CONFIRM = {
+  en: { subject: 'We got your collab request', hi: 'Hi {name},', body: ['Thanks for your collab request with Lovio, we received it.', "We'll look at your profile and get back to you by email in the next few days."], bye: 'Talk soon,', team: 'The Lovio team', auto: 'This email was sent automatically, please don’t reply to it.' },
+  fr: { subject: 'On a bien reçu ta demande de collab', hi: 'Salut {name},', body: ['Merci pour ta demande de collab avec Lovio, on l’a bien reçue.', 'On regarde ton profil et on revient vers toi par e-mail dans les prochains jours.'], bye: 'À très vite,', team: 'L’équipe Lovio', auto: 'Cet e-mail est envoyé automatiquement, merci de ne pas y répondre.' },
+  es: { subject: 'Hemos recibido tu solicitud de colaboración', hi: 'Hola {name}:', body: ['Gracias por tu solicitud de colaboración con Lovio, la hemos recibido.', 'Vamos a revisar tu perfil y te responderemos por correo en los próximos días.'], bye: '¡Hasta pronto!', team: 'El equipo de Lovio', auto: 'Este correo se envía automáticamente, por favor no respondas.' },
+  pt: { subject: 'Recebemos o teu pedido de colaboração', hi: 'Olá {name},', body: ['Obrigado pelo teu pedido de colaboração com a Lovio, recebemo-lo.', 'Vamos ver o teu perfil e respondemos-te por e-mail nos próximos dias.'], bye: 'Até breve,', team: 'A equipa Lovio', auto: 'Este e-mail é enviado automaticamente, por favor não respondas.' },
+  de: { subject: 'Wir haben deine Kooperationsanfrage erhalten', hi: 'Hallo {name},', body: ['Danke für deine Kooperationsanfrage bei Lovio, wir haben sie erhalten.', 'Wir sehen uns dein Profil an und melden uns in den nächsten Tagen per E-Mail bei dir.'], bye: 'Bis bald,', team: 'Dein Lovio-Team', auto: 'Diese E-Mail wurde automatisch versendet, bitte antworte nicht darauf.' },
+  it: { subject: 'Abbiamo ricevuto la tua richiesta di collaborazione', hi: 'Ciao {name},', body: ['Grazie per la tua richiesta di collaborazione con Lovio, l’abbiamo ricevuta.', 'Guardiamo il tuo profilo e ti rispondiamo via email nei prossimi giorni.'], bye: 'A presto,', team: 'Il team Lovio', auto: 'Questa email è inviata automaticamente, per favore non rispondere.' },
+  nl: { subject: 'We hebben je samenwerkingsverzoek ontvangen', hi: 'Hoi {name},', body: ['Bedankt voor je samenwerkingsverzoek bij Lovio, we hebben het ontvangen.', 'We bekijken je profiel en laten binnen een paar dagen per e-mail van ons horen.'], bye: 'Tot snel,', team: 'Het Lovio-team', auto: 'Deze e-mail is automatisch verzonden, je kunt er niet op antwoorden.' },
+  ar: { subject: 'استلمنا طلب التعاون الخاص بك', hi: 'مرحبًا {name}،', body: ['شكرًا على طلب التعاون مع Lovio، لقد استلمناه.', 'سنطّلع على حسابك ونرد عليك عبر البريد الإلكتروني خلال الأيام القادمة.'], bye: 'إلى اللقاء،', team: 'فريق Lovio', auto: 'تم إرسال هذا البريد تلقائيًا، يُرجى عدم الرد عليه.' },
+};
+const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function confirmEmail(name, lang) {
+  const c = CONFIRM[lang] || CONFIRM.en;
+  const rtl = lang === 'ar';
+  const hi = c.hi.replace('{name}', name);
+  const text = [hi, '', ...c.body, '', c.bye, c.team, 'loviofind.com', '', c.auto].join('\n');
+  const p = t => `<p style="margin:0 0 14px">${t}</p>`;
+  const html = `<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:24px;background:#F7F5F5">
+<div dir="${rtl ? 'rtl' : 'ltr'}" style="max-width:480px;margin:0 auto;background:#fff;border-radius:18px;padding:28px 26px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Arial,sans-serif;font-size:15px;line-height:1.55;color:#241B19">
+${p(esc(hi))}${c.body.map(b => p(esc(b))).join('')}${p(esc(c.bye) + '<br>' + esc(c.team))}
+<p style="margin:22px 0 0"><a href="https://loviofind.com" style="color:#EB2D2A;font-weight:600;text-decoration:none">loviofind.com</a></p>
+<p style="margin:18px 0 0;font-size:12px;color:#8A8180">${esc(c.auto)}</p>
+</div></body></html>`;
+  return { subject: c.subject, text, html };
+}
+
+// Best effort against misuse (per server instance): at most 3 confirmation emails per IP per hour,
+// and one per address per day
+const mailedIp = new Map(), mailedTo = new Map();
+function mayMail(ip, to) {
+  const now = Date.now();
+  const recent = (mailedIp.get(ip) || []).filter(t => now - t < 3600e3);
+  if (recent.length >= 3 || now - (mailedTo.get(to) || 0) < 86400e3) return false;
+  recent.push(now); mailedIp.set(ip, recent); mailedTo.set(to, now);
+  if (mailedIp.size > 5000) mailedIp.clear();
+  if (mailedTo.size > 5000) mailedTo.clear();
+  return true;
+}
 
 const PLATFORMS = ['TikTok', 'Instagram', 'Snapchat', 'YouTube', 'Reddit', 'X', 'Discord', 'Other'];
 const VIEWS = ['< 1k', '1k – 5k', '5k – 20k', '20k – 100k', '100k +'];   // average views per video, last 30 days (sets the price better than followers; finer at the bottom, where most creators are)
@@ -50,6 +95,14 @@ module.exports = async (req, res) => {
     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(row), redirect: 'follow', signal: controller.signal });
     const out = await r.json().catch(() => ({}));
     if (!r.ok || !out.ok) throw new Error('sheet');
+    // Saved: confirmation email. Its failure never fails the request (the row is in the Sheet)
+    const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+    const to = d.email.toLowerCase();
+    if (mayMail(ip, to)) {
+      const m = confirmEmail(d.username, d.lang);
+      await sendMail({ to: d.email, subject: m.subject, text: m.text, html: m.html })
+        .catch(err => console.error('collab confirmation email:', err.message));
+    }
     res.status(200).json({ ok: true });
   } catch (e) {
     res.status(502).json({ error: 'Sending failed. Please try again in a moment.' });
