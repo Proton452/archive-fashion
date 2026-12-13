@@ -293,7 +293,7 @@
   }
 
   const BUTTON_LABELS = {   // English; shown through t()
-    signup:  'Create my account (up to 500€ in shipping coupons)',
+    signup:  'Create my account (500€ in shipping coupons)',
     discord: 'Ask on Discord',
     howto:   'See the full ordering guide',
     faq:     'Read the FAQ',

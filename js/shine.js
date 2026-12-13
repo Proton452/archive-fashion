@@ -1,4 +1,4 @@
-/* Sign-up buttons (hero "Sign up / Up to 500€…" on Men / Women + the "3 steps" card): a light sheen
+/* Sign-up buttons (hero "Sign up / 500€…" on Men / Women + the "3 steps" card): a light sheen
    crosses the red button once on arrival, then every ~6 s (user wanted something to draw the eye;
    an "explosion" was turned down: it looked like a scam ad and clashed with the calm iOS style).
    The animation only runs while the button is on screen (class .is-shining), so it costs nothing

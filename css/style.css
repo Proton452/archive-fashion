@@ -5853,7 +5853,7 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
 .steps-card { container-type: inline-size; }
 .steps-card__title { font-size: clamp(12px, 7.7cqi, 21px); }
 /* Sign-up buttons in two parts (user: « 500 € offerts » alone looked like a scam, and nothing said it
-   was a sign-up): « Sign up » then « Up to 500€ in shipping coupons » under it, smaller; on computers the
+   was a sign-up): « Sign up » then « 500€ in shipping coupons » under it, smaller; on computers the
    hero button puts both on one line with a dot between */
 .btn-two { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; line-height: 1.15; text-align: center; }
 .btn-two__main { font-weight: 700; }
@@ -5960,5 +5960,5 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
 .search-hint__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .toolbar__search.has-hint::placeholder { color: transparent; }
 
-/* "Up to **500€** in shipping coupons": the amount in bold, so the eye lands on it (user, 2026-12-09) */
+/* "**500€** in shipping coupons": the amount in bold, so the eye lands on it (user, 2026-12-09) */
 .btn-two__sub strong { font-weight: 700; }
