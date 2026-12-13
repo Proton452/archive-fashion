@@ -162,16 +162,16 @@
     document.head.appendChild(l);
   };
   document.querySelectorAll('.nav__link').forEach(a => {
-    const to = a.getAttribute('href');
+    const page = () => a.dataset.page || a.getAttribute('href');   // page without the creator code (partner.js keeps it in data-page)
     // Hovering a link loads that page (and its catalog) in the background: the click then opens it at once
     a.addEventListener('pointerenter', () => {
       if (a.classList.contains('is-active-page')) return;
-      prefetch(to);
-      if (DATA[to]) prefetch(DATA[to]);
+      prefetch(a.getAttribute('href'));
+      if (DATA[page()]) prefetch(DATA[page()]);
     });
     a.addEventListener('click', e => {
       if (a.classList.contains('is-active-page') || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-      if (onCatalog && (to === '/' || to === '/women')) {
+      if (onCatalog && (page() === '/' || page() === '/women')) {
         try { sessionStorage.setItem('gender-switch', '1'); } catch (err) {}
       }
       // Like lovegofinds' Men / Women switch: the white pill finishes sliding here, then the next
@@ -184,7 +184,7 @@
       a.classList.add('is-active-page');
       placeThumb(true);
       const wait = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300;
-      setTimeout(() => { location.href = to; }, wait);
+      setTimeout(() => { location.href = a.getAttribute('href'); }, wait);   // with the creator code (/women/<code>), read now
     });
   });
 

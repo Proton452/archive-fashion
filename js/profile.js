@@ -53,7 +53,12 @@
   // Favorites / Recently viewed: on the catalog, show that tab and scroll to it; elsewhere, go there
   function showTab(cat) {
     close();
-    if (!isCatalog()) { location.href = (PAGE === 'women' ? '/women' : '/') + '?show=' + cat; return; }
+    if (!isCatalog()) {
+      let code = null; try { code = sessionStorage.getItem('partnerSlug'); } catch (e) {}
+      const base = PAGE === 'women' ? '/women' : '';
+      location.href = (base + (code ? '/' + code : '') || '/') + '?show=' + cat;   // keeps the creator code (/women/<code>)
+      return;
+    }
     const tab = document.querySelector('.cat-tab[data-cat="' + cat + '"]');
     if (!tab) return;
     tab.click();

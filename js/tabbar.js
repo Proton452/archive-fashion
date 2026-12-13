@@ -46,7 +46,7 @@
       seg.classList.remove('is-none');
       seg.querySelectorAll('.tabbar__opt').forEach(o => o.classList.toggle('is-active', o === a));
       const wait = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300;
-      setTimeout(() => { location.href = href; }, wait);
+      setTimeout(() => { location.href = a.getAttribute('href'); }, wait);   // read now: partner.js may have added the creator code (/women/<code>)
     });
     seg.append(a);
   });
