@@ -7,7 +7,10 @@
 (function () {
   const t = s => (window.t ? window.t(s) : s);
   const path = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
-  const page = path === '/' ? 'men' : path.split('/')[1];
+  // Any other address (/football, /best-sellers…) is the Men catalog (vercel.json serves index.html)
+  const OTHER = ['women', 'reviews', 'faq', 'how-to-order', 'legal', 'collab', 'go', '404'];
+  const first = path.split('/')[1];
+  const page = OTHER.includes(first) ? first : 'men';
   const svg = d => '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
   const ICON = {
     star: svg('<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9Z"/>'),
