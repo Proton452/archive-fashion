@@ -91,6 +91,10 @@ def clean_category(raw):
 # rows of the Google Sheet, COVERS / STYLE_* above and the football clubs. An item already on the
 # site keeps its id; new items take the CSV's. Seeded from data/*.json the first time.
 ID_FILE = Path(__file__).resolve().parent / 'item_ids.json'
+# Only the items of item_ids.json (user, 2026-12-13): the CSV of 2026-12-13 points every item to
+# another Weidian shop ("The QCBook"), the user's shop is "QCBook - Best quality" (ex My Little
+# Shop). Its 1,343 new items exist only in The QCBook, so they are left out. False = take new items.
+ONLY_KNOWN_ITEMS = True
 
 
 def known_ids():
@@ -111,12 +115,16 @@ def main():
     out = {'men': [], 'women': []}
     qc_shards = {}
     keep = known_ids()
+    left_out = 0
     used = set()
 
     for r in rows:
         link, image = LINK_RE.match(r['lien_lovegobuy'].strip()), IMAGE_RE.match(r['lien_image'].strip())
         if not link or not image:
             print('skipped (unexpected url):', r['titre'])
+            continue
+        if ONLY_KNOWN_ITEMS and image.group(1) not in keep:
+            left_out += 1
             continue
         item_id = keep.get(image.group(1), link.group(1))
         if item_id in used:
@@ -161,6 +169,8 @@ def main():
                 **({'cv': COVERS[link.group(1)]} if link.group(1) in COVERS else {}),   # cover style (js/photos.js)
             }
 
+    if left_out:
+        print(f'{left_out} items left out (not in item_ids.json: other shop)')
     ID_FILE.write_text(json.dumps(keep, separators=(',', ':'), sort_keys=True), encoding='utf-8')
     (ROOT / 'data').mkdir(exist_ok=True)
     for gender, items in out.items():
