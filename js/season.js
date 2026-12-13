@@ -105,5 +105,16 @@
     return mixed.concat(back, tail.filter(p => !keep.has(p)));
   }
 
-  window.Season = { season, order };
+  // Set order for the first cards (data `top`, scripts/top_order.json: the order shown before, sheet
+  // positions included): those items first, in that order, the rest after as shuffled. main.js /
+  // women.js apply the sheet positions before and again after (a change in the sheet still wins). Only during the season it was made for (in summer the shuffle
+  // is the seasonal one again). An item gone from the catalogue just leaves its place to the next
+  function keepTop(items, top) {
+    if (!top || top.season !== season + '-' + seasonYear || !Array.isArray(top.ids)) return items;
+    const at = new Map(top.ids.map((id, i) => [id, i]));
+    const first = items.filter(p => at.has(p.id)).sort((a, b) => at.get(a.id) - at.get(b.id));
+    return first.concat(items.filter(p => !at.has(p.id)));
+  }
+
+  window.Season = { season, order, keepTop };
 })();

@@ -68,6 +68,11 @@ PUSH_TO_END = {
 }
 
 
+# First cards of each page in a set order, for one season (user, 2026-12-13: after the new CSV the
+# shuffle changed, the first 120 went back to their order of before): {season, men: [ids], women: [ids]}
+_top = Path(__file__).resolve().parent / 'top_order.json'
+TOP = json.loads(_top.read_text(encoding='utf-8')) if _top.exists() else None
+
 # Real photos already copied to Bunny.net by scripts/qc_to_bunny.py: {original address: Bunny address}
 _bunny_map = Path(__file__).resolve().parent / 'qc_bunny.json'
 BUNNY_QC = json.loads(_bunny_map.read_text(encoding='utf-8')) if _bunny_map.exists() else {}
@@ -165,6 +170,8 @@ def main():
         rng.shuffle(main_pool)
         rng.shuffle(end_pool)
         payload = {'link': LINK_TPL, 'image': BUNNY_IMAGE_TPL, 'end': len(main_pool), 'items': main_pool + end_pool}
+        if TOP and TOP.get(gender):   # first cards kept in a set order (js/season.js keepTop)
+            payload['top'] = {'season': TOP['season'], 'ids': TOP[gender]}
         covers = {i[4]: COVERS[i[4]] for i in items if i[4] in COVERS}
         if covers:
             payload['covers'] = covers

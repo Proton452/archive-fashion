@@ -38,7 +38,7 @@
   const AGENT_MS = 20 * 60 * 1000;
   let agentState = null;   // { i, at }: who answers and when the last message was
   try { agentState = JSON.parse(localStorage.getItem(AGENT_KEY) || 'null'); } catch (e) {}
-  let nextAgent = null;    // picked ahead, so the header already shows who will join
+  let nextAgent = null;    // picked ahead (sent to the API before its "joined" line shows)
   const agentFresh = () => agentState && AGENTS[agentState.i] && Date.now() - agentState.at < AGENT_MS;
   function agentNow() {
     if (agentFresh()) return agentState.i;
@@ -56,6 +56,15 @@
     state.messages.push({ role: 'event', kind: 'leave', agent: agentState.i });
     save();
     return true;
+  }
+  // Who is in the chat: the last join / leave line is a join, less than 20 minutes ago
+  function agentHere() {
+    for (let k = state.messages.length - 1; k >= 0; k--) {
+      const m = state.messages[k];
+      if (m.role !== 'event') continue;
+      return m.kind === 'leave' || !AGENTS[m.agent] || !agentFresh() ? null : m.agent;
+    }
+    return null;
   }
   function touchAgent(i) {
     agentState = { i, at: Date.now() };
@@ -252,9 +261,11 @@
     panel.setAttribute('aria-label', t('Lovio assistant'));
     // The assistant is called Philippe (user); "Lovio assistant" stays under the name: an assistant,
     // not a person (the EU AI Act asks that people know they're talking to an AI)
-    const ag = agentNow();
-    titleEl.textContent = fullName(ag);
-    subtitleEl.textContent = tn('Lovio assistant', ag, '') + ' · ' + t('Online');
+    // Nobody's name before someone joins (user): "Lovio assistant" until the "X joined the chat" line,
+    // and again after "X left the chat"
+    const ag = agentHere();
+    titleEl.textContent = ag == null ? t('Lovio assistant') : fullName(ag);
+    subtitleEl.textContent = (ag == null ? '' : tn('Lovio assistant', ag, '') + ' · ') + t('Online');
     resetBtn.title = t('New chat');
     resetBtn.setAttribute('aria-label', t('New chat'));
     closeBtn.setAttribute('aria-label', t('Close chat'));
@@ -380,7 +391,7 @@
   let seen = true;             // the latest question has been "read"
   let justSeen = false;        // fade "Read" in only on the render that shows it first
   let joinPending = null;       // index of the assistant joining, until its line is shown
-  function pushJoin() { if (joinPending != null) { state.messages.push({ role: 'event', agent: joinPending }); joinPending = null; } }
+  function pushJoin() { if (joinPending != null) { state.messages.push({ role: 'event', agent: joinPending }); joinPending = null; applyTexts(); } }
   const JOIN_MS = 700;          // first message: "Philippe R. joined the chat" shows after this, the rest follows
   function startPhases(join) {
     const d = join ? JOIN_MS + 500 : 0;
@@ -576,7 +587,7 @@
   }
 
   function setOpen(open, animate = true) {
-    if (open) { markLeft(); applyTexts(); render(); }   // after 20 minutes: "X left the chat", and the header shows who will answer next
+    if (open) { markLeft(); applyTexts(); render(); }   // after 20 minutes: "X left the chat", and the header goes back to "Lovio assistant"
     state.open = open;
     save();
     clearTimeout(closeTimer);

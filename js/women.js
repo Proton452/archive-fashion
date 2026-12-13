@@ -306,7 +306,7 @@ async function fetchCatalog(url) {
     lien:  data.link.replace('{id}', itemId),
     isBestSeller: false,
   }));
-  return { items, end: data.end };
+  return { items, end: data.end, top: data.top };
 }
 
 const SYNONYM_GROUPS = [
@@ -404,7 +404,7 @@ async function loadProducts() {
   try {
     const [catalog, best, pins] = await Promise.all([fetchCatalog(CATALOG_URL), BestSellers.load(), Positions.load()]);
     BestSellers.mark(catalog.items, best);   // picked in the sheet (js/best-sellers.js)
-    allProducts = Positions.apply(Season.order(catalog.items, catalog.end), pins, catalog.end);   // in-season clothes first (js/season.js), then the places chosen in the sheet (js/positions.js)
+    allProducts = Positions.apply(Season.keepTop(Positions.apply(Season.order(catalog.items, catalog.end), pins, catalog.end), catalog.top), pins, catalog.end);   // in-season clothes first (js/season.js), then the places chosen in the sheet (js/positions.js)
 
     loading.style.display = 'none';
     generateFilterDropdown();

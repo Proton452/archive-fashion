@@ -375,7 +375,7 @@ async function fetchCatalog(url) {
     lien:  data.link.replace('{id}', itemId),
     isBestSeller: false,
   }));
-  return { items, end: data.end };
+  return { items, end: data.end, top: data.top };
 }
 
 // Sheet jerseys only; the site still loads if they are slow or unavailable
@@ -542,7 +542,7 @@ async function loadProducts() {
     jerseys.forEach(p => { p.teams = Football.classify(p.name); });
     // Search: "chelsea" also finds the CSV jerseys only called "Adidas Jersey"
     [...catalog.items, ...jerseys].forEach(p => { if (p.teams) p.teamNames = p.teams.map(id => Football.team(id).name).join(' '); });
-    const ordered = Positions.apply(Season.order(catalog.items, catalog.end), pins, catalog.end);   // places chosen in the sheet (js/positions.js)
+    const ordered = Positions.apply(Season.keepTop(Positions.apply(Season.order(catalog.items, catalog.end), pins, catalog.end), catalog.top), pins, catalog.end);   // places chosen in the sheet (js/positions.js)
     allProducts = deduplicateProducts(mixIn(ordered, jerseys, catalog.end));
 
     loading.style.display = 'none';
