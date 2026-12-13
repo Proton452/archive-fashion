@@ -5325,9 +5325,11 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 .chat-product__arrow .btn-arrow { margin: 0; }
 /* The red button no longer lifts on hover (user): only its colour and shadow change */
 @media (hover: hover) { .btn--primary:hover { transform: none; } }
-/* Phones: "How it works" shown again (it was hidden), as a small grey link under the red button
-   rather than a second big pill: it's the reassuring step for people who think "500€? a scam" (user) */
-@media (max-width: 480px) {
+/* Phone layout (phones, tablets, computer windows under 840 px; same query as the bottom bar): "How it
+   works" as a small grey link under the red button rather than a second big pill (user, 2026-12-14: in
+   a narrowed computer window the two-line button stood next to the pill): it's the reassuring step for
+   people who think "500€? a scam" (user) */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .hero__ctas { flex-direction: column; align-items: center; gap: 0.35rem; }
   .hero__ctas .btn--ghost {
     display: inline-flex; width: auto; min-height: 0; padding: 0.35rem 0.75rem;
@@ -5344,7 +5346,7 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 @media (hover: hover) {
   .btn--ghost:hover { border-color: transparent; outline: none; background: #fff; color: var(--text); }
 }
-@media (hover: hover) and (max-width: 480px) { .hero__ctas .btn--ghost:hover { background: none; box-shadow: none; color: var(--text); } }   /* phones: it's a text link */
+@media (hover: hover) and (max-width: 839px) { .hero__ctas .btn--ghost:hover { background: none; box-shadow: none; color: var(--text); } }   /* phone layout: it's a text link */
 @media (hover: hover) { .btn--primary:hover { box-shadow: 0 10px 24px -10px rgba(235, 45, 42, 0.7); } }   /* same shadow as at rest: only the red darkens */
 /* Same for the bottom of the pages (outside <main>): the collab strip and the footer. Selecting there
    highlighted the empty space between them (user). The footer is only links and the copyright: not
