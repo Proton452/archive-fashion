@@ -50,13 +50,17 @@
     return a;
   }
 
+  // Creator code of the visit (partner.js: /collab → /collab/<code>), so it isn't lost on the way
+  function withCode(path) {
+    let code = null; try { code = sessionStorage.getItem('partnerSlug'); } catch (e) {}
+    return code ? path + '/' + code : path;
+  }
+
   // Favorites / Recently viewed: on the catalog, show that tab and scroll to it; elsewhere, go there
   function showTab(cat) {
     close();
     if (!isCatalog()) {
-      let code = null; try { code = sessionStorage.getItem('partnerSlug'); } catch (e) {}
-      const base = PAGE === 'women' ? '/women' : '';
-      location.href = (base + (code ? '/' + code : '') || '/') + '?show=' + cat;   // keeps the creator code (/women/<code>)
+      location.href = (withCode(PAGE === 'women' ? '/women' : '') || '/') + '?show=' + cat;   // keeps the creator code (/women/<code>)
       return;
     }
     const tab = document.querySelector('.cat-tab[data-cat="' + cat + '"]');
@@ -108,7 +112,7 @@
     // the "Apply to collab" button at the bottom
     const k = document.createElement('a');
     k.className = 'profile-menu__row';
-    k.href = '/collab';
+    k.href = withCode('/collab');
     k.innerHTML = '<span class="profile-menu__icon">' + ICON.cam + '</span><span class="profile-menu__text"><span class="profile-menu__title"></span></span>' + ICON.chev;
     k.querySelector('.profile-menu__title').textContent = t('Collab');
     k.addEventListener('click', () => close());
@@ -118,7 +122,7 @@
     if (!window.matchMedia(DESK).matches) {
       const q = document.createElement('a');
       q.className = 'profile-menu__row';
-      q.href = '/faq';
+      q.href = withCode('/faq');
       q.innerHTML = '<span class="profile-menu__icon">' + ICON.faq + '</span><span class="profile-menu__text"><span class="profile-menu__title"></span></span>' + ICON.chev;
       q.querySelector('.profile-menu__title').textContent = t('FAQ');
       q.addEventListener('click', () => close());
