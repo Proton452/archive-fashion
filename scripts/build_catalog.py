@@ -80,17 +80,48 @@ def clean_category(raw):
     return RENAME.get(key, raw.strip())
 
 
+# Item id (Lovegobuy / Weidian id) kept per image id: {image_id: item_id}. The partner's CSV of
+# 2026-12-13 gave every item a new Weidian id (same item, other listing number: checked on Weidian),
+# which would have lost favourites, recently viewed, shared /#p= links, the Best sellers / Positions
+# rows of the Google Sheet, COVERS / STYLE_* above and the football clubs. An item already on the
+# site keeps its id; new items take the CSV's. Seeded from data/*.json the first time.
+ID_FILE = Path(__file__).resolve().parent / 'item_ids.json'
+
+
+def known_ids():
+    if ID_FILE.exists():
+        return json.loads(ID_FILE.read_text(encoding='utf-8'))
+    ids = {}
+    for g in ('men', 'women'):
+        p = ROOT / 'data' / f'{g}.json'
+        if p.exists():
+            for i in json.loads(p.read_text(encoding='utf-8'))['items']:
+                ids[i[5]] = i[4]
+    return ids
+
+
 def main():
     src = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_CSV
     rows = list(csv.DictReader(open(src, encoding='utf-8-sig')))
     out = {'men': [], 'women': []}
     qc_shards = {}
+    keep = known_ids()
+    used = set()
 
     for r in rows:
         link, image = LINK_RE.match(r['lien_lovegobuy'].strip()), IMAGE_RE.match(r['lien_image'].strip())
         if not link or not image:
             print('skipped (unexpected url):', r['titre'])
             continue
+        item_id = keep.get(image.group(1), link.group(1))
+        if item_id in used:
+            item_id = link.group(1)
+        if item_id in used:
+            print('skipped (duplicate item):', r['titre'])
+            continue
+        used.add(item_id)
+        keep[image.group(1)] = item_id
+        link = re.match(r'(\d+)', item_id)   # link.group(1) below = the kept id
         gender = {'homme': 'men', 'femme': 'women'}.get(r['genre'].strip().lower())
         if not gender:
             print('skipped (no genre):', r['titre'])
@@ -125,6 +156,7 @@ def main():
                 **({'cv': COVERS[link.group(1)]} if link.group(1) in COVERS else {}),   # cover style (js/photos.js)
             }
 
+    ID_FILE.write_text(json.dumps(keep, separators=(',', ':'), sort_keys=True), encoding='utf-8')
     (ROOT / 'data').mkdir(exist_ok=True)
     for gender, items in out.items():
         rng = random.Random(0xAF2025)
