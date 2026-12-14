@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -330,7 +330,10 @@
   document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.l); }; });
   var saved = null;
   try { saved = localStorage.getItem('langue'); } catch (e) {}
-  setLang(T[saved] ? saved : 'fr');
+  // First visit: English, or French when the phone / computer is set to French (fr-FR, fr-BE, fr-CH, fr-CA…),
+  // like the main site (by language, not by country). A choice made with FR / EN is kept.
+  var device = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').slice(0, 2).toLowerCase();
+  setLang(T[saved] ? saved : (device === 'fr' ? 'fr' : 'en'));
 
   /* ===== Arrival (same choreography as thefindsclub.com, in Lovio red / pink) ===== */
   var lang = function () { return document.documentElement.lang; };
