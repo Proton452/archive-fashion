@@ -97,10 +97,7 @@
     .ticket { position: relative; display: flex; align-items: center; gap: 11px; padding: 12px 14px 12px 18px; border-radius: 18px; overflow: hidden; background: #fff;
       -webkit-mask: radial-gradient(circle 9px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
       mask: radial-gradient(circle 9px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat; }
-    .ticket::after { content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 38%; transform: skewX(-20deg);
-      background: linear-gradient(90deg, transparent, rgba(235,45,42,0.07), transparent); animation: shine 6s 1s infinite; }
     @keyframes shine { 0% { left: -40%; } 16%, 100% { left: 120%; } }
-    .ticket > span { position: relative; z-index: 1; }   /* text above the passing shine */
     .ticket .cut { align-self: stretch; flex: none; width: 0; margin: -2px 0; border-left: 1.5px dashed rgba(235,45,42,0.35); }
     .coupon__amount { flex: none; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; color: var(--red); line-height: 1; }
     .coupon__txt b { display: block; font-size: 14px; font-weight: 700; white-space: nowrap; }
@@ -138,7 +135,7 @@
       font-weight: 800; font-size: 14px; background: #fff; color: var(--red); box-shadow: inset 0 0 0 2px var(--red); }
     .step.first .num { background: var(--red); color: #fff; box-shadow: 0 4px 12px -4px rgba(235,45,42,0.6); }
     .card { display: block; padding: 16px 18px; border-radius: 20px; transition: transform .2s var(--ease); }
-    /* shine across step 1 (the main button), like the Lovio sign-up buttons; every 6 s, half a cycle after the coupon's */
+    /* shine across step 1 (the main button), like the Lovio sign-up buttons; every 6 s */
     .card.hot { position: relative; overflow: hidden; }
     .card.hot > * { position: relative; z-index: 1; }
     .card.hot::after { content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 38%; transform: skewX(-20deg);
@@ -221,7 +218,7 @@
     .rv.in { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) {
       .rv { opacity: 1; transform: none; transition: none; }
-      .item i, .ticket::after, .card.hot::after { animation: none; }
+      .item i, .card.hot::after { animation: none; }
     }
   </style>
 </head>
