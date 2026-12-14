@@ -31,12 +31,11 @@
       document.documentElement.classList.add(seen ? 'quick' : 'intro');
     }
   </script>
-  <!-- The Drop Room, "showcase" version (2026-12-14): The Finds Club asked the user to change the page,
-       whose structure copied theirs (centred logo with floating items, coupon box, 3 stat tiles, step cards,
-       same arrival). Own structure here: a compact header (logo beside the name), a line of trust instead of
-       tiles, a row of real items from the Lovio catalogue, the coupon as one wide button, the steps as a
-       plain numbered timeline, then socials / why / FAQ. Arrival: logo pop, items rise one after another.
-       Preview at /thedroproomnew (noindex) until the user validates it. -->
+  <!-- The Drop Room, new version (2026-12-14): The Finds Club asked the user to change the page, whose top copied theirs
+       (centred logo with floating items, 3 stat tiles, same arrival with spin / sparks / dust). New top: a poster (giant
+       title, the big heart over it) and a ribbon of catalogue pieces that scrolls by itself. Kept from /the-drop-room
+       (its own parts, asked by the user): the coupon ticket, the steps timeline with the red step 1, tutorial, socials,
+       "why" tiles, FAQ, footer, halo background. Preview at /thedroproomnew (noindex) until validated. -->
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -73,11 +72,11 @@
     .kicker { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 10px; border-radius: 999px; background: rgba(255,255,255,0.7);
       box-shadow: var(--edge); font-size: 11.5px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
     .kicker i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px rgba(235,45,42,0.18); }
-    .big { position: relative; z-index: 1; margin-top: 14px; font-size: 76px; font-weight: 900; line-height: .86; letter-spacing: -0.055em; text-transform: uppercase; }
-    .big .ln { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
-    .big .ln > span { display: inline-block; }
-    .big .ln:first-child { font-size: .42em; letter-spacing: -0.02em; line-height: 1.1; color: var(--muted); }
-    .big em { font-style: normal; color: var(--red); }
+    .ttl { position: relative; z-index: 1; margin-top: 14px; font-size: 76px; font-weight: 900; line-height: .86; letter-spacing: -0.055em; text-transform: uppercase; }
+    .ttl .ln { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+    .ttl .ln > span { display: inline-block; }
+    .ttl .ln:first-child { font-size: .42em; letter-spacing: -0.02em; line-height: 1.1; color: var(--muted); }
+    .ttl em { font-style: normal; color: var(--red); }
     .bio { position: relative; z-index: 3; margin-top: 16px; max-width: 420px; font-size: 16px; line-height: 1.5; color: #4a403e; }
     .bio b { color: var(--text); font-weight: 700; }
     .trust { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 12px; font-size: 14px; color: var(--muted); }
@@ -89,6 +88,7 @@
 
     /* Ribbon of pieces that scrolls by itself (two copies of the list, moved by half: endless); stops under the finger / mouse */
     .row-head { display: flex; align-items: baseline; justify-content: space-between; margin: 26px 2px 12px; }
+    .coupon { margin-top: 6px; }
     h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
     .row-head a { font-size: 14px; font-weight: 600; color: var(--red); }
     .marquee { margin: 0 -14px; padding: 4px 0 16px; overflow: hidden;
@@ -107,48 +107,89 @@
     .pick span b { color: var(--red); font-size: 13.5px; font-weight: 800; }
     @media (hover: hover) { .pick:hover { transform: translateY(-4px) rotate(0); } }
 
-    /* Coupon: one wide red button */
-    .cta { position: relative; display: flex; align-items: center; gap: 14px; margin-top: 10px; padding: 16px 18px; border-radius: 22px; overflow: hidden; color: #fff;
-      background: linear-gradient(180deg, #F43C39, var(--red)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 16px 32px -14px rgba(235,45,42,0.75); transition: transform .2s var(--ease); }
-    .cta__amount { flex: none; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
-    .cta__txt { flex: 1; min-width: 0; }
-    .cta__txt b { display: block; font-size: 15px; font-weight: 700; white-space: nowrap; }
-    .cta__txt small { display: block; margin-top: 2px; font-size: 12.5px; color: rgba(255,255,255,0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .cta__go { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.22); font-size: 16px; }
-    .cta::after { content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 38%; transform: skewX(-20deg);
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent); animation: shine 6s 3s infinite; }
+    /* Coupon */
+    /* Coupon drawn as a ticket: white card, a round notch on each side, a dashed cut line after the amount
+       (the notches are a mask, so the shadow is a drop-shadow on the link around it) */
+    .coupon { display: block; margin-top: 20px; transition: transform .2s var(--ease);
+      filter: drop-shadow(0 0 0.5px rgba(60,20,20,0.25)) drop-shadow(0 10px 16px rgba(60,20,20,0.13)); }
+    .ticket { position: relative; display: flex; align-items: center; gap: 11px; padding: 12px 14px 12px 18px; border-radius: 18px; overflow: hidden; background: #fff;
+      -webkit-mask: radial-gradient(circle 9px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+      mask: radial-gradient(circle 9px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat; }
     @keyframes shine { 0% { left: -40%; } 16%, 100% { left: 120%; } }
-    @media (hover: hover) { .cta:hover { transform: translateY(-2px); } }
-    .cta:active { transform: scale(.98); }
+    .ticket .cut { align-self: stretch; flex: none; width: 0; margin: -2px 0; border-left: 1.5px dashed rgba(235,45,42,0.35); }
+    .coupon__amount { flex: none; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; color: var(--red); line-height: 1; }
+    .coupon__txt b { display: block; font-size: 14px; font-weight: 700; white-space: nowrap; }
+    .coupon__txt { flex: 1; min-width: 0; }
+    .coupon__txt small { display: block; margin-top: 1px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* always one line */
+    .coupon__go { margin-left: auto; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--red); color: #fff; font-size: 14px;
+      box-shadow: 0 6px 14px -6px rgba(235,45,42,0.8); }
 
-    /* Steps: plain numbered timeline (no cards) */
-    .timeline { list-style: none; position: relative; margin-top: 4px; }
-    .timeline li:not(:last-child)::before { content: ''; position: absolute; left: 15px; top: 46px; bottom: -8px; border-left: 2px dashed rgba(235,45,42,0.3); }   /* from one number to the next, not past the last */
-    .timeline li { position: relative; padding-left: 50px; }
-    .timeline li + li { margin-top: 4px; }
-    .timeline a { display: block; padding: 10px 0; }
-    .timeline .n { position: absolute; left: 0; top: 10px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
-      font-weight: 800; font-size: 14px; background: #fff; color: var(--red); box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 6px 14px -8px rgba(60,20,20,0.4); }
-    .timeline b { display: block; font-size: 16.5px; font-weight: 700; }
-    .timeline b::after { content: ' →'; color: var(--red); }
-    .timeline small { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
-    .nw { white-space: nowrap; }
-
+    /* Steps */
     .label { margin: 30px 4px 10px; font-size: 11.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+    .label span { color: var(--red); }
+    /* Steps 1-2 as a timeline (like The Drop Room's own page) */
+    .how { margin: 30px 2px 14px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .how span { color: var(--red); }
+    .steps { position: relative; padding-left: 42px; }
+    .steps::before { content: ''; position: absolute; left: 15px; top: 22px; bottom: 40px; width: 2px; border-radius: 2px;
+      background: linear-gradient(var(--red), rgba(235,45,42,0.12)); }
+    .step { position: relative; }
+    .step + .step { margin-top: 14px; }
+    .num { position: absolute; left: -42px; top: 18px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+      font-weight: 800; font-size: 14px; background: #fff; color: var(--red); box-shadow: inset 0 0 0 2px var(--red); }
+    .step.first .num { background: var(--red); color: #fff; box-shadow: 0 4px 12px -4px rgba(235,45,42,0.6); }
+    .card { display: block; padding: 16px 18px; border-radius: 20px; transition: transform .2s var(--ease); }
+    /* shine across step 1 (the main button), like the Lovio sign-up buttons; every 6 s */
+    .card.hot { position: relative; overflow: hidden; }
+    .card.hot > * { position: relative; z-index: 1; }
+    .card.hot::after { content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 38%; transform: skewX(-20deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); animation: shine 6s 4s infinite; }
+    .card .lbl { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--muted); text-transform: uppercase; }
+    .card b { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 5px 0 4px; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+    .nw { white-space: nowrap; }
+    .card small { display: block; font-size: 13px; line-height: 1.45; color: var(--muted); }
+    .card.hot { background: linear-gradient(180deg, #F43C39, var(--red)); color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 12px 28px -12px rgba(235,45,42,0.7); }
+    .card.hot .lbl, .card.hot small { color: rgba(255,255,255,0.85); }
+    .arrow { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 15px; background: rgba(235,45,42,0.09); color: var(--red); }
+    .card.hot .arrow { background: rgba(255,255,255,0.22); color: #fff; }
+    @media (hover: hover) { a.card:hover { transform: translateY(-2px); } }
+    a.card:active { transform: scale(.98); }
+    .big { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 24px; transition: transform .2s var(--ease); }
+    .big__icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; font-size: 24px; }
+    .big__txt { flex: 1; min-width: 0; }
+    .big__txt b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+    .big__txt small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.4; }
+    .big__go { flex: none; font-size: 20px; }
+    .big--red { color: #fff; background: linear-gradient(180deg, #F43C39, var(--red)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 16px 32px -14px rgba(235,45,42,0.75); }
+    .big--red .big__icon { background: rgba(255,255,255,0.2); }
+    .big--red small { color: rgba(255,255,255,0.88); }
+    .big--white .big__icon { background: rgba(235,45,42,0.09); }
+    .big--white small { color: var(--muted); }
+    .big--white .big__go { color: var(--red); }
+    .big--dark { color: #fff; background: linear-gradient(180deg, #3A302E, var(--text)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 16px 32px -16px rgba(36,27,25,0.7); }
+    .big--dark .big__icon { background: rgba(255,255,255,0.12); }
+    .big--dark .big__icon svg { width: 22px; height: 22px; fill: #fff; }
+    .big--dark small { color: rgba(255,255,255,0.72); }
     .small { display: flex; align-items: center; gap: 14px; padding: 15px 18px; border-radius: 20px; transition: transform .2s var(--ease); }
-    .small svg { flex: none; width: 19px; height: 19px; fill: var(--text); }
+    /* thin line icons without a square, like the Lovio site's menus (emoji on pink squares looked off-the-shelf) */
+    .small .big__icon { width: 26px; height: 26px; background: none; color: var(--text); }
+    .small .big__icon svg { width: 22px; height: 22px; fill: var(--text); }
+    .small .big__icon svg.line { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .small .big__icon svg:not(.line) { width: 19px; height: 19px; }
+    .small .big__icon.emo { font-size: 22px; line-height: 1; }
     .small b { display: block; font-size: 15.5px; font-weight: 700; }
     .small small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
-    .small .go { margin-left: auto; color: var(--muted); }
-    @media (hover: hover) { .small:hover { transform: translateY(-2px); } }
+    .small .big__go { margin-left: auto; color: var(--muted); font-size: 16px; }
+    @media (hover: hover) { .big:hover, .small:hover, .coupon:hover { transform: translateY(-2px); } }
+    .big:active, .small:active, .coupon:active { transform: scale(.98); }
 
-    /* Why: a checked list (was 4 tiles) */
-    .why { list-style: none; padding: 6px 18px; border-radius: 20px; }
-    .why li { display: flex; gap: 12px; padding: 11px 0; }
-    .why li + li { border-top: 1px solid rgba(36,27,25,0.07); }
-    .why li::before { content: '✓'; flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; font-size: 12px; font-weight: 800; color: #fff; background: var(--red); }
+    /* Why */
+    .why { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .why > div { padding: 15px 14px; border-radius: 18px; }
+    .why i { display: block; font-style: normal; font-size: 24px; line-height: 1; margin-bottom: 10px; }   /* emoji, no square (user's choice) */
     .why b { display: block; font-size: 14.5px; font-weight: 700; }
-    .why small { display: block; margin-top: 1px; font-size: 13px; color: var(--muted); }
+    .why small { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
 
     details.glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255,255,255,0.86); }
     details { margin-bottom: 8px; border-radius: 18px; overflow: hidden; contain: layout paint; }
@@ -172,17 +213,28 @@
     .rv.in { opacity: 1; transform: none; }
     html.quick .page { animation: quickIn .3s ease-out both; }
     @keyframes quickIn { from { opacity: 0; } }
-    html.intro .logo, html.intro .seq, html.intro .big .ln > span { opacity: 0; }
-    @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .cta::after { animation: none; } }
+    html.intro .logo, html.intro .seq, html.intro .ttl .ln > span { opacity: 0; }
+    @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .card.hot::after, .poster .logo img, .track { animation: none; } }
 
     @media (min-width: 700px) {
       .page { padding-top: 84px; }
-      .big { font-size: 96px; }
+      .ttl { font-size: 96px; }
       .poster .logo { width: 230px; right: -20px; }
       .pick { width: 150px; }
     }
-    @media (max-width: 380px) { .big { font-size: 68px; } .poster .logo { width: 158px; } .bio { font-size: 15px; }
-      .cta { gap: 11px; padding: 15px 14px; } .cta__amount { font-size: 26px; } .cta__txt b { font-size: 14px; } .cta__go { width: 30px; height: 30px; } }
+    @media (max-width: 600px) {
+      .how { margin: 26px 2px 11px; font-size: 20px; }
+      .steps { padding-left: 36px; }
+      .num { left: -36px; width: 28px; height: 28px; font-size: 13px; top: 50%; margin-top: -14px; }
+      .steps::before { left: 13px; top: 30px; bottom: 30px; }
+      .card { padding: 13px 14px; }
+      .card .lbl { display: none; }
+      .card b { margin: 0 0 2px; font-size: 18px; }
+      .card small { font-size: 12px; line-height: 1.4; letter-spacing: -0.01em; }
+      .step + .step { margin-top: 12px; }
+      .ticket { padding: 9px 12px 9px 16px; }
+    }
+    @media (max-width: 380px) { .ttl { font-size: 68px; } .poster .logo { width: 158px; } .bio { font-size: 15px; } }
   </style>
 </head>
 <body>
@@ -198,7 +250,7 @@
   <section class="poster">
     <a class="logo" id="logo" aria-label="The Drop Room : catalogue"><img src="/assets/the-drop-room-mascot.webp?v=2" alt="The Drop Room" width="480" height="469"></a>
     <span class="kicker seq"><i></i><span data-t="live"></span></span>
-    <h1 class="big" id="brand"><span class="ln"><span>The</span></span><span class="ln"><span><em>Drop</em></span></span><span class="ln"><span>Room</span></span></h1>
+    <h1 class="ttl" id="brand"><span class="ln"><span>The</span></span><span class="ln"><span><em>Drop</em></span></span><span class="ln"><span>Room</span></span></h1>
     <p class="bio seq" data-t="bio"></p>
     <div class="trust seq">
       <span><span class="star">★</span> <b>4,8</b> <span data-t="reviews"></span></span>
@@ -210,28 +262,43 @@
   <div class="row-head seq"><h2 data-t="picksT"></h2><a class="allLink" data-t="all"></a></div>
   <div class="marquee seq" id="marquee"><div class="track" id="track"></div></div>
 
-  <a class="cta seq" id="coupon" target="_blank" rel="noopener">
-    <span class="cta__amount"><span id="cpN">500</span>€</span>
-    <span class="cta__txt"><b data-t="cpT"></b><small data-t="cpGo"></small></span>
-    <span class="cta__go">→</span>
+  <a class="coupon seq" id="coupon" target="_blank" rel="noopener">
+    <span class="ticket">
+      <span class="coupon__amount"><span id="cpN">500</span>€</span>
+      <span class="cut" aria-hidden="true"></span>
+      <span class="coupon__txt"><b data-t="cpT"></b><small data-t="cpS"></small></span>
+      <span class="coupon__go">→</span>
+    </span>
   </a>
 
-  <h2 class="seq" style="margin:30px 2px 6px" data-t="howT"></h2>
-  <ol class="timeline seq">
-    <li><span class="n">1</span><a id="catalog"><b data-t="catT"></b><small data-t="catS"></small></a></li>
-    <li><span class="n">2</span><a id="account" target="_blank" rel="noopener"><b data-t="accT"></b><small data-t="accS"></small></a></li>
-    <li><span class="n">3</span><a id="guide"><b data-t="s3T"></b><small data-t="s3S"></small></a></li>
-  </ol>
+  <h2 class="how seq" data-t="howT"></h2>
+  <div class="steps seq">
+    <div class="step first"><span class="num">1</span>
+      <a class="card hot" id="catalog"><span class="lbl" data-t="s1"></span><b><span data-t="catT"></span><span class="arrow">→</span></b><small data-t="catS"></small></a>
+    </div>
+    <div class="step"><span class="num">2</span>
+      <a class="card glass" id="account" target="_blank" rel="noopener"><span class="lbl" data-t="s2"></span><b><span data-t="accT"></span><span class="arrow">↗</span></b><small data-t="accS"></small></a>
+    </div>
+  </div>
+
+
+
+  <p class="label rv" data-t="lTuto"></p>
+  <a class="small glass rv" id="guide">
+    <span class="big__icon emo" aria-hidden="true">📖</span>
+    <span><b data-t="tutoT"></b></span>
+    <span class="big__go">→</span>
+  </a>
 
   <p class="label rv" data-t="l3"></p>
   <a class="small glass rv" id="xBig" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20Z"/></svg>
+    <span class="big__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20Z"/></svg></span>
     <span><b data-t="xT"></b><small data-t="xS"></small></span>
-    <span class="go">↗</span>
+    <span class="big__go">↗</span>
   </a>
 
   <p class="label rv" data-t="whyT"></p>
-  <ul class="why glass rv" id="why"></ul>
+  <div class="why rv" id="why"></div>
 
   <p class="label rv" data-t="faqT"></p>
   <div class="rv" id="faq"></div>
@@ -334,7 +401,7 @@
     var t = T[l];
     document.documentElement.lang = l;
     document.querySelectorAll('[data-t]').forEach(function (e) { e.innerHTML = t[e.dataset.t]; });
-    $('#why').innerHTML = t.why.map(function (w) { return '<li><span><b>' + w[1] + '</b><small>' + w[2] + '</small></span></li>'; }).join('');
+    $('#why').innerHTML = t.why.map(function (w) { return '<div class="glass"><i aria-hidden="true">' + w[0] + '</i><b>' + w[1] + '</b><small>' + w[2] + '</small></div>'; }).join('');
     $('#faq').innerHTML = t.qa.map(function (q) { return '<details class="glass"><summary>' + q[0] + '</summary><div class="a">' + q[1] + '</div></details>'; }).join('');
     document.querySelectorAll('.trust b').forEach(function (b) { if (/^4[.,]8$/.test(b.textContent)) b.textContent = l === 'fr' ? '4,8' : '4.8'; });
     document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.l === l); });
@@ -369,7 +436,7 @@
     show($('#logo'), [{ opacity: 0, transform: 'translateY(-30px) scale(.6) rotate(20deg)' }, { opacity: 1, transform: 'translateY(4px) scale(1.06) rotate(4deg)', offset: .6 },
       { opacity: 1, transform: 'scale(1) rotate(8deg)' }], { duration: 850, delay: 380, easing: 'ease-out' })
       .onfinish = function () { this.cancel(); $('#logo').style.opacity = 1; };
-    [].slice.call(document.querySelectorAll('.big .ln > span')).forEach(function (el, i) {   // title lines rise out of their line
+    [].slice.call(document.querySelectorAll('.ttl .ln > span')).forEach(function (el, i) {   // title lines rise out of their line
       show(el, [{ opacity: 1, transform: 'translateY(105%)' }, { opacity: 1, transform: 'none' }], { duration: 750, delay: 120 + i * 110, easing: 'cubic-bezier(.2,.85,.25,1)' });
     });
     [].slice.call(document.querySelectorAll('.seq')).forEach(function (el, i) {
@@ -382,6 +449,11 @@
       (function tick(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - p, 3);
         n.textContent = Math.round(500 * e); if (p < 1) requestAnimationFrame(tick); })(performance.now());
     }, 900);
+    var coupon = $('#coupon');
+    setInterval(function () {   // gentle reminder glow on the coupon ticket (as on /the-drop-room)
+      var base = 'drop-shadow(0 0 0.5px rgba(60,20,20,0.25)) drop-shadow(0 10px 16px rgba(60,20,20,0.13))';
+      coupon.animate([{ filter: base }, { filter: 'drop-shadow(0 0 0.5px rgba(235,45,42,0.5)) drop-shadow(0 8px 20px rgba(235,45,42,0.35))' }, { filter: base }], { duration: 1400, easing: 'ease-in-out' });
+    }, 5000);
   }
 
   if ('IntersectionObserver' in window) {
