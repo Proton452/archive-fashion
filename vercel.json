@@ -12,7 +12,7 @@
     { "src": "/collab", "dest": "/collab.html" },
     { "src": "/collab/thanks", "dest": "/collab-thanks.html" },
     { "src": "/go", "dest": "/go.html" },
-    { "src": "/the-drop-room/?", "dest": "/the-drop-room.html" },
+    { "src": "/(the-drop-room|thedroproom)/?", "dest": "/the-drop-room.html" },
     { "src": "/women/([^/]+)", "dest": "/women.html" },
     { "src": "/reviews/([^/]+)", "dest": "/reviews.html" },
     { "src": "/faq/([^/]+)", "dest": "/faq.html" },
