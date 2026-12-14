@@ -62,10 +62,25 @@
       box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 14px 30px -12px rgba(60,20,20,0.30); animation: float 6s ease-in-out infinite; }
     .item img { width: 100%; height: 100%; object-fit: contain; }
     .item.a { left: 2%;  top: 6%;   --r: -9deg; }
-    .item.b { right: 2%; top: 2%;   --r: 8deg;  width: 86px; height: 86px; animation-delay: -1.5s; }
-    .item.c { left: 0;   bottom: 6%; --r: 7deg;  width: 66px; height: 66px; animation-delay: -3s; }
-    .item.d { right: 4%; bottom: 4%; --r: -7deg; width: 70px; height: 70px; animation-delay: -4.5s; }
+    .item.b { right: 2%; top: 2%;   --r: 8deg;  width: 86px; height: 86px; }
+    .item.c { left: 0;   bottom: 6%; --r: 7deg;  width: 66px; height: 66px; }
+    .item.d { right: 4%; bottom: 4%; --r: -7deg; width: 70px; height: 70px; }
     @keyframes float { 0%, 100% { transform: translateY(0) rotate(var(--r)); } 50% { transform: translateY(-8px) rotate(var(--r)); } }
+    /* Arrival: the logo pops in, then the items slide out from behind it one by one */
+    .logo { animation: logoIn .8s cubic-bezier(.34, 1.56, .64, 1) .05s backwards; }
+    @keyframes logoIn { from { opacity: 0; scale: .7; } }
+    .item { z-index: 0; }
+    .logo { z-index: 1; }
+    .item.a { --fx: 95px;  --fy: 70px; }
+    .item.b { --fx: -95px; --fy: 75px; }
+    .item.c { --fx: 100px; --fy: -60px; }
+    .item.d { --fx: -95px; --fy: -60px; }
+    .item { animation: itemIn .9s var(--ease) backwards, float 6s ease-in-out infinite; }
+    .item.a { animation-delay: .35s, 0s; }
+    .item.b { animation-delay: .45s, -1.5s; }
+    .item.c { animation-delay: .55s, -3s; }
+    .item.d { animation-delay: .65s, -4.5s; }
+    @keyframes itemIn { from { opacity: 0; scale: .5; translate: var(--fx) var(--fy); } }
 
     .center { text-align: center; }
     .tag { display: inline-flex; align-items: center; gap: 7px; margin-top: 6px; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; }
@@ -91,6 +106,7 @@
     /* Stats */
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
     .stats > * { padding: 14px 6px 12px; border-radius: 18px; text-align: center; }
+    .stats b { font-variant-numeric: tabular-nums; }
     .stats b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
     .stats b em { font-style: normal; font-size: 16px; color: #FFB800; }
     .stats small { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
@@ -152,7 +168,7 @@
     .rv.in { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) {
       .rv { opacity: 1; transform: none; transition: none; }
-      .item, .tag i, .coupon::after { animation: none; }
+      .item, .tag i, .coupon::after, .logo { animation: none; }
       .item { transform: rotate(var(--r)); }
     }
   </style>
@@ -164,7 +180,7 @@
 </div>
 
 <main class="page">
-  <section class="hero rv" aria-label="The Drop Room">
+  <section class="hero" aria-label="The Drop Room">
     <span class="item a"><img src="https://archivefashion.b-cdn.net/products/7801637548.webp" alt="" width="62" height="62"></span>
     <span class="item b"><img src="https://archivefashion.b-cdn.net/products/7801759062.webp" alt="" width="70" height="70"></span>
     <span class="item c"><img src="https://archivefashion.b-cdn.net/products/7801734120.webp" alt="" width="50" height="50"></span>
@@ -185,9 +201,9 @@
   </a>
 
   <div class="stats rv">
-    <div class="glass"><b>3000+</b><small data-t="orders"></small></div>
-    <div class="glass"><b>2000+</b><small data-t="users"></small></div>
-    <div class="glass"><b>4,8<em>★</em></b><small data-t="reviews"></small></div>
+    <div class="glass"><b><span data-count="3000">3000</span>+</b><small data-t="orders"></small></div>
+    <div class="glass"><b><span data-count="2000">2000</span>+</b><small data-t="users"></small></div>
+    <div class="glass"><b><span data-count="4.8" data-dec="1">4,8</span><em>★</em></b><small data-t="reviews"></small></div>
   </div>
   <p class="proof rv"><span class="ok">✓</span> <span data-t="proof"></span></p>
 
@@ -316,6 +332,37 @@
   var saved = null;
   try { saved = localStorage.getItem('langue'); } catch (e) {}
   setLang(T[saved] ? saved : 'fr');
+
+  // Stats count up from 0 the first time they are on screen (1.4 s, slowing down at the end)
+  var lang = function () { return document.documentElement.lang; };
+  function fmt(v, dec) { return v.toLocaleString(lang() === 'fr' ? 'fr-FR' : 'en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: false }); }
+  var nums = [].slice.call(document.querySelectorAll('[data-count]'));
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function showFinal() { nums.forEach(function (n) { n.textContent = fmt(+n.dataset.count, +(n.dataset.dec || 0)); }); }
+  showFinal();
+  document.querySelectorAll('.lang button').forEach(function (btn) { btn.addEventListener('click', function () { if (!counting) showFinal(); }); });
+  var counting = false, counted = false;
+  function countUp() {
+    if (counted) return; counted = true;
+    if (calm) return;
+    counting = true;
+    var t0 = performance.now(), D = 1400;
+    (function step(now) {
+      var k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 4);
+      nums.forEach(function (n) {
+        var dec = +(n.dataset.dec || 0), to = +n.dataset.count, v = to * e;
+        n.textContent = fmt(dec ? Math.round(v * 10) / 10 : Math.round(v), dec);
+      });
+      if (k < 1) requestAnimationFrame(step); else counting = false;
+    })(t0);
+  }
+  var statsEl = document.querySelector('.stats');
+  if ('IntersectionObserver' in window && !calm) {
+    nums.forEach(function (n) { n.textContent = fmt(0, +(n.dataset.dec || 0)); });
+    new IntersectionObserver(function (es, o) {
+      if (es.some(function (e) { return e.isIntersecting; })) { o.disconnect(); setTimeout(countUp, 250); }
+    }, { threshold: 0.6 }).observe(statsEl);
+  }
 
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
