@@ -43,11 +43,11 @@
        dithered (the CSS gradients showed their edge on the left while scrolling); a pink glow at the top of the page
        scrolls with it (even across the width, as the site's top edge). Pulling past the top / bottom (rubber band) shows the html colour: pink at the top, the halo's
        bottom colour at the bottom (.at-bottom set by js/halo.js), as on the site */
-    /* html colour = what Safari (iOS 26) shows under its bottom bar, and in a rubber-band pull. Pink there drew a pink band
-       with a line above the address bar (tested on the user's iPhone: no line with this light colour, ?t=light). So light by
-       default, pink only while the page is pulled down past its top (.pull-top, set when scrollY < 0) */
-    html { scroll-behavior: smooth; background-color: rgb(247, 239, 238); }
-    html.pull-top { background-color: rgb(246, 223, 223); }
+    /* html colour = what Safari (iOS 26) shows behind the clock / battery at the top AND under its bar at the bottom (and in a
+       rubber-band pull): one colour for both. The page's top is this pink, and the halo's bottom edge fades into the same pink
+       (window.HALO_BOTTOM_EDGE for js/halo.js): no edge at either end. Tried: pink html + light halo bottom = pink band with a
+       line above the address bar; light html = white band behind the clock (both seen on the user's iPhone) */
+    html, html.at-bottom { scroll-behavior: smooth; background-color: rgb(246, 223, 223); }
     .halo-bg { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }   /* same as the site (100lvh tried: no change on the pink line at the bottom) */
     body { min-height: 100vh; color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden;
       background: linear-gradient(to bottom, rgb(246,223,223) 0, rgba(246,223,223,0.75) 120px, rgba(246,223,223,0) 460px) no-repeat; }   /* the top row is exactly the over-scroll pink (html), so pulling the page down shows no edge */
@@ -261,12 +261,8 @@
   </style>
 </head>
 <body>
+  <script>window.HALO_BOTTOM_EDGE = [246, 223, 223];   // the halo's bottom fades into the html pink (see css)</script>
   <script src="/js/halo.js"></script>
-  <script>
-    // pink background only while the page is pulled down past its top (iPhone / Mac rubber band: scrollY < 0)
-    (function () { var root = document.documentElement, on = false;
-      addEventListener('scroll', function () { var p = scrollY < 0; if (p !== on) { on = p; root.classList.toggle('pull-top', p); } }, { passive: true }); })();
-  </script>
 
 <div class="lang" role="group" aria-label="Langue / Language">
   <button data-l="fr">FR</button><button data-l="en">EN</button>

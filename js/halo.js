@@ -21,7 +21,8 @@
   // A rubber-band pull past the top / bottom of the page (Mac trackpad, iPhone) shows a flat colour
   // (css: html background, Safari won't show more halo there). The halo's top and bottom edges
   // blend into those colours over EDGE px, so the pulled strip joins the page with no visible line
-  const TOP_EDGE = [246, 223, 223], BOTTOM_EDGE = [247, 239, 238];   // same as css html / html.at-bottom
+  // a page can set window.HALO_BOTTOM_EDGE before this script (the-drop-room.html: pink, like the top, see there)
+  const TOP_EDGE = [246, 223, 223], BOTTOM_EDGE = window.HALO_BOTTOM_EDGE || [247, 239, 238];   // same as css html / html.at-bottom
   const EDGE = 64;
 
   const canvas = document.createElement('canvas');
