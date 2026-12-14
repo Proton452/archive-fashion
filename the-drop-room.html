@@ -76,9 +76,6 @@
     #fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
     h1 .ch { display: inline-block; transform-origin: 50% 100%; }
     h1 em { font-style: normal; color: var(--red); }
-    h1.shine em { background: linear-gradient(100deg, var(--red) 20%, #FFB3B1 40%, var(--pink) 55%, var(--red) 80%); background-size: 250% 100%;
-      -webkit-background-clip: text; background-clip: text; color: transparent; animation: txtShine 3.5s ease-in-out infinite; }
-    @keyframes txtShine { 0% { background-position: 120% 0; } 60%, 100% { background-position: -40% 0; } }
     html.intro .logo, html.intro .item, html.intro .halo, html.intro h1 .ch, html.intro .seq { opacity: 0; }
 
     .center { text-align: center; }
@@ -132,6 +129,11 @@
       font-weight: 800; font-size: 14px; background: #fff; color: var(--red); box-shadow: inset 0 0 0 2px var(--red); }
     .step.first .num { background: var(--red); color: #fff; box-shadow: 0 4px 12px -4px rgba(235,45,42,0.6); }
     .card { display: block; padding: 16px 18px; border-radius: 20px; transition: transform .2s var(--ease); }
+    /* shine across step 1 (the main button), like the Lovio sign-up buttons; every 6 s, half a cycle after the coupon's */
+    .card.hot { position: relative; overflow: hidden; }
+    .card.hot > * { position: relative; z-index: 1; }
+    .card.hot::after { content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 38%; transform: skewX(-20deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); animation: shine 6s 4s infinite; }
     .card .lbl { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--muted); text-transform: uppercase; }
     .card b { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 5px 0 4px; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
     .nw { white-space: nowrap; }
@@ -210,7 +212,7 @@
     .rv.in { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) {
       .rv { opacity: 1; transform: none; transition: none; }
-      .item i, .tag i, .coupon::after, h1.shine em { animation: none; }
+      .item i, .tag i, .coupon::after, .card.hot::after { animation: none; }
     }
   </style>
 </head>
@@ -466,11 +468,11 @@
     });
     later(780, function () { var r = logo.getBoundingClientRect(); sparks(r.left + r.width / 2, r.top + r.height / 2, 22); });
 
-    // 3) title letters flip up, then a shine on "Drop"
+    // 3) title letters flip up
     letters.forEach(function (l, i) {
       show(l, [{ opacity: 0, transform: 'translateY(22px) rotateX(-70deg)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 1100 + i * 45, easing: EASE });
     });
-    later(1100 + letters.length * 45 + 400, function () { var em = brand.querySelector('em'); em.textContent = em.textContent; brand.classList.add('shine'); });
+    later(1100 + letters.length * 45 + 400, function () { var em = brand.querySelector('em'); em.textContent = em.textContent; });   // letters joined back (no shine on "Drop": it is on step 1 now)
 
     // 4) tag, bio, coupon (its amount counts up, then sparks and a small bump)
     var seq = [].slice.call(document.querySelectorAll('.seq'));
