@@ -159,13 +159,17 @@
     summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; font-size: 15px; font-weight: 600; }
     summary::-webkit-details-marker { display: none; }
     summary::after { content: '+'; flex: none; font-size: 22px; font-weight: 400; line-height: 1; color: var(--red); transition: transform .25s var(--ease); }
-    details[open] summary::after { transform: rotate(45deg); }
+    details.is-open summary::after { transform: rotate(45deg); }
+    /* opening / closing animated by the script (height + fade); a bare <details> jumps open at once */
+    details p { transition: opacity .25s ease; }
+    details:not(.is-open) p { opacity: 0; }
     details p { padding: 0 18px 16px; font-size: 14px; line-height: 1.55; color: #4a403e; }
     details p b { color: var(--text); }
 
     footer { margin-top: 36px; text-align: center; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
-    footer b { color: var(--text); letter-spacing: .5px; }
-    .by { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 12px 6px 8px; border-radius: 999px; font-weight: 600; color: var(--text); }
+    footer b { color: var(--text); font-weight: 700; }
+    .foot { text-wrap: balance; }
+    .by { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 6px 12px 6px 8px; border-radius: 999px; font-weight: 600; color: var(--text); }
     .by img { width: 20px; height: auto; }
 
     /* Reveal on scroll */
@@ -247,7 +251,7 @@
   <div class="rv" id="faq"></div>
 
   <footer class="rv">
-    <b>THE DROP ROOM</b><br><span data-t="foot"></span><br>© <span id="y"></span><br>
+    <p class="foot">© <span id="y"></span> <b>The Drop Room</b> · <span data-t="foot"></span></p>
     <a class="by glass" id="by"><img src="/assets/lovio-mark-132.png" alt="" width="20" height="17"><span data-t="by"></span></a>
   </footer>
 </main>
@@ -286,7 +290,7 @@
         ['C\'est légal ?', 'Passer par un <b>agent d\'achat est légal</b>. En revanche, l\'import de <b>contrefaçons est interdit</b> en France et peut entraîner saisie et amende. Commande uniquement des articles authentiques ou sans marque.'],
         ['Délais de livraison ?', 'Compte en général <b>2 à 3 semaines</b> selon la méthode d\'expédition choisie.']
       ],
-      foot: 'Sélection mode · Drops hebdo', by: 'Catalogue avec Lovio'
+      foot: 'Nouveaux drops chaque semaine', by: 'Catalogue avec Lovio'
     },
     en: {
       live: 'LoveGoBuy Agent · online',
@@ -311,7 +315,7 @@
         ['Is it legal?', 'Using a <b>buying agent is legal</b>. However, importing <b>counterfeit goods is prohibited</b> in France and can lead to seizure and fines. Only order authentic or unbranded items.'],
         ['Delivery times?', 'Usually <b>2 to 3 weeks</b> depending on the shipping method you choose.']
       ],
-      foot: 'Curated fashion · Weekly drops', by: 'Catalog by Lovio'
+      foot: 'New drops every week', by: 'Catalog by Lovio'
     }
   };
 
@@ -335,6 +339,22 @@
     try { localStorage.setItem('langue', l); } catch (e) {}
   }
   document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.l); }; });
+
+  // FAQ: smooth open / close (height animated from the question alone to the full answer, and back)
+  var calmFaq = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('#faq').addEventListener('click', function (e) {
+    var sum = e.target.closest('summary'); if (!sum) return;
+    e.preventDefault();
+    var d = sum.parentNode, opening = !d.classList.contains('is-open');
+    var from = d.offsetHeight;   // read before cancelling, so a tap mid-way turns back from where it is
+    if (d._anim) d._anim.cancel();
+    d.classList.toggle('is-open', opening);
+    if (opening) d.open = true;
+    var to = opening ? d.scrollHeight : sum.offsetHeight;
+    if (calmFaq || !d.animate) { if (!opening) d.open = false; return; }
+    d._anim = d.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.3,1)' });
+    d._anim.onfinish = function () { d._anim = null; if (!opening) d.open = false; };
+  });
   var saved = null;
   try { saved = localStorage.getItem('langue'); } catch (e) {}
   // First visit: English, or French when the phone / computer is set to French (fr-FR, fr-BE, fr-CH, fr-CA…),
