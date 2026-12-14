@@ -45,7 +45,7 @@
        bottom colour at the bottom (.at-bottom set by js/halo.js), as on the site */
     html { scroll-behavior: smooth; background-color: rgb(246, 223, 223); }
     html.at-bottom { background-color: rgb(247, 239, 238); }
-    .halo-bg { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+    .halo-bg { position: fixed; inset: 0 0 auto 0; z-index: -1; width: 100%; height: 100%; height: 100lvh; pointer-events: none; }   /* 100lvh: down to the bottom of the screen under Safari's bar (with 100% it stopped above it: a line, then the pink html colour below) */
     body { min-height: 100vh; color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden;
       background: linear-gradient(to bottom, rgb(246,223,223) 0, rgba(246,223,223,0.75) 120px, rgba(246,223,223,0) 460px) no-repeat; }   /* the top row is exactly the over-scroll pink (html), so pulling the page down shows no edge */
     a { color: inherit; text-decoration: none; }
@@ -82,7 +82,7 @@
     .item.zoom img { scale: 1.2; }   /* flat items (sneakers) sit small in their square photo: zoomed in (own property, the mouse follow uses transform); the square clips it (overflow: hidden) so it never sticks out */
     @keyframes floaty { from { transform: translateY(-5px) rotate(-1.5deg); } to { transform: translateY(6px) rotate(1.5deg); } }
     .spark { position: fixed; z-index: 30; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; }
-    #fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    #fx { position: fixed; inset: 0 0 auto 0; width: 100%; height: 100%; height: 100lvh; z-index: -1; pointer-events: none; }
     h1 .ch { display: inline-block; transform-origin: 50% 100%; }
     h1 em { font-style: normal; color: var(--red); }
     html.intro .logo, html.intro .item, html.intro .halo, html.intro h1 .ch, html.intro .seq { opacity: 0; }
@@ -227,12 +227,12 @@
     /* Phones: steps 1 and 2 must be on the first screen (asked by the user): everything above them is tighter,
        nothing is removed except the "Step 1 / Step 2" labels (the numbered circles already say it) */
     @media (max-width: 600px) {
-      .page { padding-top: 46px; }
-      .hero { height: 158px; }
-      .logo { width: 100px; }
+      .page { padding-top: 50px; }
+      .hero { height: 186px; }
+      .logo { width: 132px; }
       .tag { margin-top: 0; padding: 5px 12px; font-size: 12px; }
-      h1 { margin-top: 6px; font-size: 27px; }
-      .bio { margin-top: 6px; font-size: 14.5px; line-height: 1.42; }
+      h1 { margin-top: 8px; font-size: 28px; }
+      .bio { margin-top: 6px; font-size: 15px; line-height: 1.42; }
       .coupon { margin-top: 10px; }
       .ticket { padding: 9px 12px 9px 16px; }
       .stats { margin-top: 8px; gap: 8px; }
@@ -243,9 +243,9 @@
       .steps { padding-left: 36px; }
       .num { left: -36px; width: 28px; height: 28px; font-size: 13px; }
       .steps::before { left: 13px; }
-      .card { padding: 11px 14px; }
+      .card { padding: 13px 14px; }
       .card .lbl { display: none; }
-      .card b { margin: 0 0 2px; font-size: 17px; }
+      .card b { margin: 0 0 2px; font-size: 18px; }
       .card small { font-size: 12px; line-height: 1.4; letter-spacing: -0.01em; }
       .step + .step { margin-top: 10px; }
       .num { top: 50%; margin-top: -14px; }
@@ -264,10 +264,10 @@
 <main class="page">
   <section class="hero" id="stage" aria-label="The Drop Room">
     <div class="halo"></div><div class="ring"></div>
-    <a class="item" href="/football" style="--s:78px;--fd:4.6s;--fdl:-1s" data-x="-133" data-y="-71" data-r="-9"><i><img src="https://archivefashion.b-cdn.net/products/7801811950.webp" alt="" width="62" height="62"></i></a>
-    <a class="item" href="/football" style="--s:86px;--fd:5.2s;--fdl:-2.4s" data-x="129" data-y="-77" data-r="8"><i><img src="https://archivefashion.b-cdn.net/products/7801705406.webp" alt="" width="70" height="70"></i></a>
-    <a class="item zoom" href="/football" style="--s:66px;--fd:4.2s;--fdl:-.5s" data-x="-146" data-y="77" data-r="7"><i><img src="https://archivefashion.b-cdn.net/products/7801755940.webp" alt="" width="50" height="50"></i></a>
-    <a class="item" href="/football" style="--s:70px;--fd:5.6s;--fdl:-3.1s" data-x="130" data-y="80" data-r="-7"><i><img src="https://archivefashion.b-cdn.net/products/7801706686.webp" alt="" width="54" height="54"></i></a>
+    <a class="item" href="/football" style="--s:78px;--fd:4.6s;--fdl:-1s" data-x="-133" data-y="-71" data-r="-9" data-mx="-106" data-my="-38"><i><img src="https://archivefashion.b-cdn.net/products/7801811950.webp" alt="" width="62" height="62"></i></a>
+    <a class="item" href="/football" style="--s:86px;--fd:5.2s;--fdl:-2.4s" data-x="129" data-y="-77" data-r="8" data-mx="110" data-my="-40"><i><img src="https://archivefashion.b-cdn.net/products/7801705406.webp" alt="" width="70" height="70"></i></a>
+    <a class="item zoom" href="/football" style="--s:66px;--fd:4.2s;--fdl:-.5s" data-x="-146" data-y="77" data-r="7" data-mx="-146" data-my="30"><i><img src="https://archivefashion.b-cdn.net/products/7801755940.webp" alt="" width="50" height="50"></i></a>
+    <a class="item" href="/football" style="--s:70px;--fd:5.6s;--fdl:-3.1s" data-x="130" data-y="80" data-r="-7" data-mx="146" data-my="28"><i><img src="https://archivefashion.b-cdn.net/products/7801706686.webp" alt="" width="54" height="54"></i></a>
     <img class="logo" src="/assets/the-drop-room-logo.png" alt="The Drop Room" width="323" height="360">
   </section>
 
@@ -449,9 +449,11 @@
   var EASE = 'cubic-bezier(.2,.9,.25,1.15)', SOFT = 'cubic-bezier(.22,.8,.3,1)';
   // the items' places are set for a 358 px wide stage (390 px phone) and follow its width
   function scale() { return Math.max(.75, Math.min(1.2, (stage.offsetWidth / 2 - 40) / 139)); }
-  // on a phone the stage is lower (css): items come closer vertically and get a bit smaller (f = stage height / 250)
-  function pos(c, k) { var f = Math.min(1, stage.offsetHeight / 250);
-    return 'translate(' + (c.dataset.x * k) + 'px,' + (c.dataset.y * Math.min(1, k) * f) + 'px) rotate(' + c.dataset.r + 'deg) scale(' + (Math.max(.8, Math.min(1.1, k)) * (.3 + .7 * f)) + ')'; }
+  // phones (css: lower stage): items in pairs on each side of the logo, like thefindsclub.com on a phone (data-mx / data-my)
+  var PHONE = window.matchMedia('(max-width: 600px)');
+  function pos(c, k) {
+    if (PHONE.matches) return 'translate(' + (c.dataset.mx * k) + 'px,' + c.dataset.my + 'px) rotate(' + c.dataset.r + 'deg) scale(' + (.88 * Math.min(1, k)) + ')';
+    return 'translate(' + (c.dataset.x * k) + 'px,' + (c.dataset.y * Math.min(1, k)) + 'px) rotate(' + c.dataset.r + 'deg) scale(' + Math.max(.8, Math.min(1.1, k)) + ')'; }
   function place() { var k = scale(); cards.forEach(function (c) { c.style.transform = pos(c, k); }); }
   // after its arrival an item keeps its place by its own style (so it can follow a resize)
   function settle(c) { c.style.opacity = 1; c.style.transform = pos(c, scale()); c.getAnimations().forEach(function (a) { a.cancel(); }); }
