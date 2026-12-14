@@ -25,6 +25,7 @@
   <script src="/js/analytics.js" async></script>
   <script>/* Hide the hero until the arrival animation plays (not with "reduce motion", nor without Web Animations) */
     if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && Element.prototype.animate) document.documentElement.classList.add('intro');
+    if (/[?&]t=light/.test(location.search)) document.documentElement.classList.add('t-light');   // TEST, to remove
   </script>
   <!-- Creator page of The Drop Room (code FOOTBALL): content of their own page (shop.thedroproom.workers.dev),
        layout inspired by thefindsclub.com (centred logo with floating items, coupon box, 3 stat tiles,
@@ -45,7 +46,7 @@
        bottom colour at the bottom (.at-bottom set by js/halo.js), as on the site */
     html { scroll-behavior: smooth; background-color: rgb(246, 223, 223); }
     html.at-bottom { background-color: rgb(247, 239, 238); }
-    .halo-bg { position: fixed; inset: 0 0 auto 0; z-index: -1; width: 100%; height: 100%; height: 100lvh; pointer-events: none; }   /* 100lvh: down to the bottom of the screen under Safari's bar (with 100% it stopped above it: a line, then the pink html colour below) */
+    .halo-bg { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }   /* same as the site (100lvh tried: no change on the pink line at the bottom) */
     body { min-height: 100vh; color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden;
       background: linear-gradient(to bottom, rgb(246,223,223) 0, rgba(246,223,223,0.75) 120px, rgba(246,223,223,0) 460px) no-repeat; }   /* the top row is exactly the over-scroll pink (html), so pulling the page down shows no edge */
     a { color: inherit; text-decoration: none; }
@@ -82,7 +83,10 @@
     .item.zoom img { scale: 1.2; }   /* flat items (sneakers) sit small in their square photo: zoomed in (own property, the mouse follow uses transform); the square clips it (overflow: hidden) so it never sticks out */
     @keyframes floaty { from { transform: translateY(-5px) rotate(-1.5deg); } to { transform: translateY(6px) rotate(1.5deg); } }
     .spark { position: fixed; z-index: 30; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; }
-    #fx { position: fixed; inset: 0 0 auto 0; width: 100%; height: 100%; height: 100lvh; z-index: -1; pointer-events: none; }
+    /* dust: on the first screen only, scrolls with the page. Fixed over the whole screen, Safari (iOS 26) took it for a bar at
+       the bottom and drew a solid pink band above its address bar (wide fixed elements touching the bottom edge, as on the site) */
+    #fx { position: absolute; left: 0; top: 0; width: 100%; height: 100svh; z-index: -1; pointer-events: none; }
+    html.t-light, html.t-light.at-bottom { background-color: rgb(247, 239, 238); }   /* TEST ?t=light, to remove */
     h1 .ch { display: inline-block; transform-origin: 50% 100%; }
     h1 em { font-style: normal; color: var(--red); }
     html.intro .logo, html.intro .item, html.intro .halo, html.intro h1 .ch, html.intro .seq { opacity: 0; }
@@ -255,7 +259,7 @@
   </style>
 </head>
 <body>
-  <script src="/js/halo.js"></script>
+  <script>if (!/[?&]t=nohalo/.test(location.search)) document.write('<script src="/js/halo.js"><\/script>');   // TEST ?t=nohalo, to remove</script>
 
 <div class="lang" role="group" aria-label="Langue / Language">
   <button data-l="fr">FR</button><button data-l="en">EN</button>
