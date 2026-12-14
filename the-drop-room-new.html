@@ -252,8 +252,9 @@
       .row-head h2 { font-size: 17px; }
       .marquee { padding: 4px 0 12px; }
       .pick { width: clamp(82px, calc((100svh - 500px) * .4), 132px); border-radius: 16px; }
-      .pick span { padding: 6px 9px 8px; font-size: 11px; }
-      .pick span b { font-size: 12.5px; }
+      .pick span { flex-direction: column; gap: 1px; padding: 6px 9px 8px; font-size: 10.5px; line-height: 1.2; }   /* brand above the price: whole names on small cards */
+      .pick span b { font-size: 13px; line-height: 1.1; }
+      .pick figure { aspect-ratio: 1.12; }
       .coupon { margin-top: 2px; }
       .how { margin: 16px 2px 9px; font-size: 19px; }
       .card { padding: 11px 14px; }
@@ -269,7 +270,7 @@
     @media (max-width: 600px) and (max-height: 660px) {   /* iPhone SE and other very short screens: no section title, no rating line */
       .trust, .row-head { display: none; }
       .pick span i { display: none; }   /* small cards: the price alone (the brand was cut to « Jor… ») */
-      .pick span { justify-content: center; }
+      .pick span { justify-content: center; align-items: center; }
       .ttl { font-size: 42px; }
       .marquee { margin-top: 8px; padding-bottom: 8px; }
       .how { margin: 10px 2px 7px; font-size: 17px; }
@@ -289,7 +290,7 @@
   <!-- poster: giant title, the big Drop Room heart over its right side, then a ribbon of pieces that scrolls by itself -->
   <section class="poster">
     <a class="logo" id="logo" aria-label="The Drop Room : catalogue"><img src="/assets/the-drop-room-mascot.webp?v=2" alt="The Drop Room" width="480" height="469"></a>
-    <span class="kicker seq"><i></i><span data-t="live"></span></span>
+    <span class="kicker seq"><span data-t="live"></span></span>
     <h1 class="ttl" id="brand"><span class="ln"><span>The</span></span><span class="ln"><span><em>Drop</em></span></span><span class="ln"><span>Room</span></span></h1>
     <p class="bio seq" data-t="bio"></p>
     <div class="trust seq">
@@ -359,18 +360,18 @@
   var IMG = 'https://archivefashion.b-cdn.net/products/';
   var PICKS = [
     ['7801811950', 'AMI Paris', 174], ['7801734120', 'Jordan 4', 595], ['7801705406', 'Canada Goose', 200],
-    ['7801755940', 'On', 251, 'zoom'], ['7801706686', 'AC Milan', 108], ['7816976112', 'Stone Island', 646],
+    ['7801755940', 'On Running', 251, 'zoom'], ['7801706686', 'AC Milan', 108], ['7816976112', 'Stone Island', 646],
     ['7798791709', 'Essentials', 73], ['7801782196', 'Moncler', 170], ['7842576428', 'Stone Island', 323], ['7801708794', 'Asics', 340, 'zoom']
   ];
   var T = {
     fr: {
       live: 'Via LoveGoBuy',
       bio: 'Je trouve les <b>meilleures pièces au meilleur prix</b> et je te les partage <b>avant tout le monde</b>.',
-      cpT: 'de coupons de livraison', cpS: 'Clique pour en profiter',
+      cpT: 'de coupons de livraison', cpS: 'Offerts à l\'inscription',
       orders: 'commandes', reviews: 'avis',
       fol: 'Suivre', picksT: 'Les pépites de la semaine', all: 'Tout voir →',
       s3T: 'Commander', s3S: 'Colle le lien de l\'article sur LoveGoBuy · le tuto est là',
-      howT: 'Comment ça marche <span>→</span>', s1: 'Étape 1', s2: 'Étape 2', catT: 'Voir le catalogue', catS: 'Gratuit · sans compte · nouveautés chaque semaine',
+      howT: 'Comment ça marche', s1: 'Étape 1', s2: 'Étape 2', catT: 'Voir le catalogue', catS: 'Gratuit · sans compte · nouveautés chaque semaine',
       accT: 'Créer mon compte', accS: 'Sur LoveGoBuy · <span class="nw">bonus de livraison inclus</span>',
       l3: 'Mes réseaux', xT: 'Me suivre sur X', xS: 'Les nouveautés avant tout le monde',
       lTuto: 'Tutoriel', tutoT: 'Comment commander ?',
@@ -392,11 +393,11 @@
     en: {
       live: 'Via LoveGoBuy',
       bio: 'I find the <b>best pieces at the best price</b> and share them with you <b>before anyone else</b>.',
-      cpT: 'in shipping coupons', cpS: 'Tap to claim',
+      cpT: 'in shipping coupons', cpS: 'Free when you sign up',
       orders: 'orders', reviews: 'reviews',
       fol: 'Follow', picksT: 'This week\'s picks', all: 'See all →',
       s3T: 'Order', s3S: 'Paste the item link on LoveGoBuy · the tutorial is here',
-      howT: 'How it works <span>→</span>', s1: 'Step 1', s2: 'Step 2', catT: 'View the catalog', catS: 'Free · no account needed · new items every week',
+      howT: 'How it works', s1: 'Step 1', s2: 'Step 2', catT: 'View the catalog', catS: 'Free · no account needed · new items every week',
       accT: 'Create your account', accS: 'On LoveGoBuy · <span class="nw">shipping bonus included</span>',
       l3: 'My socials', xT: 'Follow me on X', xS: 'New finds before anyone else',
       lTuto: 'Tutorial', tutoT: 'How to order?',
