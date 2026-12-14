@@ -185,6 +185,9 @@
     .big:active, .small:active, .coupon:active { transform: scale(.98); }
 
     /* Why */
+    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 26px; }
+    .duo .small { gap: 10px; padding: 14px; }
+    .duo .small b { font-size: 14.5px; line-height: 1.25; }
     .why { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .why > div { padding: 15px 14px; border-radius: 18px; }
     .why i { display: block; font-style: normal; font-size: 24px; line-height: 1; margin-bottom: 10px; }   /* emoji, no square (user's choice) */
@@ -283,19 +286,17 @@
 
 
 
-  <p class="label rv" data-t="lTuto"></p>
-  <a class="small glass rv" id="guide">
-    <span class="big__icon emo" aria-hidden="true">📖</span>
-    <span><b data-t="tutoT"></b></span>
-    <span class="big__go">→</span>
-  </a>
-
-  <p class="label rv" data-t="l3"></p>
-  <a class="small glass rv" id="xBig" target="_blank" rel="noopener">
-    <span class="big__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20Z"/></svg></span>
-    <span><b data-t="xT"></b><small data-t="xS"></small></span>
-    <span class="big__go">↗</span>
-  </a>
+  <!-- tutorial and X side by side, one row (was two full rows with their own labels; X is also in the top line) -->
+  <div class="duo rv">
+    <a class="small glass" id="guide">
+      <span class="big__icon emo" aria-hidden="true">📖</span>
+      <span><b data-t="tutoT"></b></span>
+    </a>
+    <a class="small glass" id="xBig" target="_blank" rel="noopener">
+      <span class="big__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20Z"/></svg></span>
+      <span><b data-t="xT"></b></span>
+    </a>
+  </div>
 
   <p class="label rv" data-t="whyT"></p>
   <div class="why rv" id="why"></div>
