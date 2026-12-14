@@ -122,6 +122,26 @@
     /* Steps */
     .label { margin: 30px 4px 10px; font-size: 11.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
     .label span { color: var(--red); }
+    /* Steps 1-2 as a timeline (like The Drop Room's own page) */
+    .steps { position: relative; padding-left: 42px; }
+    .steps::before { content: ''; position: absolute; left: 15px; top: 22px; bottom: 40px; width: 2px; border-radius: 2px;
+      background: linear-gradient(var(--red), rgba(235,45,42,0.12)); }
+    .step { position: relative; }
+    .step + .step { margin-top: 14px; }
+    .num { position: absolute; left: -42px; top: 18px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+      font-weight: 800; font-size: 14px; background: #fff; color: var(--red); box-shadow: inset 0 0 0 2px var(--red); }
+    .step.first .num { background: var(--red); color: #fff; box-shadow: 0 4px 12px -4px rgba(235,45,42,0.6); }
+    .card { display: block; padding: 16px 18px; border-radius: 20px; transition: transform .2s var(--ease); }
+    .card .lbl { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--muted); text-transform: uppercase; }
+    .card b { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 5px 0 4px; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+    .card small { display: block; font-size: 13px; line-height: 1.45; color: var(--muted); }
+    .card.hot { background: linear-gradient(180deg, #F43C39, var(--red)); color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 12px 28px -12px rgba(235,45,42,0.7); }
+    .card.hot .lbl, .card.hot small { color: rgba(255,255,255,0.85); }
+    .arrow { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 15px; background: rgba(235,45,42,0.09); color: var(--red); }
+    .card.hot .arrow { background: rgba(255,255,255,0.22); color: #fff; }
+    @media (hover: hover) { a.card:hover { transform: translateY(-2px); } }
+    a.card:active { transform: scale(.98); }
     .big { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 24px; transition: transform .2s var(--ease); }
     .big__icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; font-size: 24px; }
     .big__txt { flex: 1; min-width: 0; }
@@ -165,10 +185,14 @@
     summary::after { content: '+'; flex: none; font-size: 22px; font-weight: 400; line-height: 1; color: var(--red); transition: transform .2s var(--ease); }
     details.is-open summary::after { transform: rotate(45deg); }
     /* opening / closing animated by the script (height + fade); a bare <details> jumps open at once */
-    details p { transition: opacity .18s ease; }
-    details:not(.is-open) p { opacity: 0; }
-    details p { padding: 0 18px 16px; font-size: 14px; line-height: 1.55; color: #4a403e; }
-    details p b { color: var(--text); }
+    details .a { transition: opacity .18s ease; }
+    details:not(.is-open) .a { opacity: 0; }
+    details .a { padding: 0 18px 16px; font-size: 14px; line-height: 1.55; color: #4a403e; }
+    details .a b { color: var(--text); }
+    details ol { margin: 0; padding-left: 1.3em; }
+    details li { padding-left: 2px; }
+    details li + li { margin-top: 5px; }
+    details li::marker { font-weight: 700; color: var(--red); }
 
     footer { margin-top: 36px; text-align: center; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
     footer b { color: var(--text); font-weight: 700; }
@@ -220,19 +244,15 @@
   </div>
   <p class="proof seq"><span class="ok">✓</span> <span data-t="proof"></span></p>
 
-  <p class="label seq" data-t="l1"></p>
-  <a class="big big--red seq" id="catalog">
-    <span class="big__icon">🛍️</span>
-    <span class="big__txt"><b data-t="catT"></b><small data-t="catS"></small></span>
-    <span class="big__go">→</span>
-  </a>
-
-  <p class="label seq" data-t="l2"></p>
-  <a class="big big--white glass seq" id="account" target="_blank" rel="noopener">
-    <span class="big__icon">🎁</span>
-    <span class="big__txt"><b data-t="accT"></b><small data-t="accS"></small></span>
-    <span class="big__go">↗</span>
-  </a>
+  <p class="label seq" data-t="howT"></p>
+  <div class="steps seq">
+    <div class="step first"><span class="num">1</span>
+      <a class="card hot" id="catalog"><span class="lbl" data-t="s1"></span><b><span data-t="catT"></span><span class="arrow">→</span></b><small data-t="catS"></small></a>
+    </div>
+    <div class="step"><span class="num">2</span>
+      <a class="card glass" id="account" target="_blank" rel="noopener"><span class="lbl" data-t="s2"></span><b><span data-t="accT"></span><span class="arrow">↗</span></b><small data-t="accS"></small></a>
+    </div>
+  </div>
 
   <p class="label rv" data-t="l3"></p>
   <a class="big big--dark rv" id="xBig" target="_blank" rel="noopener">
@@ -277,9 +297,9 @@
       cpT: 'de coupons livraison', cpS: 'à l\'inscription avec mon lien · touche pour en profiter',
       orders: 'Commandes', follow: 'Me suivre ↗', reviews: 'Avis clients',
       proof: '<b>Photos de ton article avant l\'envoi</b><br>Livraison en 2 à 3 semaines',
-      l1: 'Étape 1 <span>—</span> Parcours le catalogue', catT: 'Voir le catalogue', catS: 'Gratuit · sans compte · nouveautés chaque semaine',
-      l2: 'Étape 2 <span>—</span> Crée ton compte pour commander', accT: 'Créer mon compte', accS: 'Sur LoveGoBuy avec mon lien · 500 € de coupons livraison',
-      l3: 'Étape 3 <span>—</span> Suis les drops', xT: 'Me suivre sur X', xS: 'Les nouveaux drops chaque semaine · une question ? DM',
+      howT: 'Comment ça marche', s1: 'Étape 1', s2: 'Étape 2', catT: 'Voir le catalogue', catS: 'Gratuit · sans compte · nouveautés chaque semaine',
+      accT: 'Créer mon compte', accS: 'Sur LoveGoBuy avec mon lien · 500 € de coupons livraison',
+      l3: 'Suis les drops', xT: 'Me suivre sur X', xS: 'Les nouveaux drops chaque semaine · une question ? DM',
       lTuto: 'Tutoriel', tutoT: 'Comment commander ?', tutoS: 'Le guide pas à pas, avec captures',
       whyT: 'Pourquoi passer par moi',
       why: [['🔍', 'Sélection triée', 'Que des pièces testées et validées'], ['📸', 'Vraies photos', 'Tu vois ton article avant l\'envoi'],
@@ -287,7 +307,7 @@
       faqT: 'Questions fréquentes',
       qa: [
         ['C\'est quoi LoveGoBuy ?', 'Un <b>agent d\'achat</b> : il achète les articles pour toi sur les plateformes chinoises, les reçoit dans son entrepôt, prend des <b>photos de ton article</b> (les « QC ») puis t\'expédie le colis.'],
-        ['Comment commander ?', '1️⃣ Crée ton compte avec mon lien · 2️⃣ Copie le lien d\'un article du catalogue · 3️⃣ Colle-le sur LoveGoBuy et recharge ton solde · 4️⃣ Valide et reçois les <b>photos de ton article</b> · 5️⃣ Choisis ta livraison.'],
+        ['Comment commander ?', '<ol><li>Crée ton compte avec mon lien</li><li>Copie le lien d\'un article du catalogue</li><li>Colle-le sur LoveGoBuy et recharge ton solde</li><li>Valide et reçois les <b>photos de ton article</b></li><li>Choisis ta livraison</li></ol>'],
         ['Et si l\'article ne me plaît pas ?', 'Tu vois les <b>photos de ton article avant l\'expédition</b>. Si la taille, la couleur ou les finitions ne vont pas, tu peux demander un échange ou un remboursement avant l\'envoi.'],
         ['Le paiement est sécurisé ?', 'Oui : tu paies directement sur LoveGoBuy (carte, PayPal…). <b>Je ne touche jamais à ton argent</b> et je n\'ai pas accès à ton compte.'],
         ['Combien coûte la livraison ?', 'Ça dépend du poids et de la méthode choisie. LoveGoBuy t\'affiche le prix exact <b>avant</b> que tu paies l\'envoi. Regrouper plusieurs articles dans un colis revient moins cher.'],
@@ -302,9 +322,9 @@
       cpT: 'in shipping coupons', cpS: 'when you sign up with my link · tap to claim',
       orders: 'Orders', follow: 'Follow me ↗', reviews: 'Reviews',
       proof: '<b>Photos of your item before shipping</b><br>Delivery in 2–3 weeks',
-      l1: 'Step 1 <span>—</span> Browse the catalog', catT: 'View the catalog', catS: 'Free · no account needed · new items every week',
-      l2: 'Step 2 <span>—</span> Create your account to order', accT: 'Create your account', accS: 'On LoveGoBuy with my link · 500€ in shipping coupons',
-      l3: 'Step 3 <span>—</span> Follow the drops', xT: 'Follow me on X', xS: 'New drops every week · questions? DM me',
+      howT: 'How it works', s1: 'Step 1', s2: 'Step 2', catT: 'View the catalog', catS: 'Free · no account needed · new items every week',
+      accT: 'Create your account', accS: 'On LoveGoBuy with my link · 500€ in shipping coupons',
+      l3: 'Follow the drops', xT: 'Follow me on X', xS: 'New drops every week · questions? DM me',
       lTuto: 'Tutorial', tutoT: 'How to order?', tutoS: 'The step-by-step guide, with screenshots',
       whyT: 'Why order through me',
       why: [['🔍', 'Curated picks', 'Only tested & approved pieces'], ['📸', 'Real photos', 'See your item before it ships'],
@@ -312,7 +332,7 @@
       faqT: 'FAQ',
       qa: [
         ['What is LoveGoBuy?', 'A <b>buying agent</b>: it buys items for you on Chinese platforms, receives them at its warehouse, takes <b>photos of your item</b> (the “QC”), then ships them to you.'],
-        ['How do I order?', '1️⃣ Create your account with my link · 2️⃣ Copy an item link from the catalog · 3️⃣ Paste it on LoveGoBuy and top up · 4️⃣ Confirm and get the <b>photos of your item</b> · 5️⃣ Pick your shipping.'],
+        ['How do I order?', '<ol><li>Create your account with my link</li><li>Copy an item link from the catalog</li><li>Paste it on LoveGoBuy and top up</li><li>Confirm and get the <b>photos of your item</b></li><li>Pick your shipping</li></ol>'],
         ['What if I don\'t like the item?', 'You see the <b>photos of your item before shipping</b>. If the size, colour or finish is off, you can ask for an exchange or refund before it ships.'],
         ['Is payment secure?', 'Yes: you pay directly on LoveGoBuy (card, PayPal…). <b>I never touch your money</b> and have no access to your account.'],
         ['How much is shipping?', 'It depends on weight and method. LoveGoBuy shows the exact price <b>before</b> you pay for shipping. Grouping several items in one parcel is cheaper.'],
@@ -338,7 +358,7 @@
     document.documentElement.lang = l;
     document.querySelectorAll('[data-t]').forEach(function (e) { e.innerHTML = t[e.dataset.t]; });
     $('#why').innerHTML = t.why.map(function (w) { return '<div class="glass"><i>' + w[0] + '</i><b>' + w[1] + '</b><small>' + w[2] + '</small></div>'; }).join('');
-    $('#faq').innerHTML = t.qa.map(function (q) { return '<details class="glass"><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>'; }).join('');
+    $('#faq').innerHTML = t.qa.map(function (q) { return '<details class="glass"><summary>' + q[0] + '</summary><div class="a">' + q[1] + '</div></details>'; }).join('');
     document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.l === l); });
     try { localStorage.setItem('langue', l); } catch (e) {}
   }
