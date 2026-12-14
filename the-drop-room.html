@@ -23,102 +23,108 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="/js/analytics.js" async></script>
-  <!-- Creator page of The Drop Room (code FOOTBALL), same content as their own page
-       (shop.thedroproom.workers.dev) in the Lovio look: light page under a pink halo, glass cards,
-       Lovio red. Standalone on purpose (no site scripts), texts in FR / EN. -->
+  <!-- Creator page of The Drop Room (code FOOTBALL): content of their own page (shop.thedroproom.workers.dev),
+       layout inspired by thefindsclub.com (centred logo with floating items, coupon box, 3 stat tiles,
+       big step cards, tutorial, socials, FAQ), in the Lovio look: light page under a pink halo, glass,
+       red / white / black only. Standalone on purpose (no site scripts), texts in FR / EN. -->
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --text: #241B19; --muted: #6F6867; --red: #EB2D2A; --red-dark: #D51715; --pink: #F77975;
-      --ok: #1FA75A;
       --glass: rgba(255, 255, 255, 0.66);
       --edge: inset 0 1px 0 rgba(255,255,255,0.95), 0 0 0 0.5px rgba(0,0,0,0.08), 0 10px 28px -14px rgba(60,20,20,0.20);
       --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+      --ease: cubic-bezier(.16, 1, .3, 1);
     }
     html { scroll-behavior: smooth; background: #F7F5F5; }
     body { min-height: 100vh; color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden;
-      background: radial-gradient(120% 60% at 85% -8%, #F7D4D3 0%, rgba(251,241,240,0.6) 45%, transparent 75%),
-                  radial-gradient(70% 40% at -10% 55%, rgba(247,121,117,0.10), transparent 70%); background-attachment: scroll; }
+      background: radial-gradient(90% 45% at 50% 0%, #F7D2D1 0%, rgba(251,236,235,0.7) 45%, transparent 80%),
+                  radial-gradient(60% 35% at -10% 60%, rgba(247,121,117,0.10), transparent 70%),
+                  radial-gradient(60% 35% at 110% 85%, rgba(235,45,42,0.07), transparent 70%); }
     a { color: inherit; text-decoration: none; }
-    .page { max-width: 480px; margin: 0 auto; padding: 0 16px 60px; }
+    .page { max-width: 480px; margin: 0 auto; padding: 58px 16px 56px; }   /* top space as padding: a margin on .hero went through to <body> and left a band of plain page colour above the halo */
+    .glass { background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: var(--edge); }
 
-    /* Scrolling band */
-    .ticker { overflow: hidden; white-space: nowrap; background: rgba(255,255,255,0.7); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
-      border-bottom: 0.5px solid rgba(0,0,0,0.08); }
-    .ticker div { display: inline-block; padding: 9px 0; animation: tk 30s linear infinite; will-change: transform;
-      font-size: 11.5px; font-weight: 700; letter-spacing: 1.2px; color: var(--text); }
-    .ticker span { padding: 0 16px; }
-    .ticker span::before { content: '♥'; color: var(--red); margin-right: 16px; }
-    @keyframes tk { to { transform: translateX(-50%); } }
-
-    /* Language: iOS segmented control, stays visible */
-    .lang { position: fixed; top: 46px; right: 14px; z-index: 20; display: flex; padding: 3px; border-radius: 999px;
+    /* Language: iOS segmented control */
+    .lang { position: fixed; top: 14px; right: 14px; z-index: 20; display: flex; padding: 3px; border-radius: 999px;
       background: rgba(118,118,128,0.12); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
     .lang button { border: 0; background: none; color: var(--muted); font: 700 12px/1 var(--sans); letter-spacing: .5px;
       padding: 8px 12px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }
     .lang button.on { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 0 0 0.5px rgba(0,0,0,0.06); }
 
-    /* Hero: creator logo in a badge with turning text */
-    .hero { display: flex; gap: 16px; align-items: center; padding-top: 34px; }
-    .badge { position: relative; flex: none; width: 112px; height: 112px; }
-    .ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 26s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .logo { position: absolute; left: 50%; top: 50%; width: 62px; height: auto; transform: translate(-50%, -52%);
-      filter: drop-shadow(0 6px 12px rgba(150,60,20,0.22)); }
-    h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
-    h1 small { display: block; font-size: 11px; font-weight: 700; letter-spacing: 3px; color: var(--red); margin-bottom: 7px; text-transform: uppercase; }
-    .live { display: inline-flex; gap: 7px; align-items: center; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
-    .live i { width: 7px; height: 7px; border-radius: 50%; background: #34C759; box-shadow: 0 0 0 3px rgba(52,199,89,0.18); animation: blink 1.6s infinite; }
+    /* Hero: big logo, items floating around */
+    .hero { position: relative; height: 250px; }
+    .hero::before { content: ''; position: absolute; left: 50%; top: 50%; width: 230px; height: 230px; transform: translate(-50%, -50%);
+      border-radius: 50%; background: radial-gradient(circle, rgba(235,45,42,0.20), rgba(247,121,117,0.08) 45%, transparent 70%); }
+    .logo { position: absolute; left: 50%; top: 50%; width: 150px; height: auto; transform: translate(-50%, -50%);
+      filter: drop-shadow(0 12px 22px rgba(150,60,20,0.25)); }
+    .item { position: absolute; width: 78px; height: 78px; padding: 8px; border-radius: 22px; background: rgba(255,255,255,0.9);
+      box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 14px 30px -12px rgba(60,20,20,0.30); animation: float 6s ease-in-out infinite; }
+    .item img { width: 100%; height: 100%; object-fit: contain; }
+    .item.a { left: 2%;  top: 6%;   --r: -9deg; }
+    .item.b { right: 2%; top: 2%;   --r: 8deg;  width: 86px; height: 86px; animation-delay: -1.5s; }
+    .item.c { left: 0;   bottom: 6%; --r: 7deg;  width: 66px; height: 66px; animation-delay: -3s; }
+    .item.d { right: 4%; bottom: 4%; --r: -7deg; width: 70px; height: 70px; animation-delay: -4.5s; }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(var(--r)); } 50% { transform: translateY(-8px) rotate(var(--r)); } }
+
+    .center { text-align: center; }
+    .tag { display: inline-flex; align-items: center; gap: 7px; margin-top: 6px; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+    .tag i { width: 7px; height: 7px; border-radius: 50%; background: #34C759; box-shadow: 0 0 0 3px rgba(52,199,89,0.18); animation: blink 1.6s infinite; }
     @keyframes blink { 50% { opacity: .4; } }
-    .bio { margin-top: 18px; font-size: 15.5px; line-height: 1.55; color: #3d3331; }
+    h1 { margin-top: 12px; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
+    .bio { margin: 10px auto 0; max-width: 400px; font-size: 15.5px; line-height: 1.5; color: #4a403e; text-wrap: balance; }
     .bio b { color: var(--red); font-weight: 700; }
 
-    /* Glass surfaces */
-    .glass { background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: var(--edge); }
+    /* Coupon */
+    .coupon { position: relative; display: flex; align-items: center; gap: 14px; margin-top: 22px; padding: 16px 18px; border-radius: 22px; overflow: hidden;
+      background: rgba(255,255,255,0.78); border: 1.5px dashed rgba(235,45,42,0.45); box-shadow: 0 14px 30px -18px rgba(235,45,42,0.55); transition: transform .2s var(--ease); }
+    .coupon::after { content: ''; position: absolute; top: 0; bottom: 0; left: -40%; width: 38%; transform: skewX(-20deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent); animation: shine 6s 1s infinite; }
+    @keyframes shine { 0% { left: -40%; } 16%, 100% { left: 120%; } }
+    .coupon > span { position: relative; z-index: 1; }   /* text above the passing shine */
+    .coupon__amount { flex: none; font-size: 34px; font-weight: 800; letter-spacing: -0.03em; color: var(--red); line-height: 1; }
+    .coupon__txt b { display: block; font-size: 15px; font-weight: 700; }
+    .coupon__txt small { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); }
+    .coupon__go { margin-left: auto; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--red); color: #fff; font-size: 15px;
+      box-shadow: 0 6px 14px -6px rgba(235,45,42,0.8); }
 
     /* Stats */
-    .strip { display: grid; grid-template-columns: 1.2fr 1.2fr .9fr; margin-top: 20px; border-radius: 20px; overflow: hidden; }
-    .strip > * { padding: 14px 8px; text-align: center; }
-    .strip > * + * { border-left: 0.5px solid rgba(0,0,0,0.08); }
-    .strip b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
-    .strip .big b { font-size: 23px; color: var(--red); }
-    .strip small { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--muted); letter-spacing: .5px; text-transform: uppercase; }
-    .verified { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 2px 8px; border-radius: 999px;
-      font-size: 9.5px; font-weight: 700; letter-spacing: .4px; color: var(--ok); background: rgba(31,167,90,0.10); }
-    a.x { transition: background .15s; }
-    a.x:hover { background: rgba(255,255,255,0.5); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    .stats > * { padding: 14px 6px 12px; border-radius: 18px; text-align: center; }
+    .stats b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .stats b em { font-style: normal; font-size: 16px; color: #FFB800; }
+    .stats small { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+    .proof { margin-top: 12px; font-size: 13px; color: var(--muted); text-align: center; }
+    .proof b { color: var(--text); }
+    .proof .ok { color: #1FA75A; font-weight: 700; }
 
-    /* Rating */
-    .rating { display: flex; align-items: center; justify-content: center; gap: 9px; margin-top: 10px; padding: 11px 14px;
-      border-radius: 16px; font-size: 13px; color: var(--muted); }
-    .rating b { font-size: 16px; color: var(--text); }
-    .stars { display: flex; gap: 2px; }
-    .stars i { width: 17px; height: 17px; background: linear-gradient(90deg, #FFB800 var(--f), #E3DEDD var(--f));
-      clip-path: polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
-
-    /* Titles */
-    h2 { margin: 36px 0 12px; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
-    h2 span { color: var(--red); }
-
-    /* Steps as a timeline */
-    .steps { position: relative; padding-left: 42px; }
-    .steps::before { content: ''; position: absolute; left: 15px; top: 22px; bottom: 40px; width: 2px; border-radius: 2px;
-      background: linear-gradient(var(--red), rgba(235,45,42,0.12)); }
-    .step { position: relative; margin-bottom: 14px; }
-    .num { position: absolute; left: -42px; top: 18px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
-      font-weight: 800; font-size: 14px; background: #fff; color: var(--red); box-shadow: inset 0 0 0 2px var(--red); }
-    .step.first .num { background: var(--red); color: #fff; box-shadow: 0 4px 12px -4px rgba(235,45,42,0.6); }
-    .card { display: block; padding: 16px 18px; border-radius: 20px; transition: transform .2s cubic-bezier(.16,1,.3,1), box-shadow .2s; }
-    .card .lbl { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--muted); text-transform: uppercase; }
-    .card b { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 5px 0 4px; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
-    .card small { display: block; font-size: 13px; line-height: 1.45; color: var(--muted); }
-    .card.hot { background: linear-gradient(180deg, #F43C39, var(--red)); color: #fff;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 12px 28px -12px rgba(235,45,42,0.7); }
-    .card.hot .lbl, .card.hot small { color: rgba(255,255,255,0.85); }
-    .arrow { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 15px; background: rgba(235,45,42,0.09); color: var(--red); }
-    .card.hot .arrow { background: rgba(255,255,255,0.22); color: #fff; }
-    @media (hover: hover) { a.card:hover { transform: translateY(-2px); } }
-    a.card:active { transform: scale(.98); }
+    /* Steps */
+    .label { margin: 30px 4px 10px; font-size: 11.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+    .label span { color: var(--red); }
+    .big { display: flex; align-items: center; gap: 14px; padding: 18px; border-radius: 24px; transition: transform .2s var(--ease); }
+    .big__icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; font-size: 24px; }
+    .big__txt { flex: 1; min-width: 0; }
+    .big__txt b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+    .big__txt small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.4; }
+    .big__go { flex: none; font-size: 20px; }
+    .big--red { color: #fff; background: linear-gradient(180deg, #F43C39, var(--red)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 16px 32px -14px rgba(235,45,42,0.75); }
+    .big--red .big__icon { background: rgba(255,255,255,0.2); }
+    .big--red small { color: rgba(255,255,255,0.88); }
+    .big--white .big__icon { background: rgba(235,45,42,0.09); }
+    .big--white small { color: var(--muted); }
+    .big--white .big__go { color: var(--red); }
+    .big--dark { color: #fff; background: linear-gradient(180deg, #3A302E, var(--text)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 16px 32px -16px rgba(36,27,25,0.7); }
+    .big--dark .big__icon { background: rgba(255,255,255,0.12); }
+    .big--dark .big__icon svg { width: 22px; height: 22px; fill: #fff; }
+    .big--dark small { color: rgba(255,255,255,0.72); }
+    .small { display: flex; align-items: center; gap: 14px; padding: 15px 18px; border-radius: 20px; transition: transform .2s var(--ease); }
+    .small .big__icon { width: 40px; height: 40px; border-radius: 12px; font-size: 20px; background: rgba(235,45,42,0.08); }
+    .small .big__icon svg { width: 18px; height: 18px; fill: var(--text); }
+    .small b { display: block; font-size: 15.5px; font-weight: 700; }
+    .small small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+    .small .big__go { margin-left: auto; color: var(--muted); font-size: 16px; }
+    @media (hover: hover) { .big:hover, .small:hover, .coupon:hover { transform: translateY(-2px); } }
+    .big:active, .small:active, .coupon:active { transform: scale(.98); }
 
     /* Why */
     .why { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -128,86 +134,100 @@
     .why small { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
 
     /* FAQ */
-    details { margin-bottom: 8px; border-radius: 16px; overflow: hidden; }
-    summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 15px 16px; font-size: 15px; font-weight: 600; }
+    details { margin-bottom: 8px; border-radius: 18px; overflow: hidden; }
+    summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; font-size: 15px; font-weight: 600; }
     summary::-webkit-details-marker { display: none; }
-    summary::after { content: ''; flex: none; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
-      transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
-    details[open] summary::after { transform: rotate(-135deg) translateY(-2px); border-color: var(--red); }
-    details p { padding: 0 16px 16px; font-size: 14px; line-height: 1.55; color: #4a403e; }
+    summary::after { content: '+'; flex: none; font-size: 22px; font-weight: 400; line-height: 1; color: var(--red); transition: transform .25s var(--ease); }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { padding: 0 18px 16px; font-size: 14px; line-height: 1.55; color: #4a403e; }
     details p b { color: var(--text); }
 
-    footer { margin-top: 40px; text-align: center; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+    footer { margin-top: 36px; text-align: center; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
     footer b { color: var(--text); letter-spacing: .5px; }
     .by { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 12px 6px 8px; border-radius: 999px; font-weight: 600; color: var(--text); }
     .by img { width: 20px; height: auto; }
 
     /* Reveal on scroll */
-    .rv { opacity: 0; transform: translateY(14px); transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1); }
+    .rv { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
     .rv.in { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) {
       .rv { opacity: 1; transform: none; transition: none; }
-      .ticker div, .ring, .live i { animation: none; }
+      .item, .tag i, .coupon::after { animation: none; }
+      .item { transform: rotate(var(--r)); }
     }
   </style>
 </head>
 <body>
-
-<div class="ticker" aria-hidden="true"><div id="tk"></div></div>
 
 <div class="lang" role="group" aria-label="Langue / Language">
   <button data-l="fr">FR</button><button data-l="en">EN</button>
 </div>
 
 <main class="page">
-  <section class="hero rv">
-    <div class="badge">
-      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
-        <defs><path id="c" d="M60 60m-51 0a51 51 0 1 1 102 0a51 51 0 1 1 -102 0"/></defs>
-        <circle cx="60" cy="60" r="58" fill="rgba(255,255,255,0.85)"/>
-        <circle cx="60" cy="60" r="58" fill="none" stroke="rgba(235,45,42,0.18)" stroke-width="1"/>
-        <text font-size="9.6" font-weight="700" letter-spacing="3" fill="#EB2D2A" font-family="-apple-system,Inter,system-ui,sans-serif"><textPath href="#c">THE DROP ROOM ♥ WEEKLY DROPS ♥ </textPath></text>
-      </svg>
-      <img class="logo" src="/assets/the-drop-room-logo.png" alt="The Drop Room" width="323" height="360">
-    </div>
-    <div>
-      <h1><small>The</small>Drop Room</h1>
-      <div class="live"><i></i><span data-t="live"></span></div>
-    </div>
+  <section class="hero rv" aria-label="The Drop Room">
+    <span class="item a"><img src="https://archivefashion.b-cdn.net/products/7801637548.webp" alt="" width="62" height="62"></span>
+    <span class="item b"><img src="https://archivefashion.b-cdn.net/products/7801759062.webp" alt="" width="70" height="70"></span>
+    <span class="item c"><img src="https://archivefashion.b-cdn.net/products/7801734120.webp" alt="" width="50" height="50"></span>
+    <span class="item d"><img src="https://archivefashion.b-cdn.net/products/7839572393.webp" alt="" width="54" height="54"></span>
+    <img class="logo" src="/assets/the-drop-room-logo.png" alt="The Drop Room" width="323" height="360">
   </section>
-  <p class="bio rv" data-t="bio"></p>
 
-  <div class="strip glass rv">
-    <div class="big"><b>3000+</b><small data-t="orders"></small><span class="verified">✓ <span data-t="verified"></span></span></div>
-    <div class="big"><b>2000+</b><small data-t="qc"></small><span class="verified">✓ <span data-t="verified2"></span></span></div>
-    <a class="x" id="xStat" target="_blank" rel="noopener"><b>𝕏</b><small data-t="follow"></small></a>
+  <div class="center rv">
+    <span class="tag glass"><i></i><span data-t="live"></span></span>
+    <h1>The Drop Room</h1>
+    <p class="bio" data-t="bio"></p>
   </div>
 
-  <div class="rating glass rv">
-    <span class="stars" aria-hidden="true"><i style="--f:100%"></i><i style="--f:100%"></i><i style="--f:100%"></i><i style="--f:100%"></i><i style="--f:80%"></i></span>
-    <b data-t="score"></b><span data-t="reviews"></span>
-  </div>
+  <a class="coupon rv" id="coupon" target="_blank" rel="noopener">
+    <span class="coupon__amount">500€</span>
+    <span class="coupon__txt"><b data-t="cpT"></b><small data-t="cpS"></small></span>
+    <span class="coupon__go">→</span>
+  </a>
 
-  <h2 class="rv" data-t="howT"></h2>
-  <div class="steps">
-    <div class="step first rv"><span class="num">1</span>
-      <a class="card hot" id="catalog"><span class="lbl" data-t="s1"></span><b><span data-t="catT"></span><span class="arrow">→</span></b><small data-t="catS"></small></a>
-    </div>
-    <div class="step rv"><span class="num">2</span>
-      <a class="card glass" id="account" target="_blank" rel="noopener"><span class="lbl" data-t="s2"></span><b><span data-t="accT"></span><span class="arrow">↗</span></b><small data-t="accS"></small></a>
-    </div>
+  <div class="stats rv">
+    <div class="glass"><b>3000+</b><small data-t="orders"></small></div>
+    <div class="glass"><b>2000+</b><small data-t="users"></small></div>
+    <div class="glass"><b>4,8<em>★</em></b><small data-t="reviews"></small></div>
   </div>
+  <p class="proof rv"><span class="ok">✓</span> <span data-t="proof"></span></p>
 
-  <h2 class="rv" data-t="whyT"></h2>
+  <p class="label rv" data-t="l1"></p>
+  <a class="big big--red rv" id="catalog">
+    <span class="big__icon">🛍️</span>
+    <span class="big__txt"><b data-t="catT"></b><small data-t="catS"></small></span>
+    <span class="big__go">→</span>
+  </a>
+
+  <p class="label rv" data-t="l2"></p>
+  <a class="big big--white glass rv" id="account" target="_blank" rel="noopener">
+    <span class="big__icon">🎁</span>
+    <span class="big__txt"><b data-t="accT"></b><small data-t="accS"></small></span>
+    <span class="big__go">↗</span>
+  </a>
+
+  <p class="label rv" data-t="l3"></p>
+  <a class="big big--dark rv" id="xBig" target="_blank" rel="noopener">
+    <span class="big__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20Z"/></svg></span>
+    <span class="big__txt"><b data-t="xT"></b><small data-t="xS"></small></span>
+    <span class="big__go">↗</span>
+  </a>
+
+  <p class="label rv" data-t="lTuto"></p>
+  <a class="small glass rv" id="guide">
+    <span class="big__icon">📖</span>
+    <span><b data-t="tutoT"></b><small data-t="tutoS"></small></span>
+    <span class="big__go">→</span>
+  </a>
+
+  <p class="label rv" data-t="whyT"></p>
   <div class="why rv" id="why"></div>
 
-  <h2 class="rv" data-t="faqT"></h2>
+  <p class="label rv" data-t="faqT"></p>
   <div class="rv" id="faq"></div>
 
   <footer class="rv">
     <b>THE DROP ROOM</b><br><span data-t="foot"></span><br>© <span id="y"></span><br>
-    <a class="by glass" href="/football"><img src="/assets/lovio-mark-132.png" alt="" width="20" height="17"><span data-t="by"></span></a>
+    <a class="by glass" id="by"><img src="/assets/lovio-mark-132.png" alt="" width="20" height="17"><span data-t="by"></span></a>
   </footer>
 </main>
 
@@ -216,19 +236,22 @@
   var CODE = 'FOOTBALL';
   var CONFIG = {
     catalog: '/football',
+    guide: '/how-to-order/football',
     x: 'https://x.com/thedroproomfr',
     referral: 'https://www.lovegobuy.com/login/signup/?invite_code=' + CODE
   };
 
   var T = {
     fr: {
-      ticker: ['NOUVEAU DROP CHAQUE SEMAINE', 'PHOTOS DE TON ARTICLE AVANT ENVOI', '3000+ COMMANDES VÉRIFIÉES', 'LIVRAISON 1 À 3 SEMAINES'],
       live: 'Agent LoveGoBuy · en ligne',
-      bio: 'Ici, pas besoin de chercher pendant des heures : je trouve les <b>meilleures pièces au meilleur prix</b>, je vérifie, et je te les partage <b>avant tout le monde</b>.',
-      orders: 'Commandes', score: '4,8/5', reviews: '· avis clients', verified: 'vérifiées', qc: 'Utilisateurs', verified2: 'vérifiés', follow: 'Me suivre ↗',
-      howT: 'Comment ça marche <span>→</span>',
-      s1: 'Étape 1', catT: 'Voir le catalogue', catS: 'Gratuit · sans compte · nouveautés chaque semaine',
-      s2: 'Étape 2', accT: 'Créer mon compte', accS: 'Inscris-toi sur LoveGoBuy avec mon lien pour commander · bonus de bienvenue',
+      bio: 'Pas besoin de chercher pendant des heures : je trouve les <b>meilleures pièces au meilleur prix</b>, je vérifie, et je te les partage <b>avant tout le monde</b>.',
+      cpT: 'de coupons livraison', cpS: 'à l\'inscription avec mon lien · touche pour en profiter',
+      orders: 'Commandes', users: 'Utilisateurs', reviews: 'Avis clients',
+      proof: '<b>3000+ commandes vérifiées</b> · vraies photos QC avant l\'envoi',
+      l1: 'Étape 1 <span>—</span> Parcours le catalogue', catT: 'Voir le catalogue', catS: 'Gratuit · sans compte · nouveautés chaque semaine',
+      l2: 'Étape 2 <span>—</span> Crée ton compte pour commander', accT: 'Créer mon compte', accS: 'Sur LoveGoBuy avec mon lien · 500 € de coupons livraison',
+      l3: 'Étape 3 <span>—</span> Suis les drops', xT: 'Me suivre sur X', xS: 'Les nouveaux drops chaque semaine · une question ? DM',
+      lTuto: 'Tutoriel', tutoT: 'Comment commander ?', tutoS: 'Le guide pas à pas, avec captures',
       whyT: 'Pourquoi passer par moi',
       why: [['🔍', 'Sélection triée', 'Que des pièces testées et validées'], ['📸', 'Photos QC', 'Tu vois l\'article avant l\'envoi'],
             ['🔒', 'Paiement sécurisé', 'Directement sur LoveGoBuy'], ['💬', 'Je réponds', 'Une question ? DM sur X']],
@@ -245,13 +268,15 @@
       foot: 'Sélection mode · Drops hebdo', by: 'Catalogue avec Lovio'
     },
     en: {
-      ticker: ['NEW DROP EVERY WEEK', 'PHOTOS OF YOUR ITEM BEFORE SHIPPING', '3000+ VERIFIED ORDERS', 'DELIVERY IN 1–3 WEEKS'],
       live: 'LoveGoBuy Agent · online',
       bio: 'No more hours of searching: I find the <b>best pieces at the best price</b>, check them, and share them <b>before anyone else</b>.',
-      orders: 'Orders', score: '4.8/5', reviews: '· customer reviews', verified: 'verified', qc: 'Users', verified2: 'verified', follow: 'Follow me ↗',
-      howT: 'How it works <span>→</span>',
-      s1: 'Step 1', catT: 'View the catalog', catS: 'Free · no account needed · new items every week',
-      s2: 'Step 2', accT: 'Create your account', accS: 'Sign up on LoveGoBuy with my link to order · welcome bonus',
+      cpT: 'in shipping coupons', cpS: 'when you sign up with my link · tap to claim',
+      orders: 'Orders', users: 'Users', reviews: 'Reviews',
+      proof: '<b>3000+ verified orders</b> · real QC photos before shipping',
+      l1: 'Step 1 <span>—</span> Browse the catalog', catT: 'View the catalog', catS: 'Free · no account needed · new items every week',
+      l2: 'Step 2 <span>—</span> Create your account to order', accT: 'Create your account', accS: 'On LoveGoBuy with my link · 500€ in shipping coupons',
+      l3: 'Step 3 <span>—</span> Follow the drops', xT: 'Follow me on X', xS: 'New drops every week · questions? DM me',
+      lTuto: 'Tutorial', tutoT: 'How to order?', tutoS: 'The step-by-step guide, with screenshots',
       whyT: 'Why order through me',
       why: [['🔍', 'Curated picks', 'Only tested & approved pieces'], ['📸', 'QC photos', 'See your item before it ships'],
             ['🔒', 'Secure payment', 'Directly on LoveGoBuy'], ['💬', 'I reply', 'Questions? DM me on X']],
@@ -271,16 +296,17 @@
 
   var $ = function (s) { return document.querySelector(s); };
   $('#catalog').href = CONFIG.catalog;
+  $('#by').href = CONFIG.catalog;
+  $('#guide').href = CONFIG.guide;
   $('#account').href = CONFIG.referral;
-  $('#xStat').href = CONFIG.x;
+  $('#coupon').href = CONFIG.referral;
+  $('#xBig').href = CONFIG.x;
   $('#y').textContent = new Date().getFullYear();
 
   function setLang(l) {
     var t = T[l];
     document.documentElement.lang = l;
     document.querySelectorAll('[data-t]').forEach(function (e) { e.innerHTML = t[e.dataset.t]; });
-    var items = t.ticker.map(function (x) { return '<span>' + x + '</span>'; }).join('');
-    $('#tk').innerHTML = items + items;
     $('#why').innerHTML = t.why.map(function (w) { return '<div class="glass"><i>' + w[0] + '</i><b>' + w[1] + '</b><small>' + w[2] + '</small></div>'; }).join('');
     $('#faq').innerHTML = t.qa.map(function (q) { return '<details class="glass"><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>'; }).join('');
     document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.l === l); });
