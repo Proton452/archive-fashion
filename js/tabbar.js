@@ -35,6 +35,15 @@
     a.className = 'tabbar__opt' + (page === key ? ' is-active' : '');
     a.textContent = t(label);
     if (page === key) a.setAttribute('aria-current', 'page');
+    // Touching the button already loads the page in the background (it opens 300 ms later)
+    a.addEventListener('pointerdown', () => {
+      if (page === key || a.dataset.pre) return;
+      a.dataset.pre = '1';
+      const l = document.createElement('link');
+      l.rel = 'prefetch';
+      l.href = a.getAttribute('href');
+      document.head.appendChild(l);
+    }, { passive: true });
     a.addEventListener('click', e => {
       if (page === key) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
       // the next catalog page skips its full hero entrance (same flag as the hero switch)
@@ -42,8 +51,18 @@
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
       // Like lovegofinds' switch: the thumb finishes sliding, then the next page opens with it in place
       e.preventDefault();
-      seg.classList.toggle('is-second', key === 'women');
-      seg.classList.remove('is-none');
+      if (seg.classList.contains('is-none')) {
+        // From Guide / Reviews / FAQ (no thumb shown): the thumb was hidden on Men, so it slid across
+        // while fading in and the Guide icon stayed red (user: "pas fluide"). Now it is put on the
+        // tapped side at once, then grows in, and the page icon goes grey at the same moment
+        seg.classList.add('is-appearing');
+        seg.classList.toggle('is-second', key === 'women');
+        void seg.offsetWidth;
+        seg.classList.remove('is-none');
+        bar.querySelectorAll('.tabbar__icon.is-active').forEach(i => i.classList.remove('is-active'));
+      } else {
+        seg.classList.toggle('is-second', key === 'women');
+      }
       seg.querySelectorAll('.tabbar__opt').forEach(o => o.classList.toggle('is-active', o === a));
       const wait = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300;
       setTimeout(() => { location.href = a.getAttribute('href'); }, wait);   // read now: partner.js may have added the creator code (/women/<code>)
