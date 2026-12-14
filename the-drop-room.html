@@ -23,6 +23,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="/js/analytics.js" async></script>
+  <script>/* Hide the hero until the arrival animation plays (not with "reduce motion", nor without Web Animations) */
+    if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && Element.prototype.animate) document.documentElement.classList.add('intro');
+  </script>
   <!-- Creator page of The Drop Room (code FOOTBALL): content of their own page (shop.thedroproom.workers.dev),
        layout inspired by thefindsclub.com (centred logo with floating items, coupon box, 3 stat tiles,
        big step cards, tutorial, socials, FAQ), in the Lovio look: light page under a pink halo, glass,
@@ -52,35 +55,31 @@
       padding: 8px 12px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }
     .lang button.on { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 0 0 0.5px rgba(0,0,0,0.06); }
 
-    /* Hero: big logo, items floating around */
-    .hero { position: relative; height: 250px; }
-    .hero::before { content: ''; position: absolute; left: 50%; top: 50%; width: 230px; height: 230px; transform: translate(-50%, -50%);
-      border-radius: 50%; background: radial-gradient(circle, rgba(235,45,42,0.20), rgba(247,121,117,0.08) 45%, transparent 70%); }
-    .logo { position: absolute; left: 50%; top: 50%; width: 150px; height: auto; transform: translate(-50%, -50%);
+    /* Hero: big logo, items around it. Arrival played by the script at the end (like thefindsclub.com):
+       logo spins in, a ring goes out, the items burst out of the logo with sparks, the title letters flip up,
+       then the rest comes up in sequence and the numbers count. Hidden at first only when the script runs it
+       (html.intro, set in <head>); without it or with "reduce motion" everything is simply there. */
+    .hero { position: relative; height: 250px; perspective: 900px; }
+    .halo { position: absolute; left: 50%; top: 50%; width: 240px; height: 240px; margin: -120px 0 0 -120px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(235,45,42,0.22), rgba(247,121,117,0.09) 45%, transparent 70%); }
+    .ring { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%;
+      border: 2px solid rgba(235,45,42,0.55); opacity: 0; z-index: 2; pointer-events: none; }
+    .logo { position: absolute; left: 50%; top: 50%; z-index: 5; width: 150px; height: auto; transform: translate(-50%, -50%);
       filter: drop-shadow(0 12px 22px rgba(150,60,20,0.25)); }
-    .item { position: absolute; width: 78px; height: 78px; padding: 8px; border-radius: 22px; background: rgba(255,255,255,0.9);
-      box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 14px 30px -12px rgba(60,20,20,0.30); animation: float 6s ease-in-out infinite; }
-    .item img { width: 100%; height: 100%; object-fit: contain; }
-    .item.a { left: 2%;  top: 6%;   --r: -9deg; }
-    .item.b { right: 2%; top: 2%;   --r: 8deg;  width: 86px; height: 86px; }
-    .item.c { left: 0;   bottom: 6%; --r: 7deg;  width: 66px; height: 66px; }
-    .item.d { right: 4%; bottom: 4%; --r: -7deg; width: 70px; height: 70px; }
-    @keyframes float { 0%, 100% { transform: translateY(0) rotate(var(--r)); } 50% { transform: translateY(-8px) rotate(var(--r)); } }
-    /* Arrival: the logo pops in, then the items slide out from behind it one by one */
-    .logo { animation: logoIn .8s cubic-bezier(.34, 1.56, .64, 1) .05s backwards; }
-    @keyframes logoIn { from { opacity: 0; scale: .7; } }
-    .item { z-index: 0; }
-    .logo { z-index: 1; }
-    .item.a { --fx: 95px;  --fy: 70px; }
-    .item.b { --fx: -95px; --fy: 75px; }
-    .item.c { --fx: 100px; --fy: -60px; }
-    .item.d { --fx: -95px; --fy: -60px; }
-    .item { animation: itemIn .9s var(--ease) backwards, float 6s ease-in-out infinite; }
-    .item.a { animation-delay: .35s, 0s; }
-    .item.b { animation-delay: .45s, -1.5s; }
-    .item.c { animation-delay: .55s, -3s; }
-    .item.d { animation-delay: .65s, -4.5s; }
-    @keyframes itemIn { from { opacity: 0; scale: .5; translate: var(--fx) var(--fy); } }
+    .item { position: absolute; left: 50%; top: 50%; z-index: 3; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); }
+    .item i { display: block; width: 100%; height: 100%; padding: 10%; border-radius: 22px; background: rgba(255,255,255,0.92);
+      box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 14px 30px -12px rgba(60,20,20,0.30);
+      animation: floaty var(--fd, 5s) ease-in-out var(--fdl, 0s) infinite alternate; }
+    .item img { width: 100%; height: 100%; object-fit: contain; transition: transform .3s ease-out; }
+    @keyframes floaty { from { transform: translateY(-5px) rotate(-1.5deg); } to { transform: translateY(6px) rotate(1.5deg); } }
+    .spark { position: fixed; z-index: 30; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; }
+    #fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    h1 .ch { display: inline-block; transform-origin: 50% 100%; }
+    h1 em { font-style: normal; color: var(--red); }
+    h1.shine em { background: linear-gradient(100deg, var(--red) 20%, #FFB3B1 40%, var(--pink) 55%, var(--red) 80%); background-size: 250% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent; animation: txtShine 3.5s ease-in-out infinite; }
+    @keyframes txtShine { 0% { background-position: 120% 0; } 60%, 100% { background-position: -40% 0; } }
+    html.intro .logo, html.intro .item, html.intro .halo, html.intro h1 .ch, html.intro .seq { opacity: 0; }
 
     .center { text-align: center; }
     .tag { display: inline-flex; align-items: center; gap: 7px; margin-top: 6px; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; }
@@ -168,8 +167,7 @@
     .rv.in { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) {
       .rv { opacity: 1; transform: none; transition: none; }
-      .item, .tag i, .coupon::after, .logo { animation: none; }
-      .item { transform: rotate(var(--r)); }
+      .item i, .tag i, .coupon::after, h1.shine em { animation: none; }
     }
   </style>
 </head>
@@ -180,42 +178,43 @@
 </div>
 
 <main class="page">
-  <section class="hero" aria-label="The Drop Room">
-    <span class="item a"><img src="https://archivefashion.b-cdn.net/products/7801637548.webp" alt="" width="62" height="62"></span>
-    <span class="item b"><img src="https://archivefashion.b-cdn.net/products/7801759062.webp" alt="" width="70" height="70"></span>
-    <span class="item c"><img src="https://archivefashion.b-cdn.net/products/7801734120.webp" alt="" width="50" height="50"></span>
-    <span class="item d"><img src="https://archivefashion.b-cdn.net/products/7839572393.webp" alt="" width="54" height="54"></span>
+  <section class="hero" id="stage" aria-label="The Drop Room">
+    <div class="halo"></div><div class="ring"></div>
+    <a class="item" href="/football" style="--s:78px;--fd:4.6s;--fdl:-1s" data-x="-133" data-y="-71" data-r="-9"><i><img src="https://archivefashion.b-cdn.net/products/7801637548.webp" alt="" width="62" height="62"></i></a>
+    <a class="item" href="/football" style="--s:86px;--fd:5.2s;--fdl:-2.4s" data-x="129" data-y="-77" data-r="8"><i><img src="https://archivefashion.b-cdn.net/products/7801759062.webp" alt="" width="70" height="70"></i></a>
+    <a class="item" href="/football" style="--s:66px;--fd:4.2s;--fdl:-.5s" data-x="-146" data-y="77" data-r="7"><i><img src="https://archivefashion.b-cdn.net/products/7801734120.webp" alt="" width="50" height="50"></i></a>
+    <a class="item" href="/football" style="--s:70px;--fd:5.6s;--fdl:-3.1s" data-x="130" data-y="80" data-r="-7"><i><img src="https://archivefashion.b-cdn.net/products/7839572393.webp" alt="" width="54" height="54"></i></a>
     <img class="logo" src="/assets/the-drop-room-logo.png" alt="The Drop Room" width="323" height="360">
   </section>
 
-  <div class="center rv">
-    <span class="tag glass"><i></i><span data-t="live"></span></span>
-    <h1>The Drop Room</h1>
-    <p class="bio" data-t="bio"></p>
+  <div class="center">
+    <span class="tag glass seq"><i></i><span data-t="live"></span></span>
+    <h1 id="brand">The <em>Drop</em> Room</h1>
+    <p class="bio seq" data-t="bio"></p>
   </div>
 
-  <a class="coupon rv" id="coupon" target="_blank" rel="noopener">
-    <span class="coupon__amount">500€</span>
+  <a class="coupon seq" id="coupon" target="_blank" rel="noopener">
+    <span class="coupon__amount"><span id="cpN">500</span>€</span>
     <span class="coupon__txt"><b data-t="cpT"></b><small data-t="cpS"></small></span>
     <span class="coupon__go">→</span>
   </a>
 
-  <div class="stats rv">
+  <div class="stats seq">
     <div class="glass"><b><span data-count="3000">3000</span>+</b><small data-t="orders"></small></div>
     <div class="glass"><b><span data-count="2000">2000</span>+</b><small data-t="users"></small></div>
     <div class="glass"><b><span data-count="4.8" data-dec="1">4,8</span><em>★</em></b><small data-t="reviews"></small></div>
   </div>
-  <p class="proof rv"><span class="ok">✓</span> <span data-t="proof"></span></p>
+  <p class="proof seq"><span class="ok">✓</span> <span data-t="proof"></span></p>
 
-  <p class="label rv" data-t="l1"></p>
-  <a class="big big--red rv" id="catalog">
+  <p class="label seq" data-t="l1"></p>
+  <a class="big big--red seq" id="catalog">
     <span class="big__icon">🛍️</span>
     <span class="big__txt"><b data-t="catT"></b><small data-t="catS"></small></span>
     <span class="big__go">→</span>
   </a>
 
-  <p class="label rv" data-t="l2"></p>
-  <a class="big big--white glass rv" id="account" target="_blank" rel="noopener">
+  <p class="label seq" data-t="l2"></p>
+  <a class="big big--white glass seq" id="account" target="_blank" rel="noopener">
     <span class="big__icon">🎁</span>
     <span class="big__txt"><b data-t="accT"></b><small data-t="accS"></small></span>
     <span class="big__go">↗</span>
@@ -333,36 +332,132 @@
   try { saved = localStorage.getItem('langue'); } catch (e) {}
   setLang(T[saved] ? saved : 'fr');
 
-  // Stats count up from 0 the first time they are on screen (1.4 s, slowing down at the end)
+  /* ===== Arrival (same choreography as thefindsclub.com, in Lovio red / pink) ===== */
   var lang = function () { return document.documentElement.lang; };
   function fmt(v, dec) { return v.toLocaleString(lang() === 'fr' ? 'fr-FR' : 'en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: false }); }
   var nums = [].slice.call(document.querySelectorAll('[data-count]'));
-  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function showFinal() { nums.forEach(function (n) { n.textContent = fmt(+n.dataset.count, +(n.dataset.dec || 0)); }); }
   showFinal();
+  var counting = 0;
   document.querySelectorAll('.lang button').forEach(function (btn) { btn.addEventListener('click', function () { if (!counting) showFinal(); }); });
-  var counting = false, counted = false;
-  function countUp() {
-    if (counted) return; counted = true;
-    if (calm) return;
-    counting = true;
-    var t0 = performance.now(), D = 1400;
-    (function step(now) {
-      var k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 4);
-      nums.forEach(function (n) {
-        var dec = +(n.dataset.dec || 0), to = +n.dataset.count, v = to * e;
-        n.textContent = fmt(dec ? Math.round(v * 10) / 10 : Math.round(v), dec);
+
+  var stage = $('#stage'), logo = stage.querySelector('.logo');
+  var cards = [].slice.call(stage.querySelectorAll('.item'));
+  var brand = $('#brand');
+  var EASE = 'cubic-bezier(.2,.9,.25,1.15)', SOFT = 'cubic-bezier(.22,.8,.3,1)';
+  // the items' places are set for a 358 px wide stage (390 px phone) and follow its width
+  function scale() { return Math.max(.75, Math.min(1.2, (stage.offsetWidth / 2 - 40) / 139)); }
+  function pos(c, k) { return 'translate(' + (c.dataset.x * k) + 'px,' + (c.dataset.y * Math.min(1, k)) + 'px) rotate(' + c.dataset.r + 'deg) scale(' + Math.max(.8, Math.min(1.1, k)) + ')'; }
+  function place() { var k = scale(); cards.forEach(function (c) { c.style.transform = pos(c, k); }); }
+  // after its arrival an item keeps its place by its own style (so it can follow a resize)
+  function settle(c) { c.style.opacity = 1; c.style.transform = pos(c, scale()); c.getAnimations().forEach(function (a) { a.cancel(); }); }
+
+  if (!document.documentElement.classList.contains('intro')) { place(); }
+  else {
+    var SPEED = .65;   // speed: lower = faster (not T: that is the texts)
+    var show = function (el, kf, opt) { opt.fill = 'both'; opt.duration *= SPEED; if (opt.delay) opt.delay *= SPEED; return el.animate(kf, opt); };
+    var reveal = function (el, delay) { return show(el, [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 650, delay: delay, easing: SOFT }); };
+    var later = function (ms, f) { setTimeout(f, ms * SPEED); };
+    var countUp = function (el, to, dec, dur, delay) {
+      el.textContent = fmt(0, dec); counting++;
+      later(delay, function () {
+        var t0 = performance.now();
+        (function tick(t) {
+          var p = Math.min(1, (t - t0) / (dur * SPEED)), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmt(dec ? Math.round(to * e * 10) / 10 : Math.round(to * e), dec);
+          if (p < 1) requestAnimationFrame(tick); else counting--;
+        })(t0);
       });
-      if (k < 1) requestAnimationFrame(step); else counting = false;
-    })(t0);
+    };
+    var COLORS = ['#EB2D2A', '#F77975', '#FB4844', '#FFB3B1'];
+    var sparks = function (x, y, n) {
+      for (var i = 0; i < n; i++) {
+        var sp = document.createElement('div'); sp.className = 'spark';
+        var c = COLORS[i % COLORS.length];
+        sp.style.left = x + 'px'; sp.style.top = y + 'px'; sp.style.background = c; sp.style.boxShadow = '0 0 8px ' + c;
+        document.body.appendChild(sp);
+        var a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 70;
+        sp.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
+          { transform: 'translate(' + (Math.cos(a) * d - 3) + 'px,' + (Math.sin(a) * d - 3) + 'px) scale(.2)', opacity: 0 }],
+          { duration: 700 + Math.random() * 500, easing: 'cubic-bezier(.1,.7,.3,1)' }).onfinish = (function (el) { return function () { el.remove(); }; })(sp);
+      }
+    };
+
+    // title split into letters (keeps <em>)
+    (function split(node) {
+      [].slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var f = document.createDocumentFragment();
+          c.textContent.split('').forEach(function (ch) { var sp = document.createElement('span'); sp.className = 'ch'; sp.textContent = ch === ' ' ? ' ' : ch; f.appendChild(sp); });
+          node.replaceChild(f, c);
+        } else split(c);
+      });
+    })(brand);
+    var letters = [].slice.call(brand.querySelectorAll('.ch'));
+
+    // 1) logo spins in, halo grows, a ring goes out
+    show(logo, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.2) rotate(-25deg)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1) rotate(0)' }], { duration: 900, delay: 150, easing: EASE });
+    show(stage.querySelector('.halo'), [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 1200, delay: 300, easing: SOFT });
+    show(stage.querySelector('.ring'), [{ opacity: .9, transform: 'scale(.6)' }, { opacity: 0, transform: 'scale(3.2)' }], { duration: 1100, delay: 700, easing: 'ease-out' }).onfinish = function () { this.cancel(); };   // gone once it has passed (kept 3x wide it widened the page)
+
+    // 2) the items burst out of the logo, with sparks
+    var k = scale();
+    cards.forEach(function (c, i) {
+      show(c, [{ opacity: 0, transform: 'translate(0,0) scale(.2) rotate(0deg)' }, { opacity: 1, offset: .35 }, { opacity: 1, transform: pos(c, k) }],
+        { duration: 1100, delay: 750 + i * 90, easing: EASE }).onfinish = function () { settle(c); };
+    });
+    later(780, function () { var r = logo.getBoundingClientRect(); sparks(r.left + r.width / 2, r.top + r.height / 2, 22); });
+
+    // 3) title letters flip up, then a shine on "Drop"
+    letters.forEach(function (l, i) {
+      show(l, [{ opacity: 0, transform: 'translateY(22px) rotateX(-70deg)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 1100 + i * 45, easing: EASE });
+    });
+    later(1100 + letters.length * 45 + 400, function () { var em = brand.querySelector('em'); em.textContent = em.textContent; brand.classList.add('shine'); });
+
+    // 4) tag, bio, coupon (its amount counts up, then sparks and a small bump)
+    var seq = [].slice.call(document.querySelectorAll('.seq'));
+    var coupon = $('#coupon');
+    seq.forEach(function (el, i) { reveal(el, 1500 + i * 120 + (i > 2 ? 330 : 0)); });
+    countUp($('#cpN'), 500, 0, 1400, 1850);
+    later(3250, function () {
+      var r = coupon.getBoundingClientRect(); sparks(r.left + 60, r.top + r.height / 2, 16);
+      coupon.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.05)' }, { transform: 'scale(1)' }], { duration: 450, easing: 'ease-out' });
+    });
+    setInterval(function () {   // gentle reminder glow on the coupon
+      coupon.animate([{ boxShadow: '0 14px 30px -18px rgba(235,45,42,0.55)' }, { boxShadow: '0 0 0 6px rgba(235,45,42,0.12), 0 14px 34px -10px rgba(235,45,42,0.55)' },
+        { boxShadow: '0 14px 30px -18px rgba(235,45,42,0.55)' }], { duration: 1400, easing: 'ease-in-out' });
+    }, 5000);
+
+    // 5) the numbers count
+    nums.forEach(function (n, i) { countUp(n, +n.dataset.count, +(n.dataset.dec || 0), 1300, 2000 + i * 120); });
+
+    // items follow the mouse a little (computer)
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var px = e.clientX / innerWidth - .5, py = e.clientY / innerHeight - .5;
+      cards.forEach(function (c, i) { var d = (i % 3 + 1) * 6; c.querySelector('img').style.transform = 'translate(' + (px * d) + 'px,' + (py * d) + 'px)'; });
+    });
+
+    // soft pink dust rising in the background
+    var cv = document.createElement('canvas'); cv.id = 'fx'; document.body.prepend(cv);
+    var ctx = cv.getContext('2d'), W, H, dpr = Math.min(2, window.devicePixelRatio || 1), P = [];
+    var size = function () { W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; };
+    size(); addEventListener('resize', size);
+    for (var q = 0; q < 34; q++) P.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + .5, v: Math.random() * .00035 + .0001, ph: Math.random() * 6.28, red: q % 3 === 0 });
+    (function loop(t) {
+      ctx.clearRect(0, 0, W, H);
+      P.forEach(function (p) {
+        p.y -= p.v; if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); }
+        var a = .18 + .27 * Math.sin(t / 900 + p.ph);
+        ctx.beginPath(); ctx.arc((p.x + Math.sin(t / 3000 + p.ph) * .01) * W, p.y * H, p.r * dpr, 0, 6.283);
+        ctx.fillStyle = (p.red ? 'rgba(235,45,42,' : 'rgba(247,121,117,') + Math.max(0, a) + ')'; ctx.fill();
+      });
+      requestAnimationFrame(loop);
+    })(0);
   }
-  var statsEl = document.querySelector('.stats');
-  if ('IntersectionObserver' in window && !calm) {
-    nums.forEach(function (n) { n.textContent = fmt(0, +(n.dataset.dec || 0)); });
-    new IntersectionObserver(function (es, o) {
-      if (es.some(function (e) { return e.isIntersecting; })) { o.disconnect(); setTimeout(countUp, 250); }
-    }, { threshold: 0.6 }).observe(statsEl);
-  }
+  window.addEventListener('resize', function () {
+    cards.forEach(settle);
+  });
 
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
