@@ -161,8 +161,9 @@
     /* thin line icons without a square, like the Lovio site's menus (emoji on pink squares looked off-the-shelf) */
     .small .big__icon { width: 26px; height: 26px; background: none; color: var(--text); }
     .small .big__icon svg { width: 22px; height: 22px; fill: var(--text); }
-    .small .big__icon svg.line, .why i svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .small .big__icon svg.line { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
     .small .big__icon svg:not(.line) { width: 19px; height: 19px; }
+    .small .big__icon.emo { font-size: 22px; line-height: 1; }
     .small b { display: block; font-size: 15.5px; font-weight: 700; }
     .small small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
     .small .big__go { margin-left: auto; color: var(--muted); font-size: 16px; }
@@ -172,8 +173,7 @@
     /* Why */
     .why { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .why > div { padding: 15px 14px; border-radius: 18px; }
-    .why i { display: block; width: 24px; height: 24px; margin-bottom: 10px; color: var(--text); }
-    .why i svg { width: 24px; height: 24px; }
+    .why i { display: block; font-style: normal; font-size: 24px; line-height: 1; margin-bottom: 10px; }   /* emoji, no square (user's choice) */
     .why b { display: block; font-size: 14.5px; font-weight: 700; }
     .why small { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
 
@@ -260,7 +260,7 @@
 
   <p class="label rv" data-t="lTuto"></p>
   <a class="small glass rv" id="guide">
-    <span class="big__icon"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span>
+    <span class="big__icon emo" aria-hidden="true">📖</span>
     <span><b data-t="tutoT"></b></span>
     <span class="big__go">→</span>
   </a>
@@ -305,8 +305,8 @@
       l3: 'Suis les drops', xT: 'Me suivre sur X', xS: 'Drops chaque semaine · DM ouverts',
       lTuto: 'Tutoriel', tutoT: 'Comment commander ?',
       whyT: 'Pourquoi passer par moi',
-      why: [['search', 'Sélection triée', 'Que des pièces testées et validées'], ['camera', 'Vraies photos', 'Tu vois ton article avant l\'envoi'],
-            ['lock', 'Paiement sécurisé', 'Directement sur LoveGoBuy'], ['chat', 'Je réponds', 'Une question ? DM sur X']],
+      why: [['🔍', 'Sélection triée', 'Que des pièces testées et validées'], ['📸', 'Vraies photos', 'Tu vois ton article avant l\'envoi'],
+            ['🔒', 'Paiement sécurisé', 'Directement sur LoveGoBuy'], ['💬', 'Je réponds', 'Une question ? DM sur X']],
       faqT: 'Questions fréquentes',
       qa: [
         ['C\'est quoi LoveGoBuy ?', 'Un <b>agent d\'achat</b> : il achète les articles pour toi sur les plateformes chinoises, les reçoit dans son entrepôt, prend des <b>photos de ton article</b> (les « QC ») puis t\'expédie le colis.'],
@@ -329,8 +329,8 @@
       l3: 'Follow the drops', xT: 'Follow me on X', xS: 'Weekly drops · DMs open',
       lTuto: 'Tutorial', tutoT: 'How to order?',
       whyT: 'Why order through me',
-      why: [['search', 'Curated picks', 'Only tested & approved pieces'], ['camera', 'Real photos', 'See your item before it ships'],
-            ['lock', 'Secure payment', 'Directly on LoveGoBuy'], ['chat', 'I reply', 'Questions? DM me on X']],
+      why: [['🔍', 'Curated picks', 'Only tested & approved pieces'], ['📸', 'Real photos', 'See your item before it ships'],
+            ['🔒', 'Secure payment', 'Directly on LoveGoBuy'], ['💬', 'I reply', 'Questions? DM me on X']],
       faqT: 'FAQ',
       qa: [
         ['What is LoveGoBuy?', 'A <b>buying agent</b>: it buys items for you on Chinese platforms, receives them at its warehouse, takes <b>photos of your item</b> (the “QC”), then ships them to you.'],
@@ -345,12 +345,6 @@
     }
   };
 
-  var ICONS = {   // Lucide-style line icons for "Why order through me"
-    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
-    camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
-    lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
-    chat: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'
-  };
   var $ = function (s) { return document.querySelector(s); };
   $('#catalog').href = CONFIG.catalog;
   $('#by').href = CONFIG.catalog;
@@ -365,7 +359,7 @@
     var t = T[l];
     document.documentElement.lang = l;
     document.querySelectorAll('[data-t]').forEach(function (e) { e.innerHTML = t[e.dataset.t]; });
-    $('#why').innerHTML = t.why.map(function (w) { return '<div class="glass"><i><svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[w[0]] + '</svg></i><b>' + w[1] + '</b><small>' + w[2] + '</small></div>'; }).join('');
+    $('#why').innerHTML = t.why.map(function (w) { return '<div class="glass"><i aria-hidden="true">' + w[0] + '</i><b>' + w[1] + '</b><small>' + w[2] + '</small></div>'; }).join('');
     $('#faq').innerHTML = t.qa.map(function (q) { return '<details class="glass"><summary>' + q[0] + '</summary><div class="a">' + q[1] + '</div></details>'; }).join('');
     document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.l === l); });
     try { localStorage.setItem('langue', l); } catch (e) {}
