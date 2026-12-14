@@ -188,6 +188,27 @@
     });
   });
 
+  // Men | Women switch of the category row (computers, css .cat-gender): the white pill slides to
+  // the other side, then the page changes (same as the top bar); hover preloads the page
+  document.querySelectorAll('.cat-gender__opt').forEach(a => {
+    const page = () => a.dataset.page || a.getAttribute('href');
+    a.addEventListener('pointerenter', () => {
+      if (a.classList.contains('is-active')) return;
+      prefetch(a.getAttribute('href'));
+      if (DATA[page()]) prefetch(DATA[page()]);
+    });
+    a.addEventListener('click', e => {
+      if (a.classList.contains('is-active') || e.metaKey || e.ctrlKey || e.shiftKey || e.button) { if (a.classList.contains('is-active')) e.preventDefault(); return; }
+      e.preventDefault();
+      try { sessionStorage.setItem('gender-switch', '1'); } catch (err) {}
+      const seg = a.parentElement;
+      seg.querySelectorAll('.cat-gender__opt').forEach(o => o.classList.toggle('is-active', o === a));
+      seg.classList.toggle('is-second', a === seg.querySelectorAll('.cat-gender__opt')[1]);
+      const wait = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300;
+      setTimeout(() => { location.href = a.getAttribute('href'); }, wait);   // with the creator code if any (partner.js), read now
+    });
+  });
+
   // White pill under the current link: one element that slides from link to link (on click
   // here, then the page cross-fade carries it to its place on the next page, view-transition-name)
   const pill = document.querySelector('.nav__pill');
