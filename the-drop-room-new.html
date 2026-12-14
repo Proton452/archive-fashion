@@ -63,61 +63,49 @@
       padding: 8px 12px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }
     .lang button.on { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 0 0 0.5px rgba(0,0,0,0.06); }
 
-    /* Profile card (like a social profile header): red cover with catalogue pieces pinned on it, logo as avatar */
-    .profile { border-radius: 28px; overflow: hidden; background: rgba(255,255,255,0.78); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: var(--edge); }
-    .cover { position: relative; height: 128px; overflow: hidden;
-      background: radial-gradient(circle at 15% 130%, rgba(255,255,255,0.28), transparent 55%), linear-gradient(135deg, #F7453F, #C9120F); }
-    .cover::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.2) 1px, transparent 1.6px); background-size: 14px 14px; }
-    .cover::after { content: 'THE DROP ROOM'; position: absolute; left: -4px; bottom: -16px; font: 800 62px/1 var(--sans); letter-spacing: -0.04em; white-space: nowrap;
-      color: transparent; -webkit-text-stroke: 1.2px rgba(255,255,255,0.28); }
-    .c { position: absolute; z-index: 1; display: block; padding: 7px; border-radius: 18px; background: #fff; box-shadow: 0 12px 24px -10px rgba(60,0,0,0.55); }
-    .c img { display: block; width: 100%; height: 100%; object-fit: contain; }
-    .c1 { width: 80px; height: 80px; right: 16px; top: 18px; transform: rotate(8deg); }
-    .c2 { width: 72px; height: 72px; right: 104px; top: 34px; transform: rotate(-7deg); }
-    .c3 { width: 62px; height: 62px; right: 186px; top: 12px; transform: rotate(5deg); }
-    .pbody { padding: 0 18px 18px; }
-    .prow { display: flex; align-items: flex-end; justify-content: space-between; margin-top: -52px; position: relative; z-index: 2; }
-    .logo { display: block; }
-    .logo.avatar { flex: none; width: 104px; height: 104px; padding: 9px; border-radius: 50%; background: #fff;
-      box-shadow: 0 0 0 4px rgba(255,255,255,0.95), 0 14px 28px -12px rgba(120,30,20,0.45); transition: transform .2s var(--ease); }
-    .logo img { display: block; width: 100%; height: auto; }
-    @media (hover: hover) { .logo:hover { transform: rotate(-4deg) scale(1.04); } }
-    .follow { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 4px; padding: 10px 17px; border-radius: 999px; background: var(--text); color: #fff;
-      font-size: 14px; font-weight: 700; box-shadow: 0 8px 18px -10px rgba(36,27,25,0.8); transition: transform .2s var(--ease); }
-    .follow svg { width: 13px; height: 13px; fill: #fff; }
-    @media (hover: hover) { .follow:hover { transform: translateY(-2px); } }
-    .follow:active { transform: scale(.96); }
-    .tag { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 12px; font-weight: 700; letter-spacing: .4px; color: var(--red); }
-    .tag svg { width: 14px; height: 14px; }
-    h1 { margin-top: 2px; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
-    h1 em { font-style: normal; color: var(--red); }
-    .handle { display: block; margin-top: 3px; font-size: 14px; color: var(--muted); }
-    .bio { margin-top: 10px; font-size: 15.5px; line-height: 1.5; color: #4a403e; }
+    /* Poster: giant 3-line title, the big heart over its right side (gently bobbing) */
+    .poster { position: relative; padding-top: 6px; }
+    html, body { overflow-x: clip; }   /* the tilted heart reaches past the right edge: no sideways drag on phones */
+    .poster .logo { position: absolute; z-index: 2; right: -8px; top: 0; width: 178px; transform: rotate(8deg);
+      filter: drop-shadow(0 18px 26px rgba(150,40,20,0.30)); }
+    .poster .logo img { display: block; width: 100%; height: auto; animation: bob 4.5s ease-in-out infinite alternate; }
+    @keyframes bob { from { transform: translateY(-4px) rotate(-2deg); } to { transform: translateY(5px) rotate(2deg); } }
+    .kicker { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 10px; border-radius: 999px; background: rgba(255,255,255,0.7);
+      box-shadow: var(--edge); font-size: 11.5px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+    .kicker i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px rgba(235,45,42,0.18); }
+    .big { position: relative; z-index: 1; margin-top: 14px; font-size: 76px; font-weight: 900; line-height: .86; letter-spacing: -0.055em; text-transform: uppercase; }
+    .big .ln { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+    .big .ln > span { display: inline-block; }
+    .big .ln:first-child { font-size: .42em; letter-spacing: -0.02em; line-height: 1.1; color: var(--muted); }
+    .big em { font-style: normal; color: var(--red); }
+    .bio { position: relative; z-index: 3; margin-top: 16px; max-width: 420px; font-size: 16px; line-height: 1.5; color: #4a403e; }
     .bio b { color: var(--text); font-weight: 700; }
-    .trust { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 10px; font-size: 14px; color: var(--muted); }
+    .trust { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 12px; font-size: 14px; color: var(--muted); }
     .trust > * { white-space: nowrap; }
     .trust b { color: var(--text); font-weight: 700; }
     .trust .star { color: #FFB800; }
+    .trust a { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--text); }
+    .trust a svg { width: 13px; height: 13px; fill: currentColor; }
 
-    /* Picks: real items, a row that scrolls sideways (snap) */
-    .row-head { display: flex; align-items: baseline; justify-content: space-between; margin: 28px 2px 12px; }
+    /* Ribbon of pieces that scrolls by itself (two copies of the list, moved by half: endless); stops under the finger / mouse */
+    .row-head { display: flex; align-items: baseline; justify-content: space-between; margin: 26px 2px 12px; }
     h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
     .row-head a { font-size: 14px; font-weight: 600; color: var(--red); }
-    .picks { display: flex; gap: 10px; margin: 0 -14px; padding: 4px 14px 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 14px;
-      scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-    .picks::-webkit-scrollbar { display: none; }
-    .pick { flex: none; width: 44%; max-width: 190px; scroll-snap-align: start; border-radius: 20px; overflow: hidden; background: #fff;
-      box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 12px 26px -16px rgba(60,20,20,0.35); transition: transform .2s var(--ease); }
-    .pick figure { aspect-ratio: 1; padding: 10%; background: #FBF7F6; }
+    .marquee { margin: 0 -14px; padding: 4px 0 16px; overflow: hidden;
+      -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+    .track { display: flex; gap: 10px; width: max-content; animation: slide 38s linear infinite; }
+    .marquee:hover .track, .marquee:active .track { animation-play-state: paused; }
+    @keyframes slide { to { transform: translateX(calc(-50% - 5px)); } }
+    .pick { flex: none; width: 140px; border-radius: 20px; overflow: hidden; background: #fff;
+      box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 12px 24px -16px rgba(60,20,20,0.4); transition: transform .2s var(--ease); }
+    .pick:nth-child(odd) { transform: rotate(-1.5deg); }
+    .pick:nth-child(even) { transform: rotate(1.5deg) translateY(6px); }
+    .pick figure { aspect-ratio: 1; padding: 10%; overflow: hidden; background: #FBF7F6; }
     .pick img { width: 100%; height: 100%; object-fit: contain; }
     .pick.zoom img { scale: 1.2; }
-    .pick figure { overflow: hidden; }
-    .pick span { display: block; padding: 9px 12px 0; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pick b { display: block; padding: 2px 12px 11px; font-size: 15px; font-weight: 800; color: var(--red); }
-    .pick.more { display: grid; place-items: center; align-content: center; gap: 8px; text-align: center; background: var(--glass); font-weight: 700; font-size: 14px; color: var(--red); }
-    .pick.more u { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; text-decoration: none; font-size: 20px; color: #fff; background: var(--red); box-shadow: 0 8px 18px -8px rgba(235,45,42,0.8); }
-    @media (hover: hover) { .pick:hover { transform: translateY(-3px); } }
-    .pick:active { transform: scale(.97); }
+    .pick span { display: flex; justify-content: space-between; gap: 6px; padding: 8px 11px 10px; font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .pick span b { color: var(--red); font-size: 13.5px; font-weight: 800; }
+    @media (hover: hover) { .pick:hover { transform: translateY(-4px) rotate(0); } }
 
     /* Coupon: one wide red button */
     .cta { position: relative; display: flex; align-items: center; gap: 14px; margin-top: 10px; padding: 16px 18px; border-radius: 22px; overflow: hidden; color: #fff;
@@ -184,19 +172,16 @@
     .rv.in { opacity: 1; transform: none; }
     html.quick .page { animation: quickIn .3s ease-out both; }
     @keyframes quickIn { from { opacity: 0; } }
-    html.intro .logo, html.intro .seq, html.intro .c, html.intro:not(.intro-done) .pick { opacity: 0; }
+    html.intro .logo, html.intro .seq, html.intro .big .ln > span { opacity: 0; }
     @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .cta::after { animation: none; } }
 
     @media (min-width: 700px) {
       .page { padding-top: 84px; }
-      h1 { font-size: 34px; }
-      .cover { height: 150px; }
-      /* computers: the 6 picks as a 3 × 2 grid (a sideways row is awkward with a mouse) */
-      .picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; padding: 4px 0 14px; overflow: visible; }
-      .pick { width: auto; max-width: none; }
-      .pick.more { display: none; }
+      .big { font-size: 96px; }
+      .poster .logo { width: 230px; right: -20px; }
+      .pick { width: 150px; }
     }
-    @media (max-width: 380px) { .c3 { display: none; } .logo.avatar { width: 94px; height: 94px; } h1 { font-size: 27px; } .bio { font-size: 15px; }
+    @media (max-width: 380px) { .big { font-size: 68px; } .poster .logo { width: 158px; } .bio { font-size: 15px; }
       .cta { gap: 11px; padding: 15px 14px; } .cta__amount { font-size: 26px; } .cta__txt b { font-size: 14px; } .cta__go { width: 30px; height: 30px; } }
   </style>
 </head>
@@ -209,33 +194,21 @@
 </div>
 
 <main class="page">
-  <!-- profile card, like a social profile: red cover with a few catalogue pieces pinned on it, the logo as the avatar -->
-  <section class="profile">
-    <div class="cover" aria-hidden="true">
-      <span class="c c1"><img src="https://archivefashion.b-cdn.net/products/7801734120.webp" alt="" width="64" height="64"></span>
-      <span class="c c2"><img src="https://archivefashion.b-cdn.net/products/7816976112.webp" alt="" width="58" height="58"></span>
-      <span class="c c3"><img src="https://archivefashion.b-cdn.net/products/7801782196.webp" alt="" width="52" height="52"></span>
-    </div>
-    <div class="pbody">
-      <div class="prow">
-        <a class="logo avatar" id="logo" aria-label="The Drop Room : catalogue"><img src="/assets/the-drop-room-mascot.webp?v=2" alt="The Drop Room" width="480" height="469"></a>
-        <a class="follow seq" id="xTop" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20Z"/></svg><span data-t="fol"></span></a>
-      </div>
-      <div class="seq">
-        <span class="tag"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 9.5 4.4 6 4l-.7 3.4L2.4 9.3 4 12.4l-1.6 3.2 2.9 1.9L6 21l3.5-.4L12 23l2.5-2.4L18 21l.7-3.5 2.9-1.9-1.6-3.2 1.6-3.1-2.9-1.9L18 4l-3.5.4Zm-1.3 14.2-3.9-3.9 1.4-1.4 2.5 2.5 5.4-5.4 1.4 1.4Z"/></svg><span data-t="live"></span></span>
-        <h1>The <em>Drop</em> Room</h1>
-        <span class="handle">@thedroproomfr</span>
-      </div>
-      <p class="bio seq" data-t="bio"></p>
-      <div class="trust seq">
-        <span><span class="star">★</span> <b>4,8</b> <span data-t="reviews"></span></span>
-        <span><b>3000+</b> <span data-t="orders"></span></span>
-      </div>
+  <!-- poster: giant title, the big Drop Room heart over its right side, then a ribbon of pieces that scrolls by itself -->
+  <section class="poster">
+    <a class="logo" id="logo" aria-label="The Drop Room : catalogue"><img src="/assets/the-drop-room-mascot.webp?v=2" alt="The Drop Room" width="480" height="469"></a>
+    <span class="kicker seq"><i></i><span data-t="live"></span></span>
+    <h1 class="big" id="brand"><span class="ln"><span>The</span></span><span class="ln"><span><em>Drop</em></span></span><span class="ln"><span>Room</span></span></h1>
+    <p class="bio seq" data-t="bio"></p>
+    <div class="trust seq">
+      <span><span class="star">★</span> <b>4,8</b> <span data-t="reviews"></span></span>
+      <span><b>3000+</b> <span data-t="orders"></span></span>
+      <a id="xTop" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20Z"/></svg>@thedroproomfr</a>
     </div>
   </section>
 
   <div class="row-head seq"><h2 data-t="picksT"></h2><a class="allLink" data-t="all"></a></div>
-  <div class="picks" id="picks"></div>
+  <div class="marquee seq" id="marquee"><div class="track" id="track"></div></div>
 
   <a class="cta seq" id="coupon" target="_blank" rel="noopener">
     <span class="cta__amount"><span id="cpN">500</span>€</span>
@@ -278,15 +251,12 @@
     x: 'https://x.com/thedroproomfr',
     referral: 'https://www.lovegobuy.com/login/signup/?invite_code=' + CODE
   };
-  // Picks of the week: photo id on the Bunny host, FR / EN name, price in yuan (shown in € as the site: floor(¥ × 0.1413))
+  // Pieces in the ribbon: photo id on the Bunny host, brand, price in yuan (shown in € as the site: floor(¥ × 0.1413))
   var IMG = 'https://archivefashion.b-cdn.net/products/';
   var PICKS = [
-    ['7801811950', 'Pull AMI Paris', 'AMI Paris Sweater', 174],
-    ['7801705406', 'Doudoune Canada Goose', 'Canada Goose Puffer', 200],
-    ['7801755940', 'On Cloudtilt', 'On Cloudtilt', 251, 'zoom'],
-    ['7801706686', 'Maillot AC Milan', 'AC Milan Jersey', 108],
-    ['7842576428', 'Veste Stone Island', 'Stone Island Jacket', 323],
-    ['7798791709', 'Ensemble Essentials', 'Essentials Set', 73]
+    ['7801811950', 'AMI Paris', 174], ['7801734120', 'Jordan 4', 595], ['7801705406', 'Canada Goose', 200],
+    ['7801755940', 'On', 251, 'zoom'], ['7801706686', 'AC Milan', 108], ['7816976112', 'Stone Island', 646],
+    ['7798791709', 'Essentials', 73], ['7801782196', 'Moncler', 170], ['7842576428', 'Stone Island', 323], ['7801708794', 'Asics', 340, 'zoom']
   ];
   var T = {
     fr: {
@@ -354,12 +324,11 @@
   $('#xTop').href = CONFIG.x;
   $('#y').textContent = new Date().getFullYear();
 
-  function renderPicks(l) {
-    $('#picks').innerHTML = PICKS.map(function (p) {
-      return '<a class="pick' + (p[4] ? ' ' + p[4] : '') + '" href="' + CONFIG.catalog + '"><figure><img src="' + IMG + p[0] + '.webp" alt="" width="160" height="160" loading="eager"></figure>'
-        + '<span>' + (l === 'fr' ? p[1] : p[2]) + '</span><b>' + Math.floor(p[3] * 0.1413) + ' €</b></a>';
-    }).join('') + '<a class="pick more" href="' + CONFIG.catalog + '"><u>→</u>' + (l === 'fr' ? 'Tout le catalogue' : 'Full catalog') + '</a>';
-  }
+  var one = PICKS.map(function (p) {
+    return '<a class="pick' + (p[3] ? ' ' + p[3] : '') + '" href="' + CONFIG.catalog + '"><figure><img src="' + IMG + p[0] + '.webp" alt="" width="132" height="132"></figure>'
+      + '<span>' + p[1] + '<b>' + Math.floor(p[2] * 0.1413) + ' €</b></span></a>';
+  }).join('');
+  $('#track').innerHTML = one + one.replace(/<a class/g, '<a tabindex="-1" aria-hidden="true" class');   // second copy: the loop joins up
 
   function setLang(l) {
     var t = T[l];
@@ -367,7 +336,6 @@
     document.querySelectorAll('[data-t]').forEach(function (e) { e.innerHTML = t[e.dataset.t]; });
     $('#why').innerHTML = t.why.map(function (w) { return '<li><span><b>' + w[1] + '</b><small>' + w[2] + '</small></span></li>'; }).join('');
     $('#faq').innerHTML = t.qa.map(function (q) { return '<details class="glass"><summary>' + q[0] + '</summary><div class="a">' + q[1] + '</div></details>'; }).join('');
-    var x = $('#picks').scrollLeft; renderPicks(l); $('#picks').scrollLeft = x;
     document.querySelectorAll('.trust b').forEach(function (b) { if (/^4[.,]8$/.test(b.textContent)) b.textContent = l === 'fr' ? '4,8' : '4.8'; });
     document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.l === l); });
     try { localStorage.setItem('langue', l); } catch (e) {}
@@ -398,22 +366,16 @@
   if (document.documentElement.classList.contains('intro')) {
     var SOFT = 'cubic-bezier(.22,.8,.3,1)';
     var show = function (el, kf, opt) { opt.fill = 'both'; return el.animate(kf, opt); };
-    show($('#logo'), [{ opacity: 0, transform: 'scale(.5) rotate(0)' }, { opacity: 1, transform: 'scale(1.08) rotate(-6deg)', offset: .55 },
-      { transform: 'scale(.98) rotate(4deg)', offset: .78 }, { opacity: 1, transform: 'scale(1) rotate(0)' }], { duration: 800, delay: 100, easing: 'ease-out' })
+    show($('#logo'), [{ opacity: 0, transform: 'translateY(-30px) scale(.6) rotate(20deg)' }, { opacity: 1, transform: 'translateY(4px) scale(1.06) rotate(4deg)', offset: .6 },
+      { opacity: 1, transform: 'scale(1) rotate(8deg)' }], { duration: 850, delay: 380, easing: 'ease-out' })
       .onfinish = function () { this.cancel(); $('#logo').style.opacity = 1; };
-    [].slice.call(document.querySelectorAll('.c')).forEach(function (el, i) {   // the pinned pieces drop onto the cover
-      var r = getComputedStyle(el).transform;
-      show(el, [{ opacity: 0, transform: 'translateY(-60px) rotate(' + (i % 2 ? 20 : -20) + 'deg)' }, { opacity: 1, transform: r }], { duration: 700, delay: 150 + i * 110, easing: 'cubic-bezier(.2,.9,.25,1.2)' });
+    [].slice.call(document.querySelectorAll('.big .ln > span')).forEach(function (el, i) {   // title lines rise out of their line
+      show(el, [{ opacity: 1, transform: 'translateY(105%)' }, { opacity: 1, transform: 'none' }], { duration: 750, delay: 120 + i * 110, easing: 'cubic-bezier(.2,.85,.25,1)' });
     });
     [].slice.call(document.querySelectorAll('.seq')).forEach(function (el, i) {
       var d = i < 4 ? 250 + i * 90 : 700 + i * 70;
       show(el, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: d, easing: SOFT });
     });
-    [].slice.call(document.querySelectorAll('.pick')).forEach(function (el, i) {
-      show(el, [{ opacity: 0, transform: 'translateY(40px) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 650, delay: 560 + i * 80, easing: 'cubic-bezier(.2,.9,.25,1.12)' })
-        .onfinish = function () { this.cancel(); el.style.opacity = 1; };
-    });
-    document.documentElement.classList.add('intro-done');   // picks drawn again later (language switch) show at once (the running animations hold the first ones hidden)
     var n = $('#cpN'), t0 = null;
     n.textContent = '0';
     setTimeout(function () {
