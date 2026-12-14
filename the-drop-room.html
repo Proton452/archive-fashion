@@ -97,6 +97,7 @@
     h1 { margin-top: 12px; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
     .bio { margin: 10px auto 0; max-width: 400px; font-size: 15.5px; line-height: 1.5; color: #4a403e; text-wrap: balance; }
     .bio b { color: var(--red); font-weight: 700; }
+    @media (min-width: 380px) { .bio b { white-space: nowrap; } }   /* the red phrases don't break in two ("meilleur / prix"); below 380 px that made 3 lines */
 
     /* Coupon */
     /* Coupon drawn as a ticket: white card, a round notch on each side, a dashed cut line after the amount
@@ -233,18 +234,18 @@
        nothing is removed except the "Step 1 / Step 2" labels (the numbered circles already say it) */
     @media (max-width: 600px) {
       .page { padding-top: 52px; }
-      .hero { height: 198px; }
+      .hero { height: 208px; }
       .logo { width: 132px; }
       .tag { margin-top: 0; padding: 5px 12px; font-size: 12px; }
       h1 { margin-top: 8px; font-size: 28px; }
-      .bio { margin-top: 6px; font-size: 15px; line-height: 1.42; }
+      .bio { margin-top: 8px; font-size: 15px; line-height: 1.42; }
       .coupon { margin-top: 14px; }
       .ticket { padding: 9px 12px 9px 16px; }
       .stats { margin-top: 10px; gap: 8px; }
       .stats > * { padding: 9px 4px 8px; border-radius: 16px; }
       .stats b { font-size: 20px; }
       .stats small { margin-top: 1px; }
-      .how { margin: 20px 2px 10px; font-size: 20px; }
+      .how { margin: 24px 2px 10px; font-size: 20px; }
       .steps { padding-left: 36px; }
       .num { left: -36px; width: 28px; height: 28px; font-size: 13px; }
       .steps::before { left: 13px; }
@@ -353,7 +354,7 @@
   var T = {
     fr: {
       live: 'Agent LoveGoBuy',
-      bio: 'Pas besoin de chercher pendant des heures : je trouve les <b>meilleures pièces au meilleur prix</b>, je vérifie, et je te les partage <b>avant tout le monde</b>.',
+      bio: 'Je trouve les <b>meilleures pièces au meilleur prix</b> et je te les partage <b>avant tout le monde</b>.',
       cpT: 'de coupons de livraison', cpS: 'Clique pour en profiter',
       orders: 'Commandes', follow: 'Me suivre ↗', reviews: 'Avis clients',
       howT: 'Comment ça marche <span>→</span>', s1: 'Étape 1', s2: 'Étape 2', catT: 'Voir le catalogue', catS: 'Gratuit · sans compte · nouveautés chaque semaine',
@@ -377,7 +378,7 @@
     },
     en: {
       live: 'LoveGoBuy Agent',
-      bio: 'No more hours of searching: I find the <b>best pieces at the best price</b>, check them, and share them <b>before anyone else</b>.',
+      bio: 'I find the <b>best pieces at the best price</b> and share them with you <b>before anyone else</b>.',
       cpT: 'in shipping coupons', cpS: 'Tap to claim',
       orders: 'Orders', follow: 'Follow me ↗', reviews: 'Reviews',
       howT: 'How it works <span>→</span>', s1: 'Step 1', s2: 'Step 2', catT: 'View the catalog', catS: 'Free · no account needed · new items every week',
