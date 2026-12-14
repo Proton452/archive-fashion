@@ -234,8 +234,10 @@
        nothing is removed except the "Step 1 / Step 2" labels (the numbered circles already say it) */
     @media (max-width: 600px) {
       .page { padding-top: 52px; }
-      .hero { height: 222px; }
-      .logo { width: 144px; }
+      /* the logo area follows the screen height (100svh = the screen with the browser's bars shown): 222 px on a tall
+         screen, down to 150 px on a short one, so steps 1 and 2 stay on the first screen of most phones */
+      .hero { height: 222px; height: clamp(150px, calc(100svh - 533px), 222px); }
+      .logo { width: 144px; width: clamp(108px, calc((100svh - 533px) * .65), 144px); }
       .tag { margin-top: 0; padding: 5px 12px; font-size: 12px; }
       h1 { margin-top: 8px; font-size: 28px; }
       .bio { margin-top: 8px; font-size: 15px; line-height: 1.42; }
@@ -247,6 +249,7 @@
       .stats small { margin-top: 1px; }
       .how { margin: 26px 2px 11px; font-size: 20px; }
       .steps + .label { margin-top: 44px; }   /* "Tutoriel" below the bottom of the first screen */
+
       .steps { padding-left: 36px; }
       .num { left: -36px; width: 28px; height: 28px; font-size: 13px; }
       .steps::before { left: 13px; }
@@ -257,6 +260,15 @@
       .step + .step { margin-top: 12px; }
       .num { top: 50%; margin-top: -14px; }
       .steps::before { top: 30px; bottom: 30px; }
+    }
+    @media (max-width: 600px) and (max-height: 720px) {   /* short screens (iPhone SE, small Android, Safari with big bars): tighter spacing */
+      .page { padding-top: 46px; }
+      h1 { margin-top: 6px; }
+      .bio { margin-top: 6px; }
+      .coupon { margin-top: 10px; }
+      .stats { margin-top: 8px; }
+      .how { margin: 16px 2px 9px; }
+      .card { padding: 11px 14px; }
     }
 
   </style>
@@ -460,7 +472,7 @@
   // phones (css: lower stage): items in pairs on each side of the logo, like thefindsclub.com on a phone (data-mx / data-my)
   var PHONE = window.matchMedia('(max-width: 600px)');
   function pos(c, k) {
-    if (PHONE.matches) return 'translate(' + (c.dataset.mx * k) + 'px,' + c.dataset.my + 'px) rotate(' + c.dataset.r + 'deg) scale(' + (.88 * Math.min(1, k)) + ')';
+    if (PHONE.matches) return 'translate(' + (c.dataset.mx * k) + 'px,' + (c.dataset.my * Math.min(1, stage.offsetHeight / 222)) + 'px) rotate(' + c.dataset.r + 'deg) scale(' + (.88 * Math.min(1, k)) + ')';
     return 'translate(' + (c.dataset.x * k) + 'px,' + (c.dataset.y * Math.min(1, k)) + 'px) rotate(' + c.dataset.r + 'deg) scale(' + Math.max(.8, Math.min(1.1, k)) + ')'; }
   function place() { var k = scale(); cards.forEach(function (c) { c.style.transform = pos(c, k); }); }
   // after its arrival an item keeps its place by its own style (so it can follow a resize)
