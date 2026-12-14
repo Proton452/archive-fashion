@@ -23,8 +23,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="/js/analytics.js" async></script>
-  <script>/* Hide the hero until the arrival animation plays (not with "reduce motion", nor without Web Animations) */
-    if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && Element.prototype.animate) document.documentElement.classList.add('intro');
+  <script>/* Hide the hero until the arrival animation plays (not with "reduce motion", nor without Web Animations).
+     Full arrival once per visit (tab): coming back to the page (e.g. back from the catalogue) = a quick fade (html.quick) */
+    if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && Element.prototype.animate) {
+      var seen = false; try { seen = sessionStorage.getItem('tdr-intro') === '1'; sessionStorage.setItem('tdr-intro', '1'); } catch (e) {}
+      document.documentElement.classList.add(seen ? 'quick' : 'intro');
+    }
   </script>
   <!-- Creator page of The Drop Room (code FOOTBALL): content of their own page (shop.thedroproom.workers.dev),
        layout inspired by thefindsclub.com (centred logo with floating items, coupon box, 3 stat tiles,
@@ -90,6 +94,8 @@
     #fx { position: absolute; left: 0; top: 0; width: 100%; height: 100svh; z-index: -1; pointer-events: none; }
     h1 .ch { display: inline-block; transform-origin: 50% 100%; }
     h1 em { font-style: normal; color: var(--red); }
+    html.quick .page { animation: quickIn .3s ease-out both; }
+    @keyframes quickIn { from { opacity: 0; } }
     html.intro .logo, html.intro .item, html.intro .halo, html.intro h1 .ch, html.intro .seq { opacity: 0; }
 
     .center { text-align: center; }
@@ -543,7 +549,7 @@
     // 4) tag, bio, coupon (its amount counts up, then sparks and a small bump)
     var seq = [].slice.call(document.querySelectorAll('.seq'));
     var coupon = $('#coupon');
-    seq.forEach(function (el, i) { reveal(el, 1500 + i * 120 + (i > 2 ? 330 : 0)); });
+    seq.forEach(function (el, i) { reveal(el, 1500 + i * 64); });   // steps 1-2 come with the coupon and tiles (~1.2 s), not last (~1.6-2 s)
     countUp($('#cpN'), 500, 0, 1400, 1850);
     later(3250, function () {
       var r = coupon.getBoundingClientRect(); sparks(r.left + 60, r.top + r.height / 2, 16);
