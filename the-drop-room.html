@@ -123,6 +123,8 @@
     .label { margin: 30px 4px 10px; font-size: 11.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
     .label span { color: var(--red); }
     /* Steps 1-2 as a timeline (like The Drop Room's own page) */
+    .how { margin: 34px 2px 14px; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .how span { color: var(--red); }
     .steps { position: relative; padding-left: 42px; }
     .steps::before { content: ''; position: absolute; left: 15px; top: 22px; bottom: 40px; width: 2px; border-radius: 2px;
       background: linear-gradient(var(--red), rgba(235,45,42,0.12)); }
@@ -231,17 +233,6 @@
     <p class="bio seq" data-t="bio"></p>
   </div>
 
-  <p class="label seq" data-t="howT"></p>
-  <div class="steps seq">
-    <div class="step first"><span class="num">1</span>
-      <a class="card hot" id="catalog"><span class="lbl" data-t="s1"></span><b><span data-t="catT"></span><span class="arrow">→</span></b><small data-t="catS"></small></a>
-    </div>
-    <div class="step"><span class="num">2</span>
-      <a class="card glass" id="account" target="_blank" rel="noopener"><span class="lbl" data-t="s2"></span><b><span data-t="accT"></span><span class="arrow">↗</span></b><small data-t="accS"></small></a>
-    </div>
-  </div>
-
-
   <a class="coupon seq" id="coupon" target="_blank" rel="noopener">
     <span class="coupon__amount"><span id="cpN">500</span>€</span>
     <span class="coupon__txt"><b data-t="cpT"></b><small data-t="cpS"></small></span>
@@ -254,6 +245,18 @@
     <a class="glass xtile" id="xStat" target="_blank" rel="noopener" aria-label="X @thedroproomfr"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20Z"/></svg></b><small data-t="follow"></small></a>
   </div>
   <p class="proof seq"><span class="ok">✓</span> <span data-t="proof"></span></p>
+
+  <h2 class="how seq" data-t="howT"></h2>
+  <div class="steps seq">
+    <div class="step first"><span class="num">1</span>
+      <a class="card hot" id="catalog"><span class="lbl" data-t="s1"></span><b><span data-t="catT"></span><span class="arrow">→</span></b><small data-t="catS"></small></a>
+    </div>
+    <div class="step"><span class="num">2</span>
+      <a class="card glass" id="account" target="_blank" rel="noopener"><span class="lbl" data-t="s2"></span><b><span data-t="accT"></span><span class="arrow">↗</span></b><small data-t="accS"></small></a>
+    </div>
+  </div>
+
+
 
   <p class="label rv" data-t="lTuto"></p>
   <a class="small glass rv" id="guide">
@@ -298,7 +301,7 @@
       cpT: 'de coupons livraison', cpS: 'à l\'inscription avec mon lien',
       orders: 'Commandes', follow: 'Me suivre ↗', reviews: 'Avis clients',
       proof: '<b>Photos de ton article avant l\'envoi</b><br>Livraison en 2 à 3 semaines',
-      howT: 'Comment ça marche', s1: 'Étape 1', s2: 'Étape 2', catT: 'Voir le catalogue', catS: 'Gratuit · sans compte · nouveautés chaque semaine',
+      howT: 'Comment ça marche <span>→</span>', s1: 'Étape 1', s2: 'Étape 2', catT: 'Voir le catalogue', catS: 'Gratuit · sans compte · nouveautés chaque semaine',
       accT: 'Créer mon compte', accS: 'Sur LoveGoBuy avec mon lien · 500 € de coupons livraison',
       l3: 'Suis les drops', xT: 'Me suivre sur X', xS: 'Drops chaque semaine · DM ouverts',
       lTuto: 'Tutoriel', tutoT: 'Comment commander ?',
@@ -323,7 +326,7 @@
       cpT: 'in shipping coupons', cpS: 'when you sign up with my link',
       orders: 'Orders', follow: 'Follow me ↗', reviews: 'Reviews',
       proof: '<b>Photos of your item before shipping</b><br>Delivery in 2–3 weeks',
-      howT: 'How it works', s1: 'Step 1', s2: 'Step 2', catT: 'View the catalog', catS: 'Free · no account needed · new items every week',
+      howT: 'How it works <span>→</span>', s1: 'Step 1', s2: 'Step 2', catT: 'View the catalog', catS: 'Free · no account needed · new items every week',
       accT: 'Create your account', accS: 'On LoveGoBuy with my link · 500€ in shipping coupons',
       l3: 'Follow the drops', xT: 'Follow me on X', xS: 'Weekly drops · DMs open',
       lTuto: 'Tutorial', tutoT: 'How to order?',
