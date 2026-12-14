@@ -41,13 +41,13 @@
     }
     /* Background like the Lovio site: js/halo.js draws the halo (red top right, pink bottom left) in a fixed canvas,
        dithered (the CSS gradients showed their edge on the left while scrolling); a pink glow at the top of the page
-       scrolls with it. Pulling past the top / bottom (rubber band) shows the html colour: pink at the top, the halo's
+       scrolls with it (even across the width, as the site's top edge). Pulling past the top / bottom (rubber band) shows the html colour: pink at the top, the halo's
        bottom colour at the bottom (.at-bottom set by js/halo.js), as on the site */
     html { scroll-behavior: smooth; background-color: rgb(246, 223, 223); }
     html.at-bottom { background-color: rgb(247, 239, 238); }
     .halo-bg { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
     body { min-height: 100vh; color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden;
-      background: radial-gradient(90% 420px at 50% 0%, rgba(246,208,207,0.9) 0%, rgba(249,228,227,0.55) 45%, rgba(249,228,227,0) 100%) no-repeat; }
+      background: linear-gradient(to bottom, rgb(246,223,223) 0, rgba(246,223,223,0.75) 120px, rgba(246,223,223,0) 460px) no-repeat; }   /* the top row is exactly the over-scroll pink (html), so pulling the page down shows no edge */
     a { color: inherit; text-decoration: none; }
     /* nothing to select / copy on the page (asked by the user); images can't be dragged or saved by long press */
     body { -webkit-user-select: none; user-select: none; }
