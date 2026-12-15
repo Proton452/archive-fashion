@@ -72,6 +72,8 @@ function shortId(str) {
 
 function optimizeImage(url) {
   if (!url) return '';
+  // photos pasted in the Google Sheet with the old Bunny address: same storage, served by the new one (2026-12-15)
+  url = url.replace('://archivefashion.b-cdn.net/', '://photostore.b-cdn.net/');
   if (url.includes('b-cdn.net')) return url + (url.includes('?') ? '&' : '?') + 'width=300&quality=75&format=auto';
   if (url.includes('res.cloudinary.com')) return url.replace('/upload/', '/upload/f_auto,q_auto,w_300/');
   return url;
