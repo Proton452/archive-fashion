@@ -15,7 +15,7 @@
   const SHOWN = 4;          // computers; phones hide the 4th (CSS) and show their own "+N"
   const MAX_AT_ONCE = 6;
 
-  const bunny  = (imageId, n) => `https://archivefashion.b-cdn.net/styles/${imageId}/${n}.webp`;
+  const bunny  = (imageId, n) => `https://photostore.b-cdn.net/styles/${imageId}/${n}.webp`;
   const source = (imageId, n) => `https://img.theqcbook.com/products/${imageId}/${n}.webp?v5`;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
