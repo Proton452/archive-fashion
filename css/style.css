@@ -6030,7 +6030,9 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
 /* Cards far from the screen (> ~2.5 screens, farObserver in js/main.js / women.js) are not drawn; `auto` keeps the size
    they had, so nothing moves. Thousands of cards after a long scroll made scrolling jerky (user, 2026-12-15). Not the
    `content-visibility: auto` tried before (Safari left cards blank on fast scroll: its margin is tiny, ours is 2500 px) */
-.product-card.is-far { content-visibility: hidden; contain-intrinsic-size: auto 300px; }
+/* Height = the card's own, measured just before hiding it (--far-h, js); width 0 so it never pushes a column wider.
+   Was `auto 300px`: the remembered size often didn't hold, rows shrank to 300 px and cards on screen jumped (2026-12-15) */
+.product-card.is-far { content-visibility: hidden; contain-intrinsic-size: 0px var(--far-h, 300px); }
 
 /* A photo or style thumbnail arriving no longer makes the browser lay out the whole grid again: their boxes have a set
    size (square image, fixed thumbnail), so size containment tells the browser nothing outside can move. After a long

@@ -29,6 +29,37 @@
   };
   const PAGE = typeof location !== 'undefined' && /women/.test(location.pathname) ? 'women' : 'men';
 
+  // Pieces of the moment come up more often and never sit at the end; dated pieces go to the end (user, 2026-12-15:
+  // « les pièces dépassées : Corteiz, Jordan 1 2 3 4… et les pièces d'actu : Alo, Chrome Hearts… »). Matched on the
+  // brand or the name. TREND: weight aiming at ~TREND_SHARE of the cards (max ×TREND_MAX), none after TREND_CUT of the
+  // list. DATED: random places in the last DATED_FROM part of the clothes (before the non-fashion tail), and out of the
+  // fixed first cards (keepTop). Places chosen in the Google Sheet still win.
+  // Sorted with the user (2026-12-15). Big houses (Nike, Louis Vuitton, Dior, Moncler, Balenciaga…) stay neutral, in the
+  // normal mix, and so do brands where it depends on the piece (Supreme, Amiri, Carhartt: names too vague to sort).
+  // Not dated for the user: Essentials, Travis Scott, Yeezy, BAPE. Stussy: dated in general (user)
+  const TREND = [
+    /^alo\b/, /^chrome hearts\b/,
+    /miu miu/, /margiela/, /^rick owens/, /^acne/, /^loewe/, /^ralph lauren|^polo ralph/,
+    /^on( running)?$/, /^asics/, /^new balance/, /lululemon/, /^skims/, /vivienne westwood/,
+    /loro piana/, /cucinelli/, /enfants riches/, /bottega/, /jacquemus/, /arc'?teryx/, /salomon/,
+    /\bsamba\b/, /\bgazelle\b/, /\b(9060|1906)\b/, /\btn\b|air max plus/,               // sneakers of the moment
+    /\bsl ?72\b/, /taekwondo/, /mexico 66|onitsuka/, /kayano|gel[- ]?1130/, /\bshox\b/,
+  ];   // not Puma (user: « presque personne va acheter »), neutral
+  const DATED = [
+    /^corteiz\b/, /jordan (one|[1-6])\b/,                                               // Jordan 1 to 6, not 11, 12…
+    /^st[uü]ssy/, /denim tears/,
+    /off-?white/, /^vlone/, /palm angels/, /trapstar/, /sp5der/, /hellstar/, /syna world/, /philipp plein/,
+    /^vale forever/, /gallery dept/, /^rhude/, /^vetements/, /\bdunk\b/,
+  ].concat(PAGE === 'men' ? [/^tommy\b/] : []);   // Tommy: low interest on Men (user); Women left as it is (user)
+  // Plain Mertra pieces (picked on the photos by Claude, user: « Mertra moyen, y a des trucs bien, le reste non »): the
+  // standout ones (two-tone jacket, puffers, blue tracksuits, bags…) stay in the mix
+  const DATED_IDS = new Set(["7808982966", "7872785711", "7838465895", "7891938316", "7839491083", "7841420772", "7805925175", "7875720708", "7899951970", "7842553946", "7872716277", "7842542202", "7806030125", "7842561852", "7842522604", "7842643738", "7808971116", "7899955928", "7896878159", "7809006704", "7840517105", "7927558450", "7843554888", "7805969049", "7872765981", "7842522606", "7806037945", "7842483278"]);
+  const TREND_SHARE = 0.35, TREND_MAX = 2.5, TREND_CUT = 0.75, DATED_FROM = 0.7;
+  const matches = list => p => { const b = (p.brand || '').toLowerCase(), n = (p.name || '').toLowerCase(); return list.some(r => r.test(b) || r.test(n)); };
+  const datedMatch = matches(DATED), isTrend = matches(TREND);
+  const dated = p => DATED_IDS.has(p.id) || datedMatch(p);
+  const trendy = p => isTrend(p) && !dated(p);   // e.g. « Stussy x Bape »: dated wins
+
   const now = new Date();
   const m = now.getMonth() + 1, d = now.getDate();
   const season = (m >= 4 && m <= 8) || (m === 9 && d < 15) ? 'summer' : 'winter';
@@ -86,8 +117,11 @@
       const share = count[g] / (head.length || 1);
       weight[g] = share ? Math.min(MAX_WEIGHT, TARGET[season][g] / share) : 1;
     });
+    // weight w for a share f of the list to make ~TREND_SHARE of the first cards: w·f / (w·f + 1 − f) = TREND_SHARE
+    const f = head.filter(trendy).length / (head.length || 1);
+    const trendW = f > 0 && f < 1 ? Math.max(1, Math.min(TREND_MAX, TREND_SHARE * (1 - f) / (f * (1 - TREND_SHARE)))) : 1;
     const sorted = head
-      .map(p => ({ p, k: Math.pow(rng(), 1 / weight[group(p)]) }))
+      .map(p => ({ p, k: Math.pow(rng(), 1 / (weight[group(p)] * (trendy(p) ? trendW : 1))) }))
       .sort((a, b) => b.k - a.k)
       .map(x => x.p);
     // First screen: no off-season item at all (they move just below it)
@@ -102,7 +136,17 @@
     const mixed = inSeason.concat(moved, rest);
     // Kept non-fashion items: random places, below the first screen
     fromTail.forEach(p => mixed.splice(FIRST_SCREEN + Math.floor(rng() * (mixed.length - FIRST_SCREEN + 1)), 0, p));
-    return mixed.concat(back, tail.filter(p => !keep.has(p)));
+    // Trendy pieces left in the last part move up between the first screen and TREND_CUT; dated pieces go to random
+    // places in the last DATED_FROM part
+    const old = mixed.filter(dated), oldSet = new Set(old);
+    const rest2 = mixed.filter(p => !oldSet.has(p));
+    const cut = Math.floor(rest2.length * TREND_CUT);
+    const late = rest2.slice(cut).filter(trendy), lateSet = new Set(late);
+    const out = rest2.filter(p => !lateSet.has(p));
+    late.forEach(p => out.splice(FIRST_SCREEN + Math.floor(rng() * (cut - FIRST_SCREEN)), 0, p));
+    const from = Math.floor(out.length * DATED_FROM);
+    old.forEach(p => out.splice(from + Math.floor(rng() * (out.length - from + 1)), 0, p));
+    return out.concat(back, tail.filter(p => !keep.has(p)));
   }
 
   // Set order for the first cards (data `top`, scripts/top_order.json: the order shown before, sheet
@@ -112,8 +156,9 @@
   function keepTop(items, top) {
     if (!top || top.season !== season + '-' + seasonYear || !Array.isArray(top.ids)) return items;
     const at = new Map(top.ids.map((id, i) => [id, i]));
-    const first = items.filter(p => at.has(p.id)).sort((a, b) => at.get(a.id) - at.get(b.id));
-    return first.concat(items.filter(p => !at.has(p.id)));
+    const fixed = p => at.has(p.id) && !dated(p);   // dated pieces left out: they stay at the end (2026-12-15)
+    const first = items.filter(fixed).sort((a, b) => at.get(a.id) - at.get(b.id));
+    return first.concat(items.filter(p => !fixed(p)));
   }
 
   window.Season = { season, order, keepTop };

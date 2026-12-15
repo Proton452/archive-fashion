@@ -315,8 +315,16 @@ const preloadObserver = new IntersectionObserver(entries => {
 // After a long scroll the page holds thousands of cards (~35,000 elements, ~5,500 images): the browser still had to keep
 // them all in its drawing work, and scrolling got jerky the further down (user, 2026-12-15). Cards more than ~2.5 screens
 // away are skipped (.is-far = content-visibility: hidden, keeping their size), and drawn again well before they're reached
+// A hidden card keeps the exact height it had (--far-h, its row's height, read just before hiding it). With the browser's
+// remembered size (contain-intrinsic-size: auto) it often fell back to 300 px instead of ~353: the row shrank, the next card
+// crossed the 2 500 px line and showed / hid in turn, in a loop, and every card on screen jumped ~55 px up and down
+// (user, 2026-12-15: « des articles qui bougent tout seuls vers le haut »). Reads first, then writes (one layout only)
 const farObserver = 'contentVisibility' in document.documentElement.style ? new IntersectionObserver(entries => {
-  entries.forEach(e => e.target.classList.toggle('is-far', !e.isIntersecting));
+  const h = entries.map(e => e.isIntersecting ? 0 : e.target.offsetHeight);
+  entries.forEach((e, i) => {
+    if (h[i]) e.target.style.setProperty('--far-h', h[i] + 'px');
+    e.target.classList.toggle('is-far', !e.isIntersecting);
+  });
 }, { rootMargin: '2500px 0px' }) : null;
 
 // ─── Sentinel: infinite scroll ───────────────────
