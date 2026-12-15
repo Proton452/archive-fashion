@@ -16,6 +16,19 @@
   window.gtag = window.gtag || function () { dataLayer.push(arguments); };
   window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
 
+  // TEST links for the owner (2026-12-15, « le site est lent / lourd au défilement »): ?t=noclarity, ?t=noblur, ?t=nohalo,
+  // ?t=all (the three), ?t=off to go back. Kept for the visit (sessionStorage), so every page of the visit is compared.
+  // To remove once the cause is known.
+  let test = '';
+  try {
+    const q = new URLSearchParams(location.search).get('t');
+    if (q) sessionStorage.setItem('lgf-test', q === 'off' ? '' : q);
+    test = sessionStorage.getItem('lgf-test') || '';
+  } catch (e) {}
+  const T = n => test === n || test === 'all';
+  if (T('noblur')) document.documentElement.classList.add('t-noblur');
+  if (T('nohalo')) document.documentElement.classList.add('t-nohalo');
+
   function start() {
     // Page prepared in advance on hover (speculation rules): count it only once really opened
     if (document.prerendering) { document.addEventListener('prerenderingchange', start, { once: true }); return; }
@@ -29,6 +42,7 @@
       gtag('js', new Date());
     }
     gtag('config', GA_ID);
+    if (T('noclarity')) return;
     const s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.clarity.ms/tag/' + CLARITY_ID;

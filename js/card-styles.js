@@ -14,6 +14,7 @@
 (function () {
   const SHOWN = 4;          // computers; phones hide the 4th (CSS) and show their own "+N"
   const MAX_AT_ONCE = 6;
+  const narrow = window.matchMedia('(max-width: 480px)');
 
   const bunny  = (imageId, n) => `https://photostore.b-cdn.net/styles/${imageId}/${n}.webp`;
   const source = (imageId, n) => `https://img.theqcbook.com/products/${imageId}/${n}.webp?v5`;
@@ -43,7 +44,7 @@
     while (active < MAX_AT_ONCE && queue.length) {
       const img = queue.shift();
       if (!img.isConnected) continue;   // the grid was redrawn (filter, tab...)
-      if (!img.offsetParent) continue;  // hidden (4th thumbnail on phones)
+      if (narrow.matches && img.parentElement.dataset.style === '3') continue;  // hidden 4th thumbnail on phones (css ≤ 480 px). Was img.offsetParent: it made the browser lay out the whole page (1,000+ cards after a long scroll) for every thumbnail, a big part of the jerky scrolling (2026-12-15)
       active++;
       const done = ok => {
         img.onload = img.onerror = null;
