@@ -105,7 +105,8 @@ async function loadSheet({ gender, url }) {
     const name = cell(idx.name);
     if (!name || !link) return null;
     const detoured = cell(idx.detoured);
-    const sourceImage = detoured && detoured.toUpperCase() !== 'SKIP' ? detoured : cell(idx.image);
+    const sourceImage = (detoured && detoured.toUpperCase() !== 'SKIP' ? detoured : cell(idx.image))
+      .replace('://archivefashion.b-cdn.net/', '://photostore.b-cdn.net/');   // old Bunny address pasted in the Sheet (2026-12-15)
     return {
       id:       shortId(name + '|' + link),
       gender,
