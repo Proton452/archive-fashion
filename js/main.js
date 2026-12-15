@@ -260,7 +260,12 @@ function revealRow(card) {
   const grid = card.parentNode;
   if (!grid) return;
   const top = card.offsetTop;
-  const row = [...grid.children].filter(el => el.offsetTop === top && el.classList.contains('fade-in') && !el.classList.contains('is-visible'));
+  // the cards of the same row are its neighbours: walk left and right while on the same line (was: every card of the
+  // grid with a layout read each, several ms per row after a long scroll = a hitch, user 2026-12-15)
+  const same = el => el && el.offsetTop === top;
+  let a = card; while (same(a.previousElementSibling)) a = a.previousElementSibling;
+  const row = [];
+  for (let el = a; same(el); el = el.nextElementSibling) if (el.classList.contains('fade-in') && !el.classList.contains('is-visible')) row.push(el);
   const instant = scrollFast;
   row.sort((a, b) => a.offsetLeft - b.offsetLeft);
   const rtl = document.documentElement.dir === 'rtl';
@@ -305,6 +310,14 @@ const preloadObserver = new IntersectionObserver(entries => {
     }
   });
 }, { rootMargin: '2500px 0px', threshold: 0 });   // photos start loading well ahead
+
+// ─── Far cards: not drawn ────────────────────────
+// After a long scroll the page holds thousands of cards (~35,000 elements, ~5,500 images): the browser still had to keep
+// them all in its drawing work, and scrolling got jerky the further down (user, 2026-12-15). Cards more than ~2.5 screens
+// away are skipped (.is-far = content-visibility: hidden, keeping their size), and drawn again well before they're reached
+const farObserver = 'contentVisibility' in document.documentElement.style ? new IntersectionObserver(entries => {
+  entries.forEach(e => e.target.classList.toggle('is-far', !e.isIntersecting));
+}, { rootMargin: '2500px 0px' }) : null;
 
 // ─── Sentinel: infinite scroll ───────────────────
 const sentinel = document.createElement('div');
@@ -860,6 +873,7 @@ function renderProducts(products) {
   // thousands of them were still checked on every frame)
   fadeObserver.disconnect();
   preloadObserver.disconnect();
+  if (farObserver) farObserver.disconnect();
   if (window.CardStyles && CardStyles.reset) CardStyles.reset();
   grid.style.display = 'none';   // emptied while hidden: no re-layout of the page for each removed card
   grid.textContent = '';
@@ -1005,6 +1019,7 @@ function appendNextBatch(size = PAGE_SIZE, more = false) {   // more: other chun
       fadeObserver.observe(el);
     }
     preloadObserver.observe(el);   // every card: load + decode its photo ahead
+    if (farObserver) farObserver.observe(el);
     if (window.CardStyles) CardStyles.observe(el);
   });
 

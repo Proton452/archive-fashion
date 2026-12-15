@@ -6026,3 +6026,8 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
   }
 }
 @media (prefers-reduced-motion: reduce) { .cat-gender__thumb { transition: none; } }
+
+/* Cards far from the screen (> ~2.5 screens, farObserver in js/main.js / women.js) are not drawn; `auto` keeps the size
+   they had, so nothing moves. Thousands of cards after a long scroll made scrolling jerky (user, 2026-12-15). Not the
+   `content-visibility: auto` tried before (Safari left cards blank on fast scroll: its margin is tiny, ours is 2500 px) */
+.product-card.is-far { content-visibility: hidden; contain-intrinsic-size: auto 300px; }

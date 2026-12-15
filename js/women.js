@@ -186,7 +186,7 @@ window.addEventListener('scroll', () => {
 
 const fadeObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => { if (entry.isIntersecting) revealRow(entry.target); });
-}, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });   // a row fades in once a bit of it is on screen; on a fast scroll it shows at once (scrollFast)
+}, { threshold: 0, rootMargin: '0px 0px 320px 0px' });   // a row starts fading in 320 px BEFORE it reaches the screen (was: once 8 % of it was on screen = cards seen arriving late, user 2026-12-15); on a fast scroll it shows at once (scrollFast)
 
 // The whole row comes in together, always the same way: left to right, 60 ms apart (1, 2, 3…).
 // Each card used to decide alone (when it crossed the edge, how fast the page moved, which batch
@@ -195,7 +195,12 @@ function revealRow(card) {
   const grid = card.parentNode;
   if (!grid) return;
   const top = card.offsetTop;
-  const row = [...grid.children].filter(el => el.offsetTop === top && el.classList.contains('fade-in') && !el.classList.contains('is-visible'));
+  // the cards of the same row are its neighbours: walk left and right while on the same line (was: every card of the
+  // grid with a layout read each, several ms per row after a long scroll = a hitch, user 2026-12-15)
+  const same = el => el && el.offsetTop === top;
+  let a = card; while (same(a.previousElementSibling)) a = a.previousElementSibling;
+  const row = [];
+  for (let el = a; same(el); el = el.nextElementSibling) if (el.classList.contains('fade-in') && !el.classList.contains('is-visible')) row.push(el);
   const instant = scrollFast;
   row.sort((a, b) => a.offsetLeft - b.offsetLeft);
   const rtl = document.documentElement.dir === 'rtl';
@@ -206,7 +211,7 @@ function revealRow(card) {
       el.style.transition = 'none';
       requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transition = ''; el.style.transitionDelay = ''; }));
     } else {
-      el.style.transitionDelay = `${step * 60}ms`;
+      el.style.transitionDelay = `${step * 35}ms`;   // was 60 ms per column
     }
     el.classList.add('is-visible');
   });
@@ -239,6 +244,11 @@ const preloadObserver = new IntersectionObserver(entries => {
     }
   });
 }, { rootMargin: '2500px 0px', threshold: 0 });   // photos start loading well ahead
+
+// Far cards: not drawn (same as js/main.js: cards more than ~2.5 screens away get .is-far)
+const farObserver = 'contentVisibility' in document.documentElement.style ? new IntersectionObserver(entries => {
+  entries.forEach(e => e.target.classList.toggle('is-far', !e.isIntersecting));
+}, { rootMargin: '2500px 0px' }) : null;
 
 const sentinel = document.createElement('div');
 sentinel.className = 'products-sentinel';
@@ -640,6 +650,7 @@ function renderProducts(products) {
   // thousands of them were still checked on every frame)
   fadeObserver.disconnect();
   preloadObserver.disconnect();
+  if (farObserver) farObserver.disconnect();
   if (window.CardStyles && CardStyles.reset) CardStyles.reset();
   grid.style.display = 'none';   // emptied while hidden: no re-layout of the page for each removed card
   grid.textContent = '';
@@ -774,6 +785,7 @@ function appendNextBatch(size = PAGE_SIZE, more = false) {   // more: other chun
       fadeObserver.observe(el);
     }
     preloadObserver.observe(el);   // every card: load + decode its photo ahead
+    if (farObserver) farObserver.observe(el);
     if (window.CardStyles) CardStyles.observe(el);
   });
 
