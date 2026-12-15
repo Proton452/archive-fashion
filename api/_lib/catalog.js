@@ -106,7 +106,8 @@ async function loadSheet({ gender, url }) {
     if (!name || !link) return null;
     const detoured = cell(idx.detoured);
     const sourceImage = (detoured && detoured.toUpperCase() !== 'SKIP' ? detoured : cell(idx.image))
-      .replace('://archivefashion.b-cdn.net/', '://photostore.b-cdn.net/');   // old Bunny address pasted in the Sheet (2026-12-15)
+      .replace('://archivefashion.b-cdn.net/', '://photostore.b-cdn.net/')   // old Bunny address pasted in the Sheet (2026-12-15)
+      .replace('://photostore.b-cdn.net/archive-fashion/', '://photostore.b-cdn.net/maillots/');   // the Sheet's jersey photos, copied to a neutral folder (same files)
     return {
       id:       shortId(name + '|' + link),
       gender,
