@@ -176,7 +176,7 @@ grid.addEventListener('error', e => {
   const img = e.target;
   if (img.tagName !== 'IMG' || 'noretry' in img.dataset) return;   // style thumbnails: no retry (js/card-styles.js)
   // Not on Bunny yet (new CSV, scripts/products_to_bunny.py not run): the partner's photo
-  const onBunny = img.src.match(/^https:\/\/archivefashion\.b-cdn\.net\/products\/(\d+)\.webp/);
+  const onBunny = img.src.match(/^https:\/\/photostore\.b-cdn\.net\/products\/(\d+)\.webp/);
   if (onBunny) { img.src = `https://img.theqcbook.com/products/${onBunny[1]}.webp?v5`; return; }
   const tries = +(img.dataset.tries || 0);
   if (tries >= IMG_RETRY_MS.length) return;
@@ -383,7 +383,7 @@ async function fetchCatalog(url) {
     cny:   priceCny,
     price: Prices.format(priceCny),
     image: data.covers && data.covers[itemId] != null   // a style picked by hand (COVERS in build_catalog.py)
-      ? `https://archivefashion.b-cdn.net/styles/${imageId}/${data.covers[itemId]}.webp?v=2`   // v: new address after a photo is replaced on Bunny (caches keep the old one)
+      ? `https://photostore.b-cdn.net/styles/${imageId}/${data.covers[itemId]}.webp?v=2`   // v: new address after a photo is replaced on Bunny (caches keep the old one)
       : data.image.replace('{id}', imageId),
     lien:  data.link.replace('{id}', itemId),
     isBestSeller: false,

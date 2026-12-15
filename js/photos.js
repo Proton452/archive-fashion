@@ -17,16 +17,16 @@
 (function () {
   const ARROW_SVG = '<svg class="btn-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';   // drawn arrow after a button's text (was a → character in the text)
   const LINK_TPL  = 'https://www.lovegobuy.com/product?id={id}&shop_type=weidian&invite_code=500EUROSOFFERED';
-  const IMAGE_TPL = 'https://archivefashion.b-cdn.net/products/{id}.webp?width=400&quality=75&format=auto';   // = the card's (js/main.js)
+  const IMAGE_TPL = 'https://photostore.b-cdn.net/products/{id}.webp?width=400&quality=75&format=auto';   // = the card's (js/main.js)
   // Card photo replaced by a style (COVERS in build_catalog.py): same address as the card's
-  const COVER_TPL = 'https://archivefashion.b-cdn.net/styles/{id}/{n}.webp?v=2&width=400&quality=75&format=auto';
+  const COVER_TPL = 'https://photostore.b-cdn.net/styles/{id}/{n}.webp?v=2&width=400&quality=75&format=auto';
   const cardImage = it => it.cv != null ? COVER_TPL.replace('{id}', it.i).replace('{n}', it.cv) : IMAGE_TPL.replace('{id}', it.i);
   const SOURCE_TPL = 'https://img.theqcbook.com/products/{id}.webp?v5';
-  const STYLE_TPL = 'https://archivefashion.b-cdn.net/styles/{id}/{n}.webp';   // scripts/styles_to_bunny.py
+  const STYLE_TPL = 'https://photostore.b-cdn.net/styles/{id}/{n}.webp';   // scripts/styles_to_bunny.py
   const STYLE_SOURCE_TPL = 'https://img.theqcbook.com/products/{id}/{n}.webp?v5';
   // A style not on Bunny yet (new CSV, copy not run): the partner's photo instead
   const styleSource = url => {
-    const m = url.match(/^https:\/\/archivefashion\.b-cdn\.net\/styles\/(\d+)\/(\d+)\.webp/);
+    const m = url.match(/^https:\/\/photostore\.b-cdn\.net\/styles\/(\d+)\/(\d+)\.webp/);
     return m ? STYLE_SOURCE_TPL.replace('{id}', m[1]).replace('{n}', m[2]) : null;
   };
   const HASH_RE = /^#p=(\d+)$/;
