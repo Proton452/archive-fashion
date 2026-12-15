@@ -94,7 +94,7 @@ ID_FILE = Path(__file__).resolve().parent / 'item_ids.json'
 # Only the items of item_ids.json (user, 2026-12-13): the CSV of 2026-12-13 points every item to
 # another Weidian shop ("The QCBook"), the user's shop is "QCBook - Best quality" (ex My Little
 # Shop). Its 1,343 new items exist only in The QCBook, so they are left out. False = take new items.
-ONLY_KNOWN_ITEMS = True
+ONLY_KNOWN_ITEMS = False   # 2026-12-15: the CSV BEST-QUALITY-1816413079 is the user's own shop (all 9,224 items), new items taken
 
 
 def known_ids():

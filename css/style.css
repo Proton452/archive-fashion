@@ -4807,7 +4807,7 @@ html:not(.from-switch)::view-transition-new(root) { animation: none; }
 
 /* Cards fade in a bit quicker on scroll (0.55 s looked like a gap on a fast scroll) */
 .fade-in { transition-duration: 0.4s; }
-.product-card.fade-in { transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out), scale 0.16s var(--ease-out); }
+.product-card.fade-in { transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out), scale 0.16s var(--ease-out); }   /* 0.3 s (was 0.4): cards reach full opacity sooner */
 
 
 /* ================================================================================

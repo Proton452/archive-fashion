@@ -251,7 +251,7 @@ window.addEventListener('scroll', () => {
 
 const fadeObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => { if (entry.isIntersecting) revealRow(entry.target); });
-}, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });   // a row fades in once a bit of it is on screen; on a fast scroll it shows at once (scrollFast)
+}, { threshold: 0, rootMargin: '0px 0px 320px 0px' });   // a row starts fading in 320 px BEFORE it reaches the screen, so it is (almost) there when it arrives. Was: once 8 % of it was on screen, plus up to 0.6 s of fade = cards seen arriving late (user, 2026-12-15: « de la latence pour les produits qui s'affichent »); on a fast scroll it shows at once (scrollFast)
 
 // The whole row comes in together, always the same way: left to right, 60 ms apart (1, 2, 3…).
 // Each card used to decide alone (when it crossed the edge, how fast the page moved, which batch
@@ -271,7 +271,7 @@ function revealRow(card) {
       el.style.transition = 'none';
       requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transition = ''; el.style.transitionDelay = ''; }));
     } else {
-      el.style.transitionDelay = `${step * 60}ms`;
+      el.style.transitionDelay = `${step * 35}ms`;   // was 60 ms per column
     }
     el.classList.add('is-visible');
   });
