@@ -96,7 +96,8 @@
     .marquee { margin: 0 -14px; padding: 4px 0 16px; overflow: hidden;
       -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
     .track { display: flex; gap: 10px; width: max-content; animation: slide 38s linear infinite; }
-    .marquee:hover .track, .marquee:active .track { animation-play-state: paused; }
+    @media (hover: hover) and (pointer: fine) { .marquee:hover .track { animation-play-state: paused; } }
+    .marquee.held .track { animation-play-state: paused; }   /* finger on the ribbon; resumes when lifted (on phones :hover/:active stayed stuck after a tap, the ribbon never restarted: user 2026-12-15) */
     @keyframes slide { to { transform: translateX(calc(-50% - 5px)); } }
     .pick { flex: none; width: 140px; }   /* the link keeps its place (hover area); only its inside (.pin) lifts: a lifting link left the mouse at its bottom edge, lost the hover, dropped back and shook */
     .pin { display: block; border-radius: 20px; overflow: hidden; background: #fff;
@@ -340,6 +341,17 @@
     @media (max-width: 600px) and (max-height: 620px) { .marquee { margin-top: 10px; } .coupon { margin-top: 6px; } .how { margin: 10px 4px 7px; } }
     @media (min-width: 980px) { .coupon { margin-top: 18px; } .how { margin-top: 30px; } .trust { margin-top: 18px; } .bio { margin-top: 20px; } .rest { margin-top: 64px; } }
 
+    /* phones: the top part fills the first screen, the free space spread between its blocks, so "Comment commander ? /
+       Me suivre sur X" start below the screen instead of peeking at the bottom (user, 2026-12-15) */
+    .grow { display: none; }
+    @media (max-width: 600px) {
+      .top { display: flex; flex-direction: column; min-height: calc(100svh - 16px); }
+      .colR { flex: 3 0 auto; display: flex; flex-direction: column; }
+      .grow { display: block; flex: 1 1 0; min-height: 0; }
+      .top > .grow { flex: 1 0 0; }
+      .colR::after { content: ''; flex: .6 1 0; }   /* a little air under step 2 too */
+    }
+
   </style>
 </head>
 <body>
@@ -363,11 +375,12 @@
       <span><b><span id="ord">3000</span>+</b> <span data-t="orders"></span></span>
     </div>
   </section>
-  </div><div class="colR">
+  </div><span class="grow" aria-hidden="true"></span><div class="colR">
 
   <p class="row-head seq" data-t="picksT"></p>
   <div class="marquee seq" id="marquee"><div class="track" id="track"></div></div>
 
+  <span class="grow" aria-hidden="true"></span>
   <a class="coupon seq" id="coupon" target="_blank" rel="noopener">
     <span class="ticket">
       <span class="coupon__amount"><span id="cpN">500</span>€</span>
@@ -377,6 +390,7 @@
     </span>
   </a>
 
+  <span class="grow" aria-hidden="true"></span>
   <p class="how seq" data-t="howT"></p>
   <div class="steps seq">
     <div class="step first"><span class="num">1</span>
@@ -636,6 +650,13 @@
       requestAnimationFrame(loop);
     })(0);
   }
+
+  // ribbon: pauses while a finger is on it, starts again when lifted (also after coming back to the page)
+  var mq = $('#marquee');
+  var hold = function () { mq.classList.add('held'); }, free = function () { mq.classList.remove('held'); };
+  mq.addEventListener('touchstart', hold, { passive: true });
+  ['touchend', 'touchcancel'].forEach(function (e) { mq.addEventListener(e, free, { passive: true }); });
+  addEventListener('pageshow', free);
 
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
