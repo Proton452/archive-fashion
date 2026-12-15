@@ -6041,3 +6041,6 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
 /* TEST links (js/analytics.js, ?t=noblur / ?t=nohalo / ?t=all), to remove once the slowness cause is known */
 html.t-noblur *, html.t-noblur *::before, html.t-noblur *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 html.t-nohalo .halo-bg { display: none !important; }
+html.t-nofar .product-card.is-far { content-visibility: visible !important; }
+html.t-nofade .fade-in { opacity: 1 !important; transform: none !important; transition: none !important; }
+html.t-nothumbs .card-styles { display: none !important; }

@@ -28,6 +28,7 @@
   const T = n => test === n || test === 'all';
   if (T('noblur')) document.documentElement.classList.add('t-noblur');
   if (T('nohalo')) document.documentElement.classList.add('t-nohalo');
+  ['nofar', 'nofade', 'nothumbs'].forEach(n => { if (T(n)) document.documentElement.classList.add('t-' + n); });   // ?t=nofar / nofade / nothumbs (2nd round)
 
   function start() {
     // Page prepared in advance on hover (speculation rules): count it only once really opened
