@@ -98,7 +98,8 @@
     .track { display: flex; gap: 10px; width: max-content; animation: slide 38s linear infinite; }
     .marquee:hover .track, .marquee:active .track { animation-play-state: paused; }
     @keyframes slide { to { transform: translateX(calc(-50% - 5px)); } }
-    .pick { flex: none; width: 140px; border-radius: 20px; overflow: hidden; background: #fff;
+    .pick { flex: none; width: 140px; }   /* the link keeps its place (hover area); only its inside (.pin) lifts: a lifting link left the mouse at its bottom edge, lost the hover, dropped back and shook */
+    .pin { display: block; border-radius: 20px; overflow: hidden; background: #fff;
       box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 12px 24px -16px rgba(60,20,20,0.4); transition: transform .2s var(--ease); }
     .pick:nth-child(odd) { transform: rotate(-1.5deg); }
     .pick:nth-child(even) { transform: rotate(1.5deg) translateY(6px); }
@@ -108,7 +109,7 @@
     .pick span { display: flex; justify-content: space-between; gap: 6px; padding: 8px 11px 10px; font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
     .pick span b { flex: none; color: var(--red); font-size: 13.5px; font-weight: 800; }
     .pick span i { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-style: normal; }   /* long brand cut with … , the price always whole */
-    @media (hover: hover) { .pick:hover { transform: translateY(-4px) rotate(0); } }
+    @media (hover: hover) { .pick:hover .pin { transform: translateY(-5px); } }
 
     /* Coupon */
     /* Coupon drawn as a ticket: white card, a round notch on each side, a dashed cut line after the amount
@@ -277,7 +278,8 @@
       .row-head { margin: 12px 2px 4px; }
       .row-head h2 { font-size: 17px; }
       .marquee { padding: 4px 0 12px; }
-      .pick { width: clamp(82px, calc((100svh - 470px) * .42), 142px); border-radius: 16px; }
+      .pick { width: clamp(82px, calc((100svh - 470px) * .42), 142px); }
+      .pin { border-radius: 16px; }
       .pick span { flex-direction: column; gap: 1px; padding: 6px 9px 8px; font-size: 10.5px; line-height: 1.2; }   /* brand above the price: whole names on small cards */
       .pick span b { font-size: 13px; line-height: 1.1; }
       .pick figure { aspect-ratio: 1.12; }
@@ -461,8 +463,8 @@
   $('#y').textContent = new Date().getFullYear();
 
   var one = PICKS.map(function (p) {
-    return '<a class="pick' + (p[3] ? ' ' + p[3] : '') + '" href="' + CONFIG.catalog + '"><figure><img src="' + IMG + p[0] + '.webp" alt="" width="132" height="132"></figure>'
-      + '<span><i>' + p[1] + '</i><b>' + Math.floor(p[2] * 0.1413) + ' €</b></span></a>';
+    return '<a class="pick' + (p[3] ? ' ' + p[3] : '') + '" href="' + CONFIG.catalog + '"><div class="pin"><figure><img src="' + IMG + p[0] + '.webp" alt="" width="132" height="132"></figure>'
+      + '<span><i>' + p[1] + '</i><b>' + Math.floor(p[2] * 0.1413) + ' €</b></span></div></a>';
   }).join('');
   $('#track').innerHTML = one + one.replace(/<a class/g, '<a tabindex="-1" aria-hidden="true" class');   // second copy: the loop joins up
 
