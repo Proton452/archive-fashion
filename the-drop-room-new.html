@@ -390,12 +390,13 @@
     x: 'https://x.com/thedroproomfr',
     referral: 'https://www.lovegobuy.com/login/signup/?invite_code=' + CODE
   };
-  // Pieces in the ribbon: photo id on the Bunny host, brand, price in yuan (shown in € as the site: floor(¥ × 0.1413))
+  // Pieces in the ribbon: photo id on the Bunny host, LoveGoBuy item id (the card opens that piece in the catalogue: /football#p=<id>,
+  // its window with the real photos, js/photos.js; buy button with the FOOTBALL code), brand, price in yuan (in € as the site: floor(¥ × 0.1413))
   var IMG = 'https://archivefashion.b-cdn.net/products/';
   var PICKS = [
-    ['7801811950', 'AMI Paris', 174], ['7801734120', 'Jordan 4', 595], ['7801705406', 'Canada Goose', 200],
-    ['7801755940', 'On Running', 251, 'zoom'], ['7801706686', 'AC Milan', 108], ['7816976112', 'Stone Island', 646],
-    ['7798791709', 'Essentials', 73], ['7801782196', 'Moncler', 170], ['7842576428', 'Stone Island', 323], ['7801708794', 'Asics', 340, 'zoom']
+    ['7801811950', '7805959373', 'AMI Paris', 174], ['7801734120', '7806013685', 'Jordan 4', 595], ['7801705406', '7808953488', 'Canada Goose', 200],
+    ['7801755940', '7805909525', 'On Running', 251, 'zoom'], ['7801706686', '7806045639', 'AC Milan', 108], ['7816976112', '7816993838', 'Stone Island', 646],
+    ['7798791709', '7805984829', 'Essentials', 73], ['7801782196', '7808996778', 'Moncler', 170], ['7842576428', '7839574267', 'Stone Island', 323], ['7801708794', '7809015758', 'Asics', 340, 'zoom']
   ];
   var T = {
     fr: {
@@ -463,8 +464,8 @@
   $('#y').textContent = new Date().getFullYear();
 
   var one = PICKS.map(function (p) {
-    return '<a class="pick' + (p[3] ? ' ' + p[3] : '') + '" href="' + CONFIG.catalog + '"><div class="pin"><figure><img src="' + IMG + p[0] + '.webp" alt="" width="132" height="132"></figure>'
-      + '<span><i>' + p[1] + '</i><b>' + Math.floor(p[2] * 0.1413) + ' €</b></span></div></a>';
+    return '<a class="pick' + (p[4] ? ' ' + p[4] : '') + '" href="' + CONFIG.catalog + '#p=' + p[1] + '"><div class="pin"><figure><img src="' + IMG + p[0] + '.webp" alt="" width="132" height="132"></figure>'
+      + '<span><i>' + p[2] + '</i><b>' + Math.floor(p[3] * 0.1413) + ' €</b></span></div></a>';
   }).join('');
   $('#track').innerHTML = one + one.replace(/<a class/g, '<a tabindex="-1" aria-hidden="true" class');   // second copy: the loop joins up
 
