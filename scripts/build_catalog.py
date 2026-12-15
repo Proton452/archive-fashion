@@ -24,7 +24,7 @@ IMAGE_RE = re.compile(r'^https://img\.theqcbook\.com/products/(\d+)\.webp\?v5$')
 LINK_TPL  = 'https://www.lovegobuy.com/product?id={id}&shop_type=weidian&invite_code=500EUROSOFFERED'
 IMAGE_TPL = 'https://img.theqcbook.com/products/{id}.webp?v5'
 # Served from Bunny (copied by scripts/products_to_bunny.py); the pages fall back to IMAGE_TPL
-BUNNY_IMAGE_TPL = 'https://archivefashion.b-cdn.net/products/{id}.webp'
+BUNNY_IMAGE_TPL = 'https://photostore.b-cdn.net/products/{id}.webp'
 STYLE_RE  = re.compile(r'^https://img\.theqcbook\.com/products/(\d+)/(\d+)\.webp\?v5$')
 # Card photo replaced by one of the item's styles (picked by hand): {item_id: style number}
 COVERS = {
