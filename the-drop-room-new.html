@@ -352,6 +352,24 @@
       .colR::after { content: ''; flex: .6 1 0; }   /* a little air under step 2 too */
     }
 
+
+    /* Computers (user, 2026-12-16, from the mock-up): the two buttons (how to order / X) under the rating line in the left
+       column (moved there by the script, phones keep them below), so the left column is not empty at the bottom; ribbon a
+       bit wider with soft faded edges (its first card was cut sharp: « ordan 4 »); the rest full width on two columns
+       (why | FAQ) lined up with the top; the heart a bit bigger (user) */
+    @media (min-width: 980px) {
+      .colL .duo { max-width: 480px; margin-top: 28px; }
+      .colL .duo b { white-space: nowrap; }
+      .marquee { margin: 0 -40px; -webkit-mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+      .poster .logo { width: clamp(150px, 14vw, 205px); right: -16px; top: 0; }
+      .rest { max-width: none; margin-top: 72px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; align-items: start; }
+      .rest > .label { margin-top: 0; grid-row: 1; }
+      .rest > .label:nth-of-type(2) { grid-column: 2; }
+      .rest > #why { grid-column: 1; grid-row: 2; }
+      .rest > #faq { grid-column: 2; grid-row: 2; }
+      .rest > footer { grid-column: 1 / -1; }
+      .rest > .duo { display: none; }   /* only until the script has moved it */
+    }
   </style>
 </head>
 <body>
@@ -507,6 +525,15 @@
   $('#logo').href = CONFIG.catalog;
   $('#by').href = CONFIG.catalog;
   $('#guide').href = CONFIG.guide;
+  // computers: the two buttons go under the rating line (left column); phones: back below the steps (see CSS « Computers »)
+  (function () {
+    var duo = $('.duo'), rest = $('#rest'), poster = $('.poster'), mq = matchMedia('(min-width: 980px)');
+    function place() {
+      if (mq.matches) { if (duo.parentNode !== poster.parentNode) { duo.classList.remove('rv'); duo.classList.add('in'); poster.after(duo); } }
+      else if (duo.parentNode !== rest) rest.insertBefore(duo, rest.firstChild);
+    }
+    place(); mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place);
+  })();
   $('#account').href = CONFIG.referral;
   $('#coupon').href = CONFIG.referral;
   $('#xBig').href = CONFIG.x;
