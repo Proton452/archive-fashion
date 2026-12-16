@@ -26,85 +26,90 @@
   <script>/* Hide the hero until the arrival animation plays (not with "reduce motion", nor without Web Animations).
      Full arrival once per visit (tab): coming back to the page (e.g. back from the catalogue) = a quick fade (html.quick) */
     if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && Element.prototype.animate) {
-      var seen = false; try { seen = sessionStorage.getItem('tdr-intro') === '1'; sessionStorage.setItem('tdr-intro', '1'); } catch (e) {}
+      var seen = false; try { seen = sessionStorage.getItem('tdr-new-intro') === '1'; sessionStorage.setItem('tdr-new-intro', '1'); } catch (e) {}
       document.documentElement.classList.add(seen ? 'quick' : 'intro');
     }
   </script>
-  <!-- Creator page of The Drop Room (code FOOTBALL): content of their own page (shop.thedroproom.workers.dev),
-       layout inspired by thefindsclub.com (centred logo with floating items, coupon box, 3 stat tiles,
-       big step cards, tutorial, socials, FAQ), in the Lovio look: light page under a pink halo, glass,
-       red / white / black only. Standalone on purpose (no site scripts), texts in FR / EN. -->
+  <!-- The Drop Room, new version (2026-12-14): The Finds Club asked the user to change the page, whose top copied theirs
+       (centred logo with floating items, 3 stat tiles, same arrival with spin / sparks / dust). New top: a poster (giant
+       title, the big heart over it) and a ribbon of catalogue pieces that scrolls by itself. Kept from /the-drop-room
+       (its own parts, asked by the user): the coupon ticket, the steps timeline with the red step 1, tutorial, socials,
+       "why" tiles, FAQ, footer, halo background. Official /the-drop-room since 2026-12-16 (the previous page: the-drop-room-old.html, /thedroproomold). -->
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --text: #241B19; --muted: #6F6867; --red: #EB2D2A; --red-dark: #D51715; --pink: #F77975;
+      --text: #241B19; --muted: #6F6867; --red: #EB2D2A; --red-dark: #D51715;
       --glass: rgba(255, 255, 255, 0.66);
       --edge: inset 0 1px 0 rgba(255,255,255,0.95), 0 0 0 0.5px rgba(0,0,0,0.08), 0 10px 28px -14px rgba(60,20,20,0.20);
       --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
       --ease: cubic-bezier(.16, 1, .3, 1);
     }
-    /* Background like the Lovio site: js/halo.js draws the halo (red top right, pink bottom left) in a fixed canvas,
-       dithered (the CSS gradients showed their edge on the left while scrolling); a pink glow at the top of the page
-       scrolls with it (even across the width, as the site's top edge). Pulling past the top / bottom (rubber band) shows the html colour: pink at the top, the halo's
-       bottom colour at the bottom (.at-bottom set by js/halo.js), as on the site */
-    /* html colour = what Safari (iOS 26) shows behind the clock / battery at the top AND under its bar at the bottom (and in a
-       rubber-band pull): one colour for both. The page's top is this pink, and the halo's bottom edge fades into the same pink
-       (window.HALO_BOTTOM_EDGE for js/halo.js): no edge at either end. Tried: pink html + light halo bottom = pink band with a
-       line above the address bar; light html = white band behind the clock (both seen on the user's iPhone) */
+    /* background as the current Drop Room page (pink html = Safari's top / bottom bands, halo by js/halo.js) */
     html, html.at-bottom { scroll-behavior: smooth; background-color: rgb(246, 223, 223); }
-    .halo-bg { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }   /* same as the site (100lvh tried: no change on the pink line at the bottom) */
+    .halo-bg { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
     body { min-height: 100vh; color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden;
-      background: linear-gradient(to bottom, rgb(246,223,223) 0, rgba(246,223,223,0.75) 120px, rgba(246,223,223,0) 460px) no-repeat; }   /* the top row is exactly the over-scroll pink (html), so pulling the page down shows no edge */
+      background: linear-gradient(to bottom, rgb(246,223,223) 0, rgba(246,223,223,0.75) 120px, rgba(246,223,223,0) 460px) no-repeat; }
     a { color: inherit; text-decoration: none; }
-    /* nothing to select / copy on the page (asked by the user); images can't be dragged or saved by long press */
     body { -webkit-user-select: none; user-select: none; }
     img { -webkit-user-drag: none; -webkit-touch-callout: none; pointer-events: none; }
-    .page { max-width: 480px; margin: 0 auto; padding: 58px 16px 56px; }   /* top space as padding: a margin on .hero went through to <body> and left a band of plain page colour above the halo */
+    .page { max-width: 520px; margin: 0 auto; padding: 60px 14px 56px; }
     .glass { background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: var(--edge); }
 
-    /* Language: iOS segmented control */
     .lang { position: fixed; top: 14px; right: 14px; z-index: 20; display: flex; padding: 3px; border-radius: 999px;
       background: rgba(118,118,128,0.12); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
     .lang button { border: 0; background: none; color: var(--muted); font: 700 12px/1 var(--sans); letter-spacing: .5px;
       padding: 8px 12px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; }
     .lang button.on { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 0 0 0.5px rgba(0,0,0,0.06); }
 
-    /* Hero: big logo, items around it. Arrival played by the script at the end (like thefindsclub.com):
-       logo spins in, a ring goes out, the items burst out of the logo with sparks, the title letters flip up,
-       then the rest comes up in sequence and the numbers count. Hidden at first only when the script runs it
-       (html.intro, set in <head>); without it or with "reduce motion" everything is simply there. */
-    .hero { position: relative; height: 250px; perspective: 900px; }
-    .halo { position: absolute; left: 50%; top: 50%; width: 240px; height: 240px; margin: -120px 0 0 -120px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(235,45,42,0.22), rgba(247,121,117,0.09) 45%, transparent 70%); }
-    .ring { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%;
-      border: 2px solid rgba(235,45,42,0.55); opacity: 0; z-index: 2; pointer-events: none; }
-    .logo img { display: block; width: 100%; height: auto; }   /* the logo is a link to the catalogue (like the items around it) */
-    .logo { display: block; position: absolute; left: 50%; top: 50%; z-index: 5; width: 150px; height: auto; transform: translate(-50%, -50%);
-      filter: drop-shadow(0 12px 22px rgba(150,60,20,0.25)); }
-    .item { position: absolute; left: 50%; top: 50%; z-index: 3; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); }
-    .item i { display: block; width: 100%; height: 100%; padding: 10%; border-radius: 22px; overflow: hidden; background: rgba(255,255,255,0.92);
-      box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 14px 30px -12px rgba(60,20,20,0.30);
-      animation: floaty var(--fd, 5s) ease-in-out var(--fdl, 0s) infinite alternate; }
-    .item img { width: 100%; height: 100%; object-fit: contain; transition: transform .3s ease-out; }
-    .item.zoom i { padding: 7%; }
-    .item.zoom img { scale: 1.2; }   /* flat items (sneakers) sit small in their square photo: zoomed in (own property, the mouse follow uses transform); the square clips it (overflow: hidden) so it never sticks out */
-    @keyframes floaty { from { transform: translateY(-5px) rotate(-1.5deg); } to { transform: translateY(6px) rotate(1.5deg); } }
-    .spark { position: fixed; z-index: 30; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; }
-    /* dust: on the first screen only, scrolls with the page. Fixed over the whole screen, Safari (iOS 26) took it for a bar at
-       the bottom and drew a solid pink band above its address bar (wide fixed elements touching the bottom edge, as on the site) */
-    #fx { position: absolute; left: 0; top: 0; width: 100%; height: 100svh; z-index: -1; pointer-events: none; }
-    h1 .ch { display: inline-block; transform-origin: 50% 100%; }
-    h1 em { font-style: normal; color: var(--red); }
-    html.quick .page { animation: quickIn .3s ease-out both; }
-    @keyframes quickIn { from { opacity: 0; } }
-    html.intro .logo, html.intro .item, html.intro .halo, html.intro h1 .ch, html.intro .seq { opacity: 0; }
+    /* Poster: giant 3-line title, the big heart over its right side (gently bobbing) */
+    .poster { position: relative; padding-top: 6px; }
+    html, body { overflow-x: clip; }   /* the tilted heart reaches past the right edge: no sideways drag on phones */
+    .poster .logo { position: absolute; z-index: 2; right: -8px; top: 0; width: 178px; transform: rotate(8deg);
+      filter: drop-shadow(0 18px 26px rgba(150,40,20,0.30)); }
+    .poster .logo img { display: block; width: 100%; height: auto; animation: bob 4.5s ease-in-out infinite alternate; }
+    @keyframes bob { from { transform: translateY(-4px) rotate(-2deg); } to { transform: translateY(5px) rotate(2deg); } }
+    .kicker { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 10px; border-radius: 999px; background: rgba(255,255,255,0.7);
+      box-shadow: var(--edge); font-size: 11.5px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
+    .kicker i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px rgba(235,45,42,0.18); }
+    .ttl { position: relative; z-index: 1; margin-top: 14px; font-size: 76px; font-weight: 900; line-height: .86; letter-spacing: -0.055em; text-transform: uppercase; }
+    .ttl .ln { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+    .ttl .ln > span { display: inline-block; }
+    .ttl .ln:first-child { font-size: .42em; letter-spacing: -0.02em; line-height: 1.1; color: var(--muted); }
+    .ttl em { font-style: normal; color: var(--red); }
+    .bio { position: relative; z-index: 3; margin-top: 16px; max-width: 420px; font-size: 16px; line-height: 1.5; color: #4a403e; }
+    .bio b { color: var(--text); font-weight: 700; }
+    /* rating and orders: one plain line as before, numbers a bit bigger and darker so they read first */
+    .trust { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 12px; font-size: 14px; color: var(--muted); }
+    .trust > * { white-space: nowrap; }
+    .trust b { color: var(--text); font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .trust .star { color: #FFB800; font-size: 15px; }
+    .trust i { font-style: normal; color: rgba(36,27,25,0.3); }
+    .trust a { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--text); }
+    .trust a svg { width: 13px; height: 13px; fill: currentColor; }
 
-    .center { text-align: center; }
-    .tag { display: inline-flex; align-items: center; margin-top: 6px; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; }
-    h1 { margin-top: 12px; font-size: 30px; font-weight: 800; letter-spacing: -0.02em; }
-    .bio { margin: 10px auto 0; max-width: 400px; font-size: 15.5px; line-height: 1.5; color: #4a403e; text-wrap: balance; }
-    .bio b { color: var(--red); font-weight: 700; }
-    @media (min-width: 380px) { .bio b { white-space: nowrap; } }   /* the red phrases don't break in two ("meilleur / prix"); below 380 px that made 3 lines */
+    /* Ribbon of pieces that scrolls by itself (two copies of the list, moved by half: endless); stops under the finger / mouse */
+    .row-head { display: flex; align-items: baseline; justify-content: space-between; margin: 26px 2px 12px; }
+    .coupon { margin-top: 6px; }
+    h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .row-head a { font-size: 14px; font-weight: 600; color: var(--red); }
+    .marquee { margin: 0 -14px; padding: 4px 0 16px; overflow: hidden;
+      -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+    .track { display: flex; gap: 10px; width: max-content; animation: slide 38s linear infinite; }
+    @media (hover: hover) and (pointer: fine) { .marquee:hover .track { animation-play-state: paused; } }
+    .marquee.held .track { animation-play-state: paused; }   /* finger on the ribbon; resumes when lifted (on phones :hover/:active stayed stuck after a tap, the ribbon never restarted: user 2026-12-15) */
+    @keyframes slide { to { transform: translateX(calc(-50% - 5px)); } }
+    .pick { flex: none; width: 140px; }   /* the link keeps its place (hover area); only its inside (.pin) lifts: a lifting link left the mouse at its bottom edge, lost the hover, dropped back and shook */
+    .pin { display: block; border-radius: 20px; overflow: hidden; background: #fff;
+      box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 12px 24px -16px rgba(60,20,20,0.4); transition: transform .2s var(--ease); }
+    .pick:nth-child(odd) { transform: rotate(-1.5deg); }
+    .pick:nth-child(even) { transform: rotate(1.5deg) translateY(6px); }
+    .pick figure { aspect-ratio: 1; padding: 10%; overflow: hidden; background: #FBF7F6; }
+    .pick img { width: 100%; height: 100%; object-fit: contain; }
+    .pick.zoom img { scale: 1.2; }
+    .pick span { display: flex; justify-content: space-between; gap: 6px; padding: 8px 11px 10px; font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .pick span b { flex: none; color: var(--red); font-size: 13.5px; font-weight: 800; }
+    .pick span i { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-style: normal; }   /* long brand cut with … , the price always whole */
+    @media (hover: hover) { .pick:hover .pin { transform: translateY(-5px); } }
 
     /* Coupon */
     /* Coupon drawn as a ticket: white card, a round notch on each side, a dashed cut line after the amount
@@ -122,20 +127,6 @@
     .coupon__txt small { display: block; margin-top: 1px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* always one line */
     .coupon__go { margin-left: auto; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--red); color: #fff; font-size: 14px;
       box-shadow: 0 6px 14px -6px rgba(235,45,42,0.8); }
-
-    /* Stats */
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
-    .stats > * { padding: 14px 6px 12px; border-radius: 18px; text-align: center; }
-    .stats b { font-variant-numeric: tabular-nums; }
-    .stats b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
-    .stats b em { font-style: normal; font-size: 16px; color: #FFB800; }
-    /* X tile (their profile, like "4K X" on thefindsclub.com): logo in place of a number */
-    .xtile b { display: flex; align-items: center; justify-content: center; height: 26px; }
-    .xtile svg { width: 21px; height: 21px; fill: var(--text); }
-    .xtile { transition: transform .2s var(--ease), background .2s; }
-    @media (hover: hover) { .xtile:hover { transform: translateY(-2px); background: rgba(255,255,255,0.9); } }
-    .xtile:active { transform: scale(.97); }
-    .stats small { display: block; margin-top: 3px; font-size: 10.5px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
 
     /* Steps */
     .label { margin: 30px 4px 10px; font-size: 11.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
@@ -198,90 +189,190 @@
     .big:active, .small:active, .coupon:active { transform: scale(.98); }
 
     /* Why */
+    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 26px; }
+    .duo .small { gap: 10px; padding: 14px; }
+    .duo .small b { font-size: 14.5px; line-height: 1.25; }
     .why { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .why > div { padding: 15px 14px; border-radius: 18px; }
     .why i { display: block; font-style: normal; font-size: 24px; line-height: 1; margin-bottom: 10px; }   /* emoji, no square (user's choice) */
     .why b { display: block; font-size: 14.5px; font-weight: 700; }
     .why small { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
 
-    /* FAQ */
-    /* no blur on the FAQ cards: a blur on each one was redrawn every frame while a card opened and pushed the
-       others down (felt slow / heavy); a more opaque white looks the same on the halo */
     details.glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255,255,255,0.86); }
     details { margin-bottom: 8px; border-radius: 18px; overflow: hidden; contain: layout paint; }
-    summary { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-    summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; font-size: 15px; font-weight: 600; }
+    summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; font-size: 15px; font-weight: 600; }
     summary::-webkit-details-marker { display: none; }
     summary::after { content: '+'; flex: none; font-size: 22px; font-weight: 400; line-height: 1; color: var(--red); transition: transform .2s var(--ease); }
     details.is-open summary::after { transform: rotate(45deg); }
-    /* opening / closing animated by the script (height + fade); a bare <details> jumps open at once */
-    details .a { transition: opacity .18s ease; }
+    details .a { transition: opacity .18s ease; padding: 0 18px 16px; font-size: 14px; line-height: 1.55; color: #4a403e; }
     details:not(.is-open) .a { opacity: 0; }
-    details .a { padding: 0 18px 16px; font-size: 14px; line-height: 1.55; color: #4a403e; }
     details .a b { color: var(--text); }
-    details ol { margin: 0; padding-left: 1.3em; }
-    details li { padding-left: 2px; }
+    details ol { padding-left: 1.3em; }
     details li + li { margin-top: 5px; }
     details li::marker { font-weight: 700; color: var(--red); }
 
     footer { margin-top: 36px; text-align: center; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
     footer b { color: var(--text); font-weight: 700; }
-    .foot { text-wrap: balance; }
     .by { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 6px 12px 6px 8px; border-radius: 999px; font-weight: 600; color: var(--text); }
     .by img { width: 20px; height: auto; }
 
-    /* Reveal on scroll */
     .rv { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
     .rv.in { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) {
-      .rv { opacity: 1; transform: none; transition: none; }
-      .item i, .card.hot::after { animation: none; }
-    }
-    /* Phones: steps 1 and 2 must be on the first screen (asked by the user): everything above them is tighter,
-       nothing is removed except the "Step 1 / Step 2" labels (the numbered circles already say it) */
-    @media (max-width: 600px) {
-      .page { padding-top: 52px; }
-      /* the logo area follows the screen height (100svh = the screen with the browser's bars shown): 222 px on a tall
-         screen, down to 150 px on a short one, so steps 1 and 2 stay on the first screen of most phones */
-      .hero { height: 222px; height: clamp(150px, calc(100svh - 533px), 222px); }
-      .logo { width: 150px; width: clamp(110px, calc((100svh - 533px) * .68), 150px); }
-      .tag { margin-top: 0; padding: 5px 12px; font-size: 12px; }
-      h1 { margin-top: 8px; font-size: 28px; }
-      .bio { margin-top: 8px; font-size: 15px; line-height: 1.42; }
-      .coupon { margin-top: 16px; }
-      .ticket { padding: 9px 12px 9px 16px; }
-      .stats { margin-top: 12px; gap: 8px; }
-      .stats > * { padding: 9px 4px 8px; border-radius: 16px; }
-      .stats b { font-size: 20px; }
-      .stats small { margin-top: 1px; }
-      .how { margin: 26px 2px 11px; font-size: 20px; }
-      .steps + .label { margin-top: 44px; }   /* "Tutoriel" below the bottom of the first screen */
+    .spark { position: fixed; z-index: 30; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; }
+    #fx { position: absolute; left: 0; top: 0; width: 100%; height: 100svh; z-index: -1; pointer-events: none; }
+    .ttl { perspective: 700px; }
+    .ttl .ch { display: inline-block; transform-origin: 50% 100%; }
+    html.quick .page { animation: quickIn .3s ease-out both; }
+    @keyframes quickIn { from { opacity: 0; } }
+    html.intro .logo, html.intro .seq, html.intro .ttl .ln > span { opacity: 0; }
+    @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .card.hot::after, .poster .logo img, .track { animation: none; } }
 
+    @media (min-width: 700px) {
+      .page { padding-top: 84px; }
+      .ttl { font-size: 96px; }
+      .poster .logo { width: 230px; right: -20px; }
+      .pick { width: 150px; }
+    }
+    /* computers: poster on the left, items + coupon + steps on the right: steps 1 and 2 on the first screen
+       even on a 13" laptop (asked by the user); the rest below in one column */
+    @media (min-width: 980px) {
+      .page { max-width: 1240px; padding: clamp(36px, 7vh, 80px) 40px 56px; }
+      .top { display: grid; grid-template-columns: minmax(0, 1fr) clamp(440px, 40vw, 520px); gap: 48px; align-items: center; }
+      .ttl { font-size: clamp(58px, 5.5vw, 78px); }
+      .poster .logo { width: clamp(124px, 11.5vw, 166px); right: -10px; top: 6px; }   /* beside the title, not over it (the left column is narrower than the page) */
+      .bio { font-size: 17px; max-width: 440px; }
+      .row-head { margin-top: 0; }
+      .how { margin-top: 22px; }
+      .rest { max-width: 560px; margin: 28px auto 0; }
+      .trust { margin-top: 14px; font-size: 15px; }
+      .trust b { font-size: 18px; }
+    }
+    @media (min-width: 980px) and (max-height: 760px) {   /* short laptop windows */
+      .pick { width: 128px; }
+      .how { margin: 16px 2px 10px; }
+      .card { padding: 13px 18px; }
+      .card .lbl { display: none; }
+    }
+    @media (max-width: 600px) {
+      .how { margin: 26px 2px 11px; font-size: 20px; }
       .steps { padding-left: 36px; }
-      .num { left: -36px; width: 28px; height: 28px; font-size: 13px; }
-      .steps::before { left: 13px; }
+      .num { left: -36px; width: 28px; height: 28px; font-size: 13px; top: 50%; margin-top: -14px; }
+      .steps::before { left: 13px; top: 30px; bottom: 30px; }
       .card { padding: 13px 14px; }
       .card .lbl { display: none; }
       .card b { margin: 0 0 2px; font-size: 18px; }
       .card small { font-size: 12px; line-height: 1.4; letter-spacing: -0.01em; }
       .step + .step { margin-top: 12px; }
-      .num { top: 50%; margin-top: -14px; }
-      .steps::before { top: 30px; bottom: 30px; }
+      .ticket { padding: 9px 12px 9px 16px; }
     }
-    @media (max-width: 600px) and (max-height: 720px) {   /* short screens (iPhone SE, small Android, Safari with big bars): tighter spacing */
-      .page { padding-top: 46px; }
-      h1 { margin-top: 6px; }
-      .bio { margin-top: 6px; }
-      .coupon { margin-top: 10px; }
-      .stats { margin-top: 8px; }
-      .how { margin: 16px 2px 9px; }
+    /* Phones: steps 1 and 2 always on the first screen (user). The pill sits on the language switch's line, and the
+       title, heart and item cards follow the screen height (100svh = screen with the browser's bars shown) */
+    @media (max-width: 600px) {
+      .page { padding-top: 16px; }
+      .poster { padding-top: 0; }
+      .kicker { height: 34px; padding-top: 0; padding-bottom: 0; }
+      .poster .logo { top: 34px; width: clamp(88px, calc((100svh - 440px) * .4), 132px); }
+      .ttl { margin-top: 10px; font-size: clamp(38px, calc((100svh - 440px) * .16), 62px); }
+      .bio { margin-top: 10px; font-size: 15px; line-height: 1.42; }
+      .trust { margin-top: 8px; font-size: 13.5px; }
+      .row-head { margin: 12px 2px 4px; }
+      .row-head h2 { font-size: 17px; }
+      .marquee { padding: 4px 0 12px; }
+      .pick { width: clamp(82px, calc((100svh - 450px) * .44), 148px); }
+      .pin { border-radius: 16px; }
+      .pick span { flex-direction: column; gap: 1px; padding: 6px 9px 8px; font-size: 10.5px; line-height: 1.2; }   /* brand above the price: whole names on small cards */
+      .pick span b { font-size: 13px; line-height: 1.1; }
+      .pick figure { aspect-ratio: 1.12; }
+      .coupon { margin-top: 2px; }
+      .how { margin: 16px 2px 9px; font-size: 19px; }
       .card { padding: 11px 14px; }
+      .step + .step { margin-top: 10px; }
+    }
+    @media (max-width: 600px) and (max-height: 700px) {   /* shorter phones: tighter spacing */
+      .bio { font-size: 14px; margin-top: 8px; }
+      .row-head { margin: 10px 2px 4px; }
+      .how { margin: 12px 2px 8px; font-size: 18px; }
+      .card { padding: 10px 14px; }
+    }
+    @media (max-width: 600px) and (max-height: 580px) { .bio { display: none; } }
+    @media (max-width: 600px) and (max-height: 620px) { .trust { display: none; } }   /* iPhone SE with Safari's big bars: title, items, coupon, steps */
+    @media (max-width: 600px) and (max-height: 650px) {   /* iPhone SE and other very short screens: no section title, no rating line */
+      .row-head { display: none; }
+      .pick span i { display: none; }   /* small cards: the price alone (the brand was cut to « Jor… ») */
+      .pick span { justify-content: center; align-items: center; }
+      .ttl { font-size: 38px; }
+      .marquee { margin-top: 8px; padding-bottom: 8px; }
+      .how { margin: 10px 2px 7px; font-size: 17px; }
+      .card { padding: 9px 14px; }
+    }
+    /* Calmer page (user, 2026-12-15: "trop d'infos, je sais pas où cliquer, trop de gras rouge, n'oublie pas le principal"):
+       red is kept for the brand word and for what to click first (step 1, the 500 € of the coupon); section titles become
+       small grey labels; prices, sentence and numbers in plain dark text; step 2 in neutral colours; no "See all" link
+       (step 1 already opens the catalogue) */
+    .row-head, .how { display: block; margin: 20px 4px 8px; font-size: 11.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+    .bio { color: var(--muted); }
+    .bio b { font-weight: 600; color: var(--text); }
+    .trust b { font-size: 14.5px; font-weight: 700; }
+    .pick span b { color: var(--text); font-weight: 700; }
+    .coupon__go { background: rgba(36,27,25,0.07); color: var(--text); box-shadow: none; }
+    .step:not(.first) .num { color: var(--muted); box-shadow: inset 0 0 0 2px rgba(36,27,25,0.16); }
+    .steps::before { background: linear-gradient(var(--red), rgba(36,27,25,0.12)); }
+    .card:not(.hot) .arrow { background: rgba(36,27,25,0.06); color: var(--text); }
+    @media (max-width: 600px) {
+      .row-head { margin: 14px 4px 4px; }
+      .how { margin: 14px 4px 8px; }
+    }
+    @media (max-width: 600px) and (max-height: 700px) { .row-head { margin-top: 10px; } .how { margin-top: 10px; } }
+    @media (min-width: 980px) { .row-head { margin-top: 0; } .how { margin-top: 20px; } .trust b { font-size: 16px; } }
+    @media (max-width: 600px) { .row-head { display: none; } .marquee { margin-top: 12px; } }   /* phones: no title over the items (photos and prices speak for themselves, user) */
+    @media (max-width: 600px) and (max-height: 650px) { .how { margin-top: 8px; } }
+
+
+    /* more air between the blocks (user, 2026-12-15: instead of a "more below" hint); the smaller title pays for it */
+    .coupon { margin-top: 14px; }
+    @media (max-width: 600px) {
+      .bio { margin-top: 14px; }
+      .marquee { margin-top: 18px; }
+      .coupon { margin-top: 12px; }
+      .how { margin: 22px 4px 10px; }
+    }
+    @media (max-width: 600px) and (max-height: 700px) { .bio { margin-top: 10px; } .marquee { margin-top: 12px; } .coupon { margin-top: 8px; } .how { margin: 14px 4px 8px; } }
+    @media (max-width: 600px) and (max-height: 620px) { .marquee { margin-top: 10px; } .coupon { margin-top: 6px; } .how { margin: 10px 4px 7px; } }
+    @media (min-width: 980px) { .coupon { margin-top: 18px; } .how { margin-top: 30px; } .trust { margin-top: 18px; } .bio { margin-top: 20px; } .rest { margin-top: 64px; } }
+
+    /* phones: the top part fills the first screen, the free space spread between its blocks, so "Comment commander ? /
+       Me suivre sur X" start below the screen instead of peeking at the bottom (user, 2026-12-15) */
+    .grow { display: none; }
+    @media (max-width: 600px) {
+      .top { display: flex; flex-direction: column; min-height: calc(100svh - 16px); }
+      .colR { flex: 3 0 auto; display: flex; flex-direction: column; }
+      .grow { display: block; flex: 1 1 0; min-height: 0; }
+      .top > .grow { flex: 1 0 0; }
+      .colR::after { content: ''; flex: .6 1 0; }   /* a little air under step 2 too */
     }
 
+
+    /* Computers (user, 2026-12-16, from the mock-up): the two buttons (how to order / X) under the rating line in the left
+       column (moved there by the script, phones keep them below), so the left column is not empty at the bottom; ribbon a
+       bit wider with soft faded edges (its first card was cut sharp: « ordan 4 »); the rest full width on two columns
+       (why | FAQ) lined up with the top; the heart a bit bigger (user) */
+    @media (min-width: 980px) {
+      .colL .duo { max-width: 480px; margin-top: 28px; }
+      .colL .duo b { white-space: nowrap; }
+      .marquee { margin: 0 -40px; -webkit-mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+      .poster .logo { width: clamp(150px, 14vw, 205px); right: -16px; top: 0; }
+      .rest { max-width: none; margin-top: 72px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; align-items: start; }
+      .rest > .label { margin-top: 0; grid-row: 1; }
+      .rest > .label:nth-of-type(2) { grid-column: 2; }
+      .rest > #why { grid-column: 1; grid-row: 2; }
+      .rest > #faq { grid-column: 2; grid-row: 2; }
+      .rest > footer { grid-column: 1 / -1; }
+      .rest > .duo { display: none; }   /* only until the script has moved it */
+    }
   </style>
 </head>
 <body>
-  <script>window.HALO_BOTTOM_EDGE = [246, 223, 223];   // the halo's bottom fades into the html pink (see css)</script>
+  <script>window.HALO_BOTTOM_EDGE = [246, 223, 223];</script>
   <script src="/js/halo.js"></script>
 
 <div class="lang" role="group" aria-label="Langue / Language">
@@ -289,21 +380,24 @@
 </div>
 
 <main class="page">
-  <section class="hero" id="stage" aria-label="The Drop Room">
-    <div class="halo"></div><div class="ring"></div>
-    <a class="item" href="/football" style="--s:78px;--fd:4.6s;--fdl:-1s" data-x="-133" data-y="-71" data-r="-9" data-mx="-116" data-my="-38"><i><img src="https://photostore.b-cdn.net/products/7801811950.webp" alt="" width="62" height="62"></i></a>
-    <a class="item" href="/football" style="--s:86px;--fd:5.2s;--fdl:-2.4s" data-x="129" data-y="-77" data-r="8" data-mx="120" data-my="-40"><i><img src="https://photostore.b-cdn.net/products/7801705406.webp" alt="" width="70" height="70"></i></a>
-    <a class="item zoom" href="/football" style="--s:66px;--fd:4.2s;--fdl:-.5s" data-x="-146" data-y="77" data-r="7" data-mx="-146" data-my="30"><i><img src="https://photostore.b-cdn.net/products/7801755940.webp" alt="" width="50" height="50"></i></a>
-    <a class="item" href="/football" style="--s:70px;--fd:5.6s;--fdl:-3.1s" data-x="130" data-y="80" data-r="-7" data-mx="146" data-my="28"><i><img src="https://photostore.b-cdn.net/products/7801706686.webp" alt="" width="54" height="54"></i></a>
-    <a class="logo" href="/football" aria-label="The Drop Room : catalogue"><img src="/assets/the-drop-room-mascot.webp?v=2" alt="The Drop Room" width="480" height="469"></a>
-  </section>
-
-  <div class="center">
-    <span class="tag glass seq" data-t="live"></span>
-    <h1 id="brand">The <em>Drop</em> Room</h1>
+  <!-- poster: giant title, the big Drop Room heart over its right side, then a ribbon of pieces that scrolls by itself -->
+  <div class="top"><div class="colL">
+  <section class="poster">
+    <a class="logo" id="logo" aria-label="The Drop Room : catalogue"><img src="/assets/the-drop-room-mascot.webp?v=2" alt="The Drop Room" width="480" height="469"></a>
+    <span class="kicker seq"><span data-t="live"></span></span>
+    <h1 class="ttl" id="brand"><span class="ln"><span>The</span></span><span class="ln"><span><em>Drop</em></span></span><span class="ln"><span>Room</span></span></h1>
     <p class="bio seq" data-t="bio"></p>
-  </div>
+    <div class="trust seq">
+      <span><span class="star" aria-hidden="true">★</span> <b id="rate">4,8</b> <span data-t="reviews"></span></span><i aria-hidden="true">·</i>
+      <span><b><span id="ord">3000</span>+</b> <span data-t="orders"></span></span>
+    </div>
+  </section>
+  </div><span class="grow" aria-hidden="true"></span><div class="colR">
 
+  <p class="row-head seq" data-t="picksT"></p>
+  <div class="marquee seq" id="marquee"><div class="track" id="track"></div></div>
+
+  <span class="grow" aria-hidden="true"></span>
   <a class="coupon seq" id="coupon" target="_blank" rel="noopener">
     <span class="ticket">
       <span class="coupon__amount"><span id="cpN">500</span>€</span>
@@ -313,13 +407,8 @@
     </span>
   </a>
 
-  <div class="stats seq">
-    <div class="glass"><b><span data-count="3000">3000</span>+</b><small data-t="orders"></small></div>
-    <div class="glass"><b><span data-count="4.8" data-dec="1">4,8</span><em>★</em></b><small data-t="reviews"></small></div>
-    <a class="glass xtile" id="xStat" target="_blank" rel="noopener" aria-label="X @thedroproomfr"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20Z"/></svg></b><small data-t="follow"></small></a>
-  </div>
-
-  <h2 class="how seq" data-t="howT"></h2>
+  <span class="grow" aria-hidden="true"></span>
+  <p class="how seq" data-t="howT"></p>
   <div class="steps seq">
     <div class="step first"><span class="num">1</span>
       <a class="card hot" id="catalog"><span class="lbl" data-t="s1"></span><b><span data-t="catT"></span><span class="arrow">→</span></b><small data-t="catS"></small></a>
@@ -331,19 +420,20 @@
 
 
 
-  <p class="label rv" data-t="lTuto"></p>
-  <a class="small glass rv" id="guide">
-    <span class="big__icon emo" aria-hidden="true">📖</span>
-    <span><b data-t="tutoT"></b></span>
-    <span class="big__go">→</span>
-  </a>
+  </div></div>
 
-  <p class="label rv" data-t="l3"></p>
-  <a class="small glass rv" id="xBig" target="_blank" rel="noopener">
-    <span class="big__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20Z"/></svg></span>
-    <span><b data-t="xT"></b><small data-t="xS"></small></span>
-    <span class="big__go">↗</span>
-  </a>
+  <div class="rest" id="rest">
+  <!-- tutorial and X side by side, one row (was two full rows with their own labels; X is also in the top line) -->
+  <div class="duo rv">
+    <a class="small glass" id="guide">
+      <span class="big__icon emo" aria-hidden="true">📖</span>
+      <span><b data-t="tutoT"></b></span>
+    </a>
+    <a class="small glass" id="xBig" target="_blank" rel="noopener">
+      <span class="big__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.8l-5.3-6.9L4.8 22H1.7l8.1-9.3L1 2h7l4.8 6.3L18.9 2Zm-1.2 18h1.9L7.4 3.9H5.4L17.7 20Z"/></svg></span>
+      <span><b data-t="xT"></b></span>
+    </a>
+  </div>
 
   <p class="label rv" data-t="whyT"></p>
   <div class="why rv" id="why"></div>
@@ -352,9 +442,10 @@
   <div class="rv" id="faq"></div>
 
   <footer class="rv">
-    <p class="foot">© <span id="y"></span> <b>The Drop Room</b> · <span data-t="foot"></span></p>
+    <p>© <span id="y"></span> <b>The Drop Room</b> · <span data-t="foot"></span></p>
     <a class="by glass" id="by"><img src="/assets/lovio-mark-132.png" alt="" width="20" height="17"><span data-t="by"></span></a>
   </footer>
+  </div>
 </main>
 
 <script>
@@ -366,14 +457,23 @@
     x: 'https://x.com/thedroproomfr',
     referral: 'https://www.lovegobuy.com/login/signup/?invite_code=' + CODE
   };
-
+  // Pieces in the ribbon: photo id on the Bunny host, LoveGoBuy item id (the card opens that piece in the catalogue: /football#p=<id>,
+  // its window with the real photos, js/photos.js; buy button with the FOOTBALL code), brand, price in yuan (in € as the site: floor(¥ × 0.1413))
+  var IMG = 'https://photostore.b-cdn.net/products/';
+  var PICKS = [
+    ['7801811950', '7805959373', 'AMI Paris', 174], ['7801734120', '7806013685', 'Jordan 4', 595], ['7801705406', '7808953488', 'Canada Goose', 200],
+    ['7801755940', '7805909525', 'On Running', 251, 'zoom'], ['7801706686', '7806045639', 'AC Milan', 108], ['7816976112', '7816993838', 'Stone Island', 646],
+    ['7798791709', '7805984829', 'Essentials', 73], ['7801782196', '7808996778', 'Moncler', 170], ['7842576428', '7839574267', 'Stone Island', 323], ['7801708794', '7809015758', 'Asics', 340, 'zoom']
+  ];
   var T = {
     fr: {
-      live: 'Agent LoveGoBuy',
+      live: 'Via LoveGoBuy',
       bio: 'Je trouve les <b>meilleures pièces au meilleur prix</b> et je te les partage <b>avant tout le monde</b>.',
-      cpT: 'de coupons de livraison', cpS: 'Clique pour en profiter',
-      orders: 'Commandes', follow: 'Me suivre ↗', reviews: 'Avis clients',
-      howT: 'Comment ça marche <span>→</span>', s1: 'Étape 1', s2: 'Étape 2', catT: 'Voir le catalogue', catS: 'Gratuit · sans compte · nouveautés chaque semaine',
+      cpT: 'de coupons de livraison', cpS: 'Offerts à l\'inscription',
+      orders: 'commandes', reviews: 'avis',
+      fol: 'Suivre', picksT: 'Les pépites de la semaine', all: 'Tout voir →',
+      s3T: 'Commander', s3S: 'Colle le lien de l\'article sur LoveGoBuy · le tuto est là',
+      howT: 'Comment ça marche', s1: 'Étape 1', s2: 'Étape 2', catT: 'Voir le catalogue', catS: 'Gratuit · sans compte · nouveautés chaque semaine',
       accT: 'Créer mon compte', accS: 'Sur LoveGoBuy · <span class="nw">bonus de livraison inclus</span>',
       l3: 'Mes réseaux', xT: 'Me suivre sur X', xS: 'Les nouveautés avant tout le monde',
       lTuto: 'Tutoriel', tutoT: 'Comment commander ?',
@@ -393,11 +493,13 @@
       foot: 'Nouveautés chaque semaine', by: 'Catalogue avec Lovio'
     },
     en: {
-      live: 'LoveGoBuy Agent',
+      live: 'Via LoveGoBuy',
       bio: 'I find the <b>best pieces at the best price</b> and share them with you <b>before anyone else</b>.',
-      cpT: 'in shipping coupons', cpS: 'Tap to claim',
-      orders: 'Orders', follow: 'Follow me ↗', reviews: 'Reviews',
-      howT: 'How it works <span>→</span>', s1: 'Step 1', s2: 'Step 2', catT: 'View the catalog', catS: 'Free · no account needed · new items every week',
+      cpT: 'in shipping coupons', cpS: 'Free when you sign up',
+      orders: 'orders', reviews: 'reviews',
+      fol: 'Follow', picksT: 'This week\'s picks', all: 'See all →',
+      s3T: 'Order', s3S: 'Paste the item link on LoveGoBuy · the tutorial is here',
+      howT: 'How it works', s1: 'Step 1', s2: 'Step 2', catT: 'View the catalog', catS: 'Free · no account needed · new items every week',
       accT: 'Create your account', accS: 'On LoveGoBuy · <span class="nw">shipping bonus included</span>',
       l3: 'My socials', xT: 'Follow me on X', xS: 'New finds before anyone else',
       lTuto: 'Tutorial', tutoT: 'How to order?',
@@ -417,16 +519,30 @@
       foot: 'New finds every week', by: 'Catalog by Lovio'
     }
   };
-
   var $ = function (s) { return document.querySelector(s); };
   $('#catalog').href = CONFIG.catalog;
+  $('#logo').href = CONFIG.catalog;
   $('#by').href = CONFIG.catalog;
   $('#guide').href = CONFIG.guide;
+  // computers: the two buttons go under the rating line (left column); phones: back below the steps (see CSS « Computers »)
+  (function () {
+    var duo = $('.duo'), rest = $('#rest'), poster = $('.poster'), mq = matchMedia('(min-width: 980px)');
+    function place() {
+      if (mq.matches) { if (duo.parentNode !== poster.parentNode) { duo.classList.remove('rv'); duo.classList.add('in'); poster.after(duo); } }
+      else if (duo.parentNode !== rest) rest.insertBefore(duo, rest.firstChild);
+    }
+    place(); mq.addEventListener ? mq.addEventListener('change', place) : mq.addListener(place);
+  })();
   $('#account').href = CONFIG.referral;
   $('#coupon').href = CONFIG.referral;
   $('#xBig').href = CONFIG.x;
-  $('#xStat').href = CONFIG.x;
   $('#y').textContent = new Date().getFullYear();
+
+  var one = PICKS.map(function (p) {
+    return '<a class="pick' + (p[4] ? ' ' + p[4] : '') + '" href="' + CONFIG.catalog + '#p=' + p[1] + '"><div class="pin"><figure><img src="' + IMG + p[0] + '.webp" alt="" width="132" height="132"></figure>'
+      + '<span><i>' + p[2] + '</i><b>' + Math.floor(p[3] * 0.1413) + ' €</b></span></div></a>';
+  }).join('');
+  $('#track').innerHTML = one + one.replace(/<a class/g, '<a tabindex="-1" aria-hidden="true" class');   // second copy: the loop joins up
 
   function setLang(l) {
     var t = T[l];
@@ -434,18 +550,18 @@
     document.querySelectorAll('[data-t]').forEach(function (e) { e.innerHTML = t[e.dataset.t]; });
     $('#why').innerHTML = t.why.map(function (w) { return '<div class="glass"><i aria-hidden="true">' + w[0] + '</i><b>' + w[1] + '</b><small>' + w[2] + '</small></div>'; }).join('');
     $('#faq').innerHTML = t.qa.map(function (q) { return '<details class="glass"><summary>' + q[0] + '</summary><div class="a">' + q[1] + '</div></details>'; }).join('');
+    if (!counting) $('#rate').textContent = l === 'fr' ? '4,8' : '4.8';
     document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.l === l); });
     try { localStorage.setItem('langue', l); } catch (e) {}
   }
   document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.l); }; });
 
-  // FAQ: smooth open / close (height animated from the question alone to the full answer, and back)
   var calmFaq = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('#faq').addEventListener('click', function (e) {
     var sum = e.target.closest('summary'); if (!sum) return;
     e.preventDefault();
     var d = sum.parentNode, opening = !d.classList.contains('is-open');
-    var from = d.offsetHeight;   // read before cancelling, so a tap mid-way turns back from where it is
+    var from = d.offsetHeight;
     if (d._anim) d._anim.cancel();
     d.classList.toggle('is-open', opening);
     if (opening) d.open = true;
@@ -454,126 +570,97 @@
     d._anim = d.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: 220, easing: 'cubic-bezier(.25,.8,.25,1)' });
     d._anim.onfinish = function () { d._anim = null; if (!opening) d.open = false; };
   });
+  var counting = false;
   var saved = null;
   try { saved = localStorage.getItem('langue'); } catch (e) {}
-  // First visit: English, or French when the phone / computer is set to French (fr-FR, fr-BE, fr-CH, fr-CA…),
-  // like the main site (by language, not by country). A choice made with FR / EN is kept.
   var device = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').slice(0, 2).toLowerCase();
   setLang(T[saved] ? saved : (device === 'fr' ? 'fr' : 'en'));
 
-  /* ===== Arrival (same choreography as thefindsclub.com, in Lovio red / pink) ===== */
-  var lang = function () { return document.documentElement.lang; };
-  function fmt(v, dec) { return v.toLocaleString(lang() === 'fr' ? 'fr-FR' : 'en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: false }); }
-  var nums = [].slice.call(document.querySelectorAll('[data-count]'));
-  function showFinal() { nums.forEach(function (n) { n.textContent = fmt(+n.dataset.count, +(n.dataset.dec || 0)); }); }
-  showFinal();
-  var counting = 0;
-  document.querySelectorAll('.lang button').forEach(function (btn) { btn.addEventListener('click', function () { if (!counting) showFinal(); }); });
-
-  var stage = $('#stage'), logo = stage.querySelector('.logo');
-  var cards = [].slice.call(stage.querySelectorAll('.item'));
-  var brand = $('#brand');
-  var EASE = 'cubic-bezier(.2,.9,.25,1.15)', SOFT = 'cubic-bezier(.22,.8,.3,1)';
-  // the items' places are set for a 358 px wide stage (390 px phone) and follow its width
-  function scale() { return Math.max(.75, Math.min(1.2, (stage.offsetWidth / 2 - 40) / 139)); }
-  // phones (css: lower stage): items in pairs on each side of the logo, like thefindsclub.com on a phone (data-mx / data-my)
-  var PHONE = window.matchMedia('(max-width: 600px)');
-  function pos(c, k) {
-    if (PHONE.matches) return 'translate(' + (c.dataset.mx * k) + 'px,' + (c.dataset.my * Math.min(1, stage.offsetHeight / 222)) + 'px) rotate(' + c.dataset.r + 'deg) scale(' + (.88 * Math.min(1, k)) + ')';
-    return 'translate(' + (c.dataset.x * k) + 'px,' + (c.dataset.y * Math.min(1, k)) + 'px) rotate(' + c.dataset.r + 'deg) scale(' + Math.max(.8, Math.min(1.1, k)) + ')'; }
-  function place() { var k = scale(); cards.forEach(function (c) { c.style.transform = pos(c, k); }); }
-  // after its arrival an item keeps its place by its own style (so it can follow a resize)
-  function settle(c) { c.style.opacity = 1; c.style.transform = pos(c, scale()); c.getAnimations().forEach(function (a) { a.cancel(); }); }
-
-  if (!document.documentElement.classList.contains('intro')) { place(); }
-  else {
-    var SPEED = .65;   // speed: lower = faster (not T: that is the texts)
+  /* Arrival: the logo pops (small overshoot and a little wave), the texts come up, the item cards rise one
+     after another, the coupon amount counts up. No spin, no flying items, no sparks or dust */
+  /* Arrival, lively like the first Drop Room page (asked by the user), without its Finds Club signature (logo
+     spinning in the centre with a ring and the items flying out of it): the title letters flip up, the heart drops
+     onto the title with a burst of sparks, the item ribbon slides in, the coupon counts to 500 then pops with
+     sparks, the rest comes up in sequence, pink dust rises in the background. Once per visit (html.intro) */
+  if (document.documentElement.classList.contains('intro')) {
+    var SPEED = .7;
+    var EASE = 'cubic-bezier(.2,.9,.25,1.15)', SOFT = 'cubic-bezier(.22,.8,.3,1)';
     var show = function (el, kf, opt) { opt.fill = 'both'; opt.duration *= SPEED; if (opt.delay) opt.delay *= SPEED; return el.animate(kf, opt); };
-    var reveal = function (el, delay) { return show(el, [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 650, delay: delay, easing: SOFT }); };
     var later = function (ms, f) { setTimeout(f, ms * SPEED); };
-    var countUp = function (el, to, dec, dur, delay) {
-      el.textContent = fmt(0, dec); counting++;
-      later(delay, function () {
-        var t0 = performance.now();
-        (function tick(t) {
-          var p = Math.min(1, (t - t0) / (dur * SPEED)), e = 1 - Math.pow(1 - p, 3);
-          el.textContent = fmt(dec ? Math.round(to * e * 10) / 10 : Math.round(to * e), dec);
-          if (p < 1) requestAnimationFrame(tick); else counting--;
-        })(t0);
-      });
-    };
     var COLORS = ['#EB2D2A', '#F77975', '#FB4844', '#FFB3B1'];
     var sparks = function (x, y, n) {
-      for (var i = 0; i < n; i++) {
+      for (var k = 0; k < n; k++) {
         var sp = document.createElement('div'); sp.className = 'spark';
-        var c = COLORS[i % COLORS.length];
+        var c = COLORS[k % COLORS.length];
         sp.style.left = x + 'px'; sp.style.top = y + 'px'; sp.style.background = c; sp.style.boxShadow = '0 0 8px ' + c;
         document.body.appendChild(sp);
-        var a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 70;
+        var a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 80;
         sp.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
           { transform: 'translate(' + (Math.cos(a) * d - 3) + 'px,' + (Math.sin(a) * d - 3) + 'px) scale(.2)', opacity: 0 }],
           { duration: 700 + Math.random() * 500, easing: 'cubic-bezier(.1,.7,.3,1)' }).onfinish = (function (el) { return function () { el.remove(); }; })(sp);
       }
     };
-
-    // title split into letters (keeps <em>)
-    (function split(node) {
-      [].slice.call(node.childNodes).forEach(function (c) {
-        if (c.nodeType === 3) {
-          var f = document.createDocumentFragment();
-          c.textContent.split('').forEach(function (ch) { var sp = document.createElement('span'); sp.className = 'ch'; sp.textContent = ch === ' ' ? ' ' : ch; f.appendChild(sp); });
-          node.replaceChild(f, c);
-        } else split(c);
-      });
-    })(brand);
-    var letters = [].slice.call(brand.querySelectorAll('.ch'));
-
-    // 1) logo spins in, halo grows, a ring goes out
-    show(logo, [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.2) rotate(-25deg)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1) rotate(0)' }], { duration: 900, delay: 150, easing: EASE });
-    show(stage.querySelector('.halo'), [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 1200, delay: 300, easing: SOFT });
-    show(stage.querySelector('.ring'), [{ opacity: .9, transform: 'scale(.6)' }, { opacity: 0, transform: 'scale(3.2)' }], { duration: 1100, delay: 700, easing: 'ease-out' }).onfinish = function () { this.cancel(); };   // gone once it has passed (kept 3x wide it widened the page)
-
-    // 2) the items burst out of the logo, with sparks
-    var k = scale();
-    cards.forEach(function (c, i) {
-      show(c, [{ opacity: 0, transform: 'translate(0,0) scale(.2) rotate(0deg)' }, { opacity: 1, offset: .35 }, { opacity: 1, transform: pos(c, k) }],
-        { duration: 1100, delay: 750 + i * 90, easing: EASE }).onfinish = function () { settle(c); };
+    // title: each line split into letters (keeps <em>), letters flip up one after another
+    var letters = [];
+    [].slice.call(document.querySelectorAll('.ttl .ln > span')).forEach(function (line) {
+      (function split(node) {
+        [].slice.call(node.childNodes).forEach(function (c) {
+          if (c.nodeType === 3) {
+            var f = document.createDocumentFragment();
+            c.textContent.split('').forEach(function (ch) { var sp = document.createElement('span'); sp.className = 'ch'; sp.textContent = ch; f.appendChild(sp); letters.push(sp); });
+            node.replaceChild(f, c);
+          } else split(c);
+        });
+      })(line);
+      line.style.opacity = 1;
     });
-    later(780, function () { var r = logo.getBoundingClientRect(); sparks(r.left + r.width / 2, r.top + r.height / 2, 22); });
-
-    // 3) title letters flip up
-    letters.forEach(function (l, i) {
-      show(l, [{ opacity: 0, transform: 'translateY(22px) rotateX(-70deg)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 1100 + i * 45, easing: EASE });
+    letters.forEach(function (l, k) {
+      show(l, [{ opacity: 0, transform: 'translateY(60%) rotateX(-80deg)' }, { opacity: 1, transform: 'none' }], { duration: 650, delay: 200 + k * 45, easing: EASE });
     });
-    later(1100 + letters.length * 45 + 400, function () { var em = brand.querySelector('em'); em.textContent = em.textContent; });   // letters joined back (no shine on "Drop": it is on step 1 now)
-
-    // 4) tag, bio, coupon (its amount counts up, then sparks and a small bump)
-    var seq = [].slice.call(document.querySelectorAll('.seq'));
-    var coupon = $('#coupon');
-    seq.forEach(function (el, i) { reveal(el, 1500 + i * 64); });   // steps 1-2 come with the coupon and tiles (~1.2 s), not last (~1.6-2 s)
-    countUp($('#cpN'), 500, 0, 1400, 1850);
-    later(3250, function () {
-      var r = coupon.getBoundingClientRect(); sparks(r.left + 60, r.top + r.height / 2, 16);
-      coupon.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.05)' }, { transform: 'scale(1)' }], { duration: 450, easing: 'ease-out' });
+    later(200 + letters.length * 45 + 700, function () {   // letters joined back into plain words once they are in place
+      letters.forEach(function (l) { l.getAnimations().forEach(function (an) { an.cancel(); }); l.replaceWith(l.textContent); });
+      [].slice.call(document.querySelectorAll('.ttl .ln > span, .ttl em')).forEach(function (el) { el.normalize(); });
     });
-    setInterval(function () {   // gentle reminder glow on the coupon
+    // the heart drops onto the title and bursts
+    var logo = $('#logo');
+    show(logo, [{ opacity: 0, transform: 'translateY(-140px) scale(.55) rotate(-25deg)' }, { opacity: 1, transform: 'translateY(8px) scale(1.08) rotate(12deg)', offset: .62 },
+      { transform: 'translateY(-3px) scale(.98) rotate(6deg)', offset: .82 }, { opacity: 1, transform: 'rotate(8deg)' }], { duration: 1000, delay: 650, easing: 'ease-out' })
+      .onfinish = function () { this.cancel(); logo.style.opacity = 1; };
+    later(650 + 620, function () { var r = logo.getBoundingClientRect(); sparks(r.left + r.width / 2, r.top + r.height / 2, 24); });
+    // the rest comes up in sequence; the ribbon slides in from the right
+    [].slice.call(document.querySelectorAll('.seq')).forEach(function (el, k) {
+      var fromRight = el.classList.contains('marquee');
+      show(el, [{ opacity: 0, transform: fromRight ? 'translateX(80px)' : 'translateY(18px)' }, { opacity: 1, transform: 'none' }],
+        { duration: fromRight ? 900 : 650, delay: 900 + k * 80, easing: SOFT });
+    });
+    // rating and orders count up
+    counting = true;
+    var r8 = $('#rate'), ord = $('#ord'), fr = document.documentElement.lang === 'fr';
+    r8.textContent = fr ? '0,0' : '0.0'; ord.textContent = '0';
+    later(1300, function () {
+      var t1 = null;
+      (function tick(t) { if (!t1) t1 = t; var p = Math.min(1, (t - t1) / (1400 * SPEED)), e = 1 - Math.pow(1 - p, 3);
+        var v = (Math.round(48 * e) / 10).toFixed(1); fr = document.documentElement.lang === 'fr';
+        r8.textContent = fr ? v.replace('.', ',') : v; ord.textContent = Math.round(3000 * e);
+        if (p < 1) requestAnimationFrame(tick); else counting = false; })(performance.now());
+    });
+    // coupon: counts to 500, then sparks and a small bump
+    var n = $('#cpN'), coupon = $('#coupon'), t0 = null;
+    n.textContent = '0';
+    later(1500, function () {
+      (function tick(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / (1300 * SPEED)), e = 1 - Math.pow(1 - p, 3);
+        n.textContent = Math.round(500 * e);
+        if (p < 1) requestAnimationFrame(tick);
+        else { var r = coupon.getBoundingClientRect(); sparks(r.left + 60, r.top + r.height / 2, 16);
+          coupon.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.05)' }, { transform: 'scale(1)' }], { duration: 450, easing: 'ease-out' }); }
+      })(performance.now());
+    });
+    setInterval(function () {   // gentle reminder glow on the coupon ticket
       var base = 'drop-shadow(0 0 0.5px rgba(60,20,20,0.25)) drop-shadow(0 10px 16px rgba(60,20,20,0.13))';
-      coupon.animate([{ filter: base }, { filter: 'drop-shadow(0 0 0.5px rgba(235,45,42,0.5)) drop-shadow(0 8px 20px rgba(235,45,42,0.35))' }, { filter: base }],
-        { duration: 1400, easing: 'ease-in-out' });
+      coupon.animate([{ filter: base }, { filter: 'drop-shadow(0 0 0.5px rgba(235,45,42,0.5)) drop-shadow(0 8px 20px rgba(235,45,42,0.35))' }, { filter: base }], { duration: 1400, easing: 'ease-in-out' });
     }, 5000);
-
-    // 5) the numbers count
-    nums.forEach(function (n, i) { countUp(n, +n.dataset.count, +(n.dataset.dec || 0), 1300, 2000 + i * 120); });
-
-    // items follow the mouse a little (computer); the zoomed sneaker barely moves: it fills its square
-    window.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      var px = e.clientX / innerWidth - .5, py = e.clientY / innerHeight - .5;
-      cards.forEach(function (c, i) { var d = c.classList.contains('zoom') ? 3 : (i % 3 + 1) * 6; c.querySelector('img').style.transform = 'translate(' + (px * d) + 'px,' + (py * d) + 'px)'; });
-    });
-
-    // soft pink dust rising in the background
-    var cv = document.createElement('canvas'); cv.id = 'fx'; document.body.appendChild(cv);   // after the halo canvas (same z-index): the dust stays on top of it
+    // soft pink dust rising in the background (first screen only, scrolls with the page)
+    var cv = document.createElement('canvas'); cv.id = 'fx'; document.body.appendChild(cv);
     var ctx = cv.getContext('2d'), W, H, dpr = Math.min(2, window.devicePixelRatio || 1), P = [];
     var size = function () { W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; };
     size(); addEventListener('resize', size);
@@ -589,9 +676,13 @@
       requestAnimationFrame(loop);
     })(0);
   }
-  window.addEventListener('resize', function () {
-    cards.forEach(settle);
-  });
+
+  // ribbon: pauses while a finger is on it, starts again when lifted (also after coming back to the page)
+  var mq = $('#marquee');
+  var hold = function () { mq.classList.add('held'); }, free = function () { mq.classList.remove('held'); };
+  mq.addEventListener('touchstart', hold, { passive: true });
+  ['touchend', 'touchcancel'].forEach(function (e) { mq.addEventListener(e, free, { passive: true }); });
+  addEventListener('pageshow', free);
 
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
