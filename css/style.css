@@ -6105,3 +6105,5 @@ html.t-nothumbs .card-styles { display: none !important; }
   font: inherit;
   cursor: pointer;
 }
+.tri-btn--best.is-on { background: #F5A524; color: #fff; }
+.tri-btn--best.is-on svg { fill: currentColor; }

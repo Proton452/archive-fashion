@@ -1,7 +1,8 @@
 /* ==============================================
    Sort mode (user, 2026-12-17): the owner likes / dislikes items on the catalogue (js/tri.js).
    GET  /api/tri → { like: [ids], dislike: [ids] } from the "Tri" tab of the Google Sheet (cache 30 s).
-   POST /api/tri { key, id, choice: like | dislike | none, name, page } → a row of the "Tri" tab, through
+   POST /api/tri { key, id, choice: like | dislike | none | best | unbest, name, page } → a row of the "Tri" tab
+        (best / unbest: the item's link added to / taken out of its page's column of "Best sellers"), through
         the Apps Script of scripts/tri-sheet.gs (its address: Vercel env var TRI_SHEET_URL).
         { key, check: true } only checks the key.
    The key is only in the owner's link (/tri/<key>); here only its SHA-256, so the code gives nothing away.
@@ -35,7 +36,7 @@ module.exports = async (req, res) => {
   if (body.check) return res.status(200).json({ ok: true, ready: !!url });
 
   const id = String(body.id || '');
-  const choice = ['like', 'dislike', 'none'].includes(body.choice) ? body.choice : null;
+  const choice = ['like', 'dislike', 'none', 'best', 'unbest'].includes(body.choice) ? body.choice : null;
   if (!/^\d{6,}$/.test(id) || !choice) return res.status(400).json({ error: 'bad request' });
   if (!url) return res.status(503).json({ error: 'TRI_SHEET_URL missing' });
 

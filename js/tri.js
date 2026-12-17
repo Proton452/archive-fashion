@@ -19,6 +19,7 @@ const Tri = (() => {
   try { key = localStorage.getItem('tri-key'); } catch (e) {}
   const admin = !!key;
   const state = new Map();   // id → 'like' | 'dislike' (the owner's view, updated at each tap)
+  const best = new Map();    // id → true / false: best seller changed by the owner since the page loaded
 
   function load() {
     const ctrl  = new AbortController();
@@ -62,13 +63,17 @@ const Tri = (() => {
   const HEART = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8.25c0-2.49-2.1-4.5-4.69-4.5-1.93 0-3.6 1.13-4.31 2.73-.72-1.6-2.38-2.73-4.31-2.73C5.1 3.75 3 5.76 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>';
   const DOWN  = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>';
 
+  const STAR  = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.8 2.84 5.76 6.36.92-4.6 4.49 1.08 6.33L12 17.31 6.32 20.3l1.08-6.33-4.6-4.49 6.36-.92Z"/></svg>';
+  const isBest = (k, p) => best.has(k) ? best.get(k) : !!(p && p.isBestSeller);
+
   function badge(p) {
     const k = String(p.id || '');
     if (!admin || !/^\d{6,}$/.test(k)) return '';
     const s = state.get(k);
     return `<span class="tri-btns" data-tri="${k}">` +
       `<span class="tri-btn tri-btn--like${s === 'like' ? ' is-on' : ''}" role="button" tabindex="0" aria-label="Aimé">${HEART}</span>` +
-      `<span class="tri-btn tri-btn--dislike${s === 'dislike' ? ' is-on' : ''}" role="button" tabindex="0" aria-label="Pas aimé">${DOWN}</span></span>`;
+      `<span class="tri-btn tri-btn--dislike${s === 'dislike' ? ' is-on' : ''}" role="button" tabindex="0" aria-label="Pas aimé">${DOWN}</span>` +
+      `<span class="tri-btn tri-btn--best${isBest(k, p) ? ' is-on' : ''}" role="button" tabindex="0" aria-label="Best seller">${STAR}</span></span>`;
   }
 
   function paint(k) {
@@ -88,7 +93,29 @@ const Tri = (() => {
     note.t = setTimeout(updatePill, 2500);
   }
 
+  // ⭐: adds the item at the bottom of its page's column of the "Best sellers" tab, or takes it out
+  function toggleBest(btn) {
+    const box = btn.closest('.tri-btns');
+    const k = box.dataset.tri;
+    const card = box.closest('.product-card');
+    const p = card && card._product;
+    const was = isBest(k, p);
+    best.set(k, !was);
+    const paintBest = () => document.querySelectorAll(`.tri-btns[data-tri="${k}"] .tri-btn--best`).forEach(el => el.classList.toggle('is-on', best.get(k)));
+    paintBest();
+    note(was ? 'Retiré des best sellers' : 'Ajouté aux best sellers');
+    fetch('/api/tri', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key, id: k, choice: was ? 'unbest' : 'best', name: p ? (p.name || '') : '', page: PAGE }) })
+      .then(r => { if (!r.ok) throw new Error(r.status); })
+      .catch(err => {
+        best.set(k, was);
+        paintBest();
+        note(String(err.message) === '403' ? 'Clé refusée : rouvre ton lien /tri/…' : 'Pas enregistré, réessaie');
+      });
+  }
+
   function choose(btn) {
+    if (btn.classList.contains('tri-btn--best')) return toggleBest(btn);
     const box = btn.closest('.tri-btns');
     const k = box.dataset.tri;
     const want = btn.classList.contains('tri-btn--like') ? 'like' : 'dislike';
