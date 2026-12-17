@@ -1,7 +1,7 @@
 /* ==============================================
    Sort mode (user, 2026-12-17): the owner sorts the catalogue by hand.
    - Everyone: items liked in the "Tri" tab of the Google Sheet (/api/tri) are mixed into the first
-     120 cards (more room if there are many), disliked ones go to the end of the clothes, like the
+     250 cards, more of them near the top (3 × their number if there are many), disliked ones go to the end of the clothes, like the
      dated pieces of js/season.js. The sheet's Positions still win (applied after).
    - The owner only (key saved by /tri/<key>, tri.html): two buttons on each card, ❤️ liked and
      👎 disliked (tap again = undo), written to the sheet by POST /api/tri; a pill at the bottom
@@ -11,7 +11,8 @@
 
 const Tri = (() => {
   const TIMEOUT_MS = 3000;
-  const TOP = 120;            // liked items go somewhere in the first TOP cards
+  const TOP = 250;            // liked items go somewhere in the first TOP cards (more of them near the top)
+  const BIAS = 1.6;           // > 1: places drawn closer to the top (user 2026-12-17: « pas forcément tous top 120, ça peut dépasser »)
   const DISLIKED_FROM = 0.7;  // disliked: in the last 30 % of the clothes
   const PAGE = /women/.test(location.pathname) ? 'women' : 'men';
 
@@ -52,10 +53,11 @@ const Tri = (() => {
     // Disliked: random places in the last 30 % of the clothes
     const from = Math.floor(clothes.length * DISLIKED_FROM);
     disliked.forEach(p => clothes.splice(from + Math.floor(Math.random() * (clothes.length - from + 1)), 0, p));
-    // Liked: random places among the first TOP cards (TOP + half of them if there are many)
-    const room = Math.max(TOP, Math.ceil(liked.length * 1.5));
+    // Liked: random places among the first TOP cards (3 × their number if there are many), more often near the top
+    const room = Math.max(TOP, liked.length * 3);
     const head = clothes.splice(0, Math.max(0, room - liked.length));
-    liked.forEach(p => head.splice(Math.floor(Math.random() * (head.length + 1)), 0, p));
+    const at = liked.map(() => Math.floor(Math.pow(Math.random(), BIAS) * room)).sort((a, b) => a - b);
+    liked.sort(() => Math.random() - 0.5).forEach((p, i) => head.splice(Math.min(at[i], head.length), 0, p));
     return head.concat(clothes, after);
   }
 
