@@ -176,5 +176,8 @@ const Tri = (() => {
     else updatePill();
   }
 
-  return { load, apply, badge, admin };
+  // The sheet's places, for the last pass after apply(): a 👎 beats a place chosen in the Positions tab
+  const pins = (all, t) => t && t.dislike.size ? all.filter(([, id]) => !t.dislike.has(String(id))) : all;
+
+  return { load, apply, badge, admin, pins };
 })();

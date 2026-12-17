@@ -32,7 +32,9 @@ const Positions = (() => {
   }
 
   // items: the page's order. end: where the non-fashion tail starts (pushed items stay before it)
-  function apply(items, pins, end = items.length) {
+  // keep: ids that are never sent away when a hand-placed item takes their place (❤️ of the sort mode,
+  // js/tri.js): they just move to the next free place instead
+  function apply(items, pins, end = items.length, keep = null) {
     const byId = new Map(items.map(p => [String(p.id), p]));
     const usedPos = new Set(), usedId = new Set();
     const wanted = [];
@@ -46,7 +48,7 @@ const Positions = (() => {
     if (!wanted.length) return items;
 
     // The items that held those places (unless they are placed by hand themselves)
-    const pushed = new Set(wanted.map(([pos]) => items[pos - 1]).filter(p => !usedId.has(p)));
+    const pushed = new Set(wanted.map(([pos]) => items[pos - 1]).filter(p => p && !usedId.has(p) && !(keep && keep.has(String(p.id)))));
 
     // Chosen places first, then the untouched items of the first 100 places keep theirs:
     // an item placed by hand that came from up there leaves a hole, but nothing moves up

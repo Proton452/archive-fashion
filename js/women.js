@@ -422,7 +422,7 @@ async function loadProducts() {
   try {
     const [catalog, best, pins, tri] = await Promise.all([fetchCatalog(CATALOG_URL), BestSellers.load(), Positions.load(), Tri.load()]);
     BestSellers.mark(catalog.items, best);   // picked in the sheet (js/best-sellers.js)
-    allProducts = Positions.apply(Tri.apply(Season.keepTop(Positions.apply(Season.order(catalog.items, catalog.end), pins, catalog.end), catalog.top), tri, catalog.end), pins, catalog.end);   // in-season clothes first (js/season.js), then the places chosen in the sheet (js/positions.js)
+    allProducts = Positions.apply(Tri.apply(Season.keepTop(Positions.apply(Season.order(catalog.items, catalog.end), pins, catalog.end), catalog.top), tri, catalog.end), Tri.pins(pins, tri), catalog.end, tri.like);   // in-season clothes first (js/season.js), then the places chosen in the sheet (js/positions.js)
 
     loading.style.display = 'none';
     generateFilterDropdown();
