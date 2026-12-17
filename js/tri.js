@@ -38,6 +38,14 @@ const Tri = (() => {
       .finally(() => { clearTimeout(timer); updatePill(); });
   }
 
+  // A number in [0, 1) fixed for a given text (FNV-1a + mix)
+  function rand(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13; h = Math.imul(h, 3266489909); h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  }
+
   // items: the page's order; end: where the non-fashion tail starts
   function apply(items, t, end = items.length) {
     if (!t || (!t.like.size && !t.dislike.size)) return items;
@@ -50,14 +58,18 @@ const Tri = (() => {
       else { rest.push(p); if (i >= end) tail++; }
     });
     const clothes = rest.slice(0, rest.length - tail), after = rest.slice(rest.length - tail);
-    // Disliked: random places in the last 30 % of the clothes
+    // Places drawn from the item's id, not Math.random(): the same order for every visitor and on every reload,
+    // in sort mode and on the public site alike (it changed on each load before, user 2026-12-17), and one more
+    // ❤️ / 👎 doesn't move the others
+    // Disliked: their places in the last 30 % of the clothes
     const from = Math.floor(clothes.length * DISLIKED_FROM);
-    disliked.forEach(p => clothes.splice(from + Math.floor(Math.random() * (clothes.length - from + 1)), 0, p));
-    // Liked: random places among the first TOP cards (3 × their number if there are many), more often near the top
+    disliked.map(p => [p, rand(id(p) + ':d')]).sort((a, b) => a[1] - b[1])
+      .forEach(([p, r]) => clothes.splice(from + Math.floor(r * (clothes.length - from + 1)), 0, p));
+    // Liked: their places among the first TOP cards (3 × their number if there are many), more often near the top
     const room = Math.max(TOP, liked.length * 3);
     const head = clothes.splice(0, Math.max(0, room - liked.length));
-    const at = liked.map(() => Math.floor(Math.pow(Math.random(), BIAS) * room)).sort((a, b) => a - b);
-    liked.sort(() => Math.random() - 0.5).forEach((p, i) => head.splice(Math.min(at[i], head.length), 0, p));
+    liked.map(p => [p, Math.floor(Math.pow(rand(id(p) + ':l'), BIAS) * room)]).sort((a, b) => a[1] - b[1])
+      .forEach(([p, at]) => head.splice(Math.min(at, head.length), 0, p));
     return head.concat(clothes, after);
   }
 
