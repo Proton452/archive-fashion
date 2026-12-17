@@ -54,9 +54,9 @@
   // Plain Mertra pieces (picked on the photos by Claude, user: « Mertra moyen, y a des trucs bien, le reste non »): the
   // standout ones (two-tone jacket, puffers, blue tracksuits, bags…) stay in the mix
   // + 3 pieces the user asked to send to the end (2026-12-15): Nike Jersey 7808965208, SUDU Jersey 7808996636,
-  // Prada Prax 01 Sneakers 7808974294 (they were 90th-95th in the fixed first cards); Balenciaga Arena Low 7808988230
-  // (39th, user 2026-12-17: « met pas lui dans les premiers »)
-  const DATED_IDS = new Set(["7808988230", "7808965208", "7808996636", "7808974294", "7808982966", "7872785711", "7838465895", "7891938316", "7839491083", "7841420772", "7805925175", "7875720708", "7899951970", "7842553946", "7872716277", "7842542202", "7806030125", "7842561852", "7842522604", "7842643738", "7808971116", "7899955928", "7896878159", "7809006704", "7840517105", "7927558450", "7843554888", "7805969049", "7872765981", "7842522606", "7806037945", "7842483278"]);
+  // Prada Prax 01 Sneakers 7808974294 (they were 90th-95th in the fixed first cards); Parajumpers Jacket
+  // (black) 7902466050 (user 2026-12-17: « à la place du premier que j'ai envoyé », the Balenciaga Arena Low stays)
+  const DATED_IDS = new Set(["7902466050", "7808965208", "7808996636", "7808974294", "7808982966", "7872785711", "7838465895", "7891938316", "7839491083", "7841420772", "7805925175", "7875720708", "7899951970", "7842553946", "7872716277", "7842542202", "7806030125", "7842561852", "7842522604", "7842643738", "7808971116", "7899955928", "7896878159", "7809006704", "7840517105", "7927558450", "7843554888", "7805969049", "7872765981", "7842522606", "7806037945", "7842483278"]);
   const TREND_SHARE = 0.35, TREND_MAX = 2.5, TREND_CUT = 0.75, DATED_FROM = 0.7;
   const matches = list => p => { const b = (p.brand || '').toLowerCase(), n = (p.name || '').toLowerCase(); return list.some(r => r.test(b) || r.test(n)); };
   const datedMatch = matches(DATED), isTrend = matches(TREND);
