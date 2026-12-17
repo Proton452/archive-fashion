@@ -46,7 +46,7 @@
     /\bsl ?72\b/, /taekwondo/, /mexico 66|onitsuka/, /kayano|gel[- ]?1130/, /\bshox\b/,
   ];   // not Puma (user: « presque personne va acheter »), neutral
   const DATED = [
-    /^corteiz\b/, /jordan (one|[1-6])\b/,                                               // Jordan 1 to 6, not 11, 12…
+    /^corteiz\b/, /jordan (one|[1-4])\b/,                                               // Jordan 1 to 4 (5, 6, 11 kept: user 2026-12-17)
     /^st[uü]ssy/, /denim tears/,
     /off-?white/, /^vlone/, /palm angels/, /trapstar/, /sp5der/, /hellstar/, /syna world/, /philipp plein/,
     /^vale forever/, /gallery dept/, /^rhude/, /^vetements/, /\bdunk\b/,
@@ -54,7 +54,9 @@
   // + all Jordan (not only 1 to 6), Gucci and Adidas (user 2026-12-17: « met Jordan à la fin aussi, pareil pour Adidas,
   // pareil Gucci, je mettrai des cœurs pour les bons trucs »): the good ones come back up with ❤️ (js/tri.js, after this).
   // Adidas football jerseys left out: they are the Football tab, not fashion
-  const DATED_17 = [/\bjordan\b/, /\bgucci\b/];
+  // Jordan: all of them except the 5, 6, 11 and Travis Scott (user: « les Jordan sont tous moches sauf les 11, 5, 6 et Travis Scott »)
+  const DATED_17 = [/\bgucci\b/];
+  const isBadJordan = p => { const t = ((p.brand || '') + ' ' + (p.name || '')).toLowerCase(); return /\bjordan\b/.test(t) && !/jordan (5|6|11)\b/.test(t) && !/travis/.test(t); };
   const isAdidas = p => /\badidas\b/.test(((p.brand || '') + ' ' + (p.name || '')).toLowerCase()) && !/jersey/.test((p.article || '').toLowerCase());
   // Plain Mertra pieces (picked on the photos by Claude, user: « Mertra moyen, y a des trucs bien, le reste non »): the
   // standout ones (two-tone jacket, puffers, blue tracksuits, bags…) stay in the mix
@@ -66,7 +68,7 @@
   const matches = list => p => { const b = (p.brand || '').toLowerCase(), n = (p.name || '').toLowerCase(); return list.some(r => r.test(b) || r.test(n)); };
   const datedMatch = matches(DATED), isTrend = matches(TREND);
   const dated17 = matches(DATED_17);
-  const dated = p => DATED_IDS.has(p.id) || datedMatch(p) || dated17(p) || isAdidas(p);
+  const dated = p => DATED_IDS.has(p.id) || datedMatch(p) || dated17(p) || isAdidas(p) || isBadJordan(p);
   const trendy = p => isTrend(p) && !dated(p);   // e.g. « Stussy x Bape »: dated wins
 
   const now = new Date();
