@@ -83,6 +83,8 @@ window.I18N_DICT = {
  "How it works": "Como funciona",
  "from 725+ reviews on Trustpilot": "em +725 avaliações no Trustpilot",
  "Best Sellers": "Mais vendidos",
+ "New in": "Novidades",
+ "See all": "Ver tudo",
  "International": "Seleções",
  "Other clubs": "Outros clubes",
  "All": "Tudo",

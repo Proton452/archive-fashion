@@ -205,5 +205,7 @@ const Tri = (() => {
     box.querySelector('.tri-btn--best').classList.toggle('is-on', isBest(k, card._product));
   }
 
-  return { load, apply, badge, admin, pins, sync };
+  const choice = id => state.get(String(id));   // 'like' | 'dislike' | undefined
+
+  return { load, apply, badge, admin, pins, sync, choice };
 })();

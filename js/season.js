@@ -173,5 +173,5 @@
     return first.concat(items.filter(p => !fixed(p)));
   }
 
-  window.Season = { season, order, keepTop };
+  window.Season = { season, order, keepTop, dated };
 })();

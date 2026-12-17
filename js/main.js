@@ -844,6 +844,7 @@ function applyFilters() {
   const prevY = window.scrollY;
   const stickAt = shopBarStickPoint();
   renderProducts(filtered);
+  if (window.Shelves) Shelves.render(currentCategoryTab === 'all' && !searchQuery && !selectedFilters.size && !sortOrder);
   const targetY = (stickAt !== null && prevY > stickAt) ? stickAt : prevY;
   if (window.scrollY !== targetY) window.scrollTo({ top: targetY, behavior: 'instant' });
 }
@@ -933,6 +934,101 @@ function renderProducts(products) {
   appendNextBatch();
 }
 
+// ─── One product card (grid, and the rows above it: js/shelves.js) ───
+function makeCard(p, globalIdx, delay = 0) {
+  const name    = p.name    || '';
+  const displayName = window.localName ? localName(name, p.brand, p.article, formatName) : formatName(name);   // kind of item translated (js/names.js)
+  const brand   = p.brand   || '';
+  const price   = p.price   || '';
+  const image   = cloudinaryOptimize(
+    (p.imageDetoured && p.imageDetoured.toUpperCase() !== 'SKIP')
+      ? p.imageDetoured
+      : (p.image || '')
+  );
+  const link = p.lien || '';
+
+  const isFootball = CATEGORY_MAP.football.some(k => (p.article || '').toLowerCase().includes(k));
+
+  const card = link ? document.createElement('a') : document.createElement('article');
+  card.className = 'product-card fade-in';
+  card._product = p;   // for price updates on a currency switch
+  card.style.transitionDelay = `${delay}ms`;
+
+  var cardHref = link;
+  if (link) {
+    // A product link pasted without the invite code in the Google Sheet still earns it (cards, long-press copy)
+    if (/lovegobuy\.com\/product/.test(cardHref) && !/[?&]invite_code=/.test(cardHref)) cardHref += (cardHref.includes('?') ? '&' : '?') + 'invite_code=500EUROSOFFERED';
+    if (window.PARTNER_CODE) cardHref = cardHref.replace(/invite_code=[^&\s]+/, 'invite_code=' + window.PARTNER_CODE);
+    card.href   = cardHref;
+    card.target = '_blank';
+    card.rel    = 'noopener noreferrer';
+  }
+
+  card.addEventListener('click', e => {
+    if (_docScrolled) { e.preventDefault(); return; }
+    // Heart: add to / remove from favorites instead of opening Lovegobuy
+    if (e.target.closest('.product-card__fav')) {
+      e.preventDefault();
+      Favs.toggle(Favs.key(p));
+      return;
+    }
+    // Style thumbnails, "+N" or the space between them: open the photos window on that
+    // style (never Lovegobuy by a near miss)
+    if (e.target.closest('.card-styles')) {
+      e.preventDefault();
+      const style = e.target.closest('.card-style, .card-styles__more');
+      // Are the thumbnails used? (thumbnail / "+N" / space around them, phone or computer)
+      gaEvent('click_card_style', {
+        item_name: name,
+        target: !style ? 'around' : style.classList.contains('card-styles__more') ? 'more' : 'thumbnail',
+        device: window.matchMedia('(hover: hover)').matches ? 'computer' : 'phone',
+      });
+      card.classList.add('is-held');
+      if (window.RealPhotos) RealPhotos.open(p.id, { style: style ? +style.dataset.style : 0 });
+      return;
+    }
+    // Camera badge: open the real photos instead of Lovegobuy
+    if (e.target.closest('.product-card__photos')) {
+      e.preventDefault();
+      card.classList.add('is-held');   // stays zoomed behind the window (the mouse is now on the window)
+      if (window.RealPhotos) RealPhotos.open(p.id, { tab: 'qc' });   // Photos pill: straight to the real photos
+      return;
+    }
+    gaEvent('click_product', { item_name: name, item_id: Favs.key(p), item_brand: p.brand || '', price, item_type: p.article, source: card.dataset.shelf ? 'shelf_' + card.dataset.shelf : 'card' });   // shelf_best / shelf_new: rows above the catalogue (js/shelves.js)
+    if (window.ItemViews) ItemViews.select(p);
+    Recent.add(Favs.key(p));
+    if (isFootball && link && currentCategoryTab === 'football' && !jerseyPopupDismissed) {
+      e.preventDefault();
+      const popup = document.getElementById('jerseyPopup');
+      const confirm = document.getElementById('jerseyPopupConfirm');
+      confirm.href = cardHref;
+      popup.hidden = false;
+      rememberJerseyPopup();
+    }
+  });
+
+  card.innerHTML = `
+    <div class="product-card__image">
+      ${image
+        ? `<img src="${escapeAttr(image)}" alt="${escapeAttr(displayName)}" decoding="async"${globalIdx >= 8 ? ' loading="lazy"' : ''}>`
+        : `<div class="product-card__image-placeholder">No image</div>`
+      }
+      ${Favs.badge(p)}
+      ${Tri.badge(p)}
+      ${p.qc ? `<span class="product-card__photos" role="button" tabindex="0" aria-label="${escapeAttr(t('See real photos'))}">${GALLERY_ICON}<span>${escapeHTML(t('Photos'))}</span></span>` : ''}
+    </div>
+    <div class="product-card__info">
+      <h3 class="product-card__name" data-tooltip="${escapeAttr(displayName)}">${escapeHTML(displayName)}</h3>
+      <div class="product-card__row">
+        ${price ? `<span class="product-card__price">${escapeHTML(price)}</span>` : ''}
+        ${window.CardStyles ? CardStyles.html(p) : ''}
+      </div>
+    </div>
+  `;
+  return card;
+}
+window.makeCard = makeCard;
+
 // ─── Append Next Batch (infinite scroll) ─────────
 function appendNextBatch(size = PAGE_SIZE, more = false) {   // more: other chunks follow (appendInChunks)
   const batch = visibleProducts.slice(displayedCount, displayedCount + size);
@@ -944,97 +1040,7 @@ function appendNextBatch(size = PAGE_SIZE, more = false) {   // more: other chun
   const newCards   = [];
 
   batch.forEach((p, i) => {
-    const globalIdx = batchStart + i;
-    const name    = p.name    || '';
-    const displayName = window.localName ? localName(name, p.brand, p.article, formatName) : formatName(name);   // kind of item translated (js/names.js)
-    const brand   = p.brand   || '';
-    const price   = p.price   || '';
-    const image   = cloudinaryOptimize(
-      (p.imageDetoured && p.imageDetoured.toUpperCase() !== 'SKIP')
-        ? p.imageDetoured
-        : (p.image || '')
-    );
-    const link = p.lien || '';
-
-    const isFootball = CATEGORY_MAP.football.some(k => (p.article || '').toLowerCase().includes(k));
-
-    const card = link ? document.createElement('a') : document.createElement('article');
-    card.className = 'product-card fade-in';
-    card._product = p;   // for price updates on a currency switch
-    card.style.transitionDelay = `${((batchStart + i) % numColumns) * 60}ms`;
-
-    var cardHref = link;
-    if (link) {
-      // A product link pasted without the invite code in the Google Sheet still earns it (cards, long-press copy)
-      if (/lovegobuy\.com\/product/.test(cardHref) && !/[?&]invite_code=/.test(cardHref)) cardHref += (cardHref.includes('?') ? '&' : '?') + 'invite_code=500EUROSOFFERED';
-      if (window.PARTNER_CODE) cardHref = cardHref.replace(/invite_code=[^&\s]+/, 'invite_code=' + window.PARTNER_CODE);
-      card.href   = cardHref;
-      card.target = '_blank';
-      card.rel    = 'noopener noreferrer';
-    }
-
-    card.addEventListener('click', e => {
-      if (_docScrolled) { e.preventDefault(); return; }
-      // Heart: add to / remove from favorites instead of opening Lovegobuy
-      if (e.target.closest('.product-card__fav')) {
-        e.preventDefault();
-        Favs.toggle(Favs.key(p));
-        return;
-      }
-      // Style thumbnails, "+N" or the space between them: open the photos window on that
-      // style (never Lovegobuy by a near miss)
-      if (e.target.closest('.card-styles')) {
-        e.preventDefault();
-        const style = e.target.closest('.card-style, .card-styles__more');
-        // Are the thumbnails used? (thumbnail / "+N" / space around them, phone or computer)
-        gaEvent('click_card_style', {
-          item_name: name,
-          target: !style ? 'around' : style.classList.contains('card-styles__more') ? 'more' : 'thumbnail',
-          device: window.matchMedia('(hover: hover)').matches ? 'computer' : 'phone',
-        });
-        card.classList.add('is-held');
-        if (window.RealPhotos) RealPhotos.open(p.id, { style: style ? +style.dataset.style : 0 });
-        return;
-      }
-      // Camera badge: open the real photos instead of Lovegobuy
-      if (e.target.closest('.product-card__photos')) {
-        e.preventDefault();
-        card.classList.add('is-held');   // stays zoomed behind the window (the mouse is now on the window)
-        if (window.RealPhotos) RealPhotos.open(p.id, { tab: 'qc' });   // Photos pill: straight to the real photos
-        return;
-      }
-      gaEvent('click_product', { item_name: name, item_id: Favs.key(p), item_brand: p.brand || '', price, item_type: p.article, source: 'card' });
-      if (window.ItemViews) ItemViews.select(p);
-      Recent.add(Favs.key(p));
-      if (isFootball && link && currentCategoryTab === 'football' && !jerseyPopupDismissed) {
-        e.preventDefault();
-        const popup = document.getElementById('jerseyPopup');
-        const confirm = document.getElementById('jerseyPopupConfirm');
-        confirm.href = cardHref;
-        popup.hidden = false;
-        rememberJerseyPopup();
-      }
-    });
-
-    card.innerHTML = `
-      <div class="product-card__image">
-        ${image
-          ? `<img src="${escapeAttr(image)}" alt="${escapeAttr(displayName)}" decoding="async"${globalIdx >= 8 ? ' loading="lazy"' : ''}>`
-          : `<div class="product-card__image-placeholder">No image</div>`
-        }
-        ${Favs.badge(p)}
-        ${Tri.badge(p)}
-        ${p.qc ? `<span class="product-card__photos" role="button" tabindex="0" aria-label="${escapeAttr(t('See real photos'))}">${GALLERY_ICON}<span>${escapeHTML(t('Photos'))}</span></span>` : ''}
-      </div>
-      <div class="product-card__info">
-        <h3 class="product-card__name" data-tooltip="${escapeAttr(displayName)}">${escapeHTML(displayName)}</h3>
-        <div class="product-card__row">
-          ${price ? `<span class="product-card__price">${escapeHTML(price)}</span>` : ''}
-          ${window.CardStyles ? CardStyles.html(p) : ''}
-        </div>
-      </div>
-    `;
-
+    const card = makeCard(p, batchStart + i, ((batchStart + i) % numColumns) * 60);
     fragment.appendChild(card);
     newCards.push(card);
   });

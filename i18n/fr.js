@@ -84,6 +84,8 @@ window.I18N_DICT = {
  "How it works": "Comment ça marche",
  "from 725+ reviews on Trustpilot": "d'après +725 avis Trustpilot",
  "Best Sellers": "Meilleures ventes",
+ "New in": "Nouveautés",
+ "See all": "Voir tout",
  "International": "International",
  "Other clubs": "Autres clubs",
  "All": "Tout",
