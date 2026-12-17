@@ -55,7 +55,8 @@
   // pareil Gucci, je mettrai des cœurs pour les bons trucs »): the good ones come back up with ❤️ (js/tri.js, after this).
   // Adidas football jerseys left out: they are the Football tab, not fashion
   // Jordan: all of them except the 5, 6, 11 and Travis Scott (user: « les Jordan sont tous moches sauf les 11, 5, 6 et Travis Scott »)
-  const DATED_17 = [/\bgucci\b/];
+  // + Balenciaga (user, same day: « met Balenciaga à la fin aussi sauf ceux que j'ai mis en favori » = his ❤️ of the sort mode, put back up by js/tri.js)
+  const DATED_17 = [/\bgucci\b/, /\bbalenciaga\b/];
   const isBadJordan = p => { const t = ((p.brand || '') + ' ' + (p.name || '')).toLowerCase(); return /\bjordan\b/.test(t) && !/jordan (5|6|11)\b/.test(t) && !/travis/.test(t); };
   const isAdidas = p => /\badidas\b/.test(((p.brand || '') + ' ' + (p.name || '')).toLowerCase()) && !/jersey/.test((p.article || '').toLowerCase());
   // Plain Mertra pieces (picked on the photos by Claude, user: « Mertra moyen, y a des trucs bien, le reste non »): the
