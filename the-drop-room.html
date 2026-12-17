@@ -457,14 +457,28 @@
     x: 'https://x.com/thedroproomfr',
     referral: 'https://www.lovegobuy.com/login/signup/?invite_code=' + CODE
   };
-  // Pieces in the ribbon: photo id on the Bunny host, LoveGoBuy item id (the card opens that piece in the catalogue: /football#p=<id>,
-  // its window with the real photos, js/photos.js; buy button with the FOOTBALL code), brand, price in yuan (in € as the site: floor(¥ × 0.1413))
-  var IMG = 'https://photostore.b-cdn.net/products/';
+  // Pieces in the ribbon: the owner's ❤️ of the sort mode, from /api/picks (14 a week, a new mix every Monday) —
+  // [photo url, LoveGoBuy item id (the card opens that piece in the catalogue: /football#p=<id>, its window with the
+  // real photos, js/photos.js; buy button with the FOOTBALL code), brand, price in yuan (in € as the site: floor(¥ × 0.1413)), 'zoom'?].
+  // Shown at once: the list saved at the last visit, else this one (his ❤️ of 2026-12-17); the fresh list replaces it
+  // only if it comes before the ribbon appears (no jump in front of the visitor), and is saved for next time
   var PICKS = [
-    ['7801811950', '7805959373', 'AMI Paris', 174], ['7801734120', '7806013685', 'Jordan 4', 595], ['7801705406', '7808953488', 'Canada Goose', 200],
-    ['7801755940', '7805909525', 'On Running', 251, 'zoom'], ['7801706686', '7806045639', 'AC Milan', 108], ['7816976112', '7816993838', 'Stone Island', 646],
-    ['7798791709', '7805984829', 'Essentials', 73], ['7801782196', '7808996778', 'Moncler', 170], ['7842576428', '7839574267', 'Stone Island', 323], ['7801708794', '7809015758', 'Asics', 340, 'zoom']
+    ['https://photostore.b-cdn.net/products/7801728036.webp', '7808903434', 'Adidas', 275, 'zoom'],
+    ['https://photostore.b-cdn.net/products/7896854337.webp', '7899981758', 'Supreme', 320],
+    ['https://photostore.b-cdn.net/products/7801729224.webp', '7806024301', 'Ralph Lauren', 399],
+    ['https://photostore.b-cdn.net/products/7798647269.webp', '7809045622', 'Balenciaga', 326],
+    ['https://photostore.b-cdn.net/products/7840517117.webp', '7840584349', 'Gucci', 270],
+    ['https://photostore.b-cdn.net/products/7801700624.webp', '7808941480', 'Adidas', 151],
+    ['https://photostore.b-cdn.net/products/7798736785.webp', '7808975248', 'Ralph Lauren', 39],
+    ['https://photostore.b-cdn.net/products/7801800012.webp', '7808983116', 'Goyard', 160],
+    ['https://photostore.b-cdn.net/products/7798760901.webp', '7805965385', 'Goyard', 60],
+    ['https://photostore.b-cdn.net/products/7842467370.webp', '7839463331', 'Thom Browne', 238],
+    ['https://photostore.b-cdn.net/products/7798759623.webp', '7808953328', 'Enfants Riches Déprimés', 308],
+    ['https://photostore.b-cdn.net/products/7842588188.webp', '7842608118', 'Prada', 238],
+    ['https://photostore.b-cdn.net/products/7801702808.webp', '7808945520', 'Under Armour', 430, 'zoom'],
+    ['https://photostore.b-cdn.net/products/7798803741.webp', '7808977020', 'C.P. Company', 300]
   ];
+  try { var kept = JSON.parse(localStorage.getItem('tdr-picks') || 'null'); if (kept && kept.length >= 6) PICKS = kept; } catch (e) {}
   var T = {
     fr: {
       live: 'Via LoveGoBuy',
@@ -538,11 +552,21 @@
   $('#xBig').href = CONFIG.x;
   $('#y').textContent = new Date().getFullYear();
 
-  var one = PICKS.map(function (p) {
-    return '<a class="pick' + (p[4] ? ' ' + p[4] : '') + '" href="' + CONFIG.catalog + '#p=' + p[1] + '"><div class="pin"><figure><img src="' + IMG + p[0] + '.webp" alt="" width="132" height="132"></figure>'
-      + '<span><i>' + p[2] + '</i><b>' + Math.floor(p[3] * 0.1413) + ' €</b></span></div></a>';
-  }).join('');
-  $('#track').innerHTML = one + one.replace(/<a class/g, '<a tabindex="-1" aria-hidden="true" class');   // second copy: the loop joins up
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  function ribbon(list) {
+    var one = list.map(function (p) {
+      return '<a class="pick' + (p[4] ? ' zoom' : '') + '" href="' + CONFIG.catalog + '#p=' + encodeURIComponent(p[1]) + '"><div class="pin"><figure><img src="' + esc(p[0]) + '" alt="" width="132" height="132"></figure>'
+        + '<span><i>' + esc(p[2]) + '</i><b>' + Math.floor(p[3] * 0.1413) + ' €</b></span></div></a>';
+    }).join('');
+    $('#track').innerHTML = one + one.replace(/<a class/g, '<a tabindex="-1" aria-hidden="true" class');   // second copy: the loop joins up
+  }
+  ribbon(PICKS);
+  var picksAt = Date.now();
+  fetch('/api/picks').then(function (r) { return r.ok ? r.json() : null; }).then(function (list) {
+    if (!list || list.length < 6 || !list.every(function (p) { return /^https:\/\/photostore\.b-cdn\.net\//.test(p[0]) && /^\d+$/.test(p[1]); })) return;
+    try { localStorage.setItem('tdr-picks', JSON.stringify(list)); } catch (e) {}
+    if (Date.now() - picksAt < 550 && JSON.stringify(list) !== JSON.stringify(PICKS)) ribbon(list);   // before the ribbon shows
+  }).catch(function () {});
 
   function setLang(l) {
     var t = T[l];
