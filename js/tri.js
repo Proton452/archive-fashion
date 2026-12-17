@@ -1,0 +1,151 @@
+/* ==============================================
+   Sort mode (user, 2026-12-17): the owner sorts the catalogue by hand.
+   - Everyone: items liked in the "Tri" tab of the Google Sheet (/api/tri) are mixed into the first
+     120 cards (more room if there are many), disliked ones go to the end of the clothes, like the
+     dated pieces of js/season.js. The sheet's Positions still win (applied after).
+   - The owner only (key saved by /tri/<key>, tri.html): two buttons on each card, ❤️ liked and
+     👎 disliked (tap again = undo), written to the sheet by POST /api/tri; a pill at the bottom
+     with the counts and "Quit". Nothing changes for visitors.
+   Tri.load() never holds the grid back: after 3 s (or an error) → nothing.
+============================================== */
+
+const Tri = (() => {
+  const TIMEOUT_MS = 3000;
+  const TOP = 120;            // liked items go somewhere in the first TOP cards
+  const DISLIKED_FROM = 0.7;  // disliked: in the last 30 % of the clothes
+  const PAGE = /women/.test(location.pathname) ? 'women' : 'men';
+
+  let key = null;
+  try { key = localStorage.getItem('tri-key'); } catch (e) {}
+  const admin = !!key;
+  const state = new Map();   // id → 'like' | 'dislike' (the owner's view, updated at each tap)
+
+  function load() {
+    const ctrl  = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+    // The owner skips the 30 s cache, to see the last taps after a reload
+    return fetch('/api/tri' + (admin ? '?t=' + Date.now() : ''), { signal: ctrl.signal })
+      .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+      .then(d => {
+        const t = { like: new Set((d.like || []).map(String)), dislike: new Set((d.dislike || []).map(String)) };
+        t.like.forEach(id => state.set(id, 'like'));
+        t.dislike.forEach(id => state.set(id, 'dislike'));
+        return t;
+      })
+      .catch(err => { console.warn('[Lovio] Tri not loaded:', err); return { like: new Set(), dislike: new Set() }; })
+      .finally(() => { clearTimeout(timer); updatePill(); });
+  }
+
+  // items: the page's order; end: where the non-fashion tail starts
+  function apply(items, t, end = items.length) {
+    if (!t || (!t.like.size && !t.dislike.size)) return items;
+    const id = p => String(p.id || '');
+    const liked = [], disliked = [], rest = [];
+    let tail = 0;
+    items.forEach((p, i) => {
+      if (t.like.has(id(p))) liked.push(p);
+      else if (t.dislike.has(id(p))) disliked.push(p);
+      else { rest.push(p); if (i >= end) tail++; }
+    });
+    const clothes = rest.slice(0, rest.length - tail), after = rest.slice(rest.length - tail);
+    // Disliked: random places in the last 30 % of the clothes
+    const from = Math.floor(clothes.length * DISLIKED_FROM);
+    disliked.forEach(p => clothes.splice(from + Math.floor(Math.random() * (clothes.length - from + 1)), 0, p));
+    // Liked: random places among the first TOP cards (TOP + half of them if there are many)
+    const room = Math.max(TOP, Math.ceil(liked.length * 1.5));
+    const head = clothes.splice(0, Math.max(0, room - liked.length));
+    liked.forEach(p => head.splice(Math.floor(Math.random() * (head.length + 1)), 0, p));
+    return head.concat(clothes, after);
+  }
+
+  // ─── Owner only: buttons on the cards ───
+  const HEART = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8.25c0-2.49-2.1-4.5-4.69-4.5-1.93 0-3.6 1.13-4.31 2.73-.72-1.6-2.38-2.73-4.31-2.73C5.1 3.75 3 5.76 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>';
+  const DOWN  = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>';
+
+  function badge(p) {
+    const k = String(p.id || '');
+    if (!admin || !/^\d{6,}$/.test(k)) return '';
+    const s = state.get(k);
+    return `<span class="tri-btns" data-tri="${k}">` +
+      `<span class="tri-btn tri-btn--like${s === 'like' ? ' is-on' : ''}" role="button" tabindex="0" aria-label="Aimé">${HEART}</span>` +
+      `<span class="tri-btn tri-btn--dislike${s === 'dislike' ? ' is-on' : ''}" role="button" tabindex="0" aria-label="Pas aimé">${DOWN}</span></span>`;
+  }
+
+  function paint(k) {
+    const s = state.get(k);
+    document.querySelectorAll(`.tri-btns[data-tri="${k}"]`).forEach(el => {
+      el.querySelector('.tri-btn--like').classList.toggle('is-on', s === 'like');
+      el.querySelector('.tri-btn--dislike').classList.toggle('is-on', s === 'dislike');
+    });
+    updatePill();
+  }
+
+  function note(text) {
+    const pill = document.getElementById('triPill');
+    if (!pill) return;
+    pill.querySelector('.tri-pill__msg').textContent = text;
+    clearTimeout(note.t);
+    note.t = setTimeout(updatePill, 2500);
+  }
+
+  function choose(btn) {
+    const box = btn.closest('.tri-btns');
+    const k = box.dataset.tri;
+    const want = btn.classList.contains('tri-btn--like') ? 'like' : 'dislike';
+    const before = state.get(k);
+    const choice = before === want ? 'none' : want;
+    choice === 'none' ? state.delete(k) : state.set(k, choice);
+    paint(k);
+    const card = box.closest('.product-card');
+    const name = card && card._product ? (card._product.name || '') : '';
+    fetch('/api/tri', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key, id: k, choice, name, page: PAGE }) })
+      .then(r => { if (!r.ok) throw new Error(r.status); })
+      .catch(err => {
+        before ? state.set(k, before) : state.delete(k);   // not saved: back as it was
+        paint(k);
+        note(String(err.message) === '403' ? 'Clé refusée : rouvre ton lien /tri/…' : 'Pas enregistré, réessaie');
+      });
+  }
+
+  function updatePill() {
+    if (!admin) return;
+    let pill = document.getElementById('triPill');
+    if (!pill) {
+      if (!document.body) return;
+      pill = document.createElement('div');
+      pill.id = 'triPill';
+      pill.className = 'tri-pill';
+      pill.innerHTML = '<span class="tri-pill__msg"></span><button type="button" class="tri-pill__quit">Quitter</button>';
+      document.body.appendChild(pill);
+      pill.querySelector('.tri-pill__quit').addEventListener('click', () => {
+        try { localStorage.removeItem('tri-key'); } catch (e) {}
+        location.reload();
+      });
+    }
+    let like = 0, dislike = 0;
+    state.forEach(v => v === 'like' ? like++ : dislike++);
+    pill.querySelector('.tri-pill__msg').textContent = `Mode tri · ❤️ ${like} · 👎 ${dislike}`;
+  }
+
+  if (admin) {
+    document.documentElement.classList.add('tri-mode');
+    // Capture: before the card's own click (which would open Lovegobuy)
+    const onTap = e => {
+      const btn = e.target.closest && e.target.closest('.tri-btn');
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.type === 'click') choose(btn);
+    };
+    document.addEventListener('click', onTap, true);
+    document.addEventListener('keydown', e => {
+      const btn = e.target.closest && e.target.closest('.tri-btn');
+      if (btn && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); choose(btn); }
+    }, true);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', updatePill);
+    else updatePill();
+  }
+
+  return { load, apply, badge, admin };
+})();

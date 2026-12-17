@@ -16,6 +16,7 @@ const SHEET_ID  = '1w2N8A0f_xnmU3O1l-tFTiaC3Kp6GyjVBpjVscvCDk8M';
 const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv`;
 const BEST_URL  = `${SHEET_URL}&sheet=${encodeURIComponent('Best sellers')}`;
 const POSITIONS_URL = `${SHEET_URL}&sheet=Positions`;
+const TRI_URL = `${SHEET_URL}&sheet=Tri`;
 const CACHE_MS  = 5 * 60 * 1000;
 const BEST_CACHE_MS = 30 * 1000;   // same as /api/best-sellers
 
@@ -190,6 +191,26 @@ async function loadPositions() {
   return pins;
 }
 
+// "Tri" tab (sort mode, js/tri.js): a row = « Aimé » or « Pas aimé » in a cell + the Lovegobuy link
+// (or id) in another. Written by the sort mode's buttons (api/tri.js → scripts/tri-sheet.gs), also by hand.
+// The first row of an item wins → { like: [ids], dislike: [ids] }
+async function loadTri() {
+  const like = [], dislike = [], seen = new Set();
+  for (const row of await loadTab(TRI_URL)) {
+    let id = null, choice = null;
+    for (const cell of row) {
+      const c = cell.trim().toLowerCase();
+      if (/^(pas aimé|pas aime|dislike|👎)$/.test(c)) choice = 'dislike';
+      else if (/^(aimé|aime|like|❤️|❤)$/.test(c)) choice = 'like';
+      else id = id || itemIdIn(cell);
+    }
+    if (!id || !choice || seen.has(id)) continue;
+    seen.add(id);
+    (choice === 'like' ? like : dislike).push(id);
+  }
+  return { like, dislike };
+}
+
 async function getCatalog() {
   if (!fileProducts) fileProducts = loadFiles();
   if (Date.now() - sheetCache.at >= CACHE_MS) {
@@ -261,4 +282,4 @@ function searchProducts(products, { query = '', gender, maxCny } = {}) {
   return scored.slice(0, 6).map(s => s.p);
 }
 
-module.exports = { getCatalog, searchProducts, loadSheetJerseys, loadBestSellerIds, loadPositions };
+module.exports = { getCatalog, searchProducts, loadSheetJerseys, loadBestSellerIds, loadPositions, loadTri };

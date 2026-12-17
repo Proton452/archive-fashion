@@ -11,7 +11,7 @@
   // menu instead ("Copy Link"…, css/style.css, same @supports test), so this script stays out of the way.
   if (window.CSS && CSS.supports && CSS.supports('-webkit-touch-callout', 'none')) return;
   const HOLD_MS = 500, MOVE_PX = 10;
-  const SKIP = '.product-card__fav, .product-card__photos, .card-styles';
+  const SKIP = '.product-card__fav, .product-card__photos, .card-styles, .tri-btns';
   let card = null, timer = 0, ready = false, x = 0, y = 0, blockClickUntil = 0;
 
   const t = s => (window.t ? window.t(s) : s);

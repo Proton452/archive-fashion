@@ -420,9 +420,9 @@ async function loadProducts() {
   grid.innerHTML = '';
 
   try {
-    const [catalog, best, pins] = await Promise.all([fetchCatalog(CATALOG_URL), BestSellers.load(), Positions.load()]);
+    const [catalog, best, pins, tri] = await Promise.all([fetchCatalog(CATALOG_URL), BestSellers.load(), Positions.load(), Tri.load()]);
     BestSellers.mark(catalog.items, best);   // picked in the sheet (js/best-sellers.js)
-    allProducts = Positions.apply(Season.keepTop(Positions.apply(Season.order(catalog.items, catalog.end), pins, catalog.end), catalog.top), pins, catalog.end);   // in-season clothes first (js/season.js), then the places chosen in the sheet (js/positions.js)
+    allProducts = Positions.apply(Tri.apply(Season.keepTop(Positions.apply(Season.order(catalog.items, catalog.end), pins, catalog.end), catalog.top), tri, catalog.end), pins, catalog.end);   // in-season clothes first (js/season.js), then the places chosen in the sheet (js/positions.js)
 
     loading.style.display = 'none';
     generateFilterDropdown();
@@ -756,6 +756,7 @@ function appendNextBatch(size = PAGE_SIZE, more = false) {   // more: other chun
           : `<div class="product-card__image-placeholder">No image</div>`
         }
         ${Favs.badge(p)}
+        ${Tri.badge(p)}
         ${p.qc ? `<span class="product-card__photos" role="button" tabindex="0" aria-label="${escapeAttr(t('See real photos'))}">${GALLERY_ICON}<span>${escapeHTML(t('Photos'))}</span></span>` : ''}
       </div>
       <div class="product-card__info">

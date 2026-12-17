@@ -6046,3 +6046,62 @@ html.t-nohalo .halo-bg { display: none !important; }
 html.t-nofar .product-card.is-far { content-visibility: visible !important; }
 html.t-nofade .fade-in { opacity: 1 !important; transform: none !important; transition: none !important; }
 html.t-nothumbs .card-styles { display: none !important; }
+
+/* ─── Sort mode (js/tri.js, owner only): ❤️ liked / 👎 disliked on each card, pill at the bottom ─── */
+.tri-btns {
+  position: absolute;
+  bottom: 8px;
+  inset-inline-end: 8px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+}
+.tri-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 8px rgba(36, 27, 25, 0.16);
+  color: #8A8180;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  transition: background-color 0.15s, color 0.15s, transform 0.12s var(--ease-out);
+}
+.tri-btn:active { transform: scale(0.9); }
+.tri-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.tri-btn--like.is-on { background: var(--accent); color: #fff; }
+.tri-btn--like.is-on svg { fill: currentColor; }
+.tri-btn--dislike.is-on { background: var(--text); color: #fff; }
+.product-card:has(.tri-btn--like.is-on) { box-shadow: 0 0 0 2px var(--accent); }
+.product-card:has(.tri-btn--dislike.is-on) .product-card__image img { opacity: 0.45; }
+.tri-pill {
+  position: fixed;
+  left: 50%;
+  top: calc(var(--nav-top, 14px) + 64px);
+  transform: translateX(-50%);
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 999px;
+  background: var(--text);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(36, 27, 25, 0.25);
+}
+.tri-pill__quit {
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}

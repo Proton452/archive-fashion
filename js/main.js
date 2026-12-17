@@ -557,13 +557,13 @@ async function loadProducts() {
 
   try {
     const footballTeams = fetch(FOOTBALL_URL).then(r => r.ok ? r.json() : {}).catch(() => ({}));
-    const [catalog, jerseys, best, pins, teams] = await Promise.all([fetchCatalog(CATALOG_URL), fetchSheetJerseys(), BestSellers.load(), Positions.load(), footballTeams]);
+    const [catalog, jerseys, best, pins, teams, tri] = await Promise.all([fetchCatalog(CATALOG_URL), fetchSheetJerseys(), BestSellers.load(), Positions.load(), footballTeams, Tri.load()]);
     BestSellers.mark(catalog.items, best);   // picked in the sheet (js/best-sellers.js)
     catalog.items.forEach(p => { if (teams[p.id]) p.teams = teams[p.id]; });
     jerseys.forEach(p => { p.teams = Football.classify(p.name); });
     // Search: "chelsea" also finds the CSV jerseys only called "Adidas Jersey"
     [...catalog.items, ...jerseys].forEach(p => { if (p.teams) p.teamNames = p.teams.map(id => Football.team(id).name).join(' '); });
-    const ordered = Positions.apply(Season.keepTop(Positions.apply(Season.order(catalog.items, catalog.end), pins, catalog.end), catalog.top), pins, catalog.end);   // places chosen in the sheet (js/positions.js)
+    const ordered = Positions.apply(Tri.apply(Season.keepTop(Positions.apply(Season.order(catalog.items, catalog.end), pins, catalog.end), catalog.top), tri, catalog.end), pins, catalog.end);   // + liked / disliked in the sheet's Tri tab (js/tri.js)   // places chosen in the sheet (js/positions.js)
     allProducts = deduplicateProducts(mixIn(ordered, jerseys, catalog.end));
 
     loading.style.display = 'none';
@@ -990,6 +990,7 @@ function appendNextBatch(size = PAGE_SIZE, more = false) {   // more: other chun
           : `<div class="product-card__image-placeholder">No image</div>`
         }
         ${Favs.badge(p)}
+        ${Tri.badge(p)}
         ${p.qc ? `<span class="product-card__photos" role="button" tabindex="0" aria-label="${escapeAttr(t('See real photos'))}">${GALLERY_ICON}<span>${escapeHTML(t('Photos'))}</span></span>` : ''}
       </div>
       <div class="product-card__info">

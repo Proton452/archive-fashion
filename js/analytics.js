@@ -31,6 +31,8 @@
   ['nofar', 'nofade', 'nothumbs'].forEach(n => { if (T(n)) document.documentElement.classList.add('t-' + n); });   // ?t=nofar / nofade / nothumbs (2nd round)
 
   function start() {
+    // Owner in sort mode (js/tri.js): not counted
+    try { if (localStorage.getItem('tri-key')) return; } catch (e) {}
     // Page prepared in advance on hover (speculation rules): count it only once really opened
     if (document.prerendering) { document.addEventListener('prerenderingchange', start, { once: true }); return; }
     // Men / Women carry the gtag.js tag in their <head>; the other pages (Reviews, How to order, FAQ,
