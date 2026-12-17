@@ -320,12 +320,45 @@ const preloadObserver = new IntersectionObserver(entries => {
 // crossed the 2 500 px line and showed / hid in turn, in a loop, and every card on screen jumped ~55 px up and down
 // (user, 2026-12-15: « des articles qui bougent tout seuls vers le haut »). Reads first, then writes (one layout only)
 const farObserver = 'contentVisibility' in document.documentElement.style ? new IntersectionObserver(entries => {
-  const h = entries.map(e => e.isIntersecting ? 0 : e.target.offsetHeight);
+  const h = entries.map(e => e.isIntersecting || e.target._kids ? 0 : e.target.offsetHeight);
   entries.forEach((e, i) => {
     if (h[i]) e.target.style.setProperty('--far-h', h[i] + 'px');
+    if (e.isIntersecting) unparkCard(e.target); else if (h[i]) parkCard(e.target);
     e.target.classList.toggle('is-far', !e.isIntersecting);
   });
 }, { rootMargin: '2500px 0px' }) : null;
+
+// A far card is also emptied: its insides (photo, name, price, buttons…) are kept aside and put back as it comes
+// within 2 500 px. Deep in the catalogue the page held ~80,000 elements and every frame of the scroll got slower
+// (user, 2026-12-17: « quand on scroll en bas ça bug, le site est lent »); now only the cards near the screen have
+// insides. On the way back, what may have changed meanwhile (price / name after a language or currency switch,
+// favourite heart, sort-mode buttons) is set again
+function parkCard(card) {
+  if (card._kids || !card.firstChild || card.contains(document.activeElement)) return;
+  const kids = document.createDocumentFragment();
+  while (card.firstChild) kids.appendChild(card.firstChild);
+  card._kids = kids;
+  if (window.ItemViews && ItemViews.park) ItemViews.park(card);
+}
+function unparkCard(card) {
+  const kids = card._kids;
+  if (!kids) return;
+  card._kids = null;
+  card.appendChild(kids);
+  if (window.ItemViews && ItemViews.unpark) ItemViews.unpark(card);
+  const p = card._product;
+  if (!p) return;
+  const priceEl = card.querySelector('.product-card__price');
+  if (priceEl && p.price && priceEl.textContent !== p.price) priceEl.textContent = p.price;
+  const nameEl = card.querySelector('.product-card__name');
+  if (nameEl && window.localName) {
+    const dn = localName(p.name || '', p.brand, p.article, formatName);
+    if (nameEl.textContent !== dn) { nameEl.textContent = dn; nameEl.dataset.tooltip = dn; }
+  }
+  const fav = card.querySelector('.product-card__fav');
+  if (fav && window.Favs) { const on = Favs.has(fav.dataset.fav); fav.classList.toggle('is-on', on); fav.setAttribute('aria-pressed', on); }
+  if (window.Tri && Tri.sync) Tri.sync(card);
+}
 
 // ─── Sentinel: infinite scroll ───────────────────
 const sentinel = document.createElement('div');

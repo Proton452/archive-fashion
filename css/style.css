@@ -6048,14 +6048,22 @@ html.t-nofade .fade-in { opacity: 1 !important; transform: none !important; tran
 html.t-nothumbs .card-styles { display: none !important; }
 
 /* ─── Sort mode (js/tri.js, owner only): ❤️ liked / 👎 disliked on each card, pill at the bottom ─── */
-.tri-btns {
+.tri-btns {   /* covers the photo (no :has() on the card: it re-checked every image of the page at each scroll) */
   position: absolute;
-  bottom: 8px;
-  inset-inline-end: 8px;
+  inset: 0;
   z-index: 2;
   display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
   gap: 6px;
+  padding: 8px;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: background-color 0.15s;
 }
+.tri-btns > * { pointer-events: auto; }
+.tri-btns.is-like { box-shadow: inset 0 0 0 2px var(--accent); }
+.tri-btns.is-dis { background: rgba(255, 255, 255, 0.55); }
 .tri-btn {
   display: flex;
   align-items: center;
@@ -6076,8 +6084,6 @@ html.t-nothumbs .card-styles { display: none !important; }
 .tri-btn--like.is-on { background: var(--accent); color: #fff; }
 .tri-btn--like.is-on svg { fill: currentColor; }
 .tri-btn--dislike.is-on { background: var(--text); color: #fff; }
-.product-card:has(.tri-btn--like.is-on) { box-shadow: 0 0 0 2px var(--accent); }
-.product-card:has(.tri-btn--dislike.is-on) .product-card__image img { opacity: 0.45; }
 .tri-pill {
   position: fixed;
   left: 50%;

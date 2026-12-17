@@ -84,6 +84,16 @@
   window.addEventListener('pagehide', flush);
 
   window.ItemViews = {
+    // A far card emptied by main.js / women.js (parkCard): not watched while far (thousands of cards passed quickly
+    // stayed watched and slowed every frame of the scroll); watched again when put back, unless already counted
+    park(card) {
+      if (timers.has(card)) { clearTimeout(timers.get(card)); timers.delete(card); }
+      io.unobserve(card);
+    },
+    unpark(card) {
+      const id = card._product && toItem(card._product).item_id;
+      if (!id || !counted.has(id)) io.observe(card);
+    },
     // Click on a product card. A card clicked before its 1 s is up still counts as seen
     // (no item with more clicks than views); pending views go first.
     select(p) {

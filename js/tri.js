@@ -72,7 +72,7 @@ const Tri = (() => {
     const k = String(p.id || '');
     if (!admin || !/^\d{6,}$/.test(k)) return '';
     const s = state.get(k);
-    return `<span class="tri-btns" data-tri="${k}">` +
+    return `<span class="tri-btns${s === 'like' ? ' is-like' : s === 'dislike' ? ' is-dis' : ''}" data-tri="${k}">` +
       `<span class="tri-btn tri-btn--like${s === 'like' ? ' is-on' : ''}" role="button" tabindex="0" aria-label="Aimé">${HEART}</span>` +
       `<span class="tri-btn tri-btn--dislike${s === 'dislike' ? ' is-on' : ''}" role="button" tabindex="0" aria-label="Pas aimé">${DOWN}</span>` +
       `<span class="tri-btn tri-btn--best${isBest(k, p) ? ' is-on' : ''}" role="button" tabindex="0" aria-label="Best seller">${STAR}</span></span>`;
@@ -81,6 +81,8 @@ const Tri = (() => {
   function paint(k) {
     const s = state.get(k);
     document.querySelectorAll(`.tri-btns[data-tri="${k}"]`).forEach(el => {
+      el.classList.toggle('is-like', s === 'like');
+      el.classList.toggle('is-dis', s === 'dislike');
       el.querySelector('.tri-btn--like').classList.toggle('is-on', s === 'like');
       el.querySelector('.tri-btn--dislike').classList.toggle('is-on', s === 'dislike');
     });
@@ -179,5 +181,17 @@ const Tri = (() => {
   // The sheet's places, for the last pass after apply(): a 👎 beats a place chosen in the Positions tab
   const pins = (all, t) => t && t.dislike.size ? all.filter(([, id]) => !t.dislike.has(String(id))) : all;
 
-  return { load, apply, badge, admin, pins };
+  // A card put back on the page (main.js / women.js empty the far ones): its buttons as they are now
+  function sync(card) {
+    const box = admin && card.querySelector('.tri-btns');
+    if (!box) return;
+    const k = box.dataset.tri, s = state.get(k);
+    box.classList.toggle('is-like', s === 'like');
+    box.classList.toggle('is-dis', s === 'dislike');
+    box.querySelector('.tri-btn--like').classList.toggle('is-on', s === 'like');
+    box.querySelector('.tri-btn--dislike').classList.toggle('is-on', s === 'dislike');
+    box.querySelector('.tri-btn--best').classList.toggle('is-on', isBest(k, card._product));
+  }
+
+  return { load, apply, badge, admin, pins, sync };
 })();
