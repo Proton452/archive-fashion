@@ -51,6 +51,11 @@
     /off-?white/, /^vlone/, /palm angels/, /trapstar/, /sp5der/, /hellstar/, /syna world/, /philipp plein/,
     /^vale forever/, /gallery dept/, /^rhude/, /^vetements/, /\bdunk\b/,
   ].concat(PAGE === 'men' ? [/^tommy\b/] : []);   // Tommy: low interest on Men (user); Women left as it is (user)
+  // + all Jordan (not only 1 to 6), Gucci and Adidas (user 2026-12-17: « met Jordan à la fin aussi, pareil pour Adidas,
+  // pareil Gucci, je mettrai des cœurs pour les bons trucs »): the good ones come back up with ❤️ (js/tri.js, after this).
+  // Adidas football jerseys left out: they are the Football tab, not fashion
+  const DATED_17 = [/\bjordan\b/, /\bgucci\b/];
+  const isAdidas = p => /\badidas\b/.test(((p.brand || '') + ' ' + (p.name || '')).toLowerCase()) && !/jersey/.test((p.article || '').toLowerCase());
   // Plain Mertra pieces (picked on the photos by Claude, user: « Mertra moyen, y a des trucs bien, le reste non »): the
   // standout ones (two-tone jacket, puffers, blue tracksuits, bags…) stay in the mix
   // + 3 pieces the user asked to send to the end (2026-12-15): Nike Jersey 7808965208, SUDU Jersey 7808996636,
@@ -60,7 +65,8 @@
   const TREND_SHARE = 0.35, TREND_MAX = 2.5, TREND_CUT = 0.75, DATED_FROM = 0.7;
   const matches = list => p => { const b = (p.brand || '').toLowerCase(), n = (p.name || '').toLowerCase(); return list.some(r => r.test(b) || r.test(n)); };
   const datedMatch = matches(DATED), isTrend = matches(TREND);
-  const dated = p => DATED_IDS.has(p.id) || datedMatch(p);
+  const dated17 = matches(DATED_17);
+  const dated = p => DATED_IDS.has(p.id) || datedMatch(p) || dated17(p) || isAdidas(p);
   const trendy = p => isTrend(p) && !dated(p);   // e.g. « Stussy x Bape »: dated wins
 
   const now = new Date();
