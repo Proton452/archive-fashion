@@ -37,7 +37,7 @@
       sec.dataset.shelf = r.id;
       sec.innerHTML = `<div class="shelf__head"><h2 class="shelf__title">${tr(r.title)}</h2>${r.tab ? `<button class="shelf__all" type="button" data-tab="${r.tab}" aria-label="${tr('See all')}" title="${tr('See all')}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : ''}</div><div class="shelf__track"></div>`;
       const track = sec.querySelector('.shelf__track');
-      // Only the cards on screen are built with the page (6: 5 + a bit of the next on a computer); the other 10 when the
+      // Only the cards on screen are built with the page (6: 4 + a bit of the next on a computer); the other 10 when the
       // browser is idle: building all 32 at once made the first display ~0.1 s later on a slow phone (measured)
       const add = (from, to) => r.list.slice(from, to).forEach((p, k) => {
         const i = from + k;
