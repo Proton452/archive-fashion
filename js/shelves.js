@@ -16,14 +16,54 @@
 
   const disliked = p => window.Tri && Tri.choice && Tri.choice(p.id) === 'dislike';
 
+  // Logical order (user, 2026-12-18: « un ordre logique »): the cards follow a rhythm of families, coat → shoes → top →
+  // bag → bottom / set → accessory, then again, so the first cards on screen are 4 different kinds of pieces and two
+  // of the same brand never follow each other. Within a family the input order is kept (best-seller rank / newest).
+  const FAMILY = {
+    outer: ['Coats & Puffers', 'Jackets'],
+    shoes: ['Sneakers', 'Running', 'Boots', 'Dress Shoes', 'Slides & Sandals'],
+    top: ['Hoodies & Sweats', 'Sweater', 'Long Sleeves', 'T-shirts', 'Shirts', 'Polo', 'Jersey', 'Dresses'],
+    bag: ['Handbags', 'Crossbody & Shoulder', 'Duffels', 'Backpacks', 'Wallets'],
+    bottom: ['Pants', 'Jeans', 'Shorts', 'Sweatpants', 'Skirts', 'Denim shorts', 'Tracksuits & Sets'],
+  };
+  const RHYTHM = ['outer', 'shoes', 'top', 'bag', 'bottom', 'acc'];
+  const family = p => Object.keys(FAMILY).find(f => FAMILY[f].includes(p.article)) || 'acc';
+  const WEAK = ['Socks', 'Underwear', 'Phone Cases', 'Household appliances', 'Decor', 'Books', 'Toys & Collectibles'];   // not a showcase piece
+  function arrange(list) {
+    const left = list.slice(), out = [];
+    let r = 0;
+    while (left.length) {
+      let pick = -1;
+      for (let k = 0; k < RHYTHM.length && pick < 0; k++) {
+        const f = RHYTHM[(r + k) % RHYTHM.length];
+        pick = left.findIndex(p => family(p) === f && !out.slice(-2).some(q => q.brand === p.brand));
+        if (pick >= 0) r = (r + k + 1) % RHYTHM.length;
+      }
+      if (pick < 0) pick = 0;   // only same-brand pieces left
+      out.push(left.splice(pick, 1)[0]);
+    }
+    return out;
+  }
+  // New in: from the newest, at most 2 per brand and 4 per family (else 4 Coach bags in a row, seen on Women)
+  function pickVaried(pool, n) {
+    const out = [], brands = {}, fams = {};
+    for (const p of pool) {
+      if (out.length >= n) break;
+      const b = (p.brand || '').toLowerCase(), f = family(p);
+      if (WEAK.includes(p.article) || (brands[b] || 0) >= 2 || (fams[f] || 0) >= (f === 'acc' ? 2 : 4)) continue;
+      brands[b] = (brands[b] || 0) + 1; fams[f] = (fams[f] || 0) + 1; out.push(p);
+    }
+    return out.length >= n ? out : out.concat(pool.filter(p => !out.includes(p) && !WEAK.includes(p.article)).slice(0, n - out.length));
+  }
+
   function rows() {
     const items = (typeof allProducts !== 'undefined' ? allProducts : []);
-    const best = () => BestSellers.order(items.filter(p => p.isBestSeller && !disliked(p))).slice(0, COUNT);
+    const best = () => arrange(BestSellers.order(items.filter(p => p.isBestSeller && !disliked(p))).slice(0, COUNT));
     const fresh = () => {
       const pool = items.filter(p => !p.fromSheet && p.imageId && !disliked(p) && !NOT_NEW.has(String(p.id)) && !(window.Season && Season.dated && Season.dated(p)))
-        .sort((a, b) => Number(b.imageId) - Number(a.imageId)).slice(0, COUNT * 3);
+        .sort((a, b) => Number(b.imageId) - Number(a.imageId)).slice(0, COUNT * 6);
       const liked = p => window.Tri && Tri.choice && Tri.choice(p.id) === 'like';
-      return pool.filter(liked).concat(pool.filter(p => !liked(p))).slice(0, COUNT);
+      return arrange(pickVaried(pool.filter(liked).concat(pool.filter(p => !liked(p))), COUNT));
     };
     return [{ id: 'best', title: 'Best Sellers', tab: null, list: best() }, { id: 'new', title: 'New in', tab: null, list: fresh() }];
   }
