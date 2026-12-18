@@ -1,5 +1,5 @@
 /* ─── "First order?" card in the catalog (Men / Women) ───────────────────
-   One card in the grid, in place of the 12th item, on the All tab without a search: how to
+   One card in the grid, in place of the 8th item (12th until 2026-12-18: the Best sellers row above pushed it half a screen lower), on the All tab without a search: how to
    order in 3 steps, the signup button (500€ coupons) and a link to the full guide. Seen by
    anyone who scrolls, without pushing the catalog down (sections under / above the catalog
    were ruled out: the catalog loads endlessly, and products must show on arrival).
@@ -10,7 +10,7 @@
   const grid = document.getElementById('productsGrid');
   if (!grid) return;
   const t = s => (window.t ? window.t(s) : s);
-  const POSITION = 11;   // 0-based: the 12th place
+  const POSITION = 7;   // 0-based: the 8th place
   const SIGNUP = 'https://www.lovegobuy.com/login/signup/?invite_code=';
   let card = null;
   // Same fade-in as the product cards (main.js / women.js): .is-visible once on screen
