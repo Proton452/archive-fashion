@@ -59,8 +59,9 @@
   let catalog = [];
   const NEAR = 60;   // first 60 cards of the catalogue = what a visitor sees without scrolling far
   // Start of the Men best sellers row chosen by the owner (user, 2026-12-18): Maison Margiela sweater, Chanel Hat,
-  // Stone Island quilted jacket, Louis Vuitton jacket, Goyard bag, Louis Vuitton beanie; the others follow in their order
-  const HEAD = ['7806049003', '7809042066', '7839574267', '7872627482', '7892032314', '7924649761'];
+  // Stone Island quilted jacket, On Running Cloudtilt, Louis Vuitton beanie, Louis Vuitton jacket (120 €: 6th, out of the
+  // first screen on phone and computer), Goyard bag; the others follow in their order
+  const HEAD = ['7806049003', '7809042066', '7839574267', '7805909525', '7924649761', '7872627482', '7892032314'];
   // Earlier ask, kept for the rest of the row: Nike Phenom Pants where the Chanel Hat was (further down)
   const SWAPS = [['7808969152', '7809042066']];
   function swap(list) {
