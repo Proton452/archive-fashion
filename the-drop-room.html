@@ -457,26 +457,26 @@
     x: 'https://x.com/thedroproomfr',
     referral: 'https://www.lovegobuy.com/login/signup/?invite_code=' + CODE
   };
-  // Pieces in the ribbon: the owner's ❤️ of the sort mode, from /api/picks (14 a week, a new mix every Monday) —
+  // Pieces in the ribbon: 4 kept by the owner + the Men best sellers (since 2026-12-18), from /api/picks (14, a new mix every Monday) —
   // [photo url, LoveGoBuy item id (the card opens that piece in the catalogue: /football#p=<id>, its window with the
   // real photos, js/photos.js; buy button with the FOOTBALL code), brand, price in yuan (in € as the site: floor(¥ × 0.1413)), 'zoom'?].
-  // Shown at once: the list saved at the last visit, else this one (his ❤️ of 2026-12-17); the fresh list replaces it
+  // Shown at once: the list saved at the last visit, else this one (list of 2026-12-18); the fresh list replaces it
   // only if it comes before the ribbon appears (no jump in front of the visitor), and is saved for next time
   var PICKS = [
-    ['https://photostore.b-cdn.net/products/7801728036.webp', '7808903434', 'Adidas', 275, 'zoom'],
-    ['https://photostore.b-cdn.net/products/7896854337.webp', '7899981758', 'Supreme', 320],
     ['https://photostore.b-cdn.net/products/7801729224.webp', '7806024301', 'Ralph Lauren', 399],
-    ['https://photostore.b-cdn.net/products/7798647269.webp', '7809045622', 'Balenciaga', 326],
     ['https://photostore.b-cdn.net/products/7840517117.webp', '7840584349', 'Gucci', 270],
-    ['https://photostore.b-cdn.net/products/7801700624.webp', '7808941480', 'Adidas', 151],
-    ['https://photostore.b-cdn.net/products/7798736785.webp', '7808975248', 'Ralph Lauren', 39],
     ['https://photostore.b-cdn.net/products/7801800012.webp', '7808983116', 'Goyard', 160],
-    ['https://photostore.b-cdn.net/products/7798760901.webp', '7805965385', 'Goyard', 60],
-    ['https://photostore.b-cdn.net/products/7842467370.webp', '7839463331', 'Thom Browne', 238],
-    ['https://photostore.b-cdn.net/products/7798759623.webp', '7808953328', 'Enfants Riches Déprimés', 308],
     ['https://photostore.b-cdn.net/products/7842588188.webp', '7842608118', 'Prada', 238],
     ['https://photostore.b-cdn.net/products/7801702808.webp', '7808945520', 'Under Armour', 430, 'zoom'],
-    ['https://photostore.b-cdn.net/products/7798803741.webp', '7808977020', 'C.P. Company', 300]
+    ['https://photostore.b-cdn.net/products/7801742564.webp', '7809042066', 'Chanel', 100],
+    ['https://photostore.b-cdn.net/products/7872690320.webp', '7872627482', 'Louis Vuitton', 850],
+    ['https://photostore.b-cdn.net/products/7801837622.webp', '7806049003', 'Maison Margiela', 280],
+    ['https://photostore.b-cdn.net/products/7842576428.webp', '7839574267', 'Stone Island', 323],
+    ['https://photostore.b-cdn.net/products/7927644036.webp', '7924649761', 'Louis Vuitton', 144],
+    ['https://photostore.b-cdn.net/products/7798792289.webp', '7806074659', 'Acne Studios', 160],
+    ['https://photostore.b-cdn.net/products/7801755940.webp', '7805909525', 'On Running', 251, 'zoom'],
+    ['https://photostore.b-cdn.net/products/7801740922.webp', '7806018397', 'Burberry', 260],
+    ['https://photostore.b-cdn.net/styles/7801841754/900.webp', '7809055984', 'Stone Island', 140]
   ];
   try { var kept = JSON.parse(localStorage.getItem('tdr-picks') || 'null'); if (kept && kept.length >= 6) PICKS = kept; } catch (e) {}
   var T = {
