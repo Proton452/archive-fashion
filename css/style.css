@@ -6132,6 +6132,14 @@ html.t-nothumbs .card-styles { display: none !important; }
      the shadow ended in a visible line under the cards (user, 2026-12-18) */
   padding: 12px 16px 34px; margin: -12px -16px -34px; scroll-padding-inline: 16px;
 }
+@media (min-width: 768px) {
+  /* Computer: the cards stop at the page's edge as before (with the room for the shadow they ran 16 px into the side
+     margin, user 2026-12-18: « bug avec les flèches »); the 16 px on each side fade out instead of a hard cut */
+  .shelf__track {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+  }
+}
 .shelf__track::-webkit-scrollbar { display: none; }
 .card-styles__more--shelf { display: none; }
 .shelf__track > .product-card { flex: 0 0 var(--shelf-w, calc((100% - 3 * var(--grid-gap, 16px)) / 4.25)); scroll-snap-align: start; min-width: 0; }

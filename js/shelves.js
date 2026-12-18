@@ -10,6 +10,8 @@
   const box = document.getElementById('shelves');
   if (!box || !window.makeCard) return;
   const COUNT = 16, FIRST = 6;
+  // Left out of New in by the owner (user, 2026-12-18): Mertra set 7930082184
+  const NOT_NEW = new Set(['7930082184']);
   const later = f => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 300));
 
   const disliked = p => window.Tri && Tri.choice && Tri.choice(p.id) === 'dislike';
@@ -18,7 +20,7 @@
     const items = (typeof allProducts !== 'undefined' ? allProducts : []);
     const best = () => BestSellers.order(items.filter(p => p.isBestSeller && !disliked(p))).slice(0, COUNT);
     const fresh = () => {
-      const pool = items.filter(p => !p.fromSheet && p.imageId && !disliked(p) && !(window.Season && Season.dated && Season.dated(p)))
+      const pool = items.filter(p => !p.fromSheet && p.imageId && !disliked(p) && !NOT_NEW.has(String(p.id)) && !(window.Season && Season.dated && Season.dated(p)))
         .sort((a, b) => Number(b.imageId) - Number(a.imageId)).slice(0, COUNT * 3);
       const liked = p => window.Tri && Tri.choice && Tri.choice(p.id) === 'like';
       return pool.filter(liked).concat(pool.filter(p => !liked(p))).slice(0, COUNT);
@@ -83,8 +85,19 @@
       sec.insertAdjacentHTML('beforeend', arrow('prev') + arrow('next'));
       const prev = sec.querySelector('.shelf__nav--prev'), next = sec.querySelector('.shelf__nav--next');
       const ends = () => { prev.hidden = track.scrollLeft < 8; next.hidden = track.scrollLeft > track.scrollWidth - track.clientWidth - 8; };
-      prev.addEventListener('click', () => track.scrollBy({ left: -track.clientWidth * 0.8, behavior: 'smooth' }));
-      next.addEventListener('click', () => track.scrollBy({ left: track.clientWidth * 0.8, behavior: 'smooth' }));
+      // One arrow = as many whole cards as fit, so a card always lands right on the edge (80 % of the row
+      // left the first card cut, user 2026-12-18)
+      const step = dir => {
+        const cards = track.children, w = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+        const fit = Math.max(1, Math.floor((track.clientWidth - 32 + 16) / w));
+        const at = Math.round(track.scrollLeft / w);
+        const max = track.scrollWidth - track.clientWidth;
+        let left = Math.max(0, (at + dir * fit) * w);
+        if (left > max - w / 2) left = max;   // last cards: go right to the end (the arrow then hides)
+        track.scrollTo({ left, behavior: 'smooth' });
+      };
+      prev.addEventListener('click', () => step(-1));
+      next.addEventListener('click', () => step(1));
       track.addEventListener('scroll', ends, { passive: true });
       requestAnimationFrame(ends);
       if (nudge) nudge.observe(track);
