@@ -64,5 +64,14 @@
   });
   document.addEventListener('localechange', () => { if (shown) render(true); });
 
-  window.Shelves = { render };
+  // Cards exactly as wide as the catalogue's (user, 2026-12-18: « encore trop petit »): the grid's column width
+  const grid = document.getElementById('productsGrid');
+  function size() {
+    const col = parseFloat(getComputedStyle(grid).gridTemplateColumns);
+    if (col > 0) box.style.setProperty('--shelf-w', col + 'px');
+  }
+  let sizeTimer;
+  window.addEventListener('resize', () => { clearTimeout(sizeTimer); sizeTimer = setTimeout(size, 100); });
+
+  window.Shelves = { render: show => { if (show) size(); render(show); } };
 })();
