@@ -66,6 +66,17 @@
         c.dataset.shelf = r.id;
         track.appendChild(c);
         if (window.CardStyles) CardStyles.observe(c);   // style thumbnails, as in the catalogue
+        // Phone rows show 2 thumbnails, not 3: a "+N" that counts the 3rd too (css hides the usual phone "+N")
+        const thumbs = c.querySelectorAll('.card-style').length, more = c.querySelector('.card-styles__more--phone');
+        const left = more ? parseInt(more.textContent.replace(/\D/g, ''), 10) + 1 : thumbs >= 3 ? thumbs - 2 : 0;
+        if (left > 0 && thumbs >= 3) {
+          const m = document.createElement('span');
+          m.className = 'card-styles__more card-styles__more--shelf';
+          m.setAttribute('role', 'button'); m.tabIndex = 0; m.dataset.style = '2';
+          m.setAttribute('aria-label', tr('See the styles'));
+          m.textContent = '+' + left;
+          c.querySelector('.card-styles').appendChild(m);
+        }
       });
       add(0, FIRST);
       const arrow = (dir) => `<button class="shelf__nav shelf__nav--${dir}" type="button" aria-label="${tr(dir === 'prev' ? 'Previous' : 'Next')}"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="${dir === 'prev' ? 'M12.5 8H3M7.5 4l-4 4 4 4' : 'M3.5 8H13M8.5 4l4 4-4 4'}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;

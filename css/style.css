@@ -6127,14 +6127,21 @@ html.t-nothumbs .card-styles { display: none !important; }
 .shelf__all:hover { color: var(--text); transform: translateX(2px); }
 .shelf__track {
   display: flex; gap: var(--grid-gap, 16px); overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 2px 14px; margin: -4px -2px -14px;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+  /* room for the cards' shadow (it reaches ~22 px below, ~12 px on the sides): a scrolling row cuts what overflows,
+     the shadow ended in a visible line under the cards (user, 2026-12-18) */
+  padding: 12px 16px 34px; margin: -12px -16px -34px; scroll-padding-inline: 16px;
 }
 .shelf__track::-webkit-scrollbar { display: none; }
+.card-styles__more--shelf { display: none; }
 .shelf__track > .product-card { flex: 0 0 var(--shelf-w, calc((100% - 3 * var(--grid-gap, 16px)) / 4.25)); scroll-snap-align: start; min-width: 0; }
 @media (max-width: 767px) {
   .shelves { gap: 18px; margin-bottom: 22px; }
   .shelf__track { margin-inline: calc(-1 * var(--pad-x, 16px)); padding-inline: var(--pad-x, 16px); scroll-padding-inline: var(--pad-x, 16px); }
-  .shelf__track > .product-card { flex-basis: var(--shelf-w, 45%); }
+  /* ~2.4 cards on screen (user, 2026-12-18): the 3rd one shows it swipes; 2 style thumbnails (+N counted by js/shelves.js) */
+  .shelf__track > .product-card { flex-basis: calc((100% + var(--pad-x, 16px) - 2 * var(--grid-gap, 12px)) / 2.4); }
+  .shelf__track .card-style[data-style="2"], .shelf__track .card-styles__more--phone { display: none; }
+  .shelf__track .card-styles__more--shelf { display: inline; font-size: 0.68rem; }
 }
 
 /* Rows: show that they swipe (user, 2026-12-18: « on sait pas qu'on peut scroll »). Computer: round arrows on the sides,
