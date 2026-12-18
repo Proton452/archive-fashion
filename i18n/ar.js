@@ -88,6 +88,7 @@ window.I18N_DICT = {
  "from 725+ reviews on Trustpilot": "بناءً على أكثر من 725 تقييم على Trustpilot",
  "Best Sellers": "الأكثر مبيعًا",
  "New in": "وصل حديثًا",
+ "Catalog": "الكتالوج",
  "See all": "عرض الكل",
  "Previous": "السابق",
  "International": "المنتخبات",

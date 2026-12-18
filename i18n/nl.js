@@ -83,6 +83,7 @@ window.I18N_DICT = {
  "from 725+ reviews on Trustpilot": "volgens +725 reviews op Trustpilot",
  "Best Sellers": "Bestsellers",
  "New in": "Nieuw binnen",
+ "Catalog": "Catalogus",
  "See all": "Alles bekijken",
  "Previous": "Vorige",
  "International": "Landenteams",

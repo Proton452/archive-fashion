@@ -104,6 +104,8 @@
       later(() => { if (track.isConnected) add(FIRST, COUNT); });
       box.appendChild(sec);
     });
+    // Title over the full catalogue, same style as the rows (user, 2026-12-18), only when there are rows above it
+    if (box.children.length) box.insertAdjacentHTML('beforeend', `<div class="shelf__head shelf__head--all"><h2 class="shelf__title">${tr('Catalog')}</h2></div>`);
     box.hidden = !box.children.length;
     shown = true;
   }

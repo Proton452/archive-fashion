@@ -6115,7 +6115,8 @@ html.t-nothumbs .card-styles { display: none !important; }
 .tri-btn--best.is-on svg { fill: currentColor; }
 
 /* ── Rows above the catalogue (js/shelves.js): Best sellers, New in / Recently viewed, swiped sideways ── */
-.shelves { display: flex; flex-direction: column; gap: 22px; margin: 4px 0 30px; }
+.shelves { display: flex; flex-direction: column; gap: 22px; margin: 4px 0 0; }
+.shelves > .shelf__head--all { margin: 8px 0 12px; }   /* "Catalogue" title: the grid comes 12 px under it, like a row's cards */
 .shelf__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .shelf__title { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8180; margin: 0; }   /* small grey label (choice C of the user, 2026-12-18), a bit darker than #A69E9D so the rows stand out */
 .shelf__head { align-items: center; }
@@ -6144,7 +6145,7 @@ html.t-nothumbs .card-styles { display: none !important; }
 .card-styles__more--shelf { display: none; }
 .shelf__track > .product-card { flex: 0 0 var(--shelf-w, calc((100% - 3 * var(--grid-gap, 16px)) / 4.25)); scroll-snap-align: start; min-width: 0; }
 @media (max-width: 767px) {
-  .shelves { gap: 18px; margin-bottom: 22px; }
+  .shelves { gap: 18px; margin-bottom: 0; }
   .shelf__track { margin-inline: calc(-1 * var(--pad-x, 16px)); padding-inline: var(--pad-x, 16px); scroll-padding-inline: var(--pad-x, 16px); }
   /* ~2.4 cards on screen (user, 2026-12-18): the 3rd one shows it swipes; 2 style thumbnails (+N counted by js/shelves.js) */
   .shelf__track > .product-card { flex-basis: calc((100% + var(--pad-x, 16px) - 2 * var(--grid-gap, 12px)) / 2.4); }
