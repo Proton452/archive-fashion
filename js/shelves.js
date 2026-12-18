@@ -84,7 +84,9 @@
       const liked = p => window.Tri && Tri.choice && Tri.choice(p.id) === 'like';
       return arrange(pickVaried(pool.filter(liked).concat(pool.filter(p => !liked(p))), COUNT));
     };
-    return [{ id: 'best', title: 'Best Sellers', tab: null, list: best() }, { id: 'new', title: 'New in', tab: null, list: fresh() }];
+    // New in removed (user, 2026-12-18: visitors stay a few seconds, the 2nd row pushed the catalogue a screen lower
+    // for unproven pieces); fresh() kept to bring it back: add { id: 'new', title: 'New in', tab: null, list: fresh() }
+    return [{ id: 'best', title: 'Best Sellers', tab: null, list: best() }];
   }
 
   const tr = s => (window.t ? t(s) : s);
