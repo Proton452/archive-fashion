@@ -56,9 +56,20 @@
     return out.length >= n ? out : out.concat(pool.filter(p => !out.includes(p) && !WEAK.includes(p.article)).slice(0, n - out.length));
   }
 
+  let catalog = [];
+  const NEAR = 60;   // first 60 cards of the catalogue = what a visitor sees without scrolling far
   function rows() {
     const items = (typeof allProducts !== 'undefined' ? allProducts : []);
-    const best = () => arrange(BestSellers.order(items.filter(p => p.isBestSeller && !disliked(p))).slice(0, COUNT));
+    // Best sellers far down the catalogue first (user, 2026-12-18: the catalogue's first cards are nearly the same
+    // pieces, so the row would repeat them): those beyond its 60 first cards in sales order, then the others, farthest first
+    const best = () => {
+      const pos = new Map(catalog.map((p, i) => [p.id, i]));
+      const at = p => (pos.has(p.id) ? pos.get(p.id) : Infinity);
+      const all = BestSellers.order(items.filter(p => p.isBestSeller && !disliked(p)));
+      const far = all.filter(p => at(p) >= NEAR), near = all.filter(p => at(p) < NEAR).sort((a, b) => at(b) - at(a));
+      const f = far.slice(0, COUNT);
+      return arrange(f).concat(arrange(near.slice(0, COUNT - f.length)));   // the far ones stay all at the start
+    };
     const fresh = () => {
       const pool = items.filter(p => !p.fromSheet && p.imageId && !disliked(p) && !NOT_NEW.has(String(p.id)) && !(window.Season && Season.dated && Season.dated(p)))
         .sort((a, b) => Number(b.imageId) - Number(a.imageId)).slice(0, COUNT * 6);
@@ -167,5 +178,6 @@
   let sizeTimer;
   window.addEventListener('resize', () => { clearTimeout(sizeTimer); sizeTimer = setTimeout(size, 100); });
 
-  window.Shelves = { render: show => { if (show) size(); render(show); } };
+  // `list` = the catalogue in its order on screen, to know which pieces it already shows near the top
+  window.Shelves = { render: (show, list) => { if (list) catalog = list; if (show) size(); render(show); } };
 })();

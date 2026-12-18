@@ -844,7 +844,7 @@ function applyFilters() {
   const prevY = window.scrollY;
   const stickAt = shopBarStickPoint();
   renderProducts(filtered);
-  if (window.Shelves) Shelves.render(currentCategoryTab === 'all' && !searchQuery && !selectedFilters.size && !sortOrder);
+  if (window.Shelves) Shelves.render(currentCategoryTab === 'all' && !searchQuery && !selectedFilters.size && !sortOrder, filtered);
   const targetY = (stickAt !== null && prevY > stickAt) ? stickAt : prevY;
   if (window.scrollY !== targetY) window.scrollTo({ top: targetY, behavior: 'instant' });
 }
