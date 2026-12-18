@@ -58,6 +58,14 @@
 
   let catalog = [];
   const NEAR = 60;   // first 60 cards of the catalogue = what a visitor sees without scrolling far
+  // Swaps asked by the owner (user, 2026-12-18), Men best sellers: each pair trades places in the row
+  // Nike Phenom Pants ↔ Chanel Hat, Louis Vuitton jacket ↔ Maison Margiela sweater, Goyard bag ↔ Stone Island quilted jacket
+  const SWAPS = [['7808969152', '7809042066'], ['7872627482', '7806049003'], ['7892032314', '7839574267']];
+  function swap(list) {
+    const out = list.slice(), at = id => out.findIndex(p => String(p.id) === id);
+    SWAPS.forEach(([a, b]) => { const i = at(a), j = at(b); if (i >= 0 && j >= 0) [out[i], out[j]] = [out[j], out[i]]; });
+    return out;
+  }
   function rows() {
     const items = (typeof allProducts !== 'undefined' ? allProducts : []);
     // Best sellers far down the catalogue first (user, 2026-12-18: the catalogue's first cards are nearly the same
@@ -68,7 +76,7 @@
       const all = BestSellers.order(items.filter(p => p.isBestSeller && !disliked(p)));
       const far = all.filter(p => at(p) >= NEAR), near = all.filter(p => at(p) < NEAR).sort((a, b) => at(b) - at(a));
       const f = far.slice(0, COUNT);
-      return arrange(f).concat(arrange(near.slice(0, COUNT - f.length)));   // the far ones stay all at the start
+      return swap(arrange(f).concat(arrange(near.slice(0, COUNT - f.length))));   // the far ones stay all at the start
     };
     const fresh = () => {
       const pool = items.filter(p => !p.fromSheet && p.imageId && !disliked(p) && !NOT_NEW.has(String(p.id)) && !(window.Season && Season.dated && Season.dated(p)))
