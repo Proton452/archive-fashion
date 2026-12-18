@@ -84,6 +84,7 @@ window.I18N_DICT = {
  "Best Sellers": "Bestsellers",
  "New in": "Nieuw binnen",
  "See all": "Alles bekijken",
+ "Previous": "Vorige",
  "International": "Landenteams",
  "Other clubs": "Andere clubs",
  "All": "Alles",

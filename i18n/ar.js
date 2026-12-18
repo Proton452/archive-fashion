@@ -89,6 +89,7 @@ window.I18N_DICT = {
  "Best Sellers": "الأكثر مبيعًا",
  "New in": "وصل حديثًا",
  "See all": "عرض الكل",
+ "Previous": "السابق",
  "International": "المنتخبات",
  "Other clubs": "أندية أخرى",
  "All": "الكل",

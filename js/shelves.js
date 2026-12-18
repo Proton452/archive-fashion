@@ -27,6 +27,24 @@
   }
 
   const tr = s => (window.t ? t(s) : s);
+  // Phone: the first row slides ~70 px and back once per visit when it comes into view (« on sait pas qu'on peut scroll »)
+  // "Phone" = the site's phone layout (bottom bar), same query as css/style.css
+  const touch = window.matchMedia('(max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let nudged = false;
+  try { nudged = sessionStorage.getItem('shelf-nudge') === '1'; } catch (e) {}
+  const nudge = touch && !nudged && 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting || nudged) return;
+    nudged = true;
+    try { sessionStorage.setItem('shelf-nudge', '1'); } catch (err) {}
+    nudge.disconnect();
+    const track = e.target;
+    setTimeout(() => {
+      if (track.scrollLeft > 4) return;   // already swiped
+      track.style.scrollSnapType = 'none';
+      track.scrollTo({ left: 72, behavior: 'smooth' });
+      setTimeout(() => { track.scrollTo({ left: 0, behavior: 'smooth' }); setTimeout(() => { track.style.scrollSnapType = ''; }, 500); }, 650);
+    }, 1300);   // after the page's arrival animation
+  }), { threshold: 0.7 }) : null;
   let shown = false;
   function render(show) {
     if (!show) { if (shown) { box.hidden = true; box.textContent = ''; shown = false; } return; }
@@ -47,8 +65,18 @@
         c.style.transitionDelay = '';
         c.dataset.shelf = r.id;
         track.appendChild(c);
+        if (window.CardStyles) CardStyles.observe(c);   // style thumbnails, as in the catalogue
       });
       add(0, FIRST);
+      const arrow = (dir) => `<button class="shelf__nav shelf__nav--${dir}" type="button" aria-label="${tr(dir === 'prev' ? 'Previous' : 'Next')}"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="${dir === 'prev' ? 'M12.5 8H3M7.5 4l-4 4 4 4' : 'M3.5 8H13M8.5 4l4 4-4 4'}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+      sec.insertAdjacentHTML('beforeend', arrow('prev') + arrow('next'));
+      const prev = sec.querySelector('.shelf__nav--prev'), next = sec.querySelector('.shelf__nav--next');
+      const ends = () => { prev.hidden = track.scrollLeft < 8; next.hidden = track.scrollLeft > track.scrollWidth - track.clientWidth - 8; };
+      prev.addEventListener('click', () => track.scrollBy({ left: -track.clientWidth * 0.8, behavior: 'smooth' }));
+      next.addEventListener('click', () => track.scrollBy({ left: track.clientWidth * 0.8, behavior: 'smooth' }));
+      track.addEventListener('scroll', ends, { passive: true });
+      requestAnimationFrame(ends);
+      if (nudge) nudge.observe(track);
       later(() => { if (track.isConnected) add(FIRST, COUNT); });
       box.appendChild(sec);
     });

@@ -6131,10 +6131,27 @@ html.t-nothumbs .card-styles { display: none !important; }
 }
 .shelf__track::-webkit-scrollbar { display: none; }
 .shelf__track > .product-card { flex: 0 0 var(--shelf-w, calc((100% - 3 * var(--grid-gap, 16px)) / 4.25)); scroll-snap-align: start; min-width: 0; }
-.shelf__track .card-styles { display: none; }   /* smaller cards: price only */
 @media (max-width: 767px) {
   .shelves { gap: 18px; margin-bottom: 22px; }
   .shelf__track { margin-inline: calc(-1 * var(--pad-x, 16px)); padding-inline: var(--pad-x, 16px); scroll-padding-inline: var(--pad-x, 16px); }
   .shelf__track > .product-card { flex-basis: var(--shelf-w, 45%); }
-  .shelf__track .card-styles { display: none; }   /* small cards: price only */
+}
+
+/* Rows: show that they swipe (user, 2026-12-18: « on sait pas qu'on peut scroll »). Computer: round arrows on the sides,
+   shown on hover of the row, hidden at the start / end. Phone: the row slides a little once, the first time it is seen */
+.shelf { position: relative; }
+.shelf__nav {
+  position: absolute; top: calc(50% + 14px); z-index: 3; display: none; place-items: center;
+  width: 42px; height: 42px; padding: 0; border-radius: 50%; cursor: pointer; translate: 0 -50%;
+  background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 6px 18px -6px rgba(60, 20, 20, 0.22);
+  color: var(--text); opacity: 0; transition: opacity 0.2s, scale 0.15s;
+}
+.shelf__nav--prev { left: -14px; }
+.shelf__nav--next { right: -14px; }
+.shelf__nav:hover { scale: 1.06; }
+.shelf__nav[hidden] { display: none !important; }
+@media (hover: hover) and (pointer: fine) {
+  .shelf__nav { display: grid; }
+  .shelf:hover .shelf__nav { opacity: 1; }
+  .shelf__nav--next { opacity: 0.9; }   /* the "next" arrow always shows a little: the row goes on */
 }
