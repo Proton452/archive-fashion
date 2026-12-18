@@ -92,7 +92,9 @@
     .coupon { margin-top: 6px; }
     h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
     .row-head a { font-size: 14px; font-weight: 600; color: var(--red); }
-    .marquee { margin: 0 -14px; padding: 4px 0 16px; overflow: hidden;
+    /* 22 px more at the bottom, given back by a negative margin: the cards' shadow (~28 px below a tilted, lowered card)
+       was cut by the ribbon's edge, a visible line under the items (user, 2026-12-18); the page doesn't move */
+    .marquee { margin: 0 -14px -22px; padding: 4px 0 38px; overflow: hidden;
       -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
     .track { display: flex; gap: 10px; width: max-content; animation: slide 38s linear infinite; }
     @media (hover: hover) and (pointer: fine) { .marquee:hover .track { animation-play-state: paused; } }
@@ -277,7 +279,7 @@
       .trust { margin-top: 8px; font-size: 13.5px; }
       .row-head { margin: 12px 2px 4px; }
       .row-head h2 { font-size: 17px; }
-      .marquee { padding: 4px 0 12px; }
+      .marquee { padding: 4px 0 34px; }
       .pick { width: clamp(82px, calc((100svh - 450px) * .44), 148px); }
       .pin { border-radius: 16px; }
       .pick span { flex-direction: column; gap: 1px; padding: 6px 9px 8px; font-size: 10.5px; line-height: 1.2; }   /* brand above the price: whole names on small cards */
@@ -301,7 +303,7 @@
       .pick span i { display: none; }   /* small cards: the price alone (the brand was cut to « Jor… ») */
       .pick span { justify-content: center; align-items: center; }
       .ttl { font-size: 38px; }
-      .marquee { margin-top: 8px; padding-bottom: 8px; }
+      .marquee { margin-top: 8px; padding-bottom: 30px; }
       .how { margin: 10px 2px 7px; font-size: 17px; }
       .card { padding: 9px 14px; }
     }
@@ -359,7 +361,7 @@
     @media (min-width: 980px) {
       .colL .duo { max-width: 480px; margin-top: 28px; }
       .colL .duo b { white-space: nowrap; }
-      .marquee { margin: 0 -40px; -webkit-mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+      .marquee { margin: 0 -40px -22px; -webkit-mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
       .poster .logo { width: clamp(150px, 14vw, 205px); right: -16px; top: 0; }
       .rest { max-width: none; margin-top: 72px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; align-items: start; }
       .rest > .label { margin-top: 0; grid-row: 1; }
@@ -458,8 +460,8 @@
     referral: 'https://www.lovegobuy.com/login/signup/?invite_code=' + CODE
   };
   // Pieces in the ribbon: 4 kept by the owner + the Men best sellers (since 2026-12-18), from /api/picks (14, in a logical order: a coat, another piece, a coat…) —
-  // [photo url, LoveGoBuy item id (the card opens that piece in the catalogue: /football#p=<id>, its window with the
-  // real photos, js/photos.js; buy button with the FOOTBALL code), brand, price in yuan (in € as the site: floor(¥ × 0.1413)), 'zoom'?].
+  // [photo url, LoveGoBuy item id (a card opens the catalogue /football, the FOOTBALL code, not the piece itself:
+  // user 2026-12-18; before /football#p=<id> opened its window), brand, price in yuan (in € as the site: floor(¥ × 0.1413)), 'zoom'?].
   // Shown at once: the list saved at the last visit, else this one (list of 2026-12-18); the fresh list replaces it
   // only if it comes before the ribbon appears (no jump in front of the visitor), and is saved for next time
   var PICKS = [
@@ -555,7 +557,7 @@
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   function ribbon(list) {
     var one = list.map(function (p) {
-      return '<a class="pick' + (p[4] ? ' zoom' : '') + '" href="' + CONFIG.catalog + '#p=' + encodeURIComponent(p[1]) + '"><div class="pin"><figure><img src="' + esc(p[0]) + '" alt="" width="132" height="132"></figure>'
+      return '<a class="pick' + (p[4] ? ' zoom' : '') + '" href="' + CONFIG.catalog + '"><div class="pin"><figure><img src="' + esc(p[0]) + '" alt="" width="132" height="132"></figure>'
         + '<span><i>' + esc(p[2]) + '</i><b>' + Math.floor(p[3] * 0.1413) + ' €</b></span></div></a>';
     }).join('');
     $('#track').innerHTML = one + one.replace(/<a class/g, '<a tabindex="-1" aria-hidden="true" class');   // second copy: the loop joins up
