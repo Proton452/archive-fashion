@@ -58,13 +58,17 @@
 
   let catalog = [];
   const NEAR = 60;   // first 60 cards of the catalogue = what a visitor sees without scrolling far
-  // Swaps asked by the owner (user, 2026-12-18), Men best sellers: each pair trades places in the row
-  // Nike Phenom Pants ↔ Chanel Hat, Louis Vuitton jacket ↔ Maison Margiela sweater, Goyard bag ↔ Stone Island quilted jacket
-  const SWAPS = [['7808969152', '7809042066'], ['7872627482', '7806049003'], ['7892032314', '7839574267']];
+  // Start of the Men best sellers row chosen by the owner (user, 2026-12-18): Maison Margiela sweater, Chanel Hat,
+  // Stone Island quilted jacket, Louis Vuitton jacket, Goyard bag, Louis Vuitton beanie; the others follow in their order
+  const HEAD = ['7806049003', '7809042066', '7839574267', '7872627482', '7892032314', '7924649761'];
+  // Earlier ask, kept for the rest of the row: Nike Phenom Pants where the Chanel Hat was (further down)
+  const SWAPS = [['7808969152', '7809042066']];
   function swap(list) {
-    const out = list.slice(), at = id => out.findIndex(p => String(p.id) === id);
-    SWAPS.forEach(([a, b]) => { const i = at(a), j = at(b); if (i >= 0 && j >= 0) [out[i], out[j]] = [out[j], out[i]]; });
-    return out;
+    list = list.slice();
+    const at = id => list.findIndex(p => String(p.id) === id);
+    SWAPS.forEach(([a, b]) => { const i = at(a), j = at(b); if (i >= 0 && j >= 0) [list[i], list[j]] = [list[j], list[i]]; });
+    const head = HEAD.map(id => list.find(p => String(p.id) === id)).filter(Boolean);
+    return head.concat(list.filter(p => !head.includes(p)));
   }
   function rows() {
     const items = (typeof allProducts !== 'undefined' ? allProducts : []);
