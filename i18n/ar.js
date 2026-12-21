@@ -2,7 +2,7 @@
 window.I18N_DICT = {
  "First order?": "أول طلب لك؟",
  "Pick and pay for your item": "اختر منتجك وادفع ثمنه",
- "Check the photos, then pay shipping": "تحقق من الصور ثم ادفع الشحن",
+ "Check the photos, then pay shipping with the \"Rehearsal\" option": "تحقق من الصور ثم ادفع الشحن مع «Rehearsal»",
  "Your order in 3 steps": "طلبك في 3 خطوات",
  "Trustpilot · 725+ reviews": "Trustpilot · أكثر من 725 تقييمًا",
  "Your first order in 7 simple steps": "طلبك الأول في 7 خطوات بسيطة",
