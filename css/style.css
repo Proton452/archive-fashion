@@ -6171,3 +6171,10 @@ html.t-nothumbs .card-styles { display: none !important; }
   .shelf:hover .shelf__nav { opacity: 1; }
   .shelf__nav--next { opacity: 0.9; }   /* the "next" arrow always shows a little: the row goes on */
 }
+
+/* Steps card, step 3: the « Colis d'essai » mention on computers only (js/steps-card.js) — same phone query as the catalog layout */
+.steps-card__short { display: none; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .steps-card__long { display: none; }
+  .steps-card__short { display: inline; }
+}

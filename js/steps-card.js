@@ -45,7 +45,10 @@
     const li = el.querySelectorAll('.steps-card__list li');
     li[0].textContent = t('Create your account');
     li[1].textContent = t('Pick and pay for your item');
-    li[2].textContent = t('Check the photos, then pay shipping with the "Rehearsal" option');
+    // « Colis d'essai » (Rehearsal) on computers only: on phones it made step 3 three lines (user, 2026-12-21)
+    li[2].innerHTML = '<span class="steps-card__long"></span><span class="steps-card__short"></span>';
+    li[2].firstChild.textContent = t('Check the photos, then pay shipping with the "Rehearsal" option');
+    li[2].lastChild.textContent = t('Check the photos, then pay shipping');
     // Proof (web designer): written like the home page's Trustpilot line (no "·", user)
     // Steps 2 and 3 say there are two payments, item then shipping: what surprises new customers (user)
     el.querySelector('.steps-card__proof strong').textContent = t('4.3');

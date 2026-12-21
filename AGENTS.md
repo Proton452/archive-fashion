@@ -353,4 +353,4 @@ Le sheet doit être partagé en « Lecture pour tous avec le lien ».
 - Demande du user : partout où l'on paie la livraison, écrire qu'il faut cocher l'option « Colis d'essai » (« Rehearsal » sur Lovegobuy en anglais), à chaque envoi.
 - Endroits : étape 6 de /how-to-order, FAQ « Comment payer moins cher la livraison ? » (+ JSON-LD), Drop Room (FAQ « Comment commander ? » et « Combien coûte la livraison ? »), assistant (api/chat.js). Les 7 langues sont à jour.
 - En français : « Colis d'essai » avec espaces insécables (sinon « » » se retrouve seul sur la carte téléphone).
-- Carte « Ta commande en 3 étapes » : retirée puis remise le 2026-12-21 (le user veut la voir en ligne ; elle ajoute 1 ligne à l'étape 3, la carte ne déborde pas).
+- Carte « Ta commande en 3 étapes » : mention sur ordi seulement (user, 2026-12-21). Deux spans .steps-card__long / __short, la courte s'affiche avec la requête téléphone du catalogue. Les deux clés i18n existent (« Check the photos, then pay shipping » et la version « with the Rehearsal option »).
