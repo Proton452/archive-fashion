@@ -351,5 +351,6 @@ Le sheet doit être partagé en « Lecture pour tous avec le lien ».
 
 ## Option « Colis d'essai » (2026-12-21)
 - Demande du user : partout où l'on paie la livraison, écrire qu'il faut cocher l'option « Colis d'essai » (« Rehearsal » sur Lovegobuy en anglais), à chaque envoi.
-- Endroits : étape 6 de /how-to-order, FAQ « Comment payer moins cher la livraison ? » (+ JSON-LD), carte « Ta commande en 3 étapes » (étape 3), Drop Room (FAQ « Comment commander ? » et « Combien coûte la livraison ? »), assistant (api/chat.js). Les 7 langues sont à jour.
+- Endroits : étape 6 de /how-to-order, FAQ « Comment payer moins cher la livraison ? » (+ JSON-LD), Drop Room (FAQ « Comment commander ? » et « Combien coûte la livraison ? »), assistant (api/chat.js). Les 7 langues sont à jour.
 - En français : « Colis d'essai » avec espaces insécables (sinon « » » se retrouve seul sur la carte téléphone).
+- Pas sur la carte « Ta commande en 3 étapes » du catalogue : retiré le 2026-12-21 (user : ça prend trop de place).
