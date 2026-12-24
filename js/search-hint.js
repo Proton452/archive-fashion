@@ -34,9 +34,13 @@
   const hint = document.createElement('span');
   hint.className = 'search-hint';
   hint.setAttribute('aria-hidden', 'true');
-  hint.innerHTML = '<span class="search-hint__base"></span><span class="search-hint__text"></span>';
+  // One text node for "Search" + what is typed (two spans broke the kerning before "…": the dots
+  // moved by 1 px when the field was clicked and the real placeholder came back, user 2026-12-24)
+  hint.innerHTML = '<span class="search-hint__text"></span>';
   wrap.appendChild(hint);
-  const base = hint.firstChild, text = hint.lastChild;
+  const box = hint.firstChild;
+  let prefix = '', cur = '';
+  const set = s => { cur = s; box.textContent = prefix + s; };
 
   const searchWord = () => t('Search…').replace(/\s*(…|\.\.\.)\s*$/, '');
   const lang = () => (document.documentElement.lang || 'en').slice(0, 2);
@@ -58,7 +62,7 @@
     hint.style.fontSize = cs.fontSize;
     hint.style.paddingLeft = cs.paddingLeft;
     hint.style.paddingRight = cs.paddingRight;
-    base.textContent = phone.matches ? '' : searchWord();
+    prefix = phone.matches ? '' : searchWord();
   }
 
   let run = 0, onScreen = false;
@@ -66,22 +70,22 @@
 
   async function loop(id) {
     let list = items(), i = 0;
-    text.textContent = list[0];
+    set(list[0]);
     if (!(await wait(FIRST_MS, id))) return;
     for (;;) {
       const next = list[(i + 1) % list.length];
       if (still.matches) {
         if (!(await wait(STILL_MS - FIRST_MS, id))) return;
-        text.textContent = next;
+        set(next);
       } else {
         // erase like a held backspace, then type the next one
-        while (text.textContent.length) {
-          text.textContent = text.textContent.slice(0, -1);
+        while (cur.length) {
+          set(cur.slice(0, -1));
           if (!(await wait(ERASE_MS, id))) return;
         }
         if (!(await wait(GAP_MS, id))) return;
         for (let k = 1; k <= next.length; k++) {
-          text.textContent = next.slice(0, k);
+          set(next.slice(0, k));
           if (!(await wait(TYPE_MS, id))) return;
         }
         if (!(await wait(HOLD_MS, id))) return;

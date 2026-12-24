@@ -354,3 +354,6 @@ Le sheet doit être partagé en « Lecture pour tous avec le lien ».
 - Endroits : étape 6 de /how-to-order, FAQ « Comment payer moins cher la livraison ? » (+ JSON-LD), Drop Room (FAQ « Comment commander ? » et « Combien coûte la livraison ? »), assistant (api/chat.js). Les 7 langues sont à jour.
 - En français : « Colis d'essai » avec espaces insécables (sinon « » » se retrouve seul sur la carte téléphone).
 - Carte « Ta commande en 3 étapes » : mention sur ordi seulement (user, 2026-12-21). Deux spans .steps-card__long / __short, la courte s'affiche avec la requête téléphone du catalogue. Les deux clés i18n existent (« Check the photos, then pay shipping » et la version « with the Rehearsal option »).
+
+## Barre de recherche : « … » qui bougeaient au clic (2026-12-24)
+- Sur ordi, js/search-hint.js écrivait « Rechercher » et « … » dans deux spans : le crénage entre « r » et « … » était perdu, donc les points bougeaient de 1 px au clic (retour du vrai placeholder). Maintenant un seul span (préfixe + texte tapé, fonction set()). Mesuré : 0 px de différence avant / après le clic (Chromium, ordi + téléphone).

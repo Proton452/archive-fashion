@@ -5961,7 +5961,6 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
   opacity: 0;
 }
 .search-hint.is-on { opacity: 1; }
-.search-hint__base { flex: none; }
 .search-hint__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .toolbar__search.has-hint::placeholder { color: transparent; }
 
