@@ -15,6 +15,7 @@
     { "src": "/tri(/[^/]*)?/?", "dest": "/tri.html" },
     { "src": "/(the-drop-room|thedroproom|the-drop-room-new|thedroproomnew)/?", "dest": "/the-drop-room.html" },
     { "src": "/(the-drop-room-old|thedroproomold)/?", "dest": "/the-drop-room-old.html" },
+    { "src": "/mockup/?", "dest": "/mockup.html" },
     { "src": "/women/([^/]+)", "dest": "/women.html" },
     { "src": "/reviews/([^/]+)", "dest": "/reviews.html" },
     { "src": "/faq/([^/]+)", "dest": "/faq.html" },
