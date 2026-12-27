@@ -6598,3 +6598,37 @@ html.at-bottom { background-color: #fff; }
   .profile-btn--in-pill .profile-btn__trigger:hover { color: var(--text); background: #F5F5F5; }
   .profile-open .profile-btn--in-pill .profile-btn__trigger { color: var(--text); background: #F5F5F5; box-shadow: none; }
 }
+
+/* Profile menu, flat like the rest (user: « quand on clique, c'est l'ancien style »): 12 px corners,
+   8 px rows, pale grey row under the mouse (no white floating pill with a shadow), black text */
+.profile-menu.profile-menu--floating,
+.tabbar .profile-menu,
+.profile-menu:not(.profile-menu--floating) {
+  border: 0;
+  border-radius: 12px;
+  padding: 6px;
+}
+.profile-menu--floating .profile-menu__row,
+.tabbar .profile-menu .profile-menu__row {
+  border-radius: 8px;
+  color: var(--text);
+  box-shadow: none;
+}
+.profile-menu--floating .profile-menu__row:hover,
+.profile-menu--floating .profile-menu__row:focus-visible,
+.tabbar .profile-menu .profile-menu__row:active {
+  background: #F5F5F5;
+  box-shadow: none;
+  color: var(--text);
+}
+.profile-menu--floating .profile-menu__value,
+.profile-menu--floating .profile-menu__text small,
+.profile-menu--floating .profile-menu__row > svg:last-child { color: rgba(29, 29, 29, 0.45); }
+.profile-menu--floating .profile-menu__sep,
+.tabbar .profile-menu .profile-menu__sep { height: 1px; margin: 4px 8px; background: var(--line); }
+/* Phones: the bottom bar's active Profile tab and the Men | Women switch, flat */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .tabbar__icon.is-active, .help-open .tabbar__help .tabbar__icon, .profile-open .tabbar__profile .profile-btn__trigger { color: var(--text); background: #F5F5F5; box-shadow: none; }
+  .tabbar__seg { background: #F5F5F5; box-shadow: none; }
+  .tabbar__thumb { background: #fff; box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(0, 0, 0, 0.06); }
+}
