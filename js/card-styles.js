@@ -21,13 +21,15 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // Numbers of the first styles: 0, 1, 2, 3 unless the catalog says otherwise (9th field)
-  const firstStyles = p => (p.firstStyles || [0, 1, 2, 3]).slice(0, Math.min(SHOWN, p.styles));
+  // A page can set its own order for an item (window.STYLE_ORDER = { imageId: [3, 1, 2, 0] }, /mockup1 only)
+  const override = p => window.STYLE_ORDER && window.STYLE_ORDER[p.imageId];
+  const firstStyles = p => (override(p) || p.firstStyles || [0, 1, 2, 3]).slice(0, Math.min(SHOWN, p.styles));
 
   function html(p) {
     if (!p.styles || !p.imageId) return '';
     const nums = firstStyles(p);
     const thumbs = nums.map((n, i) =>
-      `<span class="card-style" role="button" tabindex="0" data-style="${i}" aria-label="${esc(t('Style'))} ${i + 1}">` +
+      `<span class="card-style" role="button" tabindex="0" data-style="${i}"${override(p) ? ` data-open="${n}"` : ''} aria-label="${esc(t('Style'))} ${i + 1}">` +
       `<img alt="" decoding="async" data-noretry data-src="${bunny(p.imageId, n)}?width=102" data-full="${bunny(p.imageId, n)}?width=600" data-fallback="${source(p.imageId, n)}"></span>`).join('');
     // "+N" counts what isn't shown: one more on phones (3 thumbnails)
     const more = (shown, cls) => p.styles > shown

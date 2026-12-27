@@ -984,7 +984,7 @@ function makeCard(p, globalIdx, delay = 0) {
         device: window.matchMedia('(hover: hover)').matches ? 'computer' : 'phone',
       });
       card.classList.add('is-held');
-      if (window.RealPhotos) RealPhotos.open(p.id, { style: style ? +style.dataset.style : 0 });
+      if (window.RealPhotos) RealPhotos.open(p.id, { style: style ? +(style.dataset.open ?? style.dataset.style) : 0 });
       return;
     }
     // Camera badge: open the real photos instead of Lovegobuy
@@ -1152,7 +1152,7 @@ grid.addEventListener('keydown', e => {
   if (style && (e.key === 'Enter' || e.key === ' ')) {
     e.preventDefault();
     const card = style.closest('.product-card');
-    if (card && card._product && window.RealPhotos) { card.classList.add('is-held'); RealPhotos.open(card._product.id, { style: +style.dataset.style }); }
+    if (card && card._product && window.RealPhotos) { card.classList.add('is-held'); RealPhotos.open(card._product.id, { style: +(style.dataset.open ?? style.dataset.style) }); }
     return;
   }
   const badge = e.target.closest('.product-card__photos');

@@ -6219,3 +6219,30 @@ html.at-bottom { background-color: #fff; }
 .card-style img { mix-blend-mode: multiply; }
 /* Safety: even if an old copy of the page still loads js/halo.js, no pink halo on /mockup1 */
 .halo-bg { display: none !important; }
+/* Style thumbnails like v1 Grok: 3 on every screen (the 4th hidden, "+N" counts it), a little
+   smaller, and "+N" in a small grey square the size of a thumbnail */
+.card-style[data-style="3"], .card-styles__more--wide { display: none; }
+.card-styles__more--phone { display: inline-flex; }
+.card-style { flex-basis: 30px; height: 30px; }
+.product-card .product-card__row { min-height: 30px; }
+.card-styles__more {
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: #F5F5F5;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+@media (min-width: 1440px) {
+  .card-style { flex-basis: 32px; height: 32px; }
+  .card-styles__more { min-width: 32px; height: 32px; }
+  .product-card .product-card__row { min-height: 32px; }
+}
+@media (max-width: 480px) {
+  .card-style { flex-basis: 25px; height: 25px; }
+  .card-styles__more { min-width: 25px; height: 25px; padding: 0 3px; border-radius: 6px; font-size: 0.66rem; }
+  .product-card .product-card__row { min-height: 25px; }
+}
