@@ -399,4 +399,8 @@ window.I18N_DICT = {
  "Confirmation email: after a collab request, we send one email to the address you gave, to confirm we received it.": "<strong>E-mail de confirmation :</strong> après une demande de collab, on envoie un seul e-mail à l'adresse que tu as donnée, pour confirmer qu'on l'a bien reçue.",
  "Zoho Mail: confirmation email for collab requests": "<strong>Zoho Mail</strong> : e-mail de confirmation des demandes de collab",
  "Sending…": "Envoi en cours…",
+ // /mockup1 (v1 Grok top bar and nav button), 2026-12-27
+ "Real photos before shipping": "Photos réelles avant l'envoi",
+ "Lovegobuy on Trustpilot · 725+ reviews": "Lovegobuy sur Trustpilot · +725 avis",
+ "500€ coupons": "500 € de coupons",
 };

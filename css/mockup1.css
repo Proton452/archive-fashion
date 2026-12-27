@@ -6261,3 +6261,318 @@ html.at-bottom { background-color: #fff; }
   .product-card__image .product-card__photos { height: 24px; padding-inline: 6px 8px; font-size: 0.68rem; top: 6px; inset-inline-end: 6px; }
   .product-card__image .product-card__photos svg { width: 12px; height: 12px; }
 }
+
+/* ================================================================================
+   MOCKUP1 — v1 GROK LAYOUT (2026-12-27, user: « fait tout »)
+   Thin black trust bar on top, flat white nav (links left, logo centred, red Sign up right),
+   short one-line title, tabs + filters on one line, flat red buttons, flat cards and windows
+   (no glass, no blur), flat white bottom bar on phones, smaller chat bubble.
+   ================================================================================ */
+:root {
+  --nav-top: env(safe-area-inset-top, 0px);
+  --topbar-h: 34px;
+  --nav-h: calc(var(--topbar-h) + 64px);
+  --compact-shift: calc(-1 * var(--topbar-h));   /* on scroll the trust bar slides away, the nav row stays */
+  --compact-scale: 1;
+  /* every glass surface turns into plain white with a fine grey edge */
+  --glass: #fff;
+  --glass-bar: #fff;
+  --glass-blur: none;
+  --glass-edge: 0 0 0 1px #EBEBEB, 0 8px 24px -14px rgba(0, 0, 0, 0.14);
+  --capsule: #fff;
+  --capsule-edge: inset 0 0 0 1px #E5E5E5;
+  --line: #EBEBEB;
+}
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  :root { --topbar-h: 32px; --nav-h: calc(var(--topbar-h) + 58px); }
+}
+
+/* ── Nav: full-width white bar, fine line below ── */
+.nav, .nav.is-scrolled {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  gap: 0;
+  height: var(--nav-h);
+  padding: 0;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.nav::before, .shop-bar::before { display: none !important; }
+
+.topbar {
+  flex: 0 0 100%;
+  order: -1;
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 16px;
+  background: #141414;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.topbar__item { display: inline-flex; align-items: center; gap: 6px; color: #fff; }
+.topbar__tp { color: rgba(255, 255, 255, 0.85); }
+.topbar__tp strong { color: #fff; font-weight: 600; }
+.topbar__stars { letter-spacing: 1px; font-size: 12px; color: #fff; }
+.topbar__stars .hero__tp-half { background: linear-gradient(90deg, #fff 50%, rgba(255, 255, 255, 0.35) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.topbar__sep { width: 1px; height: 14px; background: rgba(255, 255, 255, 0.3); }
+.topbar__link { display: inline-flex; align-items: center; gap: 4px; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+@media (hover: hover) { .topbar__link:hover { opacity: 0.8; } .topbar__tp:hover { color: #fff; } }
+
+/* Red Sign up button, flat */
+.nav__cta.nav__cta--v1 {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: none;
+  transform: none;
+}
+@media (hover: hover) { .nav__cta.nav__cta--v1:hover { background: var(--accent-dark); transform: none; } }
+.nav__cta-sub { display: inline-flex; gap: 6px; }
+
+/* Computers: links left, logo centred, profile + Sign up right */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .nav__center, .nav__pill, .nav:not(.is-scrolled) .nav__pill { display: contents; }
+  .nav__pill-thumb, .nav__pill-sep { display: none !important; }
+  .nav__link, .nav__link.is-active-page {
+    position: relative;
+    height: 64px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    text-shadow: none;
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(29, 29, 29, 0.62);
+    animation: none;
+  }
+  .nav__link:first-of-type { margin-inline-start: 34px; }
+  .nav__link.is-active-page { color: var(--text); font-weight: 600; }
+  .nav__link.is-active-page::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 13px; height: 2px; border-radius: 1px; background: var(--text); }
+  @media (hover: hover) { .nav__link:hover, .nav__link.is-active-page:hover { color: var(--text); background: none; } }
+  .nav__brand, .nav-compact .nav__brand {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--topbar-h) + 32px);
+    transform: translate(-50%, -50%);
+  }
+  [dir="rtl"] .nav__brand, [dir="rtl"] .nav-compact .nav__brand { transform: translate(50%, -50%); right: 50%; left: auto; }
+  .nav__brand .lovio-word { height: 30px; }
+  .nav__brand-logo { height: 38px; width: auto; }
+  .profile-btn--in-pill { order: 1; margin-inline-start: auto; }
+  .nav__right { order: 2; display: flex; height: 64px; padding-inline: 12px 48px; gap: 12px; }
+  .nav__burger { display: none !important; }
+}
+@media (min-width: 1024px) and (max-width: 1279px), (min-width: 840px) and (max-width: 1279px) and (hover: hover) and (pointer: fine) {
+  .nav__link { padding: 0 10px; font-size: 14px; }
+  .nav__link:first-of-type { margin-inline-start: 18px; }
+  .nav__link.is-active-page::after { left: 10px; right: 10px; }
+  .nav__right { padding-inline-end: 24px; }
+  .nav__cta-sub { display: none; }
+}
+
+/* Phones / tablets: logo left, compact red Sign up right; the trust bar keeps photos + How to order */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .topbar { font-size: 12.5px; gap: 12px; }
+  .topbar__tp, .topbar__sep--tp { display: none; }
+  .nav__brand { margin-inline-start: 16px; }
+  .nav__brand-logo { height: 34px; width: auto; }
+  .nav__brand .lovio-word { height: 26px; }
+  .nav__right { display: flex; margin-inline-start: auto; padding-inline-end: 16px; }
+  .nav__cta.nav__cta--v1 { display: inline-flex !important; height: 38px; padding: 0 16px; font-size: 14px; }
+  .nav__cta-sub { display: none; }
+}
+
+/* ── Short title instead of the big hero: one line, the Trustpilot line and the buttons are in the bars ── */
+.hero { padding-top: calc(var(--nav-h) + var(--nav-top) + 26px); padding-bottom: 0; border-bottom: 0; }
+.hero .hero__content { width: 100%; max-width: none; margin: 0; padding-bottom: 14px; gap: 0; align-items: flex-start; text-align: start; }
+.gender-switch, .hero__sub, .hero__ctas { display: none !important; }
+.hero__title { font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; text-align: start; margin: 0; max-width: none; }
+.hero__title br { display: none; }
+.hero__title-accent { display: inline; color: var(--text-muted); font-weight: 700; }
+.hero__title-accent::before { content: ' '; }
+@media (max-width: 600px) { .hero__title { font-size: 20px; } .hero { padding-top: calc(var(--nav-h) + var(--nav-top) + 18px); } }
+
+/* ── Tabs and filters: one line on computers, tabs as plain text (the current one a black pill) ── */
+.shop-bar, .shop-bar.is-stuck { background: #fff; box-shadow: none; }
+.shop-bar.is-stuck { border-bottom: 1px solid var(--line); }
+.cat-gender, .cat-gender-sep, .cat-page-link { display: none !important; }   /* Men / Women: nav links (computers), bottom bar (phones) */
+.cat-tab, .cat-tab:not(.is-active) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: rgba(29, 29, 29, 0.62);
+  font-weight: 500;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media (hover: hover) { .cat-tab:not(.is-active):hover { background: #F5F5F5; color: var(--text); } }
+.cat-tab.is-active { background: var(--text); color: #fff; box-shadow: none; }
+.cat-tabs-wrapper::after { background: linear-gradient(to right, rgba(255,255,255,0), #fff); }
+.toolbar__filter-btn, .toolbar__sort {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #E5E5E5;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.toolbar__search, .toolbar__search:focus {
+  background: #F5F5F5;
+  box-shadow: none;
+  border: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.toolbar__search:focus { box-shadow: inset 0 0 0 1px #D4D4D4; }
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .shop-bar { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
+  .cat-tabs-wrapper { flex: 1 1 0; min-width: 0; }
+  .toolbar { flex: 0 0 auto; width: auto; margin: 0; }
+  .toolbar__search-wrapper { width: 260px; flex: none; }
+  .cat-chips { flex: 0 0 100%; }
+}
+
+/* ── Flat red buttons: no gradient, no glow, no sheen ── */
+.btn--primary, .steps-card__cta, .jersey-popup__confirm, .photos-buy, .nav__mobile-cta, .chat-action--signup {
+  background: var(--accent);
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+.btn--primary::before, .btn--primary::after, .steps-card__cta::before, .steps-card__cta::after { display: none !important; }
+@media (hover: hover) {
+  .btn--primary:hover, .steps-card__cta:hover, .jersey-popup__confirm:hover, .photos-buy:hover { background: var(--accent-dark); box-shadow: none; }
+}
+
+/* ── "Your order in 3 steps" card: same grey square as the product photos ── */
+.steps-card {
+  background: #F5F5F5;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ── Phones: flat white bottom bar, fine line on top ── */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  :root { --tabbar-gap: 0px; }
+  .tabbar {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(var(--tabbar-h) + var(--sab));
+    padding: 6px 10px calc(6px + var(--sab));
+    border-radius: 0;
+    background: #fff;
+    border-top: 1px solid var(--line);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .nav-hidden .tabbar { transform: translateY(calc(100% + 4px)); }
+}
+@media (max-width: 839px) and (min-width: 600px), (max-width: 1023px) and (min-width: 600px) and (hover: none) {
+  .tabbar { left: 0; right: 0; width: auto; translate: none; }
+}
+
+/* ── Chat: smaller, quieter bubble; the "Need help ordering?" teaser and the panel flat ── */
+.chat-bubble {
+  width: 46px;
+  height: 46px;
+  background: var(--text);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.35);
+}
+.chat-bubble svg { width: 20px; height: 20px; }
+@media (hover: hover) { .chat-bubble:hover { background: #000; } }
+.chat-teaser {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.18);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.chat-panel {
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.chat-panel__header { background: #fff; border-bottom: 1px solid var(--line); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.chat-quick__btn, .chat-action, .chat-product { border-radius: 10px; box-shadow: none; }
+.chat-msg--bot .chat-msg__bubble { background: #F5F5F5; box-shadow: none; }
+
+/* ── Popups and menus: plain white, 12 px corners, light neutral shadow ── */
+.jersey-popup__box,
+.profile-menu,
+.locale-sheet,
+.toolbar__filter-dropdown,
+.photos-sheet {
+  background: #fff;
+  border-radius: 12px;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 0 0 1px var(--line), 0 20px 50px -20px rgba(0, 0, 0, 0.3);
+}
+.jersey-popup__icon { background: #F5F5F5; color: var(--text); }
+.jersey-popup__cancel { background: #F5F5F5; box-shadow: none; border: 0; }
+.jersey-popup__confirm { border-radius: 999px; }
+.photos-product, .photos-style, .photos-tabs { box-shadow: none; }
+.photos-style, .photos-product { border-radius: 8px; }
+
+/* ── Other boxes: football notice, back to top, collab strip, footer ── */
+.football-notice { background: #F5F5F5; border: 0; border-radius: 8px; box-shadow: none; }
+.back-to-top {
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line), 0 4px 12px -6px rgba(0, 0, 0, 0.2);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.collab-strip { border-top: 1px solid var(--line); }
+.collab-strip__btn { box-shadow: none; }
+.footer { border-top: 1px solid var(--line); }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .nav__brand, .nav__right { height: 58px; display: flex; align-items: center; }
+}
+.hero .hero__title { max-width: none; width: auto; }
+.hero .hero__title-accent { display: inline; }
+.hero .hero__title .hero__nowrap { white-space: normal; display: inline; }
+/* Phones, scrolled: the bar now sits right under the flat nav (the old -12 px pulled it over the Sign up button) */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .nav-compact:not(.nav-hidden):not(.bar-hidden) .shop-bar { transform: translateY(var(--compact-shift)); }
+}
+/* Football tab: the club / sub-category chips go under the tabs + filters line, not between them */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .cat-chips { order: 3; }
+}
+.jersey-popup__confirm span { white-space: nowrap; }
+.profile-menu, .profile-menu.profile-menu--floating, .locale-sheet {
+  background: #fff !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--line), 0 20px 50px -20px rgba(0, 0, 0, 0.3) !important;
+}

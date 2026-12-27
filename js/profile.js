@@ -212,7 +212,9 @@
 
   function placeMenu() {
     if (!menu.classList.contains('profile-menu--floating')) return;
-    const r = document.querySelector('.nav__pill').getBoundingClientRect();
+    let r = document.querySelector('.nav__pill').getBoundingClientRect();
+    // /mockup1: the pill has no box of its own (display: contents): under the icon, below the nav bar
+    if (!r.width) { const i = btn.getBoundingClientRect(), n = document.querySelector('.nav').getBoundingClientRect(); r = { left: i.left, right: i.right, bottom: n.bottom - 2 }; }
     menu.style.top = Math.round(r.bottom + 8) + 'px';
     if (document.documentElement.dir === 'rtl') { menu.style.left = Math.round(r.left) + 'px'; menu.style.right = 'auto'; }
     else { menu.style.right = Math.round(innerWidth - r.right) + 'px'; menu.style.left = 'auto'; }
