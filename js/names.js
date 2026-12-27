@@ -83,6 +83,25 @@
     'blanket':      ['Plaid',           'Manta',               'Manta',            'Decke',        'Coperta',               'Deken',         'بطانية'],
     'windbreaker':  ['Coupe-vent',      'Cortavientos',        'Corta-vento',      'Windbreaker',  'Giacca a vento',        'Windjack',      'جاكيت واقي من الرياح'],
   });
+  // window.NAMES_PLUS (set by /mockup1): kinds still left in English, checked on the photos (user, 2026-12-27).
+  // "Suit" is a 2-piece set nearly every time (hoodie + pants, tee + shorts); "Knitted Hat" a beanie; plain "Hat"
+  // mixes caps and beanies, so it stays as it is; model names (Trainer, Dunk Low…) too
+  if (window.NAMES_PLUS) Object.assign(D, {
+    'suit':            D['set'],
+    'knitted hat':     D['beanie'],
+    'puffers':         D['down jacket'],
+    'warm':            D['down jacket'],
+    'cardigan':        ['Cardigan',                  'Cárdigan',                'Cardigã',            'Strickjacke',     'Cardigan',             'Vest',          'كارديغان'],
+    'eyeglasses':      ['Lunettes',                  'Gafas',                   'Óculos',             'Brille',          'Occhiali',             'Bril',          'نظارات'],
+    'track pants':     ['Pantalon de survêtement',   'Pantalón de chándal',     'Calça de agasalho',  'Trainingshose',   'Pantaloni della tuta', 'Trainingsbroek', 'بنطال رياضي'],
+    'shoulder bag':    ['Sac bandoulière',           'Bolso de hombro',         'Bolsa de ombro',     'Schultertasche',  'Borsa a spalla',       'Schoudertas',   'حقيبة كتف'],
+    'accessory':       ['Accessoire',                'Accesorio',               'Acessório',          'Accessoire',      'Accessorio',           'Accessoire',    'إكسسوار'],
+    'hair styler':     ['Lisseur',                   'Plancha de pelo',         'Chapinha',           'Haarglätter',     'Piastra per capelli',  'Stijltang',     'مكواة شعر'],
+    'mat':             ['Tapis',                     'Alfombra',                'Tapete',             'Teppich',         'Tappeto',              'Mat',           'سجادة'],
+    'figurine':        ['Figurine',                  'Figura',                  'Figura',             'Figur',           'Figura',               'Beeldje',       'مجسم'],
+    'luggage':         ['Valise',                    'Maleta',                  'Mala de viagem',     'Koffer',          'Valigia',              'Koffer',        'حقيبة سفر'],
+    'building blocks': ['Jeu de construction',       'Bloques de construcción', 'Blocos de montar',   'Bausteine',       'Mattoncini',           'Bouwstenen',    'مكعبات بناء'],
+  });
   // "Vest": a padded sleeveless jacket among coats (Moncler, TNF), a tank top elsewhere (Alo)
   const VEST_PUFFER = ['Doudoune sans manches', 'Chaleco acolchado', 'Colete acolchoado', 'Steppweste', 'Gilet imbottito', 'Bodywarmer', 'سترة بدون أكمام'];
   const VEST_TOP    = ['Débardeur', 'Camiseta de tirantes', 'Regata', 'Tanktop', 'Canotta', 'Tanktop', 'قميص بدون أكمام'];
