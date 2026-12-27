@@ -118,8 +118,10 @@
     k.addEventListener('click', () => close());
     menu.append(line(), k);
     // Phones / tablets: the FAQ lives here (the bottom bar keeps How to order and Reviews; user). On
-    // computers it's in the top bar already
-    if (!window.matchMedia(DESK).matches) {
+    // computers it's in the top bar already, except on a page that hides it there in narrow windows
+    // (window.FAQ_IN_PROFILE, /mockup1): then it comes here while the bar's FAQ link is hidden
+    const barFaq = window.FAQ_IN_PROFILE && document.querySelector('.nav__link[href="/faq"]');
+    if (!window.matchMedia(DESK).matches || (barFaq && !barFaq.offsetParent)) {
       const q = document.createElement('a');
       q.className = 'profile-menu__row';
       q.href = withCode('/faq');
