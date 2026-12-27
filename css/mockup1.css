@@ -6635,3 +6635,10 @@ html.at-bottom { background-color: #fff; }
 /* Chat bubble: 46 px was too discreet (user didn't even notice it): 54 px, icon 23 px */
 .chat-bubble { width: 54px; height: 54px; }
 .chat-bubble svg { width: 23px; height: 23px; }
+/* Tabs row aligned (user: « Vus récemment n'est pas bien aligné »): the first visible tab, when it's
+   plain text (Favorites / Recently viewed / Best Sellers), starts its text at the grid's edge like the
+   buttons below and the products; and the tabs sit on the same centre line as Category / search / Price */
+.cat-tab:not([hidden]):not(.is-active):not(.cat-tab:not([hidden]) ~ .cat-tab) { margin-inline-start: -16px; }
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .cat-tabs-wrapper { margin-top: -8px; }
+}
