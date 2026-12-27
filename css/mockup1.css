@@ -6217,3 +6217,5 @@ html.at-bottom { background-color: #fff; }
 /* Style thumbnails: same treatment as the big photo, their white background melts into the grey square */
 .card-style { background: #F5F5F5; }
 .card-style img { mix-blend-mode: multiply; }
+/* Safety: even if an old copy of the page still loads js/halo.js, no pink halo on /mockup1 */
+.halo-bg { display: none !important; }
