@@ -6369,13 +6369,13 @@ html.at-bottom { background-color: #fff; }
   .nav__link.is-active-page { color: var(--text); font-weight: 600; }
   .nav__link.is-active-page::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 13px; height: 2px; border-radius: 1px; background: var(--text); }
   @media (hover: hover) { .nav__link:hover, .nav__link.is-active-page:hover { color: var(--text); background: none; } }
-  .nav__brand, .nav-compact .nav__brand {
+  .nav__brand, .nav-compact .nav__brand, .nav__brand:hover {
     position: absolute;
     left: 50%;
     top: calc(var(--topbar-h) + 32px);
     transform: translate(-50%, -50%);
   }
-  [dir="rtl"] .nav__brand, [dir="rtl"] .nav-compact .nav__brand { transform: translate(50%, -50%); right: 50%; left: auto; }
+  [dir="rtl"] .nav__brand, [dir="rtl"] .nav-compact .nav__brand, [dir="rtl"] .nav__brand:hover { transform: translate(50%, -50%); right: 50%; left: auto; }
   .nav__brand .lovio-word { height: 30px; }
   .nav__brand-logo { height: 38px; width: auto; }
   .profile-btn--in-pill { order: 1; margin-inline-start: auto; }
