@@ -906,8 +906,42 @@ emptyReset.addEventListener('click', () => {
   generateFilterDropdown();
 });
 
+// ─── « See more » button (window.LOAD_MORE, /mockup1) ───
+// The catalogue stops loading by itself after MORE_STEP items, on a full row, and shows a button: the page
+// then has an end, so the footer (infos) can be reached (user). Off on the real site (no flag)
+const MORE_STEP = 60;
+let moreCap = MORE_STEP;
+let moreBox = null;
+function hideMore() { if (moreBox) { moreBox.remove(); moreBox = null; } }
+function showMore() {
+  // fill the last row first (the "first order" card takes one place in the grid)
+  const cols = getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length;
+  const fill = (cols - grid.children.length % cols) % cols;
+  infiniteScrollObserver.unobserve(sentinel);
+  if (sentinel.parentNode) sentinel.remove();   // else the idle refill (refillWhenIdle) kept loading past the button
+  if (fill) appendNextBatch(fill, true);
+  if (displayedCount >= visibleProducts.length) return;
+  hideMore();
+  const tr = s => (window.t ? t(s) : s);
+  const fmt = n => n.toLocaleString(document.documentElement.lang || 'en');
+  moreBox = document.createElement('div');
+  moreBox.className = 'load-more';
+  moreBox.innerHTML = '<p class="load-more__count"></p><div class="load-more__bar"><span></span></div><button class="load-more__btn" type="button"></button>';
+  moreBox.querySelector('.load-more__count').textContent = tr("You've seen {n} of {total} items").replace('{n}', fmt(displayedCount)).replace('{total}', fmt(visibleProducts.length));
+  moreBox.querySelector('.load-more__bar span').style.width = Math.max(2, Math.round(displayedCount / visibleProducts.length * 100)) + '%';
+  moreBox.querySelector('.load-more__btn').textContent = tr('See more items');
+  moreBox.querySelector('.load-more__btn').addEventListener('click', () => {
+    hideMore();
+    moreCap = displayedCount + MORE_STEP;
+    appendInChunks(PAGE_SIZE);
+  });
+  grid.after(moreBox);
+}
+
 // ─── Render Products ─────────────────────────────
 function renderProducts(products) {
+  hideMore();
+  moreCap = MORE_STEP;
   infiniteScrollObserver.unobserve(sentinel);
   if (sentinel.parentNode) sentinel.parentNode.removeChild(sentinel);
 
@@ -1072,6 +1106,7 @@ function appendNextBatch(size = PAGE_SIZE, more = false) {   // more: other chun
   });
 
   if (!more && displayedCount < visibleProducts.length) {
+    if (window.LOAD_MORE && displayedCount >= moreCap) { showMore(); return; }
     grid.after(sentinel);
     infiniteScrollObserver.observe(sentinel);
     refillWhenIdle();   // keep a good stock below the screen while nothing moves
