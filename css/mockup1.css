@@ -7127,3 +7127,13 @@ html.at-bottom { background-color: #fff; }
 /* less room between the FAQ and the collab strip (user): 64 → 40 px, like the Grok mock-up; 40 → 28 px on phones */
 .home-end { padding-bottom: 40px; }
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .home-end { padding-bottom: 28px; } }
+/* arrow links (Voir tous les avis, Voir comment commander, Voir toute la FAQ): no underline, the → already says
+   "link" (user: too many underlined things); the underline comes back on hover. « Rechercher », inside a
+   sentence with no arrow, stays underlined */
+.home-end__more { text-decoration: none; }
+@media (hover: hover) { .home-end__more:hover { text-decoration: underline; } }
+.home-cta__how { font-weight: 500; }
+/* the arrow links in black, medium weight (user: will people know they can click?): grey read like a caption */
+.home-end__more { color: var(--text); font-weight: 500; }
+.home-end__more span { display: inline-block; transition: transform 0.2s ease; }
+@media (hover: hover) { .home-end__more:hover span { transform: translateX(3px); } }
