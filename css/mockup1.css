@@ -6705,3 +6705,9 @@ html.at-bottom { background-color: #fff; }
 }
 /* Search hover: it turned white (old glass style) and vanished on the white nav; now a slightly darker grey */
 @media (hover: hover) { .toolbar__search:hover { background: #EDEDED; } .toolbar__search:focus { background: #F5F5F5; } }
+/* Category / Price text a notch softer (pure black outweighed the grey tabs next to it): dark grey,
+   black on hover / when used */
+.toolbar__filter-btn, .toolbar__sort { color: rgba(29, 29, 29, 0.78); }
+@media (hover: hover) { .toolbar__filter-btn:hover, .toolbar__sort:hover { color: var(--text); } }
+.toolbar__filter-btn.is-active, .toolbar__sort.is-asc, .toolbar__sort.is-desc,
+.toolbar__filter-wrapper:has(.is-open) .toolbar__filter-btn { color: var(--text); }
