@@ -7079,3 +7079,21 @@ html.at-bottom { background-color: #fff; }
 /* sign-up band with the longer text (user's wording): the text column breathes, the title a bit bigger */
 .home-cta__title { font-size: 22px; margin-bottom: 10px; }
 .home-cta__sub { max-width: 620px; line-height: 1.6; }
+
+/* End-of-page FAQ: smooth open/close (user « pas ouf »). The old way animated max-height up to 1200px, so the
+   answer popped open in a few frames and closed after a dead pause. Now the row animates to the answer's real
+   height (grid 0fr → 1fr), the same speed both ways, the text fading and sliding in slightly, the + turning to × */
+.home-faq .faq-item__a,
+.home-faq .faq-item.is-open .faq-item__a {
+  display: grid; grid-template-rows: 0fr; max-height: none; opacity: 0;
+  transition: grid-template-rows 0.34s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.22s ease;
+}
+.home-faq .faq-item.is-open .faq-item__a { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows 0.34s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease 0.06s; }
+.home-faq .faq-item__a > * { min-height: 0; overflow: hidden; transform: translateY(-4px); transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1); }
+.home-faq .faq-item.is-open .faq-item__a > * { transform: none; }
+.home-faq .faq-item__icon { transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1); }
+.home-faq .faq-item__q { transition: background-color 0.2s ease; }
+@media (prefers-reduced-motion: reduce) { .home-faq .faq-item__a, .home-faq .faq-item__a > *, .home-faq .faq-item__icon { transition: none !important; } }
+/* the answer's bottom padding grows with the opening (it stayed 20px tall when closed) */
+.home-faq .faq-item__a > * { padding-bottom: 0; transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1), padding-bottom 0.34s cubic-bezier(0.32, 0.72, 0, 1); }
+.home-faq .faq-item.is-open .faq-item__a > * { padding-bottom: 1.25rem; }
