@@ -6576,3 +6576,18 @@ html.at-bottom { background-color: #fff; }
   border-radius: 12px;
   box-shadow: 0 0 0 1px var(--line), 0 20px 50px -20px rgba(0, 0, 0, 0.3) !important;
 }
+/* No visible title, like v1 Grok (user, 2026-12-27): the h1 stays in the page for Google and screen
+   readers only; the tabs start right under the nav */
+.hero .hero__title {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.hero { padding-top: calc(var(--nav-h) + var(--nav-top) + 14px); }
+.hero .hero__content { padding-bottom: 0; }
+@media (max-width: 600px) { .hero { padding-top: calc(var(--nav-h) + var(--nav-top) + 10px); } }
