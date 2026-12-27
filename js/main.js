@@ -908,7 +908,8 @@ emptyReset.addEventListener('click', () => {
 
 // ─── « See more » button (window.LOAD_MORE, /mockup1) ───
 // The catalogue stops loading by itself after MORE_STEP items, on a full row, and shows a button: the page
-// then has an end, so the footer (infos) can be reached (user). Off on the real site (no flag)
+// then has an end, so the footer (infos) can be reached (user). One click and it loads endlessly again
+// (until the next tab / search). Off on the real site (no flag)
 const MORE_STEP = 60;
 let moreCap = MORE_STEP;
 let moreBox = null;
@@ -929,10 +930,11 @@ function showMore() {
   moreBox.innerHTML = '<p class="load-more__count"></p><div class="load-more__bar"><span></span></div><button class="load-more__btn" type="button"></button>';
   moreBox.querySelector('.load-more__count').textContent = tr("You've seen {n} of {total} items").replace('{n}', fmt(displayedCount)).replace('{total}', fmt(visibleProducts.length));
   moreBox.querySelector('.load-more__bar span').style.width = Math.max(2, Math.round(displayedCount / visibleProducts.length * 100)) + '%';
-  moreBox.querySelector('.load-more__btn').textContent = tr('See more items');
+  const left = visibleProducts.length - displayedCount;
+  moreBox.querySelector('.load-more__btn').textContent = left <= MORE_STEP ? tr('See the last {n} items').replace('{n}', fmt(left)) : tr('See more items');
   moreBox.querySelector('.load-more__btn').addEventListener('click', () => {
     hideMore();
-    moreCap = displayedCount + MORE_STEP;
+    moreCap = Infinity;   // one click is enough: then it loads by itself again while scrolling (user: « la flemme de cliquer tout le temps »)
     appendInChunks(PAGE_SIZE);
   });
   grid.after(moreBox);
