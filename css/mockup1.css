@@ -6971,3 +6971,14 @@ html.at-bottom { background-color: #fff; }
    Apple / Stripe fields: mid-grey outline + a faint still halo around the field, no animation */
 .toolbar__search-wrapper.is-called { animation: none; }
 .toolbar__search:focus { background: #fff; box-shadow: inset 0 0 0 1px rgba(29, 29, 29, 0.38), 0 0 0 4px rgba(29, 29, 29, 0.07); }
+
+/* Buttons swapped (user): « See more items » filled black straight away (it's the main action at the end of the
+   list); « Apply to collab » takes the outlined look it had (white, fine black outline, black on hover) */
+.load-more__btn { background: var(--text); color: #fff; box-shadow: none; margin-top: 0; }
+@media (hover: hover) { .load-more__btn:hover { background: #323232; color: #fff; } }
+.collab-strip__btn {
+  height: 44px; padding: 0 28px; display: inline-flex; align-items: center; border: 0; border-radius: 999px;
+  background: #fff; color: var(--text); box-shadow: inset 0 0 0 1px var(--text);
+  font: 600 14px/1 var(--sans); letter-spacing: 0; transition: background-color 0.15s, color 0.15s;
+}
+@media (hover: hover) { .collab-strip__btn:hover { background: var(--text); color: #fff; box-shadow: inset 0 0 0 1px var(--text); border-color: transparent; } }
