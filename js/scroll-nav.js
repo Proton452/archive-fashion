@@ -67,10 +67,12 @@
     markVeil();
 
     // Phones hide everything; larger screens only the shop bar (and only where there is one)
-    const hideClass  = phone.matches ? 'nav-hidden' : 'bar-hidden';
-    const otherClass = phone.matches ? 'bar-hidden' : 'nav-hidden';
+    // window.NAV_HIDE_ALL (set by /mockup1): computers hide the nav too, like phones
+    const all = phone.matches || (window.NAV_HIDE_ALL && shopBar);
+    const hideClass  = all ? 'nav-hidden' : 'bar-hidden';
+    const otherClass = all ? 'bar-hidden' : 'nav-hidden';
     setClass(root, otherClass, false);
-    if (!phone.matches && !shopBar) { lastY = y; return; }
+    if (!all && !shopBar) { lastY = y; return; }
 
     // The page is frozen while the mobile chat sheet is open: ignore those jumps
     if (root.classList.contains('chat-open')) { lastY = y; return; }

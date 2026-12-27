@@ -6924,3 +6924,9 @@ html.at-bottom { background-color: #fff; }
 @media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
   .cat-tabs-wrapper { margin-top: -7px; }
 }
+
+/* Search in the nav ran under the Lovio logo between 1280 and 1440 px (FAQ back in the bar): its width now follows
+   the room left between the logo and the profile icon, 260 px at most, 16 px clear of the logo */
+@media (min-width: 1280px) {
+  .toolbar__search-wrapper.is-in-nav { width: min(260px, calc(50vw - 393px - var(--pad-x))); }
+}
