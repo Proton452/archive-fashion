@@ -6930,3 +6930,13 @@ html.at-bottom { background-color: #fff; }
 @media (min-width: 1280px) {
   .toolbar__search-wrapper.is-in-nav { width: min(260px, calc(50vw - 393px - var(--pad-x))); }
 }
+
+/* Computer Safari tints its top band from a fixed bar at the top: with the whole nav slid away (NAV_HIDE_ALL) it
+   still read the black top strip and went black (user). Once slid away the nav is now hidden for real, so Safari
+   shows the page under it; it's back at once on the way up */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .nav-hidden .nav {
+    visibility: hidden; opacity: 0;
+    transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease, visibility 0s linear 0.38s, background-color 0.3s, box-shadow 0.3s;
+  }
+}
