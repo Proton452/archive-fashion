@@ -908,10 +908,13 @@ emptyReset.addEventListener('click', () => {
 
 // ─── « See more » button (window.LOAD_MORE, /mockup1) ───
 // The catalogue stops loading by itself after MORE_STEP items, on a full row, and shows a button: the page
-// then has an end, so the footer (infos) can be reached (user). One click and it loads endlessly again
-// (until the next tab / search). Off on the real site (no flag)
-const MORE_STEP = 60;
+// then has an end, so the footer (infos) can be reached (user). Two « See more » (+30), then « See the whole
+// catalogue » and it loads endlessly (until the next tab / search). Off on the real site (no flag)
+const MORE_STEP = 60;      // first stop
+const MORE_NEXT = 30;      // then +30 per click, twice (MORE_CLICKS), then « See the whole catalogue » = endless loading (user)
+const MORE_CLICKS = 2;
 let moreCap = MORE_STEP;
+let moreClicks = 0;
 let moreBox = null;
 function hideMore() { if (moreBox) { moreBox.remove(); moreBox = null; } }
 function showMore() {
@@ -931,11 +934,13 @@ function showMore() {
   moreBox.querySelector('.load-more__count').textContent = tr("You've seen {n} of {total} items").replace('{n}', fmt(displayedCount)).replace('{total}', fmt(visibleProducts.length));
   moreBox.querySelector('.load-more__bar span').style.width = Math.max(2, Math.round(displayedCount / visibleProducts.length * 100)) + '%';
   const left = visibleProducts.length - displayedCount;
-  moreBox.querySelector('.load-more__btn').textContent = left <= MORE_STEP ? tr('See the last {n} items').replace('{n}', fmt(left)) : tr('See more items');
+  const all = moreClicks >= MORE_CLICKS;
+  moreBox.querySelector('.load-more__btn').textContent = left <= (all ? MORE_STEP : MORE_NEXT) ? tr('See the last {n} items').replace('{n}', fmt(left)) : tr(all ? 'See the whole catalogue' : 'See more items');
   moreBox.querySelector('.load-more__btn').addEventListener('click', () => {
     hideMore();
-    moreCap = Infinity;   // one click is enough: then it loads by itself again while scrolling (user: « la flemme de cliquer tout le temps »)
-    appendInChunks(PAGE_SIZE);
+    moreCap = all ? Infinity : displayedCount + MORE_NEXT;   // « whole catalogue »: loads by itself while scrolling (7 000+ cards at once would freeze a phone)
+    moreClicks++;
+    appendInChunks(all ? PAGE_SIZE : MORE_NEXT);
   });
   grid.after(moreBox);
 }
@@ -944,6 +949,7 @@ function showMore() {
 function renderProducts(products) {
   hideMore();
   moreCap = MORE_STEP;
+  moreClicks = 0;
   infiniteScrollObserver.unobserve(sentinel);
   if (sentinel.parentNode) sentinel.parentNode.removeChild(sentinel);
 
