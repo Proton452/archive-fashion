@@ -6742,3 +6742,11 @@ html.at-bottom { background-color: #fff; }
 @media (min-width: 2050px) { .shelf__track { --cols: 6; } }
 @media (min-width: 2450px) { .shelf__track { --cols: 7; } }
 @media (min-width: 2850px) { .shelf__track { --cols: 8; } }
+/* Best Sellers row, computer: cut exactly at the grid's edges (the next card's grey edge showed faintly in the
+   old 16 px fade; the flat cards have no shadow left to keep room for) */
+@media (min-width: 768px) {
+  .shelf__track {
+    -webkit-mask-image: linear-gradient(to right, transparent 16px, #000 16px, #000 calc(100% - 16px), transparent calc(100% - 16px));
+            mask-image: linear-gradient(to right, transparent 16px, #000 16px, #000 calc(100% - 16px), transparent calc(100% - 16px));
+  }
+}
