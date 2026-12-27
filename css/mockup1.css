@@ -7137,3 +7137,8 @@ html.at-bottom { background-color: #fff; }
 .home-end__more { color: var(--text); font-weight: 500; }
 .home-end__more span { display: inline-block; transition: transform 0.2s ease; }
 @media (hover: hover) { .home-end__more:hover span { transform: translateX(3px); } }
+/* arrow links, round 3 (user: a bit too dark; the moving arrow?): in-between grey, black + underline on hover,
+   the arrow stays still (the rest of the site has no such effect) */
+.home-end__more { color: rgba(29, 29, 29, 0.78); }
+.home-end__more span { transition: none; }
+@media (hover: hover) { .home-end__more:hover { color: var(--text); } .home-end__more:hover span { transform: none; } }
