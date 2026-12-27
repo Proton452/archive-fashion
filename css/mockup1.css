@@ -6919,3 +6919,8 @@ html.at-bottom { background-color: #fff; }
    instead of 20 above and 11 below */
 .shop-bar { margin-top: -8px; }
 .toolbar { padding-bottom: 11px; }
+/* the tabs row stuck out half a pixel above the bar once it sticks, and its white covered half the top line on the
+   left (user: two different lines when scrolling) */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .cat-tabs-wrapper { margin-top: -7px; }
+}
