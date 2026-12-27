@@ -6955,3 +6955,14 @@ html.at-bottom { background-color: #fff; }
   text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
 }
 @media (hover: hover) { .load-more__search:hover { text-decoration-thickness: 2px; } }
+
+/* Search called from « A specific model in mind? Search »: black outline + two soft rings spreading out around the
+   field, so it's clear where to type (user); any time the field is in use its outline is black too */
+.toolbar__search:focus { box-shadow: inset 0 0 0 1.5px var(--text); background: #fff; }
+.toolbar__search-wrapper { border-radius: 999px; }
+.toolbar__search-wrapper.is-called { animation: search-call 0.8s ease-out 2; }
+@keyframes search-call {
+  0%   { box-shadow: 0 0 0 0 rgba(29, 29, 29, 0.28); }
+  100% { box-shadow: 0 0 0 10px rgba(29, 29, 29, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .toolbar__search-wrapper.is-called { animation: none; } }

@@ -951,7 +951,13 @@ function showMore() {
   moreBox.querySelector('.load-more__search').addEventListener('click', () => {
     const input = document.getElementById('searchInput');
     document.documentElement.classList.remove('nav-hidden', 'bar-hidden');   // bring the bars back (scroll-nav.js)
-    if (input) input.focus({ preventScroll: true });
+    if (input) {
+      input.focus({ preventScroll: true });
+      // a short pulse around the field so the eye goes to it (css .is-called)
+      const w = input.closest('.toolbar__search-wrapper') || input;
+      w.classList.remove('is-called'); void w.offsetWidth; w.classList.add('is-called');
+      setTimeout(() => w.classList.remove('is-called'), 1700);
+    }
   });
   const left = visibleProducts.length - displayedCount;
   const all = moreClicks >= MORE_CLICKS;
