@@ -6711,3 +6711,9 @@ html.at-bottom { background-color: #fff; }
 @media (hover: hover) { .toolbar__filter-btn:hover, .toolbar__sort:hover { color: var(--text); } }
 .toolbar__filter-btn.is-active, .toolbar__sort.is-asc, .toolbar__sort.is-desc,
 .toolbar__filter-wrapper:has(.is-open) .toolbar__filter-btn { color: var(--text); }
+/* Room under the tabs bar: since it got its line, the « Best Sellers » title (and the cards on the other
+   tabs) sat 4 px under it */
+.collection { padding-top: 24px; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .collection { padding-top: 18px; }
+}
