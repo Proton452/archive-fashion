@@ -6966,3 +6966,8 @@ html.at-bottom { background-color: #fff; }
   100% { box-shadow: 0 0 0 10px rgba(29, 29, 29, 0); }
 }
 @media (prefers-reduced-motion: reduce) { .toolbar__search-wrapper.is-called { animation: none; } }
+
+/* Search in use: the black outline was too hard and the rings didn't look pro (user). Now a calm focus state like
+   Apple / Stripe fields: mid-grey outline + a faint still halo around the field, no animation */
+.toolbar__search-wrapper.is-called { animation: none; }
+.toolbar__search:focus { background: #fff; box-shadow: inset 0 0 0 1px rgba(29, 29, 29, 0.38), 0 0 0 4px rgba(29, 29, 29, 0.07); }
