@@ -6813,3 +6813,5 @@ html.at-bottom { background-color: #fff; }
     position: absolute; top: calc(100% + 10px); left: 4px; right: auto; margin: 0; justify-content: flex-start;
   }
 }
+/* Steps numbers: white disc, black figure (was red on pink: a third red next to the eyebrow and the button) */
+.steps-card__list li::before { background: #fff; color: var(--text); font-weight: 700; box-shadow: 0 0 0 1px #E5E5E5; }
