@@ -366,4 +366,5 @@ Le sheet doit être partagé en « Lecture pour tous avec le lien ».
 ## Page de travail /mockup1 (2026-12-27, demandé par l'utilisateur)
 - `mockup1.html`, en ligne sur loviofind.com/mockup1 (route vercel.json, `noindex`, aucun lien depuis le site, pas d'analytics : ni js/analytics.js ni Vercel Web Analytics) : copie exacte de l'accueil Lovio (index.html) au 27/12, sur laquelle l'utilisateur fait ses modifications.
 - Feuille de style à part : `css/mockup1.css` (copie de css/style.css). Les changements de design pour /mockup1 vont dans mockup1.html / css/mockup1.css, jamais dans index.html ni css/style.css. Les JS sont partagés avec le vrai site : une modif de JS pour /mockup1 doit être limitée à cette page (fichier à part ou condition sur la page).
+- Ordre des coloris propre à /mockup1 : `window.STYLE_ORDER = { imageId: [3, 1, 2, 0] }` dans mockup1.html (lu par js/card-styles.js, le clic ouvre le bon coloris via data-open dans js/main.js). Chanel Hat : blanc en 1er, rouge en 4e (27/12).
 - `mockup1` est dans PAGE_NAMES de js/partner.js (sinon /mockup1 serait lu comme un code créateur). Les liens du menu (Femme, Avis…) mènent aux vraies pages.
