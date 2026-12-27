@@ -387,6 +387,10 @@ function refillWhenIdle() {
 }
 window.addEventListener('scroll', refillWhenIdle, { passive: true });
 function appendInChunks(left) {
+  if (window.LOAD_MORE) {   // never past the « See more » stop (batches of 30 overshot 48 up to 60)
+    left = Math.min(left, moreCap - displayedCount);
+    if (left <= 0) { showMore(); return; }
+  }
   const list = visibleProducts;
   const n = Math.min(CHUNK, left);
   appendNextBatch(n, left > n);
@@ -910,8 +914,8 @@ emptyReset.addEventListener('click', () => {
 // The catalogue stops loading by itself after MORE_STEP items, on a full row, and shows a button: the page
 // then has an end, so the footer (infos) can be reached (user). Two « See more » (+30), then « See the whole
 // catalogue » and it loads endlessly (until the next tab / search). Off on the real site (no flag)
-const MORE_STEP = 60;      // first stop
-const MORE_NEXT = 30;      // then +30 per click, twice (MORE_CLICKS), then « See the whole catalogue » = endless loading (user)
+const MORE_STEP = 48;      // first stop (48: 12 rows on a computer, full rows with 2, 3, 4 or 6 columns)
+const MORE_NEXT = 48;      // then +48 per click, twice (MORE_CLICKS), then « See the whole catalogue » = endless loading (user)
 const MORE_CLICKS = 2;
 let moreCap = MORE_STEP;
 let moreClicks = 0;
