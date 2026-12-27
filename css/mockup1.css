@@ -7009,3 +7009,5 @@ html.at-bottom { background-color: #fff; }
   .shelf__track { gap: 16px; }
   .shelf__track > .product-card { flex-basis: calc((100% - (var(--cols) - 1) * 16px) / var(--cols)); }
 }
+/* Search in use: no halo around it (user: looked semi-transparent, « vibe-coded »); white field + plain grey outline */
+.toolbar__search:focus { background: #fff; box-shadow: inset 0 0 0 1px rgba(29, 29, 29, 0.45); }
