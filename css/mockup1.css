@@ -6214,3 +6214,6 @@ html::-webkit-scrollbar-button:vertical:increment, body::-webkit-scrollbar-butto
 html::-webkit-scrollbar-corner, body::-webkit-scrollbar-corner { background: #fff; }
 html.at-bottom { background-color: #fff; }
 @supports (-moz-appearance: none) { html { scrollbar-color: #A69E9D #fff; } }
+/* Style thumbnails: same treatment as the big photo, their white background melts into the grey square */
+.card-style { background: #F5F5F5; }
+.card-style img { mix-blend-mode: multiply; }
