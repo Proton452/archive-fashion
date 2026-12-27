@@ -15,8 +15,6 @@
   const wall = document.getElementById('reviewsWall');
   const strip = document.getElementById('reviewsStrip');
   const textsBox = document.getElementById('reviewsTexts');   // text reviews on /reviews (columns)
-  if (!wall && !strip) return;
-
   const t = s => (window.t ? window.t(s) : s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const PLAY = '<div class="review-card__play"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="rgba(0,0,0,0.45)"/><polygon points="19,14 38,24 19,34" fill="#fff"/></svg></div>';
@@ -50,6 +48,8 @@
   // Flag alone (everyone knows them, user); the country's name is kept for screen readers and on hover
   const flagOf = c => FLAG_SVG[c] ? '<span class="cflag-wrap" role="img" aria-label="' + esc(t(c)) + '" title="' + esc(t(c)) + '">' + FLAG_SVG[c] + '</span>' : (c ? esc(t(c)) : '');
   const country = r => (r.country ? ' ' + flagOf(r.country) : '');
+  window.ReviewKit = { flagOf };   // used by the end of /mockup1 (js/home-end.js)
+  if (!wall && !strip) return;
   // Name in bold + flag, like the How to order band. No "Verified buyer" / tick (the reviews come from
   // Trustpilot: Lovio can't claim each one bought through it), no initials avatar (added nothing), user
   const author = r => '<div class="review-card__author"><strong>' + esc(r.name) + '</strong>' + country(r) + '</div>';

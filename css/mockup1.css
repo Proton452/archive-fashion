@@ -6992,3 +6992,68 @@ html.at-bottom { background-color: #fff; }
 
 /* Page scrollbar: the browser's own, like arntreal.com (user): on a Mac it's the thin bar that floats over the page
    (the products show through it) and fades away when not scrolling; the drawn 12 px bar with its white strip is gone */
+
+/* ── End of the page (Grok "pc" mock-up, user): reviews, sign-up band, short FAQ ── */
+.home-end { max-width: 1120px; margin: 72px auto 0; padding: 0 var(--pad-x) 64px; box-sizing: content-box; }
+.home-end__eyebrow { margin: 0 0 8px; text-align: center; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(29, 29, 29, 0.6); }
+.home-end__title { margin: 0; text-align: center; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+.home-end__more { font-size: 13.5px; color: rgba(29, 29, 29, 0.6); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; white-space: nowrap; }
+@media (hover: hover) { .home-end__more:hover { color: var(--text); } }
+.home-reviews__star { color: #00B67A; }
+.home-reviews__meta { position: relative; display: flex; justify-content: center; align-items: center; margin: 10px 0 28px; }
+.home-reviews__score { margin: 0; font-size: 14px; color: rgba(29, 29, 29, 0.7); }
+.home-reviews__score strong { color: var(--text); font-weight: 600; }
+.home-reviews__meta .home-end__more { position: absolute; right: 0; }
+.home-reviews__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.home-review { display: flex; flex-direction: column; padding: 24px; border: 1px solid #E5E5E5; border-radius: 12px; background: #fff; }
+.home-review__stars { color: #00B67A; font-size: 14px; letter-spacing: 3px; }
+.home-review__text { flex: 1; margin: 14px 0 22px; font-size: 15px; line-height: 1.55; color: var(--text); }
+.home-review__foot { display: flex; align-items: center; gap: 8px; padding-top: 16px; border-top: 1px solid #EBEBEB; font-size: 13px; color: rgba(29, 29, 29, 0.6); }
+.home-review__foot strong { color: var(--text); font-weight: 600; }
+.home-review__foot .cflag { width: 15px; height: 15px; display: block; }
+.home-review__src { margin-inline-start: auto; font-size: 12px; }
+
+.home-cta { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 56px; padding: 32px 36px; border: 1px solid #EBEBEB; border-radius: 16px; background: #F7F7F7; }
+.home-cta__proof { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 13.5px; color: rgba(29, 29, 29, 0.7); }
+.home-cta__dot { color: rgba(29, 29, 29, 0.35); }
+.home-cta__title { margin: 0 0 8px; font-size: clamp(19px, 1.7vw, 23px); font-weight: 700; letter-spacing: -0.015em; color: var(--text); }
+.home-cta__sub { margin: 0; font-size: 14.5px; color: rgba(29, 29, 29, 0.65); }
+.home-cta__actions { display: flex; flex-direction: column; align-items: center; gap: 12px; flex-shrink: 0; }
+.home-cta__btn { height: 46px; padding: 0 24px; display: inline-flex; align-items: center; border-radius: 999px; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+.home-cta__how { color: var(--text); }
+
+.home-faq { margin-top: 56px; padding: 0; background: none; }
+.home-faq__head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid #E5E5E5; }
+.home-faq__title { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+.home-faq .faq__list { max-width: none; margin: 0; }
+.home-faq .faq-item { border-bottom: 1px solid #E5E5E5; }
+.home-faq .faq-item:last-child { border-bottom: 1px solid #E5E5E5; }
+.home-faq .faq-item__q { width: 100%; padding: 18px 2px; font-size: 15px; font-weight: 500; color: var(--text); text-align: start; }
+.home-faq .faq-item.is-open > .faq-item__q { color: var(--text); }
+.home-faq .faq-item__a p { font-size: 14.5px; line-height: 1.6; color: rgba(29, 29, 29, 0.7); }
+
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .home-end { margin-top: 48px; padding-bottom: 40px; }
+  .home-reviews__meta { flex-direction: column; gap: 8px; margin-bottom: 20px; }
+  .home-reviews__meta .home-end__more { position: static; }
+  .home-reviews__grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 calc(-1 * var(--pad-x)); padding: 0 var(--pad-x); scrollbar-width: none; }
+  .home-reviews__grid::-webkit-scrollbar { display: none; }
+  .home-review { flex: 0 0 82%; scroll-snap-align: center; padding: 20px; }
+  .home-cta { flex-direction: column; align-items: stretch; text-align: center; gap: 20px; margin-top: 40px; padding: 24px 20px; }
+  .home-cta__proof { justify-content: center; }
+  .home-cta__btn { justify-content: center; white-space: normal; }
+  .home-faq { margin-top: 40px; }
+}
+/* end of page, round 2: less empty room above the reviews, the open FAQ row flat like the others (no card
+   shadow from the FAQ page's style), the sign-up title on one line on a computer */
+.home-end { margin-top: 32px; }
+.home-faq .faq-item, .home-faq .faq-item.is-open { box-shadow: none; background: none; border-radius: 0; margin: 0; }
+.home-faq .faq-item__a { padding-inline: 2px; }
+.home-cta__text { flex: 1; min-width: 0; }
+.home-cta__title { font-size: 21px; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .home-end { margin-top: 24px; }
+  .home-cta__title { font-size: 19px; }
+}
+.home-faq .faq__list { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+.home-faq .faq__list { border: 0; }
