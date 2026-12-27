@@ -294,6 +294,7 @@ window.I18N_DICT = {
  "How long does delivery take, and is there tracking?": "Quels sont les délais de livraison et y a-t-il un suivi ?",
  "Allow 2 to 5 days to the warehouse, then about 1 to 2 weeks to your home depending on the shipping line you choose. Each parcel ships with a tracking number you can follow at every step.": "Compte 2 à 5 jours jusqu'à l'entrepôt, puis environ 1 à 2 semaines jusqu'à chez toi selon la ligne choisie. Chaque colis part avec un numéro de suivi consultable à chaque étape.",
  "Interested in working with us? Get paid to create": "<strong>Envie de collaborer avec nous ?</strong> Crée du contenu, on te rémunère",
+ "65,000+ members on the Lovegobuy Discord": "+65 000 membres sur le Discord Lovegobuy",
  "See more items": "Voir plus d'articles",
  "2 min": "2 min",
  "Create account": "Créer un compte",
