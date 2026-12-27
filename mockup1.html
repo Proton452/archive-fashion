@@ -65,7 +65,11 @@
   <link rel="preconnect" href="https://img.theqcbook.com">
   <link rel="preconnect" href="https://photostore.b-cdn.net">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/mockup1.css?v=81">
+  <link rel="stylesheet" href="css/mockup1.css?v=82">
+  <!-- TEST switch for the owner (2026-12-27, FAQ « saccadé » in Safari only, Chrome measures it as light as /faq):
+       ?t=noblur (no frosted blur), ?t=nobtn (no floating chat / back-to-top buttons), ?t=all (both), ?t=off.
+       Kept for the visit. To remove once the cause is known -->
+  <script>(function(){try{var q=new URLSearchParams(location.search).get('t');if(q)sessionStorage.setItem('lgf-test',q==='off'?'':q);var t=sessionStorage.getItem('lgf-test')||'';var h=document.documentElement;if(t==='noblur'||t==='all')h.classList.add('t-noblur');if(t==='nobtn'||t==='all')h.classList.add('t-nobtn');}catch(e){}})();</script>
   <script>/* Arrived with the Men / Women switch: keep the switch still and only fade the hero in (js/gender-switch.js sets the flag) */
     try { if (sessionStorage.getItem('gender-switch')) { sessionStorage.removeItem('gender-switch'); document.documentElement.classList.add('from-switch'); } } catch (e) {}
   </script>
