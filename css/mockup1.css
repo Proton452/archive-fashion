@@ -6196,7 +6196,7 @@ html, body { background: #fff; }
 .product-card__image,
 .skeleton-card__image {
   background: #F5F5F5;
-  border-radius: 16px;
+  border-radius: 8px;   /* v1 Grok: softly rounded, not a pill-like 16 px (user) */
   overflow: hidden;
 }
 /* The partner photos have a white background: multiply melts it into the grey square */
@@ -6205,7 +6205,7 @@ html, body { background: #fff; }
 .product-card .product-card__info { padding: 0.7rem 0.25rem 0.4rem; }
 @media (max-width: 768px) {
   .product-card, .skeleton-card { border-radius: 0; }
-  .product-card__image, .skeleton-card__image { border-radius: 12px; }
+  .product-card__image, .skeleton-card__image { border-radius: 8px; }
 }
 /* Scrollbar: plain white track (the pink gradient matched the old halo), soft grey thumb kept */
 html::-webkit-scrollbar-track, body::-webkit-scrollbar-track,
