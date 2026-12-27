@@ -23,3 +23,14 @@
   }).catch(() => { box.closest('.home-reviews').hidden = true; });
   document.addEventListener('localechange', () => { if (data) draw(data); });
 })();
+
+/* Weekly e-mail form: not connected yet, nothing is sent or stored; says « Coming soon » (user) */
+(function () {
+  const form = document.getElementById('homeNews');
+  if (!form) return;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    form.querySelector('.home-news__msg').hidden = false;
+  });
+})();
+

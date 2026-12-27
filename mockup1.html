@@ -65,7 +65,7 @@
   <link rel="preconnect" href="https://img.theqcbook.com">
   <link rel="preconnect" href="https://photostore.b-cdn.net">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/mockup1.css?v=69">
+  <link rel="stylesheet" href="css/mockup1.css?v=70">
   <script>/* Arrived with the Men / Women switch: keep the switch still and only fade the hero in (js/gender-switch.js sets the flag) */
     try { if (sessionStorage.getItem('gender-switch')) { sessionStorage.removeItem('gender-switch'); document.documentElement.classList.add('from-switch'); } } catch (e) {}
   </script>
@@ -277,6 +277,20 @@
           <a class="home-end__more home-cta__how" href="/how-to-order">How to order <span aria-hidden="true">→</span></a>
         </div>
       </div>
+
+      <!-- Weekly e-mail: the look only for now (user: « on le branchera plus tard »). No address is sent or kept:
+           sending shows « Coming soon » (js/home-end.js); hook an e-mail service here later -->
+      <form class="home-news" id="homeNews" novalidate>
+        <div class="home-news__text">
+          <h2 class="home-news__title">The best finds of the week</h2>
+          <p class="home-news__sub">1 e-mail a week at most, unsubscribe in 1 click.</p>
+        </div>
+        <div class="home-news__field">
+          <input class="home-news__input" type="email" name="email" placeholder="your@email.com" autocomplete="email" aria-label="Your e-mail">
+          <button class="home-news__btn" type="submit">Get it</button>
+          <p class="home-news__msg" role="status" hidden>Coming soon</p>
+        </div>
+      </form>
 
       <div class="home-faq faq">
         <div class="home-faq__head">

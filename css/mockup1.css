@@ -7057,3 +7057,22 @@ html.at-bottom { background-color: #fff; }
 }
 .home-faq .faq__list { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
 .home-faq .faq__list { border: 0; }
+
+/* Weekly e-mail row (look only for now) */
+.home-news { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 40px; padding-bottom: 32px; border-bottom: 1px solid #E5E5E5; }
+.home-news__title { margin: 0 0 4px; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+.home-news__sub { margin: 0; font-size: 13.5px; color: rgba(29, 29, 29, 0.6); }
+.home-news__field { position: relative; display: flex; gap: 8px; flex: 0 1 392px; }
+.home-news__input { flex: 1; min-width: 0; height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #E3E3E3; font: 15px var(--sans); color: var(--text); outline: none; }
+.home-news__input::placeholder { color: rgba(29, 29, 29, 0.45); }
+.home-news__input:focus { box-shadow: inset 0 0 0 1px rgba(29, 29, 29, 0.45); }
+.home-news__btn { height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--text); color: #fff; font: 600 14.5px var(--sans); cursor: pointer; }
+@media (hover: hover) { .home-news__btn:hover { background: #323232; } }
+.home-news__msg { position: absolute; top: calc(100% + 6px); left: 18px; margin: 0; font-size: 12.5px; color: rgba(29, 29, 29, 0.6); }
+.home-news + .home-faq { margin-top: 40px; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .home-news { flex-direction: column; align-items: stretch; text-align: center; gap: 16px; margin-top: 32px; }
+  .home-news__field { flex-basis: auto; }
+  .home-news__msg { position: static; flex-basis: 100%; }
+  .home-news__field { flex-wrap: wrap; }
+}
