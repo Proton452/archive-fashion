@@ -6793,3 +6793,7 @@ html.at-bottom { background-color: #fff; }
   .nav__link:first-of-type { margin-inline-start: calc(var(--pad-x) - 7px); }
   .nav__link.is-active-page::after { left: 7px; right: 7px; }
 }
+/* Steps card proof on phones: « Lovegobuy : 4,3 sur Trustpilot » on one line (the review count wrapped alone) */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .steps-card__count { display: none; }
+}

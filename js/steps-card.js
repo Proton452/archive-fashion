@@ -43,7 +43,10 @@
     el.querySelector('.steps-card__eyebrow').textContent = t('First order?');
     el.querySelector('.steps-card__title').textContent = t('Your order in 3 steps');
     const li = el.querySelectorAll('.steps-card__list li');
-    li[0].textContent = t('Create your account');
+    // window.STEPS_LOVEGOBUY (/mockup1): name the site where the account is made, once, early (user: Lovegobuy was
+    // only named in the top bar, and the Sign up button led there unannounced)
+    const lgb = window.STEPS_LOVEGOBUY;
+    li[0].textContent = t(lgb ? 'Create your Lovegobuy account' : 'Create your account');
     li[1].textContent = t('Pick and pay for your item');
     // « Colis d'essai » (Rehearsal) on computers only: on phones it made step 3 three lines (user, 2026-12-21)
     li[2].innerHTML = '<span class="steps-card__long"></span><span class="steps-card__short"></span>';
@@ -53,6 +56,7 @@
     // Steps 2 and 3 say there are two payments, item then shipping: what surprises new customers (user)
     el.querySelector('.steps-card__proof strong').textContent = t('4.3');
     el.querySelector('.steps-card__proof span:last-child').textContent = t('from 750+ reviews on Trustpilot');
+    if (lgb) el.querySelector('.steps-card__proof').innerHTML = '<span class="steps-card__star" aria-hidden="true">★</span> ' + t('Lovegobuy: <strong>4.3</strong> on Trustpilot <span class="steps-card__count">(750+ reviews)</span>');
     const cta = el.querySelector('.steps-card__cta');
     // Two lines (user): the action, then what you get (« 500 € offerts » alone looked like a scam)
     cta.innerHTML = '<span class="btn-two"><span class="btn-two__main"></span><span class="btn-two__sub"></span></span>';
