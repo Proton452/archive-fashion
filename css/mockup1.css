@@ -6591,3 +6591,10 @@ html.at-bottom { background-color: #fff; }
 .hero { padding-top: calc(var(--nav-h) + var(--nav-top) + 14px); }
 .hero .hero__content { padding-bottom: 0; }
 @media (max-width: 600px) { .hero { padding-top: calc(var(--nav-h) + var(--nav-top) + 10px); } }
+/* Profile icon in the flat nav: no white floating circle with a shadow when open (the old pill look);
+   a pale grey round highlight on hover and while its menu is open, like the tabs */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .profile-btn--in-pill .profile-btn__trigger { width: 40px; height: 40px; border-radius: 50%; color: rgba(29, 29, 29, 0.62); background: transparent; box-shadow: none; transition: color 0.2s, background-color 0.2s; }
+  .profile-btn--in-pill .profile-btn__trigger:hover { color: var(--text); background: #F5F5F5; }
+  .profile-open .profile-btn--in-pill .profile-btn__trigger { color: var(--text); background: #F5F5F5; box-shadow: none; }
+}
