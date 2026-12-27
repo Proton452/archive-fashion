@@ -6945,3 +6945,13 @@ html.at-bottom { background-color: #fff; }
    lighter than Category / Price (78 %) so it reads as a field to fill, not as a button */
 .toolbar__search-icon { color: rgba(29, 29, 29, 0.65); }
 .toolbar__search::placeholder, .search-hint { color: rgba(29, 29, 29, 0.6); }
+
+/* Load more: no count / progress bar any more (user); under the button « A specific model in mind? Search », the
+   link puts the cursor in the search bar */
+.load-more { gap: 14px; margin-top: 36px; }
+.load-more__ask { margin: 0; font-size: 13.5px; color: rgba(29, 29, 29, 0.6); }
+.load-more__search {
+  padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--text); cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+}
+@media (hover: hover) { .load-more__search:hover { text-decoration-thickness: 2px; } }

@@ -260,6 +260,8 @@ window.I18N_DICT = {
  "You've seen {n} of {total} items": "Tu as vu {n} articles sur {total}",
  "See the last {n} items": "Voir les {n} derniers articles",
  "See the whole catalogue": "Voir tout le catalogue",
+ "A specific model in mind?": "Un modèle précis en tête ?",
+ "Search": "Rechercher",
  "See more items": "Voir plus d'articles",
  "2 min": "2 min",
  "Create account": "Créer un compte",

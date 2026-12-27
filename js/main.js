@@ -944,9 +944,15 @@ function showMore() {
   const fmt = n => n.toLocaleString(document.documentElement.lang || 'en');
   moreBox = document.createElement('div');
   moreBox.className = 'load-more';
-  moreBox.innerHTML = '<p class="load-more__count"></p><div class="load-more__bar"><span></span></div><button class="load-more__btn" type="button"></button>';
-  moreBox.querySelector('.load-more__count').textContent = tr("You've seen {n} of {total} items").replace('{n}', fmt(displayedCount)).replace('{total}', fmt(visibleProducts.length));
-  moreBox.querySelector('.load-more__bar span').style.width = Math.max(2, Math.round(displayedCount / visibleProducts.length * 100)) + '%';
+  // the button, then a way out to the search bar for people after one model (user, no count / progress bar)
+  moreBox.innerHTML = '<button class="load-more__btn" type="button"></button><p class="load-more__ask"><span></span> <button class="load-more__search" type="button"></button></p>';
+  moreBox.querySelector('.load-more__ask span').textContent = tr('A specific model in mind?');
+  moreBox.querySelector('.load-more__search').textContent = tr('Search');
+  moreBox.querySelector('.load-more__search').addEventListener('click', () => {
+    const input = document.getElementById('searchInput');
+    document.documentElement.classList.remove('nav-hidden', 'bar-hidden');   // bring the bars back (scroll-nav.js)
+    if (input) input.focus({ preventScroll: true });
+  });
   const left = visibleProducts.length - displayedCount;
   const all = moreClicks >= MORE_CLICKS;
   moreBox.querySelector('.load-more__btn').textContent = left <= (all ? MORE_STEP : MORE_NEXT) ? tr('See the last {n} items').replace('{n}', fmt(left)) : tr(all ? 'See the whole catalogue' : 'See more items');
