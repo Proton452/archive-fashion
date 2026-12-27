@@ -7168,3 +7168,6 @@ html.at-bottom { background-color: #fff; }
 .home-faq__head { border-bottom: 0; padding-bottom: 6px; }
 .home-faq .faq-item:last-child { border-bottom: 0; }
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .home-news + .home-faq { margin-top: 44px; } }
+/* the Trustpilot line opens Lovegobuy's Trustpilot page (user); looks the same, underlined on hover */
+.home-reviews__tp { color: inherit; text-decoration: none; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+@media (hover: hover) { .home-reviews__tp:hover span:last-child { text-decoration: underline; } }
