@@ -6632,3 +6632,6 @@ html.at-bottom { background-color: #fff; }
   .tabbar__seg { background: #F5F5F5; box-shadow: none; }
   .tabbar__thumb { background: #fff; box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(0, 0, 0, 0.06); }
 }
+/* Chat bubble: 46 px was too discreet (user didn't even notice it): 54 px, icon 23 px */
+.chat-bubble { width: 54px; height: 54px; }
+.chat-bubble svg { width: 23px; height: 23px; }
