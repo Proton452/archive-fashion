@@ -6829,3 +6829,21 @@ html.at-bottom { background-color: #fff; }
   font: 600 14px/1 var(--sans); transition: background-color 0.15s, color 0.15s;
 }
 @media (hover: hover) { .load-more__btn:hover { background: var(--text); color: #fff; } }
+
+/* Football minimum order: a plain note on the grid's left edge, like the « Best sellers » title (the grey capsule
+   floated in the middle with 36 px above it: it looked odd, user), small cart icon back */
+.football-notice {
+  width: auto; margin: 0 0 14px; padding: 0; min-height: 0; gap: 7px; justify-content: flex-start;
+  background: none; border-radius: 0; box-shadow: none;
+}
+.football-notice__icon { display: inline-flex; width: 16px; height: 16px; color: rgba(29, 29, 29, 0.55); }
+.football-notice__icon svg { width: 16px; height: 16px; }
+.football-notice__title { font-size: 13.5px; }
+@media (max-width: 768px) { .football-notice { padding: 0 6px; margin-bottom: 12px; } .football-notice__title { font-size: 13px; } }
+
+/* Tabs closer together (user: too much room between Winter, Tops…): 28 px between words instead of 40 */
+.cat-tabs { gap: 4px; }
+.cat-tab { padding-inline: 12px; }
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .cat-tabs { padding-inline-start: calc(var(--pad-x) - 12px); }
+}

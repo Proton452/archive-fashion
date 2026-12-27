@@ -388,7 +388,7 @@ function refillWhenIdle() {
 window.addEventListener('scroll', refillWhenIdle, { passive: true });
 function appendInChunks(left) {
   if (window.LOAD_MORE) {   // never past the « See more » stop (batches of 30 overshot 48 up to 60)
-    left = Math.min(left, moreCap - displayedCount);
+    left = Math.min(left, capNow() - displayedCount);
     if (left <= 0) { showMore(); return; }
   }
   const list = visibleProducts;
@@ -920,6 +920,16 @@ const MORE_CLICKS = 2;
 let moreCap = MORE_STEP;
 let moreClicks = 0;
 let moreBox = null;
+// First stop one row shorter when the Best sellers row shows above the catalogue (user): same page length
+// (and one item fewer while the « first order » card takes a place in the grid, so the stop falls on a full row
+// without topping it up with a 13th row)
+function capNow() {
+  if (moreCap === Infinity) return moreCap;
+  let cap = moreCap - (grid.querySelector(':scope > .steps-card') ? 1 : 0);
+  const shelves = document.getElementById('shelves');
+  if (!moreClicks && shelves && !shelves.hidden && shelves.children.length) cap -= getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length;
+  return cap;
+}
 function hideMore() { if (moreBox) { moreBox.remove(); moreBox = null; } }
 function showMore() {
   // fill the last row first (the "first order" card takes one place in the grid)
@@ -1118,7 +1128,7 @@ function appendNextBatch(size = PAGE_SIZE, more = false) {   // more: other chun
   });
 
   if (!more && displayedCount < visibleProducts.length) {
-    if (window.LOAD_MORE && displayedCount >= moreCap) { showMore(); return; }
+    if (window.LOAD_MORE && displayedCount >= capNow()) { showMore(); return; }
     grid.after(sentinel);
     infiniteScrollObserver.observe(sentinel);
     refillWhenIdle();   // keep a good stock below the screen while nothing moves
