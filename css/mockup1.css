@@ -7001,3 +7001,11 @@ html.at-bottom { background-color: #fff; }
   .collection__grid > .steps-card .steps-card__proof,
   .collection__grid > .steps-card .btn-two__sub { display: none; }
 }
+
+/* More air between the cards on computer (user: it looked busy with 4 across): 16 px instead of 12, the Best
+   sellers row on the same gap so its cards stay exactly as wide as the grid's */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .collection__grid { gap: 16px; }
+  .shelf__track { gap: 16px; }
+  .shelf__track > .product-card { flex-basis: calc((100% - (var(--cols) - 1) * 16px) / var(--cols)); }
+}
