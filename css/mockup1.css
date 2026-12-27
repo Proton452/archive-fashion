@@ -7174,3 +7174,4 @@ html.at-bottom { background-color: #fff; }
 /* sign-up band: the « already have an account? » line, smaller, under the text; FAQ answer links underlined */
 .home-cta__again { margin: 8px 0 0; font-size: 13.5px; font-weight: 500; color: var(--text); }
 .home-faq .faq-item__a a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+.home-cta__sub { max-width: 660px; }
