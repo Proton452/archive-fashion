@@ -7171,3 +7171,6 @@ html.at-bottom { background-color: #fff; }
 /* the Trustpilot line opens Lovegobuy's Trustpilot page (user); looks the same, underlined on hover */
 .home-reviews__tp { color: inherit; text-decoration: none; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 @media (hover: hover) { .home-reviews__tp:hover span:last-child { text-decoration: underline; } }
+/* sign-up band: the « already have an account? » line, smaller, under the text; FAQ answer links underlined */
+.home-cta__again { margin: 8px 0 0; font-size: 13.5px; font-weight: 500; color: var(--text); }
+.home-faq .faq-item__a a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
