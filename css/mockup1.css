@@ -6797,3 +6797,19 @@ html.at-bottom { background-color: #fff; }
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .steps-card__count { display: none; }
 }
+
+/* Steps card, computer: built like a product card (user): the grey only as tall as the product photos (a
+   square), everything inside it; « How it works » under it on white, on the line of the product names */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .collection__grid > .steps-card {
+    position: relative; isolation: isolate; background: none; box-shadow: none; border-radius: 0;
+    padding: 0 20px; height: auto; aspect-ratio: 1; align-self: start; box-sizing: border-box;
+    justify-content: center; overflow: visible; contain: layout style;
+  }
+  .collection__grid > .steps-card::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; background: #F5F5F5; border-radius: 8px;
+  }
+  .collection__grid > .steps-card .steps-card__more {
+    position: absolute; top: calc(100% + 10px); left: 4px; right: auto; margin: 0; justify-content: flex-start;
+  }
+}
