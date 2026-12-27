@@ -54,7 +54,9 @@
 
   // Parser-blocking on purpose: the saved language's dictionary must be there
   // before the page is shown (no flash of English)
-  if (lang !== 'en') document.write('<script src="/i18n/' + lang + '.js"><\/script>');
+  // a page can version the dictionaries (window.I18N_V, set by /mockup1) so Safari never keeps an old one
+  var DICT_V = window.I18N_V ? '?v=' + window.I18N_V : '';
+  if (lang !== 'en') document.write('<script src="/i18n/' + lang + '.js' + DICT_V + '"><\/script>');
 
   const DICTS = { en: null };   // loaded dictionaries, by language
 
@@ -167,7 +169,7 @@
     return new Promise((resolve, reject) => {
       const prev = window.I18N_DICT;
       const s = document.createElement('script');
-      s.src = '/i18n/' + code + '.js';
+      s.src = '/i18n/' + code + '.js' + DICT_V;
       s.onload = () => {
         DICTS[code] = window.I18N_DICT;
         window.I18N_DICT = prev;
