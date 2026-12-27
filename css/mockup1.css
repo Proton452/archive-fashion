@@ -6905,3 +6905,12 @@ html.at-bottom { background-color: #fff; }
 @media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
   .cat-tabs { padding-inline-start: calc(var(--pad-x) - 12px); }
 }
+/* end fade: lighter so the cut word stays readable, plus the solid band (--cut) the script sets so the row always
+   ends on a half-cut word when the window is narrowed */
+.cat-tabs-wrapper.has-after::after {
+  width: calc(56px + var(--cut, 0px));
+  background: linear-gradient(to left, #fff 0, #fff var(--cut, 0px), rgba(255, 255, 255, 0) 100%);
+}
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .cat-tabs-wrapper.has-after::after { width: calc(40px + var(--cut, 0px)); }
+}

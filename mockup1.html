@@ -65,7 +65,7 @@
   <link rel="preconnect" href="https://img.theqcbook.com">
   <link rel="preconnect" href="https://photostore.b-cdn.net">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/mockup1.css?v=48">
+  <link rel="stylesheet" href="css/mockup1.css?v=49">
   <script>/* Arrived with the Men / Women switch: keep the switch still and only fade the hero in (js/gender-switch.js sets the flag) */
     try { if (sessionStorage.getItem('gender-switch')) { sessionStorage.removeItem('gender-switch'); document.documentElement.classList.add('from-switch'); } } catch (e) {}
   </script>
@@ -300,11 +300,34 @@
     var update = function () {
       var x = Math.abs(row.scrollLeft), max = row.scrollWidth - row.clientWidth;
       wrap.classList.toggle('has-before', x > 4);
+      if (x > 4) wrap.style.removeProperty('--cut');
       wrap.classList.toggle('has-after', x < max - 4);
     };
+    /* when the window is narrowed the row must visibly end on a half-cut word (user): if its edge falls in the
+       gap between two tabs it looked finished, so the row is narrowed until the next tab is cut about midway */
+    var cut = function () {
+      wrap.style.removeProperty('--cut');
+      var max = row.scrollWidth - row.clientWidth;
+      if (max <= 4 || row.scrollLeft > 4) return update();
+      var edge = row.getBoundingClientRect().right, tabs = row.querySelectorAll('.cat-tab:not([hidden])'), hide = 0;
+      for (var i = 0; i < tabs.length; i++) {
+        var r = tabs[i].getBoundingClientRect();
+        if (r.right <= edge) continue;
+        var shown = edge - r.left;                     /* part of the first cut tab still on screen */
+        if (shown > r.width * 0.7) hide = shown - r.width * 0.55;          /* nearly whole: hide more of it */
+        else if (shown < r.width * 0.45 && i) {                             /* only the gap shows: cut the one before */
+          var p = tabs[i - 1].getBoundingClientRect(); hide = edge - (p.left + p.width * 0.55);
+        }
+        break;
+      }
+      /* a solid white band at the row's end (Category / Price don't move) */
+      if (hide > 0) wrap.style.setProperty('--cut', Math.round(hide) + 'px');
+      update();
+    };
     row.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    window.addEventListener('resize', cut);
     new MutationObserver(update).observe(row, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    setTimeout(cut, 0); if (document.fonts) document.fonts.ready.then(cut);
     row.addEventListener('wheel', function (e) {
       if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
       var max = row.scrollWidth - row.clientWidth, x = row.scrollLeft;
