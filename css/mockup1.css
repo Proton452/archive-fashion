@@ -6717,3 +6717,8 @@ html.at-bottom { background-color: #fff; }
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .collection { padding-top: 18px; }
 }
+/* « Catalogue » title: same gap above it as above « Best Sellers » (28 px computer / 24 px phone, was 40 / 32) */
+.shelves > .shelf__head--all { margin-top: -4px; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .shelves > .shelf__head--all { margin-top: 0; }
+}
