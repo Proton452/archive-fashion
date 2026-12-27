@@ -35,16 +35,35 @@
 })();
 
 
-/* End-of-page FAQ: opens exactly like /faq (user: « dans /faq ça marche bien »). Just before main.js flips the
-   classes (capture phase runs first), give the answer its real height in --faq-h, as js/nav.js does on /faq;
-   the CSS (max-height + fade, same as /faq) does the rest */
+/* End-of-page FAQ: smooth in Safari too (user: still jerky there, even with no blur and no floating buttons).
+   Animating a height makes the browser lay the page out again on every frame; Safari does it badly on this
+   long page. Here the answer takes its final size at once, and only things the graphics card moves cheaply
+   are animated: what sits below slides from its old place to its new one (transform), and the opening answer
+   unrolls with it (clip-path). Nothing is laid out again during the animation */
 (function () {
   const faq = document.querySelector('.home-faq');
   if (!faq) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const EASE = 'cubic-bezier(0.4, 0, 0.2, 1)', MS = 280;
+  const movers = () => [...faq.querySelectorAll('.faq-item'), document.querySelector('.collab-strip'), document.querySelector('footer.footer')].filter(Boolean);
+  let before = null, wasOpen = null;
   faq.addEventListener('click', e => {
-    const q = e.target.closest('.faq-item__q');
-    if (!q) return;
-    const a = q.parentElement.querySelector('.faq-item__a');
-    if (a) a.style.setProperty('--faq-h', a.scrollHeight + 'px');
+    if (!e.target.closest('.faq-item__q') || reduce.matches) return;
+    movers().forEach(el => el.getAnimations().forEach(x => x.finish()));
+    before = new Map(movers().map(el => [el, el.getBoundingClientRect().top]));
+    wasOpen = new Set(faq.querySelectorAll('.faq-item.is-open'));
   }, true);
+  faq.addEventListener('click', e => {
+    if (!e.target.closest('.faq-item__q') || !before) return;
+    movers().forEach(el => {
+      const dy = before.get(el) - el.getBoundingClientRect().top;
+      if (Math.abs(dy) > 0.5) el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: MS, easing: EASE });
+    });
+    faq.querySelectorAll('.faq-item.is-open').forEach(item => {
+      if (wasOpen.has(item)) return;
+      const a = item.querySelector('.faq-item__a');
+      a.animate([{ clipPath: 'inset(0 0 100% 0)', opacity: 0 }, { clipPath: 'inset(0 0 0 0)', opacity: 1 }], { duration: MS, easing: EASE });
+    });
+    before = null;
+  });
 })();

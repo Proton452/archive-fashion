@@ -7154,3 +7154,12 @@ html.at-bottom { background-color: #fff; }
 .home-cta__how { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; font-weight: 600; }
 /* TEST switch ?t=nobtn (see mockup1.html): hides the floating buttons that sit over the FAQ */
 html.t-nobtn .chat-bubble, html.t-nobtn .chat-launcher, html.t-nobtn .back-to-top, html.t-nobtn .scroll-top, html.t-nobtn [class*="to-top"], html.t-nobtn .chat-teaser { display: none !important; }
+
+/* End-of-page FAQ, round 5 (Safari still jerky): no height transition any more; js/home-end.js moves what is
+   below with transforms and unrolls the answer with clip-path. Items and the footer get a white background so
+   the answer never shows through them while they slide */
+.home-faq .faq-item__a, .home-faq .faq-item.is-open .faq-item__a { transition: none; max-height: 0; opacity: 1; }
+.home-faq .faq-item.is-open .faq-item__a { max-height: none; }
+.home-faq .faq-item { position: relative; background: #fff; }
+.footer { position: relative; background: #fff; }
+.collab-strip { position: relative; }
