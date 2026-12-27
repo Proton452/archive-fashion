@@ -7124,3 +7124,6 @@ html.at-bottom { background-color: #fff; }
 .home-faq .faq-item__a > *,
 .home-faq .faq-item.is-open .faq-item__a > * { transform: none; padding-bottom: 1.25rem; transition: none; }
 .home-faq .faq-item__icon { transition: transform 0.26s cubic-bezier(0.2, 0, 0, 1); }
+/* less room between the FAQ and the collab strip (user): 64 → 40 px, like the Grok mock-up; 40 → 28 px on phones */
+.home-end { padding-bottom: 40px; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .home-end { padding-bottom: 28px; } }
