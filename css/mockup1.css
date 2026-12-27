@@ -6940,3 +6940,8 @@ html.at-bottom { background-color: #fff; }
     transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease, visibility 0s linear 0.38s, background-color 0.3s, box-shadow 0.3s;
   }
 }
+
+/* Search a little easier to spot on arrival (user): magnifier and example text darker (45-50 % → 65 %), still
+   lighter than Category / Price (78 %) so it reads as a field to fill, not as a button */
+.toolbar__search-icon { color: rgba(29, 29, 29, 0.65); }
+.toolbar__search::placeholder, .search-hint { color: rgba(29, 29, 29, 0.6); }
