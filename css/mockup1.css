@@ -7161,3 +7161,10 @@ html.at-bottom { background-color: #fff; }
 .home-faq .faq-item { position: relative; background: #fff; }
 .footer { position: relative; background: #fff; }
 .collab-strip { position: relative; }
+/* fewer lines (user: « trop de traits »): no line under the e-mail row nor under the « Questions fréquentes »
+   title; only the thin lines between the questions stay (they show where each one starts) */
+.home-news { border-bottom: 0; padding-bottom: 0; }
+.home-news + .home-faq { margin-top: 56px; }
+.home-faq__head { border-bottom: 0; padding-bottom: 6px; }
+.home-faq .faq-item:last-child { border-bottom: 0; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .home-news + .home-faq { margin-top: 44px; } }
