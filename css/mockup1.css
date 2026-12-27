@@ -6755,7 +6755,10 @@ html.at-bottom { background-color: #fff; }
    Under 1200 px the « How to order » nav link goes (it stays in the black bar just above); under 1000 px
    the search gets narrower */
 @media (max-width: 1200px) and (min-width: 840px) and (hover: hover) and (pointer: fine), (min-width: 1024px) and (max-width: 1200px) {
-  .nav__link[href="/how-to-order"] { display: none; }
+  .nav__link[href="/faq"] { display: none; }   /* FAQ goes first, not « How to order » (user: it's what newcomers need); FAQ stays in the profile menu + footer */
+}
+@media (max-width: 999px) and (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .nav__link[href="/reviews"] { display: none; }   /* then Reviews (the Trustpilot score stays in the black bar) */
 }
 @media (max-width: 999px) and (min-width: 840px) and (hover: hover) and (pointer: fine) {
   .toolbar__search-wrapper.is-in-nav { width: 128px; }
@@ -6779,4 +6782,14 @@ html.at-bottom { background-color: #fff; }
 }
 @media (max-width: 768px) {
   .photos-sheet__close { background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
+}
+/* Buy button, Styles tab: same flat button as on the Real photos tab (the red glow under it was left from the
+   old style); the white fade above it stays, it hides the style tiles scrolling under the button */
+@media (min-width: 701px) {
+  .photos-sheet.is-styles .photos-buy { box-shadow: 0 -12px 0 #fff, 0 -26px 22px 6px #fff; }
+}
+@media (max-width: 919px) and (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .nav__link { padding: 0 7px; }
+  .nav__link:first-of-type { margin-inline-start: calc(var(--pad-x) - 7px); }
+  .nav__link.is-active-page::after { left: 7px; right: 7px; }
 }
