@@ -6914,3 +6914,8 @@ html.at-bottom { background-color: #fff; }
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .cat-tabs-wrapper.has-after::after { width: calc(40px + var(--cut, 0px)); }
 }
+
+/* Tabs bar evenly spaced between its two lines (user: too much room): 12 px above and below the buttons / pills
+   instead of 20 above and 11 below */
+.shop-bar { margin-top: -8px; }
+.toolbar { padding-bottom: 11px; }
