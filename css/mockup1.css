@@ -6841,11 +6841,15 @@ html.at-bottom { background-color: #fff; }
 .football-notice__title { font-size: 13.5px; }
 @media (max-width: 768px) { .football-notice { padding: 0 6px; margin-bottom: 12px; } .football-notice__title { font-size: 13px; } }
 
-/* Tabs closer together (user: too much room between Winter, Tops…): 28 px between words instead of 40 */
-.cat-tabs { gap: 4px; }
-.cat-tab { padding-inline: 12px; }
-@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
-  .cat-tabs { padding-inline-start: calc(var(--pad-x) - 12px); }
-}
 /* Football minimum: no cart icon after all (it read like an « add to cart » button); the plain grey line is enough */
 .football-notice__icon { display: none; }
+
+/* Sub-category chips (Winter > Coats & puffers…) closer under the tabs (user): ~12 px gap instead of 23
+   (computer) / 16 (phone); the chosen chip flat like the tabs (no shadow) */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .cat-chips { margin-top: -11px; }
+}
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .cat-chips { padding-top: 6px; }
+}
+.cat-chip.is-active, .cat-chips .is-active { box-shadow: none; }
