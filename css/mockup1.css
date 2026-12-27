@@ -7,7 +7,7 @@
 /* --- Design Tokens --- */
 :root {
   --bg:          #FFFFFF;
-  --bg-alt:      #FFF1F0;   /* pale pink, alternates with white (reviews, size guide) */
+  --bg-alt:      #F5F5F5;   /* mockup1: very pale grey instead of pale pink */
   --bg-card:     #FFFFFF;
   --bg-hover:    #F2F2F2;
   --text:        #241B19;
@@ -24,7 +24,7 @@
   --sans:    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
 
   /* Lovio design: light page under a red / pink halo (js/halo.js), glass surfaces */
-  --page:         #F7F5F5;
+  --page:         #FFFFFF;   /* mockup1: plain white page, no pink halo (v1 Grok) */
   --glass:        rgba(255, 255, 255, 0.62);
   --glass-bar:    rgba(250, 248, 248, 0.72);
   --glass-blur:   saturate(180%) blur(20px);
@@ -6176,4 +6176,34 @@ html.t-nothumbs .card-styles { display: none !important; }
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .steps-card__long { display: none; }
   .steps-card__short { display: inline; }
+}
+
+/* ================================================================================
+   MOCKUP1 — v1 Grok direction (2026-12-27, user): white page, no halo (js/halo.js not
+   loaded by mockup1.html), very pale grey square behind each photo, card itself flat
+   (no white box, no shadow): name and price sit straight on the white page.
+   ================================================================================ */
+html, body { background: #fff; }
+.cat-tabs-wrapper::after { background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,0.95)); }
+.product-card,
+.skeleton-card,
+.product-card:hover {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  min-width: 0;   /* a grid item keeps its column width (without it the phone columns grew to fit the names) */
+}
+.product-card__image,
+.skeleton-card__image {
+  background: #F5F5F5;
+  border-radius: 16px;
+  overflow: hidden;
+}
+/* The partner photos have a white background: multiply melts it into the grey square */
+.product-card__image img { mix-blend-mode: multiply; }
+.product-card__info,
+.product-card .product-card__info { padding: 0.7rem 0.25rem 0.4rem; }
+@media (max-width: 768px) {
+  .product-card, .skeleton-card { border-radius: 0; }
+  .product-card__image, .skeleton-card__image { border-radius: 12px; }
 }
