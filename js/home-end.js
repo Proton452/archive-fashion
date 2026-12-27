@@ -34,3 +34,33 @@
   });
 })();
 
+
+/* End-of-page FAQ: smooth open/close. main.js toggles .is-open on click (its listener is on the button, so it
+   runs before this one on the list); here each answer whose state changed animates its height in pixels from
+   where it is now, so a fast second click reverses smoothly instead of jumping */
+(function () {
+  const faq = document.querySelector('.home-faq');
+  if (!faq) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const before = new Map();   // heights just before main.js flips the classes (capture phase runs first)
+  faq.addEventListener('click', e => {
+    if (!e.target.closest('.faq-item__q')) return;
+    faq.querySelectorAll('.faq-item__a').forEach(a => before.set(a, a.getBoundingClientRect().height));
+  }, true);
+  faq.addEventListener('click', e => {
+    if (!e.target.closest('.faq-item__q') || reduce.matches) return;
+    faq.querySelectorAll('.faq-item__a').forEach(a => {
+      const open = a.parentElement.classList.contains('is-open');
+      if ((a.dataset.open === '1') === open) return;
+      a.dataset.open = open ? '1' : '0';
+      const from = before.has(a) ? before.get(a) : 0;   // where it was, a running animation included
+      a.getAnimations().forEach(x => x.cancel());
+      const to = open ? a.scrollHeight : 0;
+      a.animate([{ height: from + 'px' }, { height: to + 'px' }],
+        { duration: open ? 260 : 220, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+      const kid = a.firstElementChild;
+      if (kid) kid.animate([{ opacity: open ? 0 : 1 }, { opacity: open ? 1 : 0 }],
+        { duration: open ? 240 : 140, delay: open ? 40 : 0, easing: 'ease', fill: 'backwards' });
+    });
+  });
+})();

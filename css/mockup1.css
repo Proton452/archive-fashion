@@ -7113,3 +7113,14 @@ html.at-bottom { background-color: #fff; }
   .footer__inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
   .footer__links { margin: 0; transform: none; }
 }
+
+/* End-of-page FAQ, round 3 (user: still felt slow / a bit jerky). The grid 0fr→1fr trick with three stacked
+   transitions (rows, padding, slide) started fast then crept for a long tail. Now js/home-end.js animates the
+   answer's height in pixels (one animation, 260 ms open / 220 ms close, standard ease); CSS only holds the
+   end states */
+.home-faq .faq-item__a,
+.home-faq .faq-item.is-open .faq-item__a { display: block; grid-template-rows: none; max-height: none; height: 0; overflow: hidden; opacity: 1; transition: none; }
+.home-faq .faq-item.is-open .faq-item__a { height: auto; }
+.home-faq .faq-item__a > *,
+.home-faq .faq-item.is-open .faq-item__a > * { transform: none; padding-bottom: 1.25rem; transition: none; }
+.home-faq .faq-item__icon { transition: transform 0.26s cubic-bezier(0.2, 0, 0, 1); }
