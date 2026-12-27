@@ -7011,3 +7011,20 @@ html.at-bottom { background-color: #fff; }
 }
 /* Search in use: no halo around it (user: looked semi-transparent, « vibe-coded »); white field + plain grey outline */
 .toolbar__search:focus { background: #fff; box-shadow: inset 0 0 0 1px rgba(29, 29, 29, 0.45); }
+/* 1024-1279 px: step 3 in its short form (no « Trial parcel » part, explained on How it works) so the button's
+   « €500 shipping coupons » line fits back (user) */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .collection__grid > .steps-card .steps-card__long { display: none; }
+  .collection__grid > .steps-card .steps-card__short { display: inline; }
+  .collection__grid > .steps-card .btn-two__sub { display: block; }
+}
+/* the coupons line on one line: no arrow in the button at these sizes, line a touch smaller. Same compact card
+   for 840-1023 px computer windows (3 across, 240-260 px: the full card ran 4 px past its square) */
+@media (min-width: 1024px) and (max-width: 1279px), (min-width: 840px) and (max-width: 1023px) and (hover: hover) and (pointer: fine) {
+  .collection__grid > .steps-card .steps-card__eyebrow,
+  .collection__grid > .steps-card .steps-card__proof,
+  .collection__grid > .steps-card .steps-card__long,
+  .collection__grid > .steps-card .steps-card__cta .btn-arrow { display: none; }
+  .collection__grid > .steps-card .steps-card__short { display: inline; }
+  .collection__grid > .steps-card .btn-two__sub { display: block; white-space: nowrap; font-size: 10.5px; }
+}
