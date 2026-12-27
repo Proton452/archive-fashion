@@ -52,7 +52,7 @@
     // Proof (web designer): written like the home page's Trustpilot line (no "·", user)
     // Steps 2 and 3 say there are two payments, item then shipping: what surprises new customers (user)
     el.querySelector('.steps-card__proof strong').textContent = t('4.3');
-    el.querySelector('.steps-card__proof span:last-child').textContent = t('from 725+ reviews on Trustpilot');
+    el.querySelector('.steps-card__proof span:last-child').textContent = t('from 750+ reviews on Trustpilot');
     const cta = el.querySelector('.steps-card__cta');
     // Two lines (user): the action, then what you get (« 500 € offerts » alone looked like a scam)
     cta.innerHTML = '<span class="btn-two"><span class="btn-two__main"></span><span class="btn-two__sub"></span></span>';

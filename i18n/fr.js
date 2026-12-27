@@ -5,7 +5,7 @@ window.I18N_DICT = {
  "Check the photos, then pay shipping": "Vérifie les photos, puis paie l'envoi",
  "Check the photos, then pay shipping with the \"Rehearsal\" option": "Vérifie les photos, puis paie l'envoi avec l'option « Colis d'essai »",
  "Your order in 3 steps": "Ta commande en 3 étapes",
- "Trustpilot · 725+ reviews": "Trustpilot · +725 avis",
+ "Trustpilot · 750+ reviews": "Trustpilot · +750 avis",
  "Your first order in 7 simple steps": "Ta première commande en 7 étapes simples",
  "Browse the catalog, search for a brand or filter by category until you find what you want.": "Parcours le catalogue, cherche une marque ou filtre par catégorie jusqu'à trouver ce que tu veux.",
  "Click the item and you'll land on its Lovegobuy page. Choose your size, colour and quantity, then add it to your cart.": "Clique sur l'article et tu arrives sur sa page Lovegobuy. Choisis ta taille, ta couleur et la quantité, puis ajoute-le au panier.",
@@ -83,7 +83,7 @@ window.I18N_DICT = {
  "for way less": "bien moins cher",
  "Shipped worldwide via Lovegobuy": "Livraison partout dans le monde via Lovegobuy",
  "How it works": "Comment ça marche",
- "from 725+ reviews on Trustpilot": "d'après +725 avis Trustpilot",
+ "from 750+ reviews on Trustpilot": "d'après +750 avis Trustpilot",
  "Best Sellers": "Meilleures ventes",
  "New in": "Nouveautés",
  "Catalog": "Catalogue",
@@ -401,6 +401,6 @@ window.I18N_DICT = {
  "Sending…": "Envoi en cours…",
  // /mockup1 (v1 Grok top bar and nav button), 2026-12-27
  "Real photos before shipping": "Photos réelles avant l'envoi",
- "Lovegobuy on Trustpilot · 725+ reviews": "Lovegobuy sur Trustpilot · +725 avis",
+ "Lovegobuy on Trustpilot · 750+ reviews": "Lovegobuy sur Trustpilot · +750 avis",
  "500€ coupons": "500 € de coupons",
 };
