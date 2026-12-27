@@ -65,7 +65,7 @@
   <link rel="preconnect" href="https://img.theqcbook.com">
   <link rel="preconnect" href="https://photostore.b-cdn.net">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/mockup1.css?v=43">
+  <link rel="stylesheet" href="css/mockup1.css?v=46">
   <script>/* Arrived with the Men / Women switch: keep the switch still and only fade the hero in (js/gender-switch.js sets the flag) */
     try { if (sessionStorage.getItem('gender-switch')) { sessionStorage.removeItem('gender-switch'); document.documentElement.classList.add('from-switch'); } } catch (e) {}
   </script>
@@ -292,6 +292,35 @@
   <script src="js/names.js"></script>
   <script src="js/football.js"></script>
   <script src="js/main.js"></script>
+  <script>/* /mockup1: round arrows on the tabs row when it goes on past the edge (user: « on voit pas qu'on peut
+     scroll les catégories »). Right arrow while there's more to the right, left one once scrolled; a click slides
+     the row by most of its width */
+  (function () {
+    var row = document.getElementById('catTabs'), wrap = document.getElementById('catTabsWrapper');
+    if (!row || !wrap) return;
+    var svg = function (d) { return '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
+    var mk = function (dir) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'tabs-arrow tabs-arrow--' + dir; b.hidden = true;
+      b.setAttribute('aria-label', dir === 'next' ? 'Next' : 'Previous');
+      b.innerHTML = svg(dir === 'next' ? 'M6 3.5l4.5 4.5L6 12.5' : 'M10 3.5L5.5 8l4.5 4.5');
+      b.addEventListener('click', function () { row.scrollBy({ left: (dir === 'next' ? 1 : -1) * row.clientWidth * 0.7, behavior: 'smooth' }); });
+      wrap.appendChild(b);
+      return b;
+    };
+    var next = mk('next'), prev = mk('prev');
+    var rtl = document.documentElement.dir === 'rtl';
+    var update = function () {
+      var x = Math.abs(row.scrollLeft), max = row.scrollWidth - row.clientWidth;
+      (rtl ? prev : next).hidden = x >= max - 4;
+      (rtl ? next : prev).hidden = x <= 4;
+    };
+    row.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    new MutationObserver(update).observe(row, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    update();
+  })();
+  </script>
   <script src="js/shelves.js"></script>
   <script src="js/views.js"></script>
   <script src="/js/shine.js"></script>
