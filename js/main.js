@@ -961,7 +961,7 @@ function showMore() {
   });
   const left = visibleProducts.length - displayedCount;
   const all = moreClicks >= MORE_CLICKS;
-  moreBox.querySelector('.load-more__btn').textContent = left <= (all ? MORE_STEP : MORE_NEXT) ? tr('See the last {n} items').replace('{n}', fmt(left)) : tr(all ? 'See the whole catalogue' : 'See more items');
+  moreBox.querySelector('.load-more__btn').textContent = left <= (all ? MORE_STEP : MORE_NEXT) ? tr('See the last {n} items').replace('{n}', fmt(left)) : tr(all ? 'See all' : 'See more items');
   moreBox.querySelector('.load-more__btn').addEventListener('click', () => {
     hideMore();
     moreCap = all ? Infinity : displayedCount + MORE_NEXT;   // « whole catalogue »: loads by itself while scrolling (7 000+ cards at once would freeze a phone)
