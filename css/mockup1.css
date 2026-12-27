@@ -7152,8 +7152,6 @@ html.at-bottom { background-color: #fff; }
 .home-faq .faq-item__icon { transition: transform 0.28s var(--ease-out), color 0.2s; }
 /* « Voir comment commander » matters (user): black and underlined, so it reads as the second way in */
 .home-cta__how { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; font-weight: 600; }
-/* TEST switch ?t=nobtn (see mockup1.html): hides the floating buttons that sit over the FAQ */
-html.t-nobtn .chat-bubble, html.t-nobtn .chat-launcher, html.t-nobtn .back-to-top, html.t-nobtn .scroll-top, html.t-nobtn [class*="to-top"], html.t-nobtn .chat-teaser { display: none !important; }
 
 /* End-of-page FAQ, round 5 (Safari still jerky): no height transition any more; js/home-end.js moves what is
    below with transforms and unrolls the answer with clip-path. Items and the footer get a white background so
