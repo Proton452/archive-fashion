@@ -65,7 +65,7 @@
   <link rel="preconnect" href="https://img.theqcbook.com">
   <link rel="preconnect" href="https://photostore.b-cdn.net">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/mockup1.css?v=70">
+  <link rel="stylesheet" href="css/mockup1.css?v=71">
   <script>/* Arrived with the Men / Women switch: keep the switch still and only fade the hero in (js/gender-switch.js sets the flag) */
     try { if (sessionStorage.getItem('gender-switch')) { sessionStorage.removeItem('gender-switch'); document.documentElement.classList.add('from-switch'); } } catch (e) {}
   </script>
@@ -268,13 +268,12 @@
 
       <div class="home-cta">
         <div class="home-cta__text">
-          <p class="home-cta__proof"><span class="home-reviews__star" aria-hidden="true">★</span> <span>4.3 on Trustpilot (Lovegobuy · 750+ reviews)</span><span class="home-cta__dot" aria-hidden="true">·</span><span>Real QC photos</span><span class="home-cta__dot" aria-hidden="true">·</span><span>Worldwide shipping</span></p>
-          <h2 class="home-cta__title">New to Lovio? Order in a few minutes via Lovegobuy.</h2>
-          <p class="home-cta__sub">Create your free account to unlock up to €500 in shipping coupons.</p>
+          <h2 class="home-cta__title">Ready to place your first order?</h2>
+          <p class="home-cta__sub">Every item in the catalogue opens directly on Lovegobuy: you order in a few clicks and check real photos of your items at the warehouse before shipping. When you sign up, unlock up to €500 in shipping coupons.</p>
         </div>
         <div class="home-cta__actions">
-          <a href="https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED" target="_blank" rel="noopener noreferrer" class="btn btn--primary home-cta__btn"><span>Sign up · €500 shipping coupons</span></a>
-          <a class="home-end__more home-cta__how" href="/how-to-order">How to order <span aria-hidden="true">→</span></a>
+          <a href="https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED" target="_blank" rel="noopener noreferrer" class="btn btn--primary home-cta__btn"><span>Activate my offer on Lovegobuy</span></a>
+          <a class="home-end__more home-cta__how" href="/how-to-order">See how to order <span aria-hidden="true">→</span></a>
         </div>
       </div>
 
@@ -282,12 +281,12 @@
            sending shows « Coming soon » (js/home-end.js); hook an e-mail service here later -->
       <form class="home-news" id="homeNews" novalidate>
         <div class="home-news__text">
-          <h2 class="home-news__title">The best finds of the week</h2>
-          <p class="home-news__sub">1 e-mail a week at most, unsubscribe in 1 click.</p>
+          <h2 class="home-news__title">Get our best finds every week</h2>
+          <p class="home-news__sub">New approved items and deals, 1 e-mail a week at most. Unsubscribe in 1 click.</p>
         </div>
         <div class="home-news__field">
-          <input class="home-news__input" type="email" name="email" placeholder="your@email.com" autocomplete="email" aria-label="Your e-mail">
-          <button class="home-news__btn" type="submit">Get it</button>
+          <input class="home-news__input" type="email" name="email" placeholder="Your e-mail address" autocomplete="email" aria-label="Your e-mail">
+          <button class="home-news__btn" type="submit">Sign me up</button>
           <p class="home-news__msg" role="status" hidden>Coming soon</p>
         </div>
       </form>
@@ -298,68 +297,43 @@
           <a class="home-end__more" href="/faq">See the whole FAQ <span aria-hidden="true">→</span></a>
         </div>
         <div class="faq__list">
-
           <div class="faq-item">
             <button class="faq-item__q" aria-expanded="false">
-              What is Lovegobuy?
+              Is Lovegobuy reliable? How does it work?
               <span class="faq-item__icon">+</span>
             </button>
             <div class="faq-item__a">
-              <p>Lovegobuy is a Chinese purchasing agent platform. They buy products from Chinese marketplaces (Taobao, Weidian, etc.) on your behalf and ship them internationally. It's 100% legal and used by millions of people worldwide.</p>
+              <p>Lovegobuy is an agent rated 4.3/5 on more than 750 Trustpilot reviews. You order on their platform: they buy your items from the sellers, receive them in their warehouse and send you real inspection photos before anything ships.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-item__q" aria-expanded="false">
-              What is the 500€ bonus and how do I use it?
+              How can I pay less for shipping?
               <span class="faq-item__icon">+</span>
             </button>
             <div class="faq-item__a">
-              <p>When you sign up on Lovegobuy via the button below, you receive 500€ in shipping coupons. They are applied directly to lower your shipping costs. Sign up via this button for the bonus to activate: the standard signup page doesn't include it.</p>
-              <div class="faq-item__cta">
-                <a href="https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED" target="_blank" rel="noopener noreferrer" class="btn btn--primary faq-item__btn" data-track="FAQ signup"><span>Get 500€ in shipping coupons</span><svg class="btn-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-              </div>
+              <p>The price shown at first is an estimate, often too high: run a trial parcel (about 15 CNY) to get the real weight and the right rate. Remove the boxes, group several items into one parcel at the warehouse and apply your shipping coupons.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-item__q" aria-expanded="false">
-              How does sizing work?
+              Do I see my items before they ship?
               <span class="faq-item__icon">+</span>
             </button>
             <div class="faq-item__a">
-              <p>For football jerseys, sizing is European so you can order your usual size. Always check the seller's size guide just in case. You can tell it is Chinese sizing when sizes start at M and go up to 3XL, 4XL and beyond. In that case, use the table below to find your size. When between two sizes, always size up.</p>
-              <div class="size-table-wrap">
-                <table class="size-table" aria-label="Asian to European size conversion">
-                  <thead>
-                    <tr>
-                      <th></th>
-                      <th>45 kg</th><th>50 kg</th><th>55 kg</th><th>60 kg</th><th>65 kg</th><th>70 kg</th><th>75 kg</th><th>80 kg</th><th>85 kg</th><th>90 kg</th><th>95 kg</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>1m55</td><td class="sz-m">M</td><td class="sz-m">M</td><td class="sz-m">M</td><td class="sz-m">M</td><td class="sz-l">L</td><td class="sz-l">L</td><td class="sz-xl">XL</td><td class="sz-xl">XL</td><td class="sz-xxl">XXL</td><td class="sz-3xl">XXXL</td><td class="sz-4xl">4XL</td></tr>
-                    <tr><td>1m60</td><td class="sz-m">M</td><td class="sz-m">M</td><td class="sz-m">M</td><td class="sz-m">M</td><td class="sz-l">L</td><td class="sz-l">L</td><td class="sz-xl">XL</td><td class="sz-xl">XL</td><td class="sz-xxl">XXL</td><td class="sz-xxl">XXL</td><td class="sz-3xl">XXXL</td></tr>
-                    <tr><td>1m65</td><td class="sz-m">M</td><td class="sz-m">M</td><td class="sz-m">M</td><td class="sz-m">M</td><td class="sz-l">L</td><td class="sz-l">L</td><td class="sz-xl">XL</td><td class="sz-xl">XL</td><td class="sz-xl">XL</td><td class="sz-xxl">XXL</td><td class="sz-xxl">XXL</td></tr>
-                    <tr><td>1m70</td><td class="sz-m">M</td><td class="sz-m">M</td><td class="sz-m">M</td><td class="sz-l">L</td><td class="sz-l">L</td><td class="sz-l">L</td><td class="sz-xl">XL</td><td class="sz-xl">XL</td><td class="sz-xl">XL</td><td class="sz-xxl">XXL</td><td class="sz-xxl">XXL</td></tr>
-                    <tr><td>1m75</td><td class="sz-l">L</td><td class="sz-l">L</td><td class="sz-l">L</td><td class="sz-l">L</td><td class="sz-l">L</td><td class="sz-l">L</td><td class="sz-xl">XL</td><td class="sz-xl">XL</td><td class="sz-xl">XL</td><td class="sz-xxl">XXL</td><td class="sz-3xl">XXXL</td></tr>
-                    <tr><td>1m80</td><td class="sz-l">L</td><td class="sz-l">L</td><td class="sz-l">L</td><td class="sz-l">L</td><td class="sz-l">L</td><td class="sz-l">L</td><td class="sz-xl">XL</td><td class="sz-xl">XL</td><td class="sz-xxl">XXL</td><td class="sz-3xl">XXXL</td><td class="sz-4xl">4XL</td></tr>
-                    <tr><td>1m85</td><td class="sz-xl">XL</td><td class="sz-xl">XL</td><td class="sz-xl">XL</td><td class="sz-xl">XL</td><td class="sz-xl">XL</td><td class="sz-xl">XL</td><td class="sz-xl">XL</td><td class="sz-xxl">XXL</td><td class="sz-3xl">XXXL</td><td class="sz-4xl">4XL</td><td class="sz-5xl">5XL</td></tr>
-                    <tr><td>1m90</td><td class="sz-xxl">XXL</td><td class="sz-xxl">XXL</td><td class="sz-xxl">XXL</td><td class="sz-xxl">XXL</td><td class="sz-xxl">XXL</td><td class="sz-xxl">XXL</td><td class="sz-xxl">XXL</td><td class="sz-3xl">XXXL</td><td class="sz-4xl">4XL</td><td class="sz-5xl">5XL</td><td class="sz-5xl">5XL</td></tr>
-                    <tr><td>1m95</td><td class="sz-xxl">XXL</td><td class="sz-xxl">XXL</td><td class="sz-xxl">XXL</td><td class="sz-xxl">XXL</td><td class="sz-3xl">XXXL</td><td class="sz-3xl">XXXL</td><td class="sz-3xl">XXXL</td><td class="sz-4xl">4XL</td><td class="sz-5xl">5XL</td><td class="sz-5xl">5XL</td><td class="sz-5xl">5XL</td></tr>
-                  </tbody>
-                </table>
-              </div>
+              <p>Yes. Your items reach the warehouse in 2 to 5 days and Lovegobuy takes real inspection photos (QC) that you check before paying for shipping. If an item arrives wrong or damaged, Lovegobuy support can ask the seller for a refund or a replacement.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-item__q" aria-expanded="false">
-              How long does delivery take?
+              How long does delivery take, and is there tracking?
               <span class="faq-item__icon">+</span>
             </button>
             <div class="faq-item__a">
-              <p>A standard jersey takes 2 to 5 days to reach the Lovegobuy warehouse. With customization (name, number or patch), add 1 to 2 weeks at the warehouse. From the warehouse to your home, expect another 1 to 2 weeks. Total time varies by seller and shipping method chosen.</p>
+              <p>Allow 2 to 5 days to the warehouse, then about 1 to 2 weeks to your home depending on the shipping line you choose. Each parcel ships with a tracking number you can follow at every step.</p>
             </div>
           </div>
         </div>

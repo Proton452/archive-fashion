@@ -7076,3 +7076,6 @@ html.at-bottom { background-color: #fff; }
   .home-news__msg { position: static; flex-basis: 100%; }
   .home-news__field { flex-wrap: wrap; }
 }
+/* sign-up band with the longer text (user's wording): the text column breathes, the title a bit bigger */
+.home-cta__title { font-size: 22px; margin-bottom: 10px; }
+.home-cta__sub { max-width: 620px; line-height: 1.6; }
