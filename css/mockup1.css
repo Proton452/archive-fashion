@@ -6815,3 +6815,5 @@ html.at-bottom { background-color: #fff; }
 }
 /* Steps numbers: white disc, black figure (was red on pink: a third red next to the eyebrow and the button) */
 .steps-card__list li::before { background: #fff; color: var(--text); font-weight: 700; box-shadow: 0 0 0 1px #E5E5E5; }
+/* « First order? » in dark grey: the Sign up button is the card's only red */
+.steps-card__eyebrow { color: rgba(29, 29, 29, 0.6); font-weight: 600; }
