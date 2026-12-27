@@ -86,19 +86,9 @@ a { text-decoration: none; color: inherit; }
 /* Page scrollbar: visible enough to grab on a long catalog, still discreet */
 /* Firefox only: in Chrome these standard properties would override the styles below */
 @supports not selector(::-webkit-scrollbar) {
-  html { scrollbar-color: #a0a0a0 transparent; }
   .chat-panel__input { scrollbar-width: thin; }
 }
-::-webkit-scrollbar { width: 12px; height: 12px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb {
-  background: rgba(160, 160, 160, 0.7);   /* the site's warm grey #a0a0a0 (title's 2nd line), a bit see-through: full was too strong; --text-muted on hover */
-  border: 3px solid transparent;
-  border-radius: 999px;
-  background-clip: padding-box;
-}
-::-webkit-scrollbar-thumb:hover { background-color: rgba(106, 106, 106, 0.8); }
-::-webkit-scrollbar-button { display: none; }
+/* page scrollbar: the browser's own (see the end of the file) */
 
 /* ================================================
    TOP BANNER
@@ -4705,30 +4695,6 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
    The track takes the halo's own colours along the right edge (same formula as js/halo.js:
    pink at the top fading to the page colour), the thumb is a soft rounded grey. Chrome and
    Safari read ::-webkit-scrollbar; Firefox only takes two flat colours */
-html::-webkit-scrollbar, body::-webkit-scrollbar { width: 12px; height: 12px; }
-html::-webkit-scrollbar-track, body::-webkit-scrollbar-track {
-  /* the halo's colours along the right edge, top and bottom 64 px blended like js/halo.js (EDGE)
-     — recompute both gradients if the halo or its edge colours change */
-  background: linear-gradient(to bottom, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 16px, rgb(255, 255, 255) 32px, rgb(255, 255, 255) 48px, rgb(255, 255, 255) 64px, rgb(255, 255, 255) 20%, rgb(255, 255, 255) 30%, rgb(255, 255, 255) 40%, rgb(255, 255, 255) 50%, rgb(255, 255, 255) 60%, rgb(255, 255, 255) 70%, rgb(255, 255, 255) calc(100% - 64px), rgb(255, 255, 255) calc(100% - 32px), rgb(255, 255, 255) 100%);
-}
-html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb {
-  background: rgba(160, 160, 160, 0.7);   /* see the general rule above */
-  border-radius: 999px;
-  border: 3px solid transparent;
-  background-clip: padding-box;
-}
-html::-webkit-scrollbar-thumb:hover, body::-webkit-scrollbar-thumb:hover { background-color: rgba(106, 106, 106, 0.8); }   /* --text-muted softened: full was a jump from the pale thumb */
-/* Safari keeps a 12 px square for the arrow buttons at each end of the bar even with display: none; left
-   see-through, it showed html's background: pink, so a pink square at the bottom right until .at-bottom
-   (past the middle of the page) turned that background pale (user). No size, and in case Safari still
-   draws them, the track's own colour at each end */
-html::-webkit-scrollbar-button, body::-webkit-scrollbar-button { display: none; width: 0; height: 0; background: transparent; }
-html::-webkit-scrollbar-button:vertical:decrement, body::-webkit-scrollbar-button:vertical:decrement { background: rgb(255, 255, 255); }
-html::-webkit-scrollbar-button:vertical:increment, body::-webkit-scrollbar-button:vertical:increment { background: rgb(255, 255, 255); }
-html::-webkit-scrollbar-corner, body::-webkit-scrollbar-corner { background: rgb(255, 255, 255); }   /* the track's bottom colour: transparent showed html's pink top colour (a pink square in the bottom-right corner while in the top half of the page) */
-@supports (-moz-appearance: none) {
-  html { scrollbar-color: #a0a0a0 #ffffff; }
-}
 /* Safari: its page scrollbar showed a white strip behind its see-through track. The page's own
    background gets the halo colours along the right edge (fixed to the screen; the halo canvas
    covers it everywhere else), so the track shows them instead */
@@ -6208,12 +6174,7 @@ html, body { background: #fff; }
   .product-card__image, .skeleton-card__image { border-radius: 8px; }
 }
 /* Scrollbar: plain white track (the pink gradient matched the old halo), soft grey thumb kept */
-html::-webkit-scrollbar-track, body::-webkit-scrollbar-track,
-html::-webkit-scrollbar-button:vertical:decrement, body::-webkit-scrollbar-button:vertical:decrement,
-html::-webkit-scrollbar-button:vertical:increment, body::-webkit-scrollbar-button:vertical:increment,
-html::-webkit-scrollbar-corner, body::-webkit-scrollbar-corner { background: #fff; }
 html.at-bottom { background-color: #fff; }
-@supports (-moz-appearance: none) { html { scrollbar-color: #a0a0a0 #fff; } }
 /* Style thumbnails: same treatment as the big photo, their white background melts into the grey square */
 .card-style { background: #F5F5F5; }
 .card-style img { mix-blend-mode: multiply; }
@@ -7028,3 +6989,6 @@ html.at-bottom { background-color: #fff; }
   .collection__grid > .steps-card .steps-card__short { display: inline; }
   .collection__grid > .steps-card .btn-two__sub { display: block; white-space: nowrap; font-size: 10.5px; }
 }
+
+/* Page scrollbar: the browser's own, like arntreal.com (user): on a Mac it's the thin bar that floats over the page
+   (the products show through it) and fades away when not scrolling; the drawn 12 px bar with its white strip is gone */
