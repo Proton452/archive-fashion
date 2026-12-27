@@ -6750,3 +6750,33 @@ html.at-bottom { background-color: #fff; }
             mask-image: linear-gradient(to right, transparent 16px, #000 16px, #000 calc(100% - 16px), transparent calc(100% - 16px));
   }
 }
+
+/* Narrow computer windows (Safari made smaller): the centred logo ran into « FAQ » and the search.
+   Under 1200 px the « How to order » nav link goes (it stays in the black bar just above); under 1000 px
+   the search gets narrower */
+@media (max-width: 1200px) and (min-width: 840px) and (hover: hover) and (pointer: fine), (min-width: 1024px) and (max-width: 1200px) {
+  .nav__link[href="/how-to-order"] { display: none; }
+}
+@media (max-width: 999px) and (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .toolbar__search-wrapper.is-in-nav { width: 128px; }
+}
+
+/* Photos window (Styles / Real photos), flat like the rest. The « 2 / 15 » counter keeps its see-through look (user) */
+.photos-tabs { background: #F5F5F5; box-shadow: none; }
+.photos-tabs::before { background: var(--text); box-shadow: none; }
+.photos-tab.is-active { color: #fff; }
+.photos-tab.is-active span { opacity: 0.7; }
+.photos-product { border-radius: 8px; background: #F5F5F5; }
+@media (max-width: 768px) { .photos-product { border-radius: 8px; } }
+.photos-product__img { border-radius: 6px; }
+.photos-style { border-radius: 8px; }
+.photos-jersey { border-radius: 8px; background: #F5F5F5; }
+.photos-nav { background: #fff; border: 1px solid #E5E5E5; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); color: var(--text); }
+@media (hover: hover) { .photos-nav:hover { background: #F5F5F5; } }
+@media (min-width: 769px) {
+  .photos-sheet__close { background: #F5F5F5; box-shadow: none; }
+  @media (hover: hover) { .photos-sheet__close:hover { background: #EBEBEB; color: var(--text); } }
+}
+@media (max-width: 768px) {
+  .photos-sheet__close { background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
+}
