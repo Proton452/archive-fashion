@@ -10,8 +10,8 @@
   --bg-alt:      #F5F5F5;   /* mockup1: very pale grey instead of pale pink */
   --bg-card:     #FFFFFF;
   --bg-hover:    #F2F2F2;
-  --text:        #241B19;
-  --text-muted:  #6F6867;   /* warm grey, goes with the logo's black */
+  --text:        #1d1d1d;
+  --text-muted:  #6a6a6a;   /* warm grey, goes with the logo's black */
   --border:      #E5E5E5;
   --accent:      #EB2D2A;   /* Lovio red (logo heart) */
   --accent-dark: #D51715;   /* hover, shadows */
@@ -26,9 +26,9 @@
   /* Lovio design: light page under a red / pink halo (js/halo.js), glass surfaces */
   --page:         #FFFFFF;   /* mockup1: plain white page, no pink halo (v1 Grok) */
   --glass:        rgba(255, 255, 255, 0.62);
-  --glass-bar:    rgba(250, 248, 248, 0.72);
+  --glass-bar:    rgba(250, 250, 250, 0.72);
   --glass-blur:   saturate(180%) blur(20px);
-  --glass-edge:   inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(255,255,255,0.55), 0 0 0 0.5px rgba(0,0,0,0.08), 0 10px 28px -14px rgba(60,20,20,0.18);
+  --glass-edge:   inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(255,255,255,0.55), 0 0 0 0.5px rgba(0,0,0,0.08), 0 10px 28px -14px rgba(0, 0, 0,0.18);
   --capsule:      rgba(255, 255, 255, 0.82);
   --capsule-edge: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255,255,255,0.7), 0 0 0 0.5px rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.05);
   --track:        rgba(118, 118, 128, 0.10);   /* iOS segmented-control track */
@@ -86,18 +86,18 @@ a { text-decoration: none; color: inherit; }
 /* Page scrollbar: visible enough to grab on a long catalog, still discreet */
 /* Firefox only: in Chrome these standard properties would override the styles below */
 @supports not selector(::-webkit-scrollbar) {
-  html { scrollbar-color: #A69E9D transparent; }
+  html { scrollbar-color: #a0a0a0 transparent; }
   .chat-panel__input { scrollbar-width: thin; }
 }
 ::-webkit-scrollbar { width: 12px; height: 12px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(166, 158, 157, 0.7);   /* the site's warm grey #A69E9D (title's 2nd line), a bit see-through: full was too strong; --text-muted on hover */
+  background: rgba(160, 160, 160, 0.7);   /* the site's warm grey #a0a0a0 (title's 2nd line), a bit see-through: full was too strong; --text-muted on hover */
   border: 3px solid transparent;
   border-radius: 999px;
   background-clip: padding-box;
 }
-::-webkit-scrollbar-thumb:hover { background-color: rgba(111, 104, 103, 0.8); }
+::-webkit-scrollbar-thumb:hover { background-color: rgba(106, 106, 106, 0.8); }
 ::-webkit-scrollbar-button { display: none; }
 
 /* ================================================
@@ -679,14 +679,14 @@ a.reviews__tp-inline {
 .hero__tp-stars { color: var(--tp-ink); font-size: 0.75rem; letter-spacing: 1px; }
 .hero__tp-half {
   display: inline-block;
-  background: linear-gradient(90deg, var(--tp-ink) 50%, #D9CFCD 50%);
+  background: linear-gradient(90deg, var(--tp-ink) 50%, #d1d1d1 50%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 /* Stars and score: a dark grey between the title's black and the text's grey, so they lead the line without shouting */
-.hero__tp-badge { --tp-ink: #4A4342; }
+.hero__tp-badge { --tp-ink: #454545; }
 .hero__tp-score { color: var(--tp-ink); font-weight: 600; }
 
 .hero__tp-count { color: var(--text-muted); }
@@ -1741,7 +1741,7 @@ a.reviews__tp-inline {
 
 .reviews__tp-stars { color: var(--text); font-size: 1rem; letter-spacing: 2px; }
 .reviews__tp-star-half {
-  background: linear-gradient(90deg, var(--text) 50%, #D9CFCD 50%);
+  background: linear-gradient(90deg, var(--text) 50%, #d1d1d1 50%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -2729,9 +2729,9 @@ a.reviews__tp-inline {
 /* One gentle pulse when the teaser appears */
 .chat-bubble.is-pulsing { animation: chat-pulse 1.1s var(--ease-out) 2; }
 @keyframes chat-pulse {   /* keeps the white ring, a soft dark ring grows around it */
-  0%   { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 10px 24px -8px rgba(36, 27, 25, 0.55), 0 0 0 1.5px rgba(36, 27, 25, 0.35); }
-  70%  { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 10px 24px -8px rgba(36, 27, 25, 0.55), 0 0 0 16px rgba(36, 27, 25, 0); }
-  100% { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 10px 24px -8px rgba(36, 27, 25, 0.55), 0 0 0 1.5px rgba(36, 27, 25, 0); }
+  0%   { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 10px 24px -8px rgba(29, 29, 29, 0.55), 0 0 0 1.5px rgba(29, 29, 29, 0.35); }
+  70%  { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 10px 24px -8px rgba(29, 29, 29, 0.55), 0 0 0 16px rgba(29, 29, 29, 0); }
+  100% { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 10px 24px -8px rgba(29, 29, 29, 0.55), 0 0 0 1.5px rgba(29, 29, 29, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .chat-bubble.is-pulsing { animation: none; }
@@ -3749,7 +3749,7 @@ a.reviews__tp-inline {
   transition: transform 0.38s var(--ease-slide), background-color 0.3s, box-shadow 0.3s;
 }
 /* Stuck: still no band, only the pills float over the products (frosted, below) */
-.cat-tabs-wrapper::after { background: linear-gradient(to right, rgba(250,248,248,0), rgba(250,248,248,0.95)); }
+.cat-tabs-wrapper::after { background: linear-gradient(to right, rgba(250,250,250,0), rgba(250,250,250,0.95)); }
 
 /* Links: an iOS segmented control (grey track, white thumb on the current page) */
 .nav__pill {
@@ -3796,12 +3796,12 @@ a.reviews__tp-inline {
   height: 40px;
   line-height: 40px;
   padding: 0 20px;
-  box-shadow: 0 6px 16px -8px rgba(36, 27, 25, 0.6);
+  box-shadow: 0 6px 16px -8px rgba(29, 29, 29, 0.6);
 }
 .btn--primary { box-shadow: 0 10px 24px -10px rgba(235, 45, 42, 0.7); }
 @media (hover: hover) {
   .btn--primary:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -10px rgba(235, 45, 42, 0.75); }
-  .nav__cta:hover { transform: none; background: #3a2e2b; }
+  .nav__cta:hover { transform: none; background: #323232; }
 }
 .btn--ghost {
   background: var(--capsule);
@@ -3819,7 +3819,7 @@ a.reviews__tp-inline {
   letter-spacing: -0.035em;
   line-height: 1.04;
 }
-.hero__title-accent { color: #A69E9D; }
+.hero__title-accent { color: #a0a0a0; }
 .hero__title-accent { display: inline-block; text-wrap: balance; }   /* phones: no lone last word ("less") on its own line */
 .hero__sub { line-height: 1.55; }
 
@@ -3871,7 +3871,7 @@ a.reviews__tp-inline {
 .cat-tab.is-active {
   background: var(--text);
   color: #fff;
-  box-shadow: 0 2px 6px -3px rgba(36, 27, 25, 0.4);   /* short enough to fit in the row's 6 px bottom padding: the old 0 4px 12px shadow was cut flat by the scrolling row, a dark line under the black pill (user) */
+  box-shadow: 0 2px 6px -3px rgba(29, 29, 29, 0.4);   /* short enough to fit in the row's 6 px bottom padding: the old 0 4px 12px shadow was cut flat by the scrolling row, a dark line under the black pill (user) */
 }
 .cat-page-link { padding-top: 8px; padding-bottom: 8px; }
 
@@ -3885,7 +3885,7 @@ a.reviews__tp-inline {
 @media (hover: hover) {
   .cat-chip:hover { background: #fff; color: var(--text); }
 }
-.cat-chip.is-active { background: var(--text); color: #fff; box-shadow: 0 2px 6px -3px rgba(36, 27, 25, 0.4); }   /* same short shadow as the tabs: not cut into a line by the row */
+.cat-chip.is-active { background: var(--text); color: #fff; box-shadow: 0 2px 6px -3px rgba(29, 29, 29, 0.4); }   /* same short shadow as the tabs: not cut into a line by the row */
 
 /* ── Search / Category / Price: iOS fields, no borders ── */
 .toolbar { padding-top: 6px; padding-bottom: 10px; }
@@ -3911,7 +3911,7 @@ a.reviews__tp-inline {
   background: #fff;
   border: 0;
   border-radius: 14px;
-  box-shadow: 0 0 0 0.5px rgba(0,0,0,0.08), 0 16px 40px -12px rgba(60, 20, 20, 0.25);
+  box-shadow: 0 0 0 0.5px rgba(0,0,0,0.08), 0 16px 40px -12px rgba(0, 0, 0, 0.25);
 }
 .toolbar__filter-item::before { border-radius: 5px; }
 
@@ -3922,13 +3922,13 @@ a.reviews__tp-inline {
   background: #fff;   /* solid white: the same on every card, wherever the halo is behind */
   border-radius: 22px;
   padding: 0;
-  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(60, 20, 20, 0.04), 0 10px 26px -14px rgba(60, 20, 20, 0.16);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 26px -14px rgba(0, 0, 0, 0.16);
   transition: box-shadow 0.3s var(--ease-out);
 }
 @media (hover: hover) {
   .product-card:hover {
     background: #fff;
-    box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(60, 20, 20, 0.05), 0 18px 36px -16px rgba(60, 20, 20, 0.24);
+    box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.05), 0 18px 36px -16px rgba(0, 0, 0, 0.24);
   }
 }
 /* The white photo runs to the card's edges (no pink rim around it); the card's rounded
@@ -3978,11 +3978,11 @@ a.reviews__tp-inline {
 .video-placeholder { border: 1.5px dashed rgba(235, 45, 42, 0.25); border-radius: 22px; }
 
 /* AI assistant button: same red pill as the main button */
-/* Translucent warm black (the logo's #241B19) at 88 % (85 % looked a little brown on white cards) with a blur behind: the glass feel of the site's
+/* Translucent warm black (the logo's #1d1d1d) at 88 % (85 % looked a little brown on white cards) with a blur behind: the glass feel of the site's
    other floating parts, still nearly black on white cards (75-80 % turned grey there; tested on a white
    and a black item, the icon reads on both — user's web designer's check). White ring kept */
-.chat-bubble { background: rgba(36, 27, 25, 0.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 10px 24px -8px rgba(36, 27, 25, 0.55); }   /* thin light glass edge (the 3 px white ring looked like a sticker on glass); still sets it apart from black items */
-@media (hover: hover) { .chat-bubble:hover { background: rgba(36, 27, 25, 0.95); } }
+.chat-bubble { background: rgba(29, 29, 29, 0.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 10px 24px -8px rgba(29, 29, 29, 0.55); }   /* thin light glass edge (the 3 px white ring looked like a sticker on glass); still sets it apart from black items */
+@media (hover: hover) { .chat-bubble:hover { background: rgba(29, 29, 29, 0.95); } }
 
 /* ── Top bar: no bar at all, its pieces float on their own (iOS 26 / Cinejoy style).
    The links, the language, "Sign up" and the burger are pills; the logo stays bare,
@@ -4160,7 +4160,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 }
 .locale__btn svg { width: 21px; height: 21px; }
 @media (hover: hover) {
-  .locale__btn:hover { color: var(--text); background: rgba(36, 27, 25, 0.06); }
+  .locale__btn:hover { color: var(--text); background: rgba(29, 29, 29, 0.06); }
 }
 .locale-open .locale__btn { color: var(--text); }
 
@@ -4176,7 +4176,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   backdrop-filter: blur(20px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 30px -6px rgba(60, 20, 20, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 30px -6px rgba(0, 0, 0, 0.16);
 }
 .nav__link {
   height: 40px;
@@ -4184,7 +4184,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.005em;
-  color: rgba(36, 27, 25, 0.6);
+  color: rgba(29, 29, 29, 0.6);
 }
 @media (hover: hover) {
   .nav__link:hover { color: var(--text); }
@@ -4193,7 +4193,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   font-weight: 500;
   color: var(--text);
   background: #fff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.12);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(0, 0, 0, 0.12);
 }
 
 /* Links pill on smaller computers too (Mac Safari windows, 13" laptops): from 1024 px instead of
@@ -4225,12 +4225,12 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   backdrop-filter: blur(20px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: inset 0 1px 0 #fff, 0 8px 30px -8px rgba(60, 20, 20, 0.18);
+  box-shadow: inset 0 1px 0 #fff, 0 8px 30px -8px rgba(0, 0, 0, 0.18);
 }
-.nav__link { color: rgba(36, 27, 25, 0.6); }
+.nav__link { color: rgba(29, 29, 29, 0.6); }
 @media (hover: hover) { .nav__link:hover { color: var(--text); } }
-.nav__link.is-active-page { color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14); }
-.nav__pill-sep { flex: none; width: 1px; height: 18px; margin: 0 4px; border-radius: 1px; background: rgba(36, 27, 25, 0.14); }   /* fine line between the links and the profile icon, like Cinejoy's */
+.nav__link.is-active-page { color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(0, 0, 0, 0.14); }
+.nav__pill-sep { flex: none; width: 1px; height: 18px; margin: 0 4px; border-radius: 1px; background: rgba(29, 29, 29, 0.14); }   /* fine line between the links and the profile icon, like Cinejoy's */
 
 /* Secondary button ("How it works"): light iOS glass. Tried in the dark glass too, and in
    half-dark: on a light page a see-through dark turns grey and looks disabled. Only the links
@@ -4241,7 +4241,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   backdrop-filter: blur(20px) saturate(160%);
   color: var(--text);
   border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: inset 0 1px 0 #fff, 0 8px 24px -10px rgba(60, 20, 20, 0.22);
+  box-shadow: inset 0 1px 0 #fff, 0 8px 24px -10px rgba(0, 0, 0, 0.22);
 }
 @media (hover: hover) { .btn--ghost:hover { background: #fff; color: var(--text); } }
 
@@ -4257,12 +4257,12 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   transition: background-color 0.2s, color 0.2s;
 }
 .profile-btn--in-pill { margin-inline-end: 2px; }
-.profile-btn--in-pill .profile-btn__trigger { color: rgba(36, 27, 25, 0.6); }
+.profile-btn--in-pill .profile-btn__trigger { color: rgba(29, 29, 29, 0.6); }
 @media (hover: hover) {
-  .profile-btn__trigger:hover { background: rgba(36, 27, 25, 0.06); }
+  .profile-btn__trigger:hover { background: rgba(29, 29, 29, 0.06); }
   .profile-btn--in-pill .profile-btn__trigger:hover { color: var(--text); background: transparent; }   /* like the links: darker, no circle */
 }
-.profile-open .profile-btn--in-pill .profile-btn__trigger { color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 12px -2px rgba(60,20,20,.14); }
+.profile-open .profile-btn--in-pill .profile-btn__trigger { color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 12px -2px rgba(0, 0, 0,.14); }
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .profile-btn__trigger { width: 40px; height: 40px; }
 }
@@ -4279,7 +4279,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   background: rgba(255, 255, 255, 0.95);
   -webkit-backdrop-filter: blur(24px) saturate(170%);
   backdrop-filter: blur(24px) saturate(170%);
-  box-shadow: inset 0 1px 0 #fff, 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 24px 50px -16px rgba(60, 20, 20, 0.3);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 24px 50px -16px rgba(0, 0, 0, 0.3);
   z-index: 300;
   animation: profile-in 0.18s var(--ease-out);
 }
@@ -4304,9 +4304,9 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   cursor: pointer;
   transition: background-color 0.15s;
 }
-@media (hover: hover) { .profile-menu__row:hover { background: rgba(36, 27, 25, 0.05); } }
-.profile-menu__row:active { background: rgba(36, 27, 25, 0.08); }
-.profile-menu__row > svg:last-child { margin-inline-start: auto; color: #B9B1B0; flex-shrink: 0; }
+@media (hover: hover) { .profile-menu__row:hover { background: rgba(29, 29, 29, 0.05); } }
+.profile-menu__row:active { background: rgba(29, 29, 29, 0.08); }
+.profile-menu__row > svg:last-child { margin-inline-start: auto; color: #b3b3b3; flex-shrink: 0; }
 .profile-menu__value + svg { margin-inline-start: 6px !important; }
 .profile-menu__icon {
   display: grid;
@@ -4322,7 +4322,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 .profile-menu__title { white-space: nowrap; }
 .profile-menu__text small { margin-top: 2px; font-size: 12.5px; font-weight: 400; color: var(--text-muted); }
 .profile-menu__value { margin-inline-start: auto; padding-inline-start: 12px; font-size: 13px; color: var(--text-muted); white-space: nowrap; }
-.profile-menu__sep { height: 1px; margin: 4px 12px; background: rgba(36, 27, 25, 0.08); }
+.profile-menu__sep { height: 1px; margin: 4px 12px; background: rgba(29, 29, 29, 0.08); }
 [dir="rtl"] .profile-menu { right: auto; left: -8px; }
 [dir="rtl"] .profile-menu__row > svg:last-child { transform: scaleX(-1); }
 /* Phones / tablets: the profile icon is a round glass button like the burger next to it */
@@ -4378,7 +4378,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
     background: rgba(255, 255, 255, 0.72);
     -webkit-backdrop-filter: blur(24px) saturate(170%);
     backdrop-filter: blur(24px) saturate(170%);
-    box-shadow: inset 0 1px 0 #fff, 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 14px 34px -12px rgba(60, 20, 20, 0.3);
+    box-shadow: inset 0 1px 0 #fff, 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 14px 34px -12px rgba(0, 0, 0, 0.3);
     transition: transform 0.38s var(--ease-slide), opacity 0.3s;
     view-transition-name: tabbar;
   }
@@ -4419,7 +4419,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
     font-family: var(--sans);
     font-size: 15.5px;
     font-weight: 600;
-    color: rgba(36, 27, 25, 0.55);
+    color: rgba(29, 29, 29, 0.55);
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
     transition: color 0.2s;
@@ -4432,7 +4432,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
     width: 46px;
     height: 46px;
     border-radius: 999px;
-    color: rgba(36, 27, 25, 0.7);
+    color: rgba(29, 29, 29, 0.7);
     background: transparent;
     box-shadow: none;
     -webkit-backdrop-filter: none;
@@ -4478,7 +4478,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   bottom: 6px;
   border-radius: 999px;
   background: #fff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(0, 0, 0, 0.14);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
@@ -4527,7 +4527,7 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
   -webkit-backdrop-filter: blur(24px) saturate(170%);
   backdrop-filter: blur(24px) saturate(170%);
   border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: inset 0 1px 0 #fff, 0 18px 40px -14px rgba(60, 20, 20, 0.28);
+  box-shadow: inset 0 1px 0 #fff, 0 18px 40px -14px rgba(0, 0, 0, 0.28);
   transform-origin: top right;
 }
 .profile-menu.is-closing { opacity: 0; transform: translateY(-4px) scale(0.98); transition: opacity 0.14s, transform 0.14s; }
@@ -4537,7 +4537,7 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
   [dir="rtl"] .profile-btn--in-pill .profile-menu { right: auto; left: -9px; transform-origin: top left; }
 }
 .profile-menu__row { gap: 10px; padding: 8px 10px; border-radius: 13px; font-size: 14px; }
-.profile-menu__icon { width: 20px; height: 20px; border-radius: 0; background: none; color: rgba(36, 27, 25, 0.62); }
+.profile-menu__icon { width: 20px; height: 20px; border-radius: 0; background: none; color: rgba(29, 29, 29, 0.62); }
 .profile-menu__icon svg { width: 18px; height: 18px; }
 .profile-menu__icon--red { background: none; color: var(--accent); }
 .profile-menu__text small { font-size: 12px; }
@@ -4545,14 +4545,14 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
 .profile-menu__sep { margin: 4px 10px; }
 /* Language / currency lists inside the menu */
 .profile-menu__back { font-weight: 600; color: var(--text); }
-.profile-menu__back > svg { color: rgba(36, 27, 25, 0.62); flex-shrink: 0; margin-inline-start: -2px; }
+.profile-menu__back > svg { color: rgba(29, 29, 29, 0.62); flex-shrink: 0; margin-inline-start: -2px; }
 [dir="rtl"] .profile-menu__back > svg { transform: scaleX(-1); }
 .profile-menu__choice { font-weight: 400; }
 .profile-menu__choice.is-on { font-weight: 600; }
 .profile-menu__check { width: 20px; flex-shrink: 0; color: var(--accent); line-height: 0; }
 /* Open: the same white pill as the current page's link (Men…). Was a see-through grey tint like
    Cinejoy's: on the pink glass it looked pinkish and blurry next to the crisp white pill */
-.profile-open .profile-btn--in-pill .profile-btn__trigger { color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14); }
+.profile-open .profile-btn--in-pill .profile-btn__trigger { color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(0, 0, 0, 0.14); }
 /* Phones / tablets: the same list, full width above the tab bar, rows big enough for a thumb */
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .profile-menu, .tabbar .profile-menu { width: auto; background: #fff; }   /* solid: products showed faintly through it */
@@ -4569,7 +4569,7 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   backdrop-filter: blur(20px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: inset 0 1px 0 #fff, 0 8px 30px -8px rgba(60, 20, 20, 0.18);
+  box-shadow: inset 0 1px 0 #fff, 0 8px 30px -8px rgba(0, 0, 0, 0.18);
 }
 [dir="rtl"] .profile-menu--floating { transform-origin: top left; }
 
@@ -4587,18 +4587,18 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
 /* Computer menu reads like the bar: grey text (same as the links), black on hover, with the
    bar's white pill behind the row under the mouse */
 @media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
-  .profile-menu--floating .profile-menu__row { color: rgba(36, 27, 25, 0.6); transition: background-color 0.15s, color 0.15s, box-shadow 0.15s; }
+  .profile-menu--floating .profile-menu__row { color: rgba(29, 29, 29, 0.6); transition: background-color 0.15s, color 0.15s, box-shadow 0.15s; }
   .profile-menu--floating .profile-menu__icon { color: inherit; }
   .profile-menu--floating .profile-menu__icon--red { color: var(--accent); }
   .profile-menu--floating .profile-menu__value,
   .profile-menu--floating .profile-menu__text small,
-  .profile-menu--floating .profile-menu__row > svg:last-child { color: rgba(36, 27, 25, 0.42); }
+  .profile-menu--floating .profile-menu__row > svg:last-child { color: rgba(29, 29, 29, 0.42); }
   .profile-menu--floating .profile-menu__back,
   .profile-menu--floating .profile-menu__choice.is-on { color: var(--text); }
   .profile-menu--floating .profile-menu__row:hover {
     color: var(--text);
     background: #fff;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(0, 0, 0, 0.14);
   }
   .profile-menu--floating .profile-menu__row:active { background: #fff; }
 }
@@ -4644,7 +4644,7 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
   padding: 22px 20px;
   border-radius: 22px;
   background: #fff;
-  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(60, 20, 20, 0.05), 0 18px 36px -16px rgba(60, 20, 20, 0.24);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.05), 0 18px 36px -16px rgba(0, 0, 0, 0.24);
   font-family: var(--sans);
   color: var(--text);
   min-width: 0;
@@ -4652,7 +4652,7 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
 .steps-card__eyebrow { margin: 0; font-size: 13px; font-weight: 500; color: var(--accent); }
 .steps-card__title { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
 .steps-card__list { margin: 2px 0 4px; padding: 0; list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 8px; }
-.steps-card__list li { counter-increment: step; display: flex; align-items: flex-start; gap: 9px; font-size: 14px; line-height: 1.3; color: rgba(36, 27, 25, 0.75); }
+.steps-card__list li { counter-increment: step; display: flex; align-items: flex-start; gap: 9px; font-size: 14px; line-height: 1.3; color: rgba(29, 29, 29, 0.75); }
 .steps-card__list li::before {
   content: counter(step);
   flex: none;
@@ -4668,7 +4668,7 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
   font-weight: 700;
 }
 .steps-card__cta.btn { width: 100%; justify-content: center; text-align: center; white-space: normal; padding: 11px 14px; font-size: 14px; line-height: 1.25; }
-.steps-card__more { align-self: center; font-size: 13px; font-weight: 500; color: rgba(36, 27, 25, 0.6); text-decoration: none; }
+.steps-card__more { align-self: center; font-size: 13px; font-weight: 500; color: rgba(29, 29, 29, 0.6); text-decoration: none; }
 @media (hover: hover) { .steps-card__more:hover { color: var(--text); } }
 @media (max-width: 768px) {
   .steps-card { padding: 12px 11px; gap: 6px; border-radius: 18px; }
@@ -4709,25 +4709,25 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { width: 12px; height: 12px; }
 html::-webkit-scrollbar-track, body::-webkit-scrollbar-track {
   /* the halo's colours along the right edge, top and bottom 64 px blended like js/halo.js (EDGE)
      — recompute both gradients if the halo or its edge colours change */
-  background: linear-gradient(to bottom, rgb(246, 223, 223) 0px, rgb(246, 221, 221) 16px, rgb(246, 218, 218) 32px, rgb(245, 215, 214) 48px, rgb(245, 214, 213) 64px, rgb(246, 221, 220) 20%, rgb(246, 227, 227) 30%, rgb(246, 233, 232) 40%, rgb(247, 237, 237) 50%, rgb(247, 241, 241) 60%, rgb(247, 243, 243) 70%, rgb(247, 245, 245) calc(100% - 64px), rgb(247, 242, 241) calc(100% - 32px), rgb(247, 239, 238) 100%);
+  background: linear-gradient(to bottom, rgb(255, 255, 255) 0px, rgb(255, 255, 255) 16px, rgb(255, 255, 255) 32px, rgb(255, 255, 255) 48px, rgb(255, 255, 255) 64px, rgb(255, 255, 255) 20%, rgb(255, 255, 255) 30%, rgb(255, 255, 255) 40%, rgb(255, 255, 255) 50%, rgb(255, 255, 255) 60%, rgb(255, 255, 255) 70%, rgb(255, 255, 255) calc(100% - 64px), rgb(255, 255, 255) calc(100% - 32px), rgb(255, 255, 255) 100%);
 }
 html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb {
-  background: rgba(166, 158, 157, 0.7);   /* see the general rule above */
+  background: rgba(160, 160, 160, 0.7);   /* see the general rule above */
   border-radius: 999px;
   border: 3px solid transparent;
   background-clip: padding-box;
 }
-html::-webkit-scrollbar-thumb:hover, body::-webkit-scrollbar-thumb:hover { background-color: rgba(111, 104, 103, 0.8); }   /* --text-muted softened: full was a jump from the pale thumb */
+html::-webkit-scrollbar-thumb:hover, body::-webkit-scrollbar-thumb:hover { background-color: rgba(106, 106, 106, 0.8); }   /* --text-muted softened: full was a jump from the pale thumb */
 /* Safari keeps a 12 px square for the arrow buttons at each end of the bar even with display: none; left
    see-through, it showed html's background: pink, so a pink square at the bottom right until .at-bottom
    (past the middle of the page) turned that background pale (user). No size, and in case Safari still
    draws them, the track's own colour at each end */
 html::-webkit-scrollbar-button, body::-webkit-scrollbar-button { display: none; width: 0; height: 0; background: transparent; }
-html::-webkit-scrollbar-button:vertical:decrement, body::-webkit-scrollbar-button:vertical:decrement { background: rgb(246, 223, 223); }
-html::-webkit-scrollbar-button:vertical:increment, body::-webkit-scrollbar-button:vertical:increment { background: rgb(247, 239, 238); }
-html::-webkit-scrollbar-corner, body::-webkit-scrollbar-corner { background: rgb(247, 239, 238); }   /* the track's bottom colour: transparent showed html's pink top colour (a pink square in the bottom-right corner while in the top half of the page) */
+html::-webkit-scrollbar-button:vertical:decrement, body::-webkit-scrollbar-button:vertical:decrement { background: rgb(255, 255, 255); }
+html::-webkit-scrollbar-button:vertical:increment, body::-webkit-scrollbar-button:vertical:increment { background: rgb(255, 255, 255); }
+html::-webkit-scrollbar-corner, body::-webkit-scrollbar-corner { background: rgb(255, 255, 255); }   /* the track's bottom colour: transparent showed html's pink top colour (a pink square in the bottom-right corner while in the top half of the page) */
 @supports (-moz-appearance: none) {
-  html { scrollbar-color: #A69E9D #F5E8E7; }
+  html { scrollbar-color: #a0a0a0 #ffffff; }
 }
 /* Safari: its page scrollbar showed a white strip behind its see-through track. The page's own
    background gets the halo colours along the right edge (fixed to the screen; the halo canvas
@@ -4769,8 +4769,8 @@ html::-webkit-scrollbar-corner, body::-webkit-scrollbar-corner { background: rgb
    the gap with the page's plain background colour, which was near-white under the pink halo. It
    takes the halo's average colour along that edge: pink at the top, almost the page colour at the
    bottom (js/halo.js switches .at-bottom once past the middle of the page) */
-html { background-color: rgb(246, 223, 223); }
-html.at-bottom { background-color: rgb(247, 239, 238); }
+html { background-color: rgb(255, 255, 255); }
+html.at-bottom { background-color: rgb(255, 255, 255); }
 
 
 /* (content-visibility: auto on the cards was tried for smoother scrolling: in Safari a fast scroll
@@ -4926,8 +4926,8 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
   padding-top: 0;
   padding-bottom: 0;
 }
-.toolbar__search::placeholder { color: rgba(36, 27, 25, 0.45); }
-.toolbar__search-icon { color: rgba(36, 27, 25, 0.5); }
+.toolbar__search::placeholder { color: rgba(29, 29, 29, 0.45); }
+.toolbar__search-icon { color: rgba(29, 29, 29, 0.5); }
 @media (hover: hover) {
   .toolbar__filter-btn:hover, .toolbar__sort:hover { background: #fff; color: var(--text); }
 }
@@ -4961,7 +4961,7 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
   padding: 6px;
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.97);
-  box-shadow: inset 0 1px 0 #fff, 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 18px 40px -14px rgba(60, 20, 20, 0.28);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 18px 40px -14px rgba(0, 0, 0, 0.28);
 }
 .toolbar__filter-dropdown.is-open { max-height: 360px; }
 .toolbar__filter-item {
@@ -4971,11 +4971,11 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
   gap: 10px;
   font-size: 14px;
   font-weight: 500;
-  color: rgba(36, 27, 25, 0.6);
+  color: rgba(29, 29, 29, 0.6);
   text-transform: none;
 }
-.toolbar__filter-item--all { color: rgba(36, 27, 25, 0.6); }
-@media (hover: hover) { .toolbar__filter-item:hover { background: rgba(36, 27, 25, 0.05); color: var(--text); } }
+.toolbar__filter-item--all { color: rgba(29, 29, 29, 0.6); }
+@media (hover: hover) { .toolbar__filter-item:hover { background: rgba(29, 29, 29, 0.05); color: var(--text); } }
 .toolbar__filter-item.is-active { color: var(--text); font-weight: 600; }
 .toolbar__filter-item::before, .toolbar__filter-item--all::before {
   display: block;
@@ -5022,18 +5022,18 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
 .profile-menu__check { color: var(--text); }
 /* Category / Price: grey at rest like the links bar, black on hover and when a filter / sort is on,
    so that state shows at a glance */
-.toolbar__filter-btn, .toolbar__sort { color: rgba(36, 27, 25, 0.6); transition: color 0.15s, background-color 0.15s; }
+.toolbar__filter-btn, .toolbar__sort { color: rgba(29, 29, 29, 0.6); transition: color 0.15s, background-color 0.15s; }
 @media (hover: hover) { .toolbar__filter-btn:hover, .toolbar__sort:hover { color: var(--text); } }
 .toolbar__filter-btn.is-active, .toolbar__sort.is-asc, .toolbar__sort.is-desc,
 .toolbar__filter-wrapper:has(.is-open) .toolbar__filter-btn { color: var(--text); }
 /* Category tabs (Best Sellers, All, Football…): grey and lighter at rest like the links and the
    toolbar, black on hover; the current tab stays the black pill with white text, the one thing that
    stands out */
-.cat-tab:not(.is-active) { color: rgba(36, 27, 25, 0.6); font-weight: 500; transition: color 0.15s, background-color 0.15s; }
+.cat-tab:not(.is-active) { color: rgba(29, 29, 29, 0.6); font-weight: 500; transition: color 0.15s, background-color 0.15s; }
 @media (hover: hover) { .cat-tab:not(.is-active):hover { color: var(--text); background: #fff; } }
 /* Sub-categories (leagues, clubs, the category chips of the other tabs): same rule as the tabs —
    grey at rest, black on hover, the chosen one the black pill */
-.cat-chip:not(.is-active) { color: rgba(36, 27, 25, 0.6); background: rgba(255, 255, 255, 0.9); transition: color 0.15s, background-color 0.15s; }
+.cat-chip:not(.is-active) { color: rgba(29, 29, 29, 0.6); background: rgba(255, 255, 255, 0.9); transition: color 0.15s, background-color 0.15s; }
 @media (hover: hover) { .cat-chip:not(.is-active):hover { color: var(--text); background: #fff; } }
 
 /* "Minimum order for football items: 15€" in the new style: a light glass pill like the toolbar
@@ -5050,8 +5050,8 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
   background: rgba(255, 255, 255, 0.9);
   box-shadow: var(--capsule-edge);
 }
-.football-notice__icon { width: 20px; height: 20px; background: none; border-radius: 0; color: rgba(36, 27, 25, 0.5); }
-.football-notice__title { font-size: 14px; font-weight: 500; color: rgba(36, 27, 25, 0.6); }
+.football-notice__icon { width: 20px; height: 20px; background: none; border-radius: 0; color: rgba(29, 29, 29, 0.5); }
+.football-notice__title { font-size: 14px; font-weight: 500; color: rgba(29, 29, 29, 0.6); }
 .football-notice__title strong { color: var(--text); font-weight: 600; }
 @media (max-width: 768px) {
   .football-notice { margin: 10px auto 10px; min-height: 36px; padding: 0 14px 0 10px; }
@@ -5065,34 +5065,34 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
 /* "Before you go" popup (football jerseys) in the new style: rounder card like the menus, softer
    page dimming, no pink icon square (the icon is gone), the amount in black like the notice, both
    buttons as round pills: Cancel in light grey glass, Continue stays red (it opens Lovegobuy) */
-.jersey-popup { background: rgba(36, 27, 25, 0.28); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.jersey-popup { background: rgba(29, 29, 29, 0.28); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .jersey-popup__box {
   border-radius: 28px;
   padding: 28px 24px 22px;
   max-width: 360px;
-  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 30px 70px -20px rgba(36, 27, 25, 0.45);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 30px 70px -20px rgba(29, 29, 29, 0.45);
 }
 .jersey-popup__icon { display: none; }
 .jersey-popup__title { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px; }
-.jersey-popup__text { font-size: 14.5px; color: rgba(36, 27, 25, 0.6); }
+.jersey-popup__text { font-size: 14.5px; color: rgba(29, 29, 29, 0.6); }
 .jersey-popup__text strong { color: var(--text); font-weight: 600; }
 .jersey-popup__actions { margin-top: 20px; gap: 8px; }
 .jersey-popup__cancel, .jersey-popup__confirm { height: 44px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
-.jersey-popup__cancel { background: rgba(36, 27, 25, 0.06); border: 0; color: var(--text); }
-@media (hover: hover) { .jersey-popup__cancel:hover { background: rgba(36, 27, 25, 0.1); } }
+.jersey-popup__cancel { background: rgba(29, 29, 29, 0.06); border: 0; color: var(--text); }
+@media (hover: hover) { .jersey-popup__cancel:hover { background: rgba(29, 29, 29, 0.1); } }
 .jersey-popup__confirm { border: 0; box-shadow: 0 10px 22px -10px rgba(235, 45, 42, 0.7); }
 
 /* "Photos" badge on the cards: same rule as the rest — grey text and a grey thin icon (no red),
    black on hover */
-.product-card__photos { color: rgba(36, 27, 25, 0.6); font-weight: 500; }
-.product-card__photos svg { color: rgba(36, 27, 25, 0.55); }
+.product-card__photos { color: rgba(29, 29, 29, 0.6); font-weight: 500; }
+.product-card__photos svg { color: rgba(29, 29, 29, 0.55); }
 @media (hover: hover) {
   .product-card__photos:hover { background: #fff; color: var(--text); }
   .product-card__photos:hover svg { color: var(--text); }
 }
 /* Empty heart in the site's warm grey (same as the Photos badge), darker on hover; a favourite stays
    the logo's red heart */
-.product-card__fav:not(.is-on), .photos-fav:not(.is-on) { color: rgba(36, 27, 25, 0.5); }
+.product-card__fav:not(.is-on), .photos-fav:not(.is-on) { color: rgba(29, 29, 29, 0.5); }
 @media (hover: hover) { .product-card__fav:not(.is-on):hover, .photos-fav:not(.is-on):hover { color: var(--text); } }
 
 /* ================================================================================
@@ -5100,23 +5100,23 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
    grey text, white pill under the chosen one), the item card without a border, the styles grid
    with the chosen style ringed in black (no red)
    ================================================================================ */
-.photos-tabs { border-radius: 999px; background: rgba(36, 27, 25, 0.06); padding: 4px; }
+.photos-tabs { border-radius: 999px; background: rgba(29, 29, 29, 0.06); padding: 4px; }
 .photos-tabs::before {
   border-radius: 999px;
   background: #fff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(0, 0, 0, 0.14);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.photos-tab { border-radius: 999px; padding: 9px 10px; font-size: 14px; font-weight: 500; color: rgba(36, 27, 25, 0.6); }
+.photos-tab { border-radius: 999px; padding: 9px 10px; font-size: 14px; font-weight: 500; color: rgba(29, 29, 29, 0.6); }
 .photos-tab.is-active { color: var(--text); }
 .photos-tab span { font-weight: 500; opacity: 0.55; }
 @media (hover: hover) { .photos-tab:not(.is-active):hover { color: var(--text); } }
-.photos-product { border: 0; border-radius: 22px; background: rgba(36, 27, 25, 0.035); }   /* same corners as the catalog cards (22 px, 18 px on phones): it's a small version of one */
+.photos-product { border: 0; border-radius: 22px; background: rgba(29, 29, 29, 0.035); }   /* same corners as the catalog cards (22 px, 18 px on phones): it's a small version of one */
 @media (max-width: 768px) { .photos-product { border-radius: 18px; } }
 .photos-product__img { border-radius: 12px; }
 .photos-style { border-radius: 14px; }
 .photos-style.is-active { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--text); }   /* Apple Store-style ring: thin black ring around the tile with a white gap (the 2 px border inside looked like a heavy frame) */
-.photos-jersey { border-radius: 14px; background: rgba(36, 27, 25, 0.05); }
+.photos-jersey { border-radius: 14px; background: rgba(29, 29, 29, 0.05); }
 .photos-jersey strong { color: var(--text); }
 
 /* Photos window, round 2:
@@ -5128,13 +5128,13 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
      track with a fine edge, 40 px buttons */
 .photos-info { scrollbar-width: none; }
 .photos-info::-webkit-scrollbar { display: none; }
-.photos-nav { color: rgba(36, 27, 25, 0.55); transition: color 0.15s, background-color 0.15s; }
+.photos-nav { color: rgba(29, 29, 29, 0.55); transition: color 0.15s, background-color 0.15s; }
 @media (hover: hover) { .photos-nav:hover { color: var(--text); background: #fff; } }
 .photos-tabs {
   padding: 5px;
   gap: 4px;
-  background: rgba(36, 27, 25, 0.04);
-  box-shadow: inset 0 0 0 1px rgba(36, 27, 25, 0.06);
+  background: rgba(29, 29, 29, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(29, 29, 29, 0.06);
 }
 .photos-tabs::before { top: 5px; bottom: 5px; inset-inline-start: 5px; width: calc(50% - 7px); }
 .photos-tabs.is-single::before { width: calc(100% - 10px); }
@@ -5143,7 +5143,7 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
 /* The close button sat on the end of the Styles | Real photos switch: room left for it (computers,
    where it is at the top of the side column); close icon grey like the arrows, black on hover */
 @media (min-width: 769px) { .photos-tabs { margin-inline-end: 44px; } }
-.photos-sheet__close { color: rgba(36, 27, 25, 0.6); transition: color 0.15s, background-color 0.15s; }
+.photos-sheet__close { color: rgba(29, 29, 29, 0.6); transition: color 0.15s, background-color 0.15s; }
 @media (hover: hover) { .photos-sheet__close:hover { color: var(--text); } }
 /* Photos window: no "brand · category" line under the name — the name already says it for 96 % of
    items, and where it doesn't the partner's brand is often wrong ("Unknown", "Y2K Style") */
@@ -5160,11 +5160,11 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
 .skeleton-card,
 .steps-card { background: rgba(255, 255, 255, 0.8); }
 .product-card,
-.skeleton-card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 0 0.5px rgba(255, 255, 255, 0.7), 0 10px 26px -14px rgba(60, 20, 20, 0.16); }
+.skeleton-card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 0 0.5px rgba(255, 255, 255, 0.7), 0 10px 26px -14px rgba(0, 0, 0, 0.16); }
 @media (hover: hover) {
   .product-card:hover {
     background: rgba(255, 255, 255, 0.8);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 0 0.5px rgba(255, 255, 255, 0.7), 0 18px 36px -16px rgba(60, 20, 20, 0.24);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 0 0.5px rgba(255, 255, 255, 0.7), 0 18px 36px -16px rgba(0, 0, 0, 0.24);
   }
 }
 .product-card__image,
@@ -5225,7 +5225,7 @@ html:not(.from-switch)::view-transition-new(*) { animation-duration: 0s !importa
    it was pink (the colour for a rubber-band pull at the top). Now it's pink only at the very top of the
    page and pale below, so the bottom of the screen can't show pink; the top pull is still pink */
 html {
-  background-image: linear-gradient(to bottom, rgb(246, 223, 223) 0, rgb(247, 239, 238) 420px);
+  background-image: linear-gradient(to bottom, rgb(255, 255, 255) 0, rgb(255, 255, 255) 420px);
   background-repeat: no-repeat;
 }
 
@@ -5236,37 +5236,37 @@ html {
    light grey with no borders (like the Photos window's item card); no divider lines; rounder window.
    Only the "Sign up & get 500€ coupons" button stays red (the action that matters), now a pill
    ================================================================================ */
-@media (min-width: 481px) { .chat-panel { border: 0; border-radius: 26px; box-shadow: 0 0 0 0.5px rgba(36, 27, 25, 0.08), 0 24px 60px -12px rgba(60, 20, 20, 0.28); } }   /* computers / tablets only: the phone sheet keeps its square bottom and its white under-copy for Safari's bar */
+@media (min-width: 481px) { .chat-panel { border: 0; border-radius: 26px; box-shadow: 0 0 0 0.5px rgba(29, 29, 29, 0.08), 0 24px 60px -12px rgba(0, 0, 0, 0.28); } }   /* computers / tablets only: the phone sheet keeps its square bottom and its white under-copy for Safari's bar */
 @media (max-width: 480px) { .chat-panel { border-radius: 26px 26px 0 0; } }
 .chat-panel__header { border-bottom: 0; padding: 1rem 0.9rem 0.6rem 1.1rem; }
-.chat-avatar { background: rgba(36, 27, 25, 0.88); display: flex; align-items: center; justify-content: center; }
+.chat-avatar { background: rgba(29, 29, 29, 0.88); display: flex; align-items: center; justify-content: center; }
 .chat-avatar svg { width: 58%; height: 58%; }
 .chat-msg--bot::before {
-  background: rgba(36, 27, 25, 0.88) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 11.5a8.5 8 0 0 1-12.3 7.2L3.5 20l1.2-4.3A8.5 8 0 1 1 21 11.5z' fill='%23fff'/%3E%3Cpath d='M8.2 9h7.6M8.2 12h7.6M8.2 15h4.6' stroke='%23241B19' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") center / 58% no-repeat;
+  background: rgba(29, 29, 29, 0.88) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 11.5a8.5 8 0 0 1-12.3 7.2L3.5 20l1.2-4.3A8.5 8 0 1 1 21 11.5z' fill='%23fff'/%3E%3Cpath d='M8.2 9h7.6M8.2 12h7.6M8.2 15h4.6' stroke='%23241B19' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") center / 58% no-repeat;
 }
-.chat-panel__reset, .chat-panel__close { color: rgba(36, 27, 25, 0.55); border-radius: 50%; }
-.chat-quick__btn { border: 0; border-radius: 16px; background: rgba(36, 27, 25, 0.04); }
+.chat-panel__reset, .chat-panel__close { color: rgba(29, 29, 29, 0.55); border-radius: 50%; }
+.chat-quick__btn { border: 0; border-radius: 16px; background: rgba(29, 29, 29, 0.04); }
 @media (hover: hover) {
-  .chat-quick__btn:hover { background: rgba(36, 27, 25, 0.07); border-color: transparent; }
+  .chat-quick__btn:hover { background: rgba(29, 29, 29, 0.07); border-color: transparent; }
   .chat-quick__btn:hover .chat-quick__chevron { color: var(--text); }
 }
-.chat-msg--bot .chat-msg__bubble { background: rgba(36, 27, 25, 0.05); border-radius: 18px; border-bottom-left-radius: 6px; }
-.chat-msg--user .chat-msg__bubble { background: rgba(36, 27, 25, 0.9); color: #fff; border-radius: 18px; border-bottom-right-radius: 6px; }
+.chat-msg--bot .chat-msg__bubble { background: rgba(29, 29, 29, 0.05); border-radius: 18px; border-bottom-left-radius: 6px; }
+.chat-msg--user .chat-msg__bubble { background: rgba(29, 29, 29, 0.9); color: #fff; border-radius: 18px; border-bottom-right-radius: 6px; }
 .chat-list li::marker { color: var(--text-muted); }
-.chat-product { border: 0; background: rgba(36, 27, 25, 0.04); border-radius: 16px; }
-@media (hover: hover) { .chat-product:hover { border-color: transparent; background: rgba(36, 27, 25, 0.07); } }
+.chat-product { border: 0; background: rgba(29, 29, 29, 0.04); border-radius: 16px; }
+@media (hover: hover) { .chat-product:hover { border-color: transparent; background: rgba(29, 29, 29, 0.07); } }
 .chat-product__arrow { color: var(--text-muted); }
 .chat-action { border-radius: 999px; }
-.chat-action--howto { border: 0; background: rgba(36, 27, 25, 0.05); }
-@media (hover: hover) { .chat-action--howto:hover { border-color: transparent; color: var(--text); background: rgba(36, 27, 25, 0.08); } }
+.chat-action--howto { border: 0; background: rgba(29, 29, 29, 0.05); }
+@media (hover: hover) { .chat-action--howto:hover { border-color: transparent; color: var(--text); background: rgba(29, 29, 29, 0.08); } }
 .chat-panel__form { border-top: 0; padding-top: 0.5rem; }
 /* Text field built like the catalog's search bar (user): white pill, thin edge + soft shadow (--capsule-edge),
    light grey placeholder, no ring when typing */
 .chat-panel__input { border: 0; border-radius: 21px; background: #fff; box-shadow: var(--capsule-edge); transition: box-shadow 0.15s; }
-.chat-panel__input::placeholder { color: rgba(36, 27, 25, 0.45); }
+.chat-panel__input::placeholder { color: rgba(29, 29, 29, 0.45); }
 .chat-panel__input:focus, .chat-panel__input:focus-visible { border: 0; outline: none; background: #fff; box-shadow: var(--capsule-edge); }
 @media (hover: hover) and (pointer: fine) { .chat-panel__input { font-size: 14px; } }
-.chat-panel__send { background: rgba(36, 27, 25, 0.88); }
+.chat-panel__send { background: rgba(29, 29, 29, 0.88); }
 @media (hover: hover) { .chat-panel__send:hover:not(:disabled) { background: var(--text); } }
 /* Phones: the bottom bar (Men / Women…) sat over the chat's text field: hidden while the chat is open */
 html.chat-open .tabbar { opacity: 0; pointer-events: none; }
@@ -5281,7 +5281,7 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 /* The 3 questions as the site's pills (like the tabs and the search bar): white, thin capsule edge, grey
    text that turns black on hover, wrapping on several lines; no chevrons */
 .chat-quick { flex-direction: row; flex-wrap: wrap; gap: 8px; }
-.chat-quick__btn { width: auto; gap: 0; padding: 9px 15px; border-radius: 999px; background: #fff; box-shadow: var(--capsule-edge); color: rgba(36, 27, 25, 0.75); font-size: 14px; font-weight: 500; }
+.chat-quick__btn { width: auto; gap: 0; padding: 9px 15px; border-radius: 999px; background: #fff; box-shadow: var(--capsule-edge); color: rgba(29, 29, 29, 0.75); font-size: 14px; font-weight: 500; }
 .chat-quick__chevron { display: none; }
 @media (hover: hover) { .chat-quick__btn:hover { background: #fff; color: var(--text); } }
 
@@ -5291,7 +5291,7 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 .chat-typing span { width: 5px; height: 5px; }
 
 /* "Read" under the latest question (iMessage style, user): small grey text, fades in once */
-.chat-msg__read { margin-top: -2px; padding-right: 4px; font-size: 11px; font-weight: 500; color: rgba(36, 27, 25, 0.45); }
+.chat-msg__read { margin-top: -2px; padding-right: 4px; font-size: 11px; font-weight: 500; color: rgba(29, 29, 29, 0.45); }
 .chat-msg__read.is-new { animation: chat-read-in 0.25s ease-out both; }
 @keyframes chat-read-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .chat-msg__read.is-new { animation: none; } }
@@ -5299,14 +5299,14 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 /* Teaser next to the chat button ("Need help ordering?", "Stuck on Lovegobuy? Ask me"…) in the site's style:
    a white pill with the thin capsule edge and a soft shadow, like the tabs and the search bar, centred on
    the round button; grey ×, black on hover */
-.chat-teaser { border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.96); box-shadow: var(--capsule-edge), 0 10px 26px -10px rgba(60, 20, 20, 0.28); }
+.chat-teaser { border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.96); box-shadow: var(--capsule-edge), 0 10px 26px -10px rgba(0, 0, 0, 0.28); }
 .chat-teaser__text { padding: 0.62rem 0.25rem 0.62rem 1.05rem; font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap; }
-.chat-teaser__close { width: 28px; height: 28px; margin-right: 5px; color: rgba(36, 27, 25, 0.45); }
-@media (hover: hover) { .chat-teaser__close:hover { background: rgba(36, 27, 25, 0.06); color: var(--text); } }
+.chat-teaser__close { width: 28px; height: 28px; margin-right: 5px; color: rgba(29, 29, 29, 0.45); }
+@media (hover: hover) { .chat-teaser__close:hover { background: rgba(29, 29, 29, 0.06); color: var(--text); } }
 @media (max-width: 380px) { .chat-teaser__text { white-space: normal; } }   /* long translations on small phones */
 /* Error messages ("Connection failed…", "Chat is not configured yet."): same grey bubble as the answers,
    text in the softer grey, instead of the yellow warning box */
-.chat-msg--error .chat-msg__bubble { background: rgba(36, 27, 25, 0.05); color: var(--text-muted); }
+.chat-msg--error .chat-msg__bubble { background: rgba(29, 29, 29, 0.05); color: var(--text-muted); }
 .chat-panel__reset[hidden] { display: none; }
 
 /* Follow-up questions under the last answer: the welcome's pills, lined up with the answer bubbles */
@@ -5337,8 +5337,8 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
   .hero__ctas .btn--ghost {
     display: inline-flex; width: auto; min-height: 0; padding: 0.35rem 0.75rem;
     background: none; box-shadow: none; border: 0;
-    font-size: 14px; font-weight: 500; color: rgba(36, 27, 25, 0.6);
-    text-decoration: underline; text-decoration-color: rgba(36, 27, 25, 0.25); text-underline-offset: 3px;
+    font-size: 14px; font-weight: 500; color: rgba(29, 29, 29, 0.6);
+    text-decoration: underline; text-decoration-color: rgba(29, 29, 29, 0.25); text-underline-offset: 3px;
   }
 }
 .btn .btn-arrow, .photos-buy .btn-arrow, .chat-action .btn-arrow, .steps-card__cta .btn-arrow { margin-left: -0.1em; }   /* these buttons already put a gap between their parts */
@@ -5368,34 +5368,34 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
    ================================================================================ */
 /* -- How to order -- */
 .tl-step__num { color: var(--text); background: rgba(255, 255, 255, 0.85); border: 0; box-shadow: var(--capsule-edge); }
-.tl-step--key .tl-step__num { background: rgba(36, 27, 25, 0.88); color: #fff; box-shadow: none; }
-.tl-step--key .tl-step__body { background: rgba(255, 255, 255, 0.8); border: 0; border-radius: 22px; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(60, 20, 20, 0.04), 0 10px 26px -14px rgba(60, 20, 20, 0.16); }
-.tl-step__tag { color: rgba(36, 27, 25, 0.6); background: rgba(36, 27, 25, 0.06); }
-.tl-step__link, .legal__inner a { color: var(--text); font-weight: 500; text-decoration: underline; text-decoration-color: rgba(36, 27, 25, 0.3); text-underline-offset: 3px; }
+.tl-step--key .tl-step__num { background: rgba(29, 29, 29, 0.88); color: #fff; box-shadow: none; }
+.tl-step--key .tl-step__body { background: rgba(255, 255, 255, 0.8); border: 0; border-radius: 22px; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 26px -14px rgba(0, 0, 0, 0.16); }
+.tl-step__tag { color: rgba(29, 29, 29, 0.6); background: rgba(29, 29, 29, 0.06); }
+.tl-step__link, .legal__inner a { color: var(--text); font-weight: 500; text-decoration: underline; text-decoration-color: rgba(29, 29, 29, 0.3); text-underline-offset: 3px; }
 @media (hover: hover) { .tl-step__link:hover, .legal__inner a:hover { text-decoration-color: var(--text); } }
-.video-placeholder { border: 0; border-radius: 22px; background: rgba(255, 255, 255, 0.8); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 10px 26px -14px rgba(60, 20, 20, 0.16); }
-.video-placeholder__btn { background: rgba(36, 27, 25, 0.88); color: #fff; border: 0; }
+.video-placeholder { border: 0; border-radius: 22px; background: rgba(255, 255, 255, 0.8); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 10px 26px -14px rgba(0, 0, 0, 0.16); }
+.video-placeholder__btn { background: rgba(29, 29, 29, 0.88); color: #fff; border: 0; }
 /* tracking field like the search bar, its button in the chat's black (secondary action) */
 .track-box__input { border: 0; border-radius: 999px; background: #fff; box-shadow: var(--capsule-edge); }
 .track-box__input:focus { border: 0; outline: none; box-shadow: var(--capsule-edge); }
-.track-box__form .track-box__btn { background: rgba(36, 27, 25, 0.88); color: #fff; box-shadow: none; }
+.track-box__form .track-box__btn { background: rgba(29, 29, 29, 0.88); color: #fff; box-shadow: none; }
 @media (hover: hover) { .track-box__form .track-box__btn:hover { background: var(--text); } }
 /* -- FAQ -- */
-.faq__list { background: rgba(255, 255, 255, 0.8); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(60, 20, 20, 0.04), 0 10px 26px -14px rgba(60, 20, 20, 0.16); }
-.faq-item { border-bottom-color: rgba(36, 27, 25, 0.06); }
+.faq__list { background: rgba(255, 255, 255, 0.8); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 26px -14px rgba(0, 0, 0, 0.16); }
+.faq-item { border-bottom-color: rgba(29, 29, 29, 0.06); }
 .faq-item.is-open > .faq-item__q { color: var(--text); }
 .faq-item.is-open > .faq-item__q .faq-item__icon { color: var(--text); }
-@media (hover: hover) { .faq-item__q:hover { background: rgba(36, 27, 25, 0.025); } }
+@media (hover: hover) { .faq-item__q:hover { background: rgba(29, 29, 29, 0.025); } }
 /* -- Reviews -- */
-.review-card { background: rgba(255, 255, 255, 0.8); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(60, 20, 20, 0.04), 0 10px 26px -14px rgba(60, 20, 20, 0.16); }
-.review-card__stars { color: var(--tp-ink, #4A4342); }   /* same dark stars as the Trustpilot line */
-.review-card__avatar { background: rgba(36, 27, 25, 0.06); color: rgba(36, 27, 25, 0.7); }
+.review-card { background: rgba(255, 255, 255, 0.8); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 26px -14px rgba(0, 0, 0, 0.16); }
+.review-card__stars { color: var(--tp-ink, #454545); }   /* same dark stars as the Trustpilot line */
+.review-card__avatar { background: rgba(29, 29, 29, 0.06); color: rgba(29, 29, 29, 0.7); }
 .reviews__cta a, .reviews__cta-buttons a { text-decoration: none; }
 /* Phones, bottom bar: the current page (Reviews star, Help "?") and an open menu shown like the top bar's
    current link, a white pill with a black icon, instead of red on pink (old style) */
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .tabbar__icon.is-active, .help-open .tabbar__help .tabbar__icon, .profile-open .tabbar__profile .profile-btn__trigger {
-    color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14);
+    color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(0, 0, 0, 0.14);
   }
 }
 
@@ -5413,7 +5413,7 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
   display: inline-flex; align-items: center; margin: 0; padding: 9px 18px; border: 0; border-radius: 999px;
   font-family: var(--sans); font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color 0.15s;
 }
-.faq__chat-btn { background: rgba(36, 27, 25, 0.88); color: #fff; }
+.faq__chat-btn { background: rgba(29, 29, 29, 0.88); color: #fff; }
 .faq__help-btns .faq__discord-btn { background: #fff; color: var(--text); box-shadow: var(--capsule-edge); }
 @media (hover: hover) {
   .faq__chat-btn:hover { background: var(--text); }
@@ -5426,9 +5426,9 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 /* Photo of a review: a button that opens it bigger */
 .review-card__photo--zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; font: inherit; }
 /* Text reviews (no photo) and grey skeletons until real Trustpilot reviews are pasted */
-.review-card--skeleton .review-card__stars { color: rgba(36, 27, 25, 0.12); }
-.review-card--skeleton .review-card__text, .review-card--skeleton strong { color: rgba(36, 27, 25, 0.3); }
-.review-card--skeleton .review-card__avatar { background: rgba(36, 27, 25, 0.06); }
+.review-card--skeleton .review-card__stars { color: rgba(29, 29, 29, 0.12); }
+.review-card--skeleton .review-card__text, .review-card--skeleton strong { color: rgba(29, 29, 29, 0.3); }
+.review-card--skeleton .review-card__avatar { background: rgba(29, 29, 29, 0.06); }
 /* Lightbox for review photos: page dimmed, the photo big, ✕ in the corner */
 .review-lightbox { position: fixed; inset: 0; z-index: 600; display: flex; align-items: center; justify-content: center; padding: 4vh 4vw; background: rgba(13, 13, 13, 0.6); opacity: 0; transition: opacity 0.2s ease; cursor: zoom-out; }
 .review-lightbox.is-open { opacity: 1; }
@@ -5448,7 +5448,7 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 .reviews-strip { margin: 0 auto 2.75rem; }
 .reviews-strip__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem 1.25rem; padding: 0 var(--pad-x); margin-bottom: 1rem; }
 .reviews-strip__head .page-hero__sub { margin: 0; }
-.reviews-strip__all { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 500; color: var(--text); text-decoration: underline; text-decoration-color: rgba(36, 27, 25, 0.3); text-underline-offset: 3px; }
+.reviews-strip__all { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 500; color: var(--text); text-decoration: underline; text-decoration-color: rgba(29, 29, 29, 0.3); text-underline-offset: 3px; }
 @media (hover: hover) { .reviews-strip__all:hover { text-decoration-color: var(--text); } }
 .rstrip { display: flex; flex-direction: column; gap: 12px; }
 .rstrip__row { overflow: hidden; direction: ltr; padding: 6px 0 14px;
@@ -5460,14 +5460,14 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 @keyframes rstrip-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 .rstrip:hover .rstrip__track, .rstrip:focus-within .rstrip__track, .rstrip__row:active .rstrip__track { animation-play-state: paused; }
 .rstrip__card { flex: 0 0 300px; height: 142px; margin: 0; padding: 14px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px;
-  background: rgba(255, 255, 255, 0.8); border-radius: 18px; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(60, 20, 20, 0.04), 0 10px 22px -14px rgba(60, 20, 20, 0.18); }
+  background: rgba(255, 255, 255, 0.8); border-radius: 18px; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 22px -14px rgba(0, 0, 0, 0.18); }
 [dir="rtl"] .rstrip__card { direction: rtl; }
-.rstrip__stars { font-size: 0.8rem; letter-spacing: 1px; color: var(--tp-ink, #4A4342); }
+.rstrip__stars { font-size: 0.8rem; letter-spacing: 1px; color: var(--tp-ink, #454545); }
 .rstrip__stars .review-card__star-empty { opacity: 0.3; }
 .rstrip__text { flex: 0 0 auto; margin: 0 0 auto; max-height: 4.5em; font-size: 13px; line-height: 1.5; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }   /* 3 lines, never over the name */
 .rstrip__card figcaption { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text); }
-.rstrip__card--skeleton .rstrip__stars { color: rgba(36, 27, 25, 0.12); }
-.rstrip__card--skeleton .rstrip__text, .rstrip__card--skeleton figcaption { color: rgba(36, 27, 25, 0.3); }
+.rstrip__card--skeleton .rstrip__stars { color: rgba(29, 29, 29, 0.12); }
+.rstrip__card--skeleton .rstrip__text, .rstrip__card--skeleton figcaption { color: rgba(29, 29, 29, 0.3); }
 @media (max-width: 768px) {
   .rstrip__row--2 { display: none; }   /* phones: one row */
   .rstrip__card { flex-basis: 260px; }
@@ -5499,10 +5499,10 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 @media (hover: hover) { .review-card:hover { border-color: transparent; transform: none; } }
 .review-card__photo { margin: 0; border-radius: 0; }
 .review-card__stars { margin: 16px 18px 8px; font-size: 0.85rem; }
-.review-card__text { margin: 0 18px 16px; font-size: 14px; line-height: 1.55; color: rgba(36, 27, 25, 0.78); }
+.review-card__text { margin: 0 18px 16px; font-size: 14px; line-height: 1.55; color: rgba(29, 29, 29, 0.78); }
 .review-card__author { margin: auto 18px 16px; }
 .review-card__author strong { font-size: 14px; }
-.review-card__check { color: rgba(36, 27, 25, 0.45); font-weight: 600; }
+.review-card__check { color: rgba(29, 29, 29, 0.45); font-weight: 600; }
 .review-card__avatar { width: 32px; height: 32px; font-size: 0.68rem; }
 /* Text reviews under the photo / video ones: columns (masonry), each card only as tall as its text, so
    short reviews leave no empty space (in a grid they took the height of the longest in their row) */
@@ -5528,7 +5528,7 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 .reviews__texts .review-card { margin: 0; }
 .reviews__texts .review-card__text { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 8px; }
 .reviews__texts .review-card.is-expanded .review-card__text { display: block; -webkit-line-clamp: unset; overflow: visible; }
-.review-card__more { align-self: flex-start; margin: 0 18px 12px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 500; color: var(--text); text-decoration: underline; text-decoration-color: rgba(36, 27, 25, 0.3); text-underline-offset: 3px; cursor: pointer; }
+.review-card__more { align-self: flex-start; margin: 0 18px 12px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 500; color: var(--text); text-decoration: underline; text-decoration-color: rgba(29, 29, 29, 0.3); text-underline-offset: 3px; cursor: pointer; }
 .review-card__more[hidden] { display: none; }
 .reviews__texts .review-card__author { margin-top: auto; }
 @media (max-width: 1100px) { .reviews__texts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -5548,14 +5548,14 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
     border: 1px solid rgba(255, 255, 255, 0.85);
     border-radius: 24px;
     padding: 6px;
-    box-shadow: inset 0 1px 0 #fff, 0 8px 30px -8px rgba(60, 20, 20, 0.22);
+    box-shadow: inset 0 1px 0 #fff, 0 8px 30px -8px rgba(0, 0, 0, 0.22);
   }
   .tabbar .profile-menu .profile-menu__row { color: var(--text); border-radius: 999px; padding: 11px 14px; font-size: 15px; }   /* black: no hover on a phone to turn grey into black, grey looked disabled (user) */
   .tabbar .profile-menu .profile-menu__icon { color: inherit; }
   .tabbar .profile-menu .profile-menu__icon--red { color: var(--accent); }
   .tabbar .profile-menu .profile-menu__value,
   .tabbar .profile-menu .profile-menu__text small,
-  .tabbar .profile-menu .profile-menu__row > svg:last-child { color: rgba(36, 27, 25, 0.42); }
+  .tabbar .profile-menu .profile-menu__row > svg:last-child { color: rgba(29, 29, 29, 0.42); }
   .tabbar .profile-menu .profile-menu__back,
   .tabbar .profile-menu .profile-menu__choice.is-on { color: var(--text); }
   .tabbar .profile-menu .profile-menu__sep { height: 0; margin: 3px 0; background: none; }
@@ -5608,29 +5608,29 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 @media (max-width: 768px) {
   .page-hero + .reviews { padding-top: 0; }
   .reviews__dots { display: flex; justify-content: center; gap: 7px; margin: 14px 0 6px; }
-  .reviews__dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(36, 27, 25, 0.2); transition: background 0.25s, transform 0.25s; cursor: pointer; }
+  .reviews__dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(29, 29, 29, 0.2); transition: background 0.25s, transform 0.25s; cursor: pointer; }
   .reviews__dot.is-on { background: var(--text); transform: scale(1.15); }
 }
 
 /* ─── /collab: request form (js/collab.js → api/collab.js → Google Sheet) ─── */
 .collab { padding: 0 var(--pad-x) 4rem; }
 .collab__card { position: relative; max-width: 640px; margin: 0 auto; padding: clamp(1.25rem, 4vw, 2rem); background: rgba(255, 255, 255, 0.85); border-radius: 24px;
-  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(60, 20, 20, 0.04), 0 18px 40px -24px rgba(60, 20, 20, 0.25); }
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04), 0 18px 40px -24px rgba(0, 0, 0, 0.25); }
 .collab__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 14px; }
 .collab__field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .collab__field--wide { grid-column: 1 / -1; }
 .collab__label { font-size: 13px; font-weight: 600; color: var(--text); }
 .collab__label em { font-style: normal; font-weight: 400; color: var(--text-muted); }
 .collab__input { width: 100%; min-width: 0; box-sizing: border-box; height: 46px; padding: 0 14px; font: inherit; font-size: 16px; color: var(--text);
-  background: #fff; border: 1px solid rgba(36, 27, 25, 0.14); border-radius: 14px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+  background: #fff; border: 1px solid rgba(29, 29, 29, 0.14); border-radius: 14px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
   -webkit-appearance: none; appearance: none; }
 select.collab__input { padding-right: 38px; cursor: pointer;
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='%23736A69' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center; }
 select.collab__input:invalid { color: var(--text-muted); }
 [dir="rtl"] select.collab__input { padding-right: 14px; padding-left: 38px; background-position: left 14px center; }
 .collab__textarea { height: auto; min-height: 110px; padding: 12px 14px; line-height: 1.5; resize: vertical; }
-.collab__input::placeholder { color: rgba(115, 106, 105, 0.7); }
-.collab__input:focus { border-color: rgba(36, 27, 25, 0.45); box-shadow: 0 0 0 3px rgba(36, 27, 25, 0.08); }
+.collab__input::placeholder { color: rgba(109, 109, 109, 0.7); }
+.collab__input:focus { border-color: rgba(29, 29, 29, 0.45); box-shadow: 0 0 0 3px rgba(29, 29, 29, 0.08); }
 .collab__input.is-invalid { border-color: #D93B36; box-shadow: 0 0 0 3px rgba(217, 59, 54, 0.12); }
 .collab__trap { position: absolute; inset: 0 auto auto 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; overflow: hidden; clip-path: inset(50%); pointer-events: none; }   /* not off to the left: in Arabic (right to left) that made the page thousands of px wide */
 .collab__consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 18px; font-size: 13px; line-height: 1.5; color: var(--text-muted); cursor: pointer; }
@@ -5657,12 +5657,12 @@ select.collab__input:invalid { color: var(--text-muted); }
   background: var(--capsule); box-shadow: var(--capsule-edge); border: 0; color: var(--text); }
 @media (hover: hover) { .collab-strip__btn:hover { background: #fff; color: var(--text); border-color: transparent; box-shadow: var(--capsule-edge); } }
 /* Collab strip button in black, so creators notice it (user); not red: red is the sign-up button */
-.collab-strip__btn { background: var(--text); color: #fff; box-shadow: 0 6px 16px -8px rgba(36, 27, 25, 0.6); }
-@media (hover: hover) { .collab-strip__btn:hover { background: #3a2e2b; color: #fff; box-shadow: 0 6px 16px -8px rgba(36, 27, 25, 0.6); } }
+.collab-strip__btn { background: var(--text); color: #fff; box-shadow: 0 6px 16px -8px rgba(29, 29, 29, 0.6); }
+@media (hover: hover) { .collab-strip__btn:hover { background: #323232; color: #fff; box-shadow: 0 6px 16px -8px rgba(29, 29, 29, 0.6); } }
 /* Steps card: Trustpilot proof line above the button (web designer) */
-.steps-card__proof { margin: 0; font-size: 12.5px; line-height: 1.3; color: rgba(36, 27, 25, 0.6); }
+.steps-card__proof { margin: 0; font-size: 12.5px; line-height: 1.3; color: rgba(29, 29, 29, 0.6); }
 .steps-card__proof strong { color: var(--text); font-weight: 700; }
-.steps-card__star { color: var(--tp-ink, #4A4342); }
+.steps-card__star { color: var(--tp-ink, #454545); }
 @media (max-width: 768px) { .steps-card__proof { font-size: 10.5px; } }
 @media (max-width: 400px) { .steps-card__proof { font-size: 10px; } }
 
@@ -5695,13 +5695,13 @@ select.collab__input:invalid { color: var(--text-muted); }
     -webkit-backdrop-filter: blur(20px) saturate(160%);
     backdrop-filter: blur(20px) saturate(160%);
     border: 1px solid rgba(255, 255, 255, 0.85);
-    box-shadow: inset 0 1px 0 #fff, 0 8px 30px -8px rgba(60, 20, 20, 0.18);
+    box-shadow: inset 0 1px 0 #fff, 0 8px 30px -8px rgba(0, 0, 0, 0.18);
   }
-  .tabbar__thumb { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14); }
+  .tabbar__thumb { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(0, 0, 0, 0.14); }
 }
 /* Men | Women on phones: same weight and grey as the computer links (500, 0.6), a bit bigger for the thumb */
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
-  .tabbar__opt { font-weight: 500; color: rgba(36, 27, 25, 0.6); }
+  .tabbar__opt { font-weight: 500; color: rgba(29, 29, 29, 0.6); }
   .tabbar__opt.is-active { color: var(--text); }
 }
 
@@ -5715,7 +5715,7 @@ select.collab__input:invalid { color: var(--text-muted); }
 .collab__step-head { display: flex; flex-direction: column; gap: 4px; padding: 0; margin: 0 0 4px; }
 .collab__step-title { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
 .collab__q { display: flex; flex-direction: column; gap: 4px; padding: 22px 0; min-width: 0; }
-.collab__q ~ .collab__q { border-top: 1px solid rgba(36, 27, 25, 0.08); }   /* ~ not +: the hidden bot field sits between two questions */
+.collab__q ~ .collab__q { border-top: 1px solid rgba(29, 29, 29, 0.08); }   /* ~ not +: the hidden bot field sits between two questions */
 .collab__q .collab__label { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
 .collab__q .collab__label em { font-weight: 400; }
 .collab__hint { font-size: 14px; line-height: 1.45; color: var(--text-muted); }
@@ -5729,7 +5729,7 @@ select.collab__input:invalid { color: var(--text-muted); }
 .collab__options.is-invalid { outline: 2px solid rgba(217, 59, 54, 0.45); outline-offset: 6px; }
 .collab__opt { display: flex; align-items: center; gap: 12px; min-height: 42px; font-size: 15.5px; color: var(--text); cursor: pointer; }
 .collab__opt input { flex: none; -webkit-appearance: none; appearance: none; width: 22px; height: 22px; margin: 0; background: #fff;
-  border: 1.5px solid rgba(36, 27, 25, 0.35); border-radius: 50%; cursor: pointer; display: grid; place-items: center; transition: border-color 0.15s, background 0.15s; }
+  border: 1.5px solid rgba(29, 29, 29, 0.35); border-radius: 50%; cursor: pointer; display: grid; place-items: center; transition: border-color 0.15s, background 0.15s; }
 .collab__opt input[type=checkbox] { border-radius: 6px; }
 .collab__opt input:checked { border-color: var(--text); }
 .collab__opt input[type=radio]:checked::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--text); }
@@ -5737,7 +5737,7 @@ select.collab__input:invalid { color: var(--text-muted); }
 .collab__opt input[type=checkbox]:checked::after { content: ""; width: 12px; height: 12px; background: #fff;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.5 3 3 6-7' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.5 3 3 6-7' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
-.collab__opt input:focus-visible { box-shadow: 0 0 0 3px rgba(36, 27, 25, 0.1); }
+.collab__opt input:focus-visible { box-shadow: 0 0 0 3px rgba(29, 29, 29, 0.1); }
 .collab__opt input.is-invalid { border-color: #D93B36; }
 /* no darker circle on hover (user: "un cercle noir, c'est moche") */
 .collab__opt--consent { align-items: flex-start; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
@@ -5747,7 +5747,7 @@ select.collab__input:invalid { color: var(--text-muted); }
 .collab__buttons { display: flex; gap: 10px; flex: none; }
 .collab__buttons .collab__submit { width: auto; margin-top: 0; padding-left: 30px; padding-right: 30px; }
 .collab__back { justify-content: center; padding-left: 24px; padding-right: 24px; }
-.collab__progress { flex: 1; max-width: 200px; height: 6px; border-radius: 99px; background: rgba(36, 27, 25, 0.1); overflow: hidden; }
+.collab__progress { flex: 1; max-width: 200px; height: 6px; border-radius: 99px; background: rgba(29, 29, 29, 0.1); overflow: hidden; }
 .collab__progress span { display: block; height: 100%; border-radius: inherit; background: var(--text); }
 .collab__step-num { flex: none; font-size: 14px; color: var(--text-muted); }
 @media (max-width: 560px) {
@@ -5768,12 +5768,12 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
 .collab__done-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 /* Collab Next / Send / Discord in black, not red (user: red looked "pas pro"; red stays the Lovegobuy
    sign-up button only, like the black "Apply to collab" button) */
-.btn.collab__dark { background: var(--text); color: #fff; border-color: var(--text); box-shadow: 0 1px 2px rgba(36, 27, 25, 0.12); }
-@media (hover: hover) { .btn.collab__dark:hover { background: #3a2e2b; border-color: #3a2e2b; color: #fff; box-shadow: 0 1px 2px rgba(36, 27, 25, 0.12); transform: none; } }
-.btn.collab__dark:active { background: #3a2e2b; }
+.btn.collab__dark { background: var(--text); color: #fff; border-color: var(--text); box-shadow: 0 1px 2px rgba(29, 29, 29, 0.12); }
+@media (hover: hover) { .btn.collab__dark:hover { background: #323232; border-color: #323232; color: #fff; box-shadow: 0 1px 2px rgba(29, 29, 29, 0.12); transform: none; } }
+.btn.collab__dark:active { background: #323232; }
 /* Collab fields while typing: no dark ring around them (user: "un cercle noir", moche); the border only
    gets a little darker so you still see where you type */
-.collab__input:focus { border-color: rgba(36, 27, 25, 0.28); box-shadow: none; }
+.collab__input:focus { border-color: rgba(29, 29, 29, 0.28); box-shadow: none; }
 .collab__input.is-invalid:focus { border-color: #D93B36; }
 /* Arabic: links and emails are written left to right (the example "tiktok.com/@…" showed reversed) */
 [dir="rtl"] .collab__input[type=url], [dir="rtl"] .collab__input[type=email] { direction: ltr; text-align: right; }
@@ -5781,7 +5781,7 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
    (2 red circles, user) */
 .collab__input.is-invalid, .collab__input.is-invalid:focus { border-color: #D93B36; box-shadow: none; }
 /* Thank-you page: the thanks line easier to read (user: "on voit pas trop thanks") */
-.collab--thanks .collab__done-text { font-size: 16px; color: rgba(36, 27, 25, 0.72); margin: 2px 0 22px; }
+.collab--thanks .collab__done-text { font-size: 16px; color: rgba(29, 29, 29, 0.72); margin: 2px 0 22px; }
 /* iPhone Safari (iOS 26) solid bands at the top and bottom (user's tests ?edge=7 and ?edge=9, 2026-12-05):
    Safari fills its bars with a solid colour when a wide fixed / sticky element is at (or was last seen at)
    the screen's edge, and an invisible one (opacity 0) still counts.
@@ -5796,7 +5796,7 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
   .bar-hidden .shop-bar, .nav-hidden .shop-bar { transform: translateY(calc(-1 * (var(--header-h, 170px) + var(--nav-top) + 60px))); }
   .shop-bar { transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease, background-color 0.3s, box-shadow 0.3s, visibility 0s linear 0s; }
   .bar-hidden .shop-bar, .nav-hidden .shop-bar { visibility: hidden; transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease, background-color 0.3s, box-shadow 0.3s, visibility 0s linear 0.28s; }   /* hidden as soon as its fade (0.28 s) ends: Safari drops its top band only then (0.15 s was too fast, user) */   /* hidden as soon as its fade (0.28 s) ends: Safari changes its top band only then (user: the band lagged behind) */
-  .tabbar { box-shadow: inset 0 1px 0 #fff, 0 2px 10px -4px rgba(60, 20, 20, 0.2), 0 6px 18px -12px rgba(60, 20, 20, 0.2);
+  .tabbar { box-shadow: inset 0 1px 0 #fff, 0 2px 10px -4px rgba(0, 0, 0, 0.2), 0 6px 18px -12px rgba(0, 0, 0, 0.2);
     transition: transform 0.38s var(--ease-slide), bottom 0.38s var(--ease-slide), opacity 0.3s, visibility 0s linear 0s; }
   .nav-hidden .tabbar, html.chat-open .tabbar { visibility: hidden; transition: transform 0.38s var(--ease-slide), bottom 0.38s var(--ease-slide), opacity 0.3s, visibility 0s linear 0.38s; }
   /* bottom too: iPhone Safari's safe area changes while its address bar shrinks on scroll, and the bar
@@ -5885,12 +5885,12 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
   max-width: 80vw;
   padding: 0.62rem 1.1rem 0.62rem 0.95rem;
   border-radius: 999px;
-  background: rgba(36, 27, 25, 0.92);
+  background: rgba(29, 29, 29, 0.92);
   color: #fff;
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
-  box-shadow: 0 10px 26px -10px rgba(36, 27, 25, 0.45);
+  box-shadow: 0 10px 26px -10px rgba(29, 29, 29, 0.45);
   opacity: 0;
   translate: -50% 8px;
   pointer-events: none;
@@ -5956,7 +5956,7 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
   overflow: hidden;
   pointer-events: none;
   font-family: var(--sans);
-  color: rgba(36, 27, 25, 0.45);
+  color: rgba(29, 29, 29, 0.45);
   white-space: pre;
   opacity: 0;
 }
@@ -5994,7 +5994,7 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
     width: calc(50% - 4px);
     border-radius: 999px;
     background: #fff;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(0, 0, 0, 0.14);
     transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .cat-gender.is-second .cat-gender__thumb { translate: 100% 0; }
@@ -6010,7 +6010,7 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
     font-weight: 500;
     letter-spacing: -0.005em;
     white-space: nowrap;
-    color: rgba(36, 27, 25, 0.6);
+    color: rgba(29, 29, 29, 0.6);
     text-decoration: none;
     transition: color 0.2s;
   }
@@ -6021,7 +6021,7 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
     width: 1px;
     height: 22px;
     margin: 0 4px;
-    background: rgba(36, 27, 25, 0.15);
+    background: rgba(29, 29, 29, 0.15);
   }
 }
 @media (prefers-reduced-motion: reduce) { .cat-gender__thumb { transition: none; } }
@@ -6071,8 +6071,8 @@ html.t-nothumbs .card-styles { display: none !important; }
   height: 36px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 2px 8px rgba(36, 27, 25, 0.16);
-  color: #8A8180;
+  box-shadow: 0 2px 8px rgba(29, 29, 29, 0.16);
+  color: #838383;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
@@ -6099,7 +6099,7 @@ html.t-nothumbs .card-styles { display: none !important; }
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
-  box-shadow: 0 6px 20px rgba(36, 27, 25, 0.25);
+  box-shadow: 0 6px 20px rgba(29, 29, 29, 0.25);
 }
 .tri-pill__quit {
   border: 0;
@@ -6117,12 +6117,12 @@ html.t-nothumbs .card-styles { display: none !important; }
 .shelves { display: flex; flex-direction: column; gap: 22px; margin: 4px 0 0; }
 .shelves > .shelf__head--all { margin: 8px 0 12px; }   /* "Catalogue" title: the grid comes 12 px under it, like a row's cards */
 .shelf__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-.shelf__title { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8180; margin: 0; }   /* small grey label (choice C of the user, 2026-12-18), a bit darker than #A69E9D so the rows stand out */
+.shelf__title { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #838383; margin: 0; }   /* small grey label (choice C of the user, 2026-12-18), a bit darker than #a0a0a0 so the rows stand out */
 .shelf__head { align-items: center; }
 .shelf__all {   /* "See all": an arrow in a small white circle (text kept for screen readers) */
   display: grid; place-items: center; width: 34px; height: 34px; flex: none; padding: 0; border-radius: 50%; cursor: pointer;
-  background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 4px 14px -6px rgba(60, 20, 20, 0.16);
-  color: rgba(36, 27, 25, 0.6); transition: color 0.15s, transform 0.15s;
+  background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.16);
+  color: rgba(29, 29, 29, 0.6); transition: color 0.15s, transform 0.15s;
 }
 .shelf__all:hover { color: var(--text); transform: translateX(2px); }
 .shelf__track {
@@ -6158,7 +6158,7 @@ html.t-nothumbs .card-styles { display: none !important; }
 .shelf__nav {
   position: absolute; top: calc(50% + 14px); z-index: 3; display: none; place-items: center;
   width: 42px; height: 42px; padding: 0; border-radius: 50%; cursor: pointer; translate: 0 -50%;
-  background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 6px 18px -6px rgba(60, 20, 20, 0.22);
+  background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.22);
   color: var(--text); opacity: 0; transition: opacity 0.2s, scale 0.15s;
 }
 .shelf__nav--prev { left: -14px; }
@@ -6213,7 +6213,7 @@ html::-webkit-scrollbar-button:vertical:decrement, body::-webkit-scrollbar-butto
 html::-webkit-scrollbar-button:vertical:increment, body::-webkit-scrollbar-button:vertical:increment,
 html::-webkit-scrollbar-corner, body::-webkit-scrollbar-corner { background: #fff; }
 html.at-bottom { background-color: #fff; }
-@supports (-moz-appearance: none) { html { scrollbar-color: #A69E9D #fff; } }
+@supports (-moz-appearance: none) { html { scrollbar-color: #a0a0a0 #fff; } }
 /* Style thumbnails: same treatment as the big photo, their white background melts into the grey square */
 .card-style { background: #F5F5F5; }
 .card-style img { mix-blend-mode: multiply; }
