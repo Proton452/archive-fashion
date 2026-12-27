@@ -65,7 +65,7 @@
   <link rel="preconnect" href="https://img.theqcbook.com">
   <link rel="preconnect" href="https://photostore.b-cdn.net">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/mockup1.css?v=19">
+  <link rel="stylesheet" href="css/mockup1.css?v=20">
   <script>/* Arrived with the Men / Women switch: keep the switch still and only fade the hero in (js/gender-switch.js sets the flag) */
     try { if (sessionStorage.getItem('gender-switch')) { sessionStorage.removeItem('gender-switch'); document.documentElement.classList.add('from-switch'); } } catch (e) {}
   </script>
@@ -198,6 +198,19 @@
         </button>
       </div>
     </div>
+    <script>/* /mockup1 (v1 Grok): on computers the search bar sits in the nav, left of the profile icon; phones keep it
+       in the bar under the nav. Same element moved (its listeners come along), before the first paint */
+    (function () {
+      var wrap = document.querySelector('.toolbar__search-wrapper'), sort = document.getElementById('sortBtn'), nav = document.getElementById('nav');
+      var desk = matchMedia('(min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine)');
+      function place() {
+        if (desk.matches) { if (wrap.parentNode !== nav) nav.insertBefore(wrap, nav.querySelector('.nav__right')); wrap.classList.add('is-in-nav'); }
+        else { if (wrap.parentNode !== sort.parentNode) sort.parentNode.insertBefore(wrap, sort); wrap.classList.remove('is-in-nav'); }
+      }
+      place();
+      if (desk.addEventListener) desk.addEventListener('change', place); else desk.addListener(place);
+    })();
+    </script>
 
 
     <!-- JERSEY POPUP -->

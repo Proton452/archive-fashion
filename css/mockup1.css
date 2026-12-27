@@ -6642,3 +6642,13 @@ html.at-bottom { background-color: #fff; }
 @media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
   .cat-tabs-wrapper { margin-top: -8px; }
 }
+/* Search bar in the nav on computers (moved there by the small script in mockup1.html) */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .toolbar__search-wrapper.is-in-nav { order: 1; flex: 0 0 auto; width: 260px; margin-inline-start: auto; margin-inline-end: 8px; }
+  .is-in-nav .toolbar__search { height: 40px; padding-top: 0; padding-bottom: 0; border-radius: 999px; font-size: 14px; }
+  .profile-btn--in-pill { order: 2; margin-inline-start: 0; }
+  .nav__right { order: 3; }
+}
+@media (min-width: 1024px) and (max-width: 1279px), (min-width: 840px) and (max-width: 1279px) and (hover: hover) and (pointer: fine) {
+  .toolbar__search-wrapper.is-in-nav { width: 190px; }
+}
