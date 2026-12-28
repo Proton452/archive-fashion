@@ -3,21 +3,28 @@
 (function () {
   const box = document.getElementById('homeReviews');
   if (!box) return;
-  const PICK = ['Kari H.', 'Lydia C.', 'Leon P.'];
+  // The three customer photos chosen by the user (2026-12-28: avis 10, avis 14, avis 3, in this order, on Bunny):
+  // photo on top of each card; until the Trustpilot text of that review is pasted into data/reviews.json
+  // (verbatim, "todo" removed), the stars / text / name stay grey placeholders (never invented text)
+  const PICK = ['avis-10.webp', 'avis-14.webp', 'avis-3.webp'];
   const t = s => (window.t ? window.t(s) : s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function draw(list) {
     box.innerHTML = list.map(r => {
+      const photo = '<div class="home-review__photo"><img src="' + esc(r.media.src) + '" alt="" loading="lazy" draggable="false"></div>';
+      if (r.todo || !r.text) return '<article class="home-review home-review--photo is-pending">' + photo +
+        '<div class="home-review__stars" aria-hidden="true">★★★★★</div><p class="home-review__text" aria-hidden="true"><span class="home-review__bar"></span><span class="home-review__bar"></span><span class="home-review__bar home-review__bar--short"></span></p>' +
+        '<footer class="home-review__foot" aria-hidden="true"><span class="home-review__bar home-review__bar--name"></span></footer></article>';
       let text = t(r.text).trim();   // the reviews carry their own quotes ("…" in English, « … » once translated)
       if (/^".*"$/.test(text)) text = '« ' + text.slice(1, -1) + ' »';
       text = text.replace(/^« /, '«\u00a0').replace(/ »$/, '\u00a0»');   // never a lone « » » on the last line
-      return '<article class="home-review"><div class="home-review__stars" aria-label="' + r.rating + '/5">' + '★'.repeat(r.rating) +
+      return '<article class="home-review home-review--photo">' + photo + '<div class="home-review__stars" aria-label="' + r.rating + '/5">' + '★'.repeat(r.rating) +
         '</div><p class="home-review__text">' + esc(text) + '</p><footer class="home-review__foot"><strong>' + esc(r.name) + '</strong></footer></article>';   // name only (user 2026-12-28: no flag, no « Avis Trustpilot », no line above)
     }).join('');
   }
   let data = null;
   fetch('/data/reviews.json').then(r => r.json()).then(d => {
-    data = PICK.map(n => d.reviews.find(r => r.name === n && !r.todo)).filter(Boolean);
+    data = PICK.map(f => d.reviews.find(r => r.media && r.media.src && r.media.src.endsWith('/' + f))).filter(Boolean);
     draw(data);
   }).catch(() => { box.closest('.home-reviews').hidden = true; });
   document.addEventListener('localechange', () => { if (data) draw(data); });

@@ -6177,8 +6177,3 @@ html.t-nothumbs .card-styles { display: none !important; }
   .steps-card__long { display: none; }
   .steps-card__short { display: inline; }
 }
-
-/* Photo reviews whose Trustpilot text isn't pasted yet (2026-12-28): the photo shows, stars / text / name
-   stay grey "…" like the skeleton cards */
-.review-card__stars.review-card__pending { color: rgba(36, 27, 25, 0.12); }
-.review-card__text.review-card__pending, .review-card__pending strong { color: rgba(36, 27, 25, 0.3); }
