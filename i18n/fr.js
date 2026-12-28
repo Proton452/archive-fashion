@@ -296,6 +296,7 @@ window.I18N_DICT = {
  "Interested in working with us? Get paid to create": "<strong>Envie de collaborer avec nous ?</strong> Crée du contenu, on te rémunère",
  "30,000+ orders": "+30 000 commandes",
  "Tip: for each order, create a new account to get the bonuses again": "Astuce : à chaque commande, recrée un compte pour retoucher les bonus",
+ "Get our exclusive promos and shipping coupons by email": "Reçois nos offres exclusives et coupons livraison par mail",
  "See more items": "Voir plus d'articles",
  "2 min": "2 min",
  "Create account": "Créer un compte",
