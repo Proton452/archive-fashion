@@ -7246,3 +7246,6 @@ main input:focus { -webkit-user-select: text !important; user-select: text !impo
    avis 10 is upright (window at the top, clothes below), so its frame sits on the clothes */
 .home-review__photo img[src$="avis-10.webp"] { object-position: 50% 70%; }   /* 6:5 frame (closest to the 3 photos), set by eye */
 /* avis 14: widened by the user (ChatGPT) and cut to 6:5 (avis-14b.webp), shown whole */
+/* Stars of the end-of-page reviews in dark grey like every other star of the site (user 2026-12-28: « noir gris »;
+   green was the only extra colour on the page) */
+.home-review__stars, .home-reviews__star { color: #454545; }
