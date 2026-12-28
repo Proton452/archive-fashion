@@ -467,7 +467,7 @@ window.I18N_DICT = {
   "Apply your shipping coupons": "<strong>送料クーポン</strong>を使いましょう",
   "Yes: your items reach the warehouse in 2 to 5 days": "はい：商品は<strong>2〜5日</strong>で倉庫に届きます",
   "Lovegobuy takes real photos of them, you check them before paying for shipping": "Lovegobuy が<strong>実物写真</strong>を撮影し、送料を払う前に確認できます",
-  "A detail or a size isn't right? You can ask for an exchange or a return": "細部やサイズが合わない？<strong>交換または返品</strong>を依頼できます",
+  "A detail or a size isn't right? You can send it back and get a refund": "細部やサイズが合わない？返送して<strong>返金</strong>を受けられます",
   "2 to 5 days to the warehouse": "倉庫まで<strong>2〜5日</strong>",
   "Then about 1 to 2 weeks to your home, depending on the shipping line you choose": "その後、選んだ配送ラインにより約<strong>1〜2週間</strong>でお届け",
   "A tracking number to follow your parcel at every step": "各段階で追跡できる<strong>追跡番号</strong>付き",

@@ -471,7 +471,7 @@ window.I18N_DICT = {
   "Apply your shipping coupons": "Applique tes <strong>coupons livraison</strong>",
   "Yes: your items reach the warehouse in 2 to 5 days": "Oui : tes articles arrivent à l'entrepôt en <strong>2 à 5 jours</strong>",
   "Lovegobuy takes real photos of them, you check them before paying for shipping": "Lovegobuy en prend de <strong>vraies photos</strong>, tu les vérifies avant de payer la livraison",
-  "A detail or a size isn't right? You can ask for an exchange or a return": "Un détail ou une taille ne convient pas ? Tu peux demander un <strong>échange ou un retour</strong>",
+  "A detail or a size isn't right? You can send it back and get a refund": "Un détail ou une taille ne convient pas ? Tu peux le renvoyer et <strong>être remboursé</strong>",
   "2 to 5 days to the warehouse": "<strong>2 à 5 jours</strong> jusqu'à l'entrepôt",
   "Then about 1 to 2 weeks to your home, depending on the shipping line you choose": "Puis environ <strong>1 à 2 semaines</strong> jusqu'à chez toi, selon la ligne choisie",
   "A tracking number to follow your parcel at every step": "Un <strong>numéro de suivi</strong> pour suivre ton colis à chaque étape",
