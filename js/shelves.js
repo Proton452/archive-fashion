@@ -106,7 +106,8 @@
   const touch = window.matchMedia('(max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let nudged = false;
   try { nudged = sessionStorage.getItem('shelf-nudge') === '1'; } catch (e) {}
-  const nudge = touch && !nudged && 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(e => {
+  // window.SHELF_NO_NUDGE (/mockup1, user 2026-12-28): no nudge, the peeking 3rd card already says it slides
+  const nudge = touch && !nudged && !window.SHELF_NO_NUDGE && 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting || nudged) return;
     nudged = true;
     try { sessionStorage.setItem('shelf-nudge', '1'); } catch (err) {}
