@@ -7478,3 +7478,8 @@ html.from-switch::view-transition-new(root) { opacity: 0; }
 html.vt-keep .nav, html.vt-on .nav { view-transition-name: site-header; }
 ::view-transition-old(site-header) { animation: none; opacity: 0; }
 ::view-transition-new(site-header) { animation: none; }
+/* Phone: « Tout » lines up with « Catégorie » below it and the logo (user 2026-12-28: the pill started 12 px further
+   left, at 4 px) */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  html #catTabs { padding-inline-start: var(--pad-x, 16px); scroll-padding-inline-start: var(--pad-x, 16px); }
+}
