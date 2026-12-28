@@ -276,6 +276,7 @@ window.I18N_DICT = {
  "Reviews | Lovio": "Bewertungen | Lovio",
  "Ordered. Received. Approved.": "Bestellt. Erhalten. Für gut befunden.",
  "\"Great, I got my parcel in 12 days and it's cheap, you can go for it.\"": "„Super, mein Paket kam in 12 Tagen an und es ist günstig, ihr könnt loslegen.“",
+ "\"The quality and accuracy of the photos are perfect, order tracking is well done, support replies fast and the packaging is very clean, I recommend it.\"": "„Die Qualität und Genauigkeit der Fotos sind perfekt, die Sendungsverfolgung ist gut gemacht, der Support antwortet schnell und die Verpackung ist sehr sauber, ich empfehle es.“",
  "\"Wasn't sure at first but gave it a shot. Jersey came exactly as described, packaging was solid. Takes a few weeks but nothing crazy. Will be ordering again for sure.\"": "„War mir erst unsicher, hab's aber probiert. Das Trikot kam genau wie beschrieben, die Verpackung war stabil. Dauert ein paar Wochen, aber nichts Wildes. Bestelle auf jeden Fall wieder.“",
  "France": "Frankreich",
  "Netherlands": "Niederlande",

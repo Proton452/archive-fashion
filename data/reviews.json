@@ -15,17 +15,17 @@
    "photo_file": "avis 10.png"
   },
   {
-   "name": "",
-   "country": "",
+   "name": "Jonas L.",
+   "country": "Netherlands",
    "rating": 5,
-   "text": "",
+   "text": "\"The quality and accuracy of the photos are perfect, order tracking is well done, support replies fast and the packaging is very clean, I recommend it.\"",
    "type": "photo",
    "media": {
     "src": "https://photostore.b-cdn.net/reviews/avis-14b.webp",
     "alt": ""
    },
-   "todo": true,
-   "photo_file": "avis 14.png"
+   "photo_file": "avis 14.png",
+   "_original": "Trustpilot, in French: La qualité et la précision des photos sont parfaites, le suivi des commandes est bien fait, le support répond vite et l'emballage est très propre, je recommande."
   },
   {
    "name": "Arthur B.",
