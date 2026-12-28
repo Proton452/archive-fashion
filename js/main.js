@@ -602,6 +602,14 @@ async function loadProducts() {
     [...catalog.items, ...jerseys].forEach(p => { if (p.teams) p.teamNames = p.teams.map(id => Football.team(id).name).join(' '); });
     const ordered = Positions.apply(Tri.apply(Season.keepTop(Positions.apply(Season.order(catalog.items, catalog.end), pins, catalog.end), catalog.top), tri, catalog.end), Tri.pins(pins, tri), catalog.end, tri.like);   // + liked / disliked in the sheet's Tri tab (js/tri.js)   // places chosen in the sheet (js/positions.js)
     allProducts = deduplicateProducts(mixIn(ordered, jerseys, catalog.end));
+    // window.GRID_CYCLE (/mockup1, user 2026-12-28): [[a, b, c]] = a takes b's place, b takes c's, c takes a's
+    // (Lovegobuy ids); nothing moves if one of them is missing
+    (window.GRID_CYCLE || []).forEach(ids => {
+      const at = ids.map(id => allProducts.findIndex(p => Favs.key(p) === id));
+      if (at.some(i => i < 0)) return;
+      const items = at.map(i => allProducts[i]);
+      items.forEach((it, k) => { allProducts[at[(k + 1) % at.length]] = it; });
+    });
 
     loading.style.display = 'none';
     generateFilterDropdown();
