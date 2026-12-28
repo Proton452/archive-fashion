@@ -7485,3 +7485,6 @@ html.vt-keep .nav, html.vt-on .nav { view-transition-name: site-header; }
 }
 /* (Computer: « Tout » pill moved onto the products' edge, then put back the same day: the user found it « en avant »;
    its text lines up with « Homme » and the products, the pill sits 12 px outside, as before) */
+/* Men <-> Women: the « order in 3 steps » card is there at once, like the product cards around it (user 2026-12-28:
+   « animation bizarre »: it faded and rose on its own after the page change, the cards around it didn't) */
+.from-switch #productsGrid > .steps-card { opacity: 1; transform: none; transition: none; }
