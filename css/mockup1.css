@@ -7272,3 +7272,12 @@ html.at-end .chat-bubble, html.at-end .back-to-top { opacity: 0 !important; poin
   .home-cta { margin-left: calc(10px - var(--pad-x)); margin-right: calc(10px - var(--pad-x)); }
   .home-reviews__grid { padding-left: 10px; padding-right: 10px; scroll-padding-left: 10px; }
 }
+
+/* Real photos grid in the right column (window.QC_GRID, user 2026-12-28): warehouse photos fill their tile
+   (they aren't cut-outs like the styles); the Buy button stays pinned under the grid like on the Styles side */
+.photos-styles.is-qc .photos-style__img { object-fit: cover; padding: 0; }
+@media (min-width: 701px) {
+  .photos-sheet.has-qc-grid .photos-buy { position: sticky; bottom: 21px; z-index: 2; box-shadow: 0 -12px 0 #fff, 0 -26px 22px 6px #fff; transition: box-shadow 0.2s ease; }
+  .photos-sheet.has-qc-grid .photos-info.at-end .photos-buy { box-shadow: none; }
+  .photos-sheet.has-qc-grid .photos-note { position: sticky; bottom: -24px; z-index: 1; background: #fff; margin: -30px -24px -24px; padding: 22px 24px 24px; }
+}

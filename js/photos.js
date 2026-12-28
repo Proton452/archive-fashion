@@ -77,6 +77,11 @@
   const catLabel = c => t(c.charAt(0).toUpperCase() + c.slice(1).toLowerCase());
 
   // ─── Window ───────────────────────────────────
+  // window.QC_GRID (set by /mockup1, user 2026-12-28): on the Real photos side too, the right column shows a grid
+  // of all the photos (like the styles); a tap shows that one big
+  const QC_GRID = !!window.QC_GRID;
+  const gridSet = set => set === 'styles' ? styles.length > 0 : (QC_GRID && item && item.q.length > 1);
+
   function build() {
     modal = el('div', 'photos-modal');
     modal.hidden = true;
@@ -282,7 +287,7 @@
     [...track.children].forEach((s, j) => {
       s.querySelector('.photos-slide__img').alt = j === index ? label + ' ' + (j + 1) + '/' + n : '';
     });
-    if (showing === 'styles') {   // the style shown big is outlined in the grid
+    if (showing === 'styles' || QC_GRID) {   // the style (or real photo) shown big is outlined in the grid
       modal.querySelectorAll('.photos-style').forEach((b, j) => {
         b.classList.toggle('is-active', j === index);
         b.setAttribute('aria-pressed', j === index);
@@ -341,9 +346,11 @@
   }
 
   // ─── Styles: grid of all of them; a tap shows that one big in the photo strip ───
-  function buildGrid() {
+  function buildGrid(set = 'styles') {
+    const list = set === 'styles' ? styles : item.q;
     const grid = modal.querySelector('.photos-styles');
-    const thumbs = styles.map((url, i) => {
+    grid.classList.toggle('is-qc', set === 'qc');
+    const thumbs = list.map((url, i) => {
       const btn = el('button', 'photos-style is-loading');
       btn.type = 'button';
       const img = el('img', 'photos-style__img');
@@ -375,7 +382,9 @@
         loadThumb();
       };
       img.addEventListener('load', () => done(false), { once: true });
-      loadWithRetry(img, styles[i] + (styleSource(styles[i]) ? '?width=300' : ''), () => done(true));
+      const u = list[i];
+      const small = set === 'styles' ? !!styleSource(u) : /b-cdn\.net\//.test(u);   // Bunny serves a small copy
+      loadWithRetry(img, u + (small ? (u.includes('?') ? '&' : '?') + 'width=300' : ''), () => done(true));
     };
     for (let k = 0; k < AT_ONCE; k++) loadThumb();
   }
@@ -392,7 +401,7 @@
   // again after a resize, e.g. rotation), so the grid scrolls inside instead of growing it
   function fitSize() {
     sheet.style.height = '';
-    if (!styles.length || modal.hidden) return;
+    if (!(styles.length || (QC_GRID && item && item.q.length > 1)) || modal.hidden) return;
     const grid = modal.querySelector('.photos-styles');
     const shown = !grid.hidden;
     grid.hidden = true;
@@ -407,7 +416,11 @@
     showing = set;
     photos = set === 'styles' ? styles : item.q;
     sheet.classList.toggle('is-styles', set === 'styles');
-    modal.querySelector('.photos-styles').hidden = set !== 'styles';
+    if (QC_GRID) {
+      sheet.classList.toggle('has-qc-grid', set === 'qc' && gridSet('qc'));
+      if (gridSet(set)) buildGrid(set);
+      modal.querySelector('.photos-styles').hidden = !gridSet(set);
+    } else modal.querySelector('.photos-styles').hidden = set !== 'styles';
     renderTexts();
     buildSlides();
     if (!modal.hidden) goTo(0, false);
@@ -542,7 +555,7 @@
     if (window.Recent) Recent.add(itemId);
     lastFocus = document.activeElement;
     modal.querySelector('.photos-styles').replaceChildren();
-    if (styles.length) buildGrid();
+    if (styles.length && !QC_GRID) buildGrid();
     sheet.style.height = '';
     showSet(data.q.length ? 'qc' : 'styles');
     sheet.style.transform = '';
