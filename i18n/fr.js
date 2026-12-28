@@ -448,8 +448,8 @@ window.I18N_DICT = {
  "Tap to copy the link": "Touche pour copier le lien",
  "Confirmation email: after a collab request, we send one email to the address you gave, to confirm we received it.": "<strong>E-mail de confirmation :</strong> après une demande de collab, on envoie un seul e-mail à l'adresse que tu as donnée, pour confirmer qu'on l'a bien reçue.",
  "Zoho Mail: confirmation email for collab requests": "<strong>Zoho Mail</strong> : e-mail de confirmation des demandes de collab",
- "Newsletter: if you sign up with your email, it is saved in Brevo to send you our promos and shipping coupons. You can unsubscribe at any time with the link in each email.": "<strong>Newsletter :</strong> si tu t'inscris avec ton e-mail, il est enregistré chez Brevo pour t'envoyer nos offres et coupons livraison. Tu peux te désinscrire à tout moment avec le lien présent dans chaque e-mail.",
- "Brevo: newsletter": "<strong>Brevo</strong> : newsletter",
+ "Newsletter: if you sign up with your email, it is saved with our email service (Brevo or systeme.io) to send you our promos and shipping coupons. You can unsubscribe at any time with the link in each email.": "<strong>Newsletter :</strong> si tu t'inscris avec ton e-mail, il est enregistré chez notre service d'e-mail (Brevo ou systeme.io) pour t'envoyer nos offres et coupons livraison. Tu peux te désinscrire à tout moment avec le lien présent dans chaque e-mail.",
+ "Brevo / systeme.io: newsletter": "<strong>Brevo / systeme.io</strong> : newsletter",
  "Sending…": "Envoi en cours…",
  // /mockup1 (v1 Grok top bar and nav button), 2026-12-27
  "Real photos before shipping": "Vraies photos avant l'envoi",

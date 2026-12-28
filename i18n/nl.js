@@ -396,7 +396,7 @@ window.I18N_DICT = {
  "Tap to copy the link": "Tik om de link te kopiëren",
  "Confirmation email: after a collab request, we send one email to the address you gave, to confirm we received it.": "<strong>Bevestigingsmail:</strong> na een samenwerkingsverzoek sturen we één e-mail naar het adres dat je opgaf, om te bevestigen dat we het hebben ontvangen.",
  "Zoho Mail: confirmation email for collab requests": "<strong>Zoho Mail</strong>: bevestigingsmail voor samenwerkingsverzoeken",
- "Newsletter: if you sign up with your email, it is saved in Brevo to send you our promos and shipping coupons. You can unsubscribe at any time with the link in each email.": "<strong>Nieuwsbrief:</strong> als je je aanmeldt met je e-mail, wordt die bij Brevo opgeslagen om je onze aanbiedingen en verzendcoupons te sturen. Je kunt je altijd afmelden via de link in elke e-mail.",
- "Brevo: newsletter": "<strong>Brevo</strong>: nieuwsbrief",
+ "Newsletter: if you sign up with your email, it is saved with our email service (Brevo or systeme.io) to send you our promos and shipping coupons. You can unsubscribe at any time with the link in each email.": "<strong>Nieuwsbrief:</strong> als je je aanmeldt met je e-mail, wordt die bij onze e-maildienst (Brevo of systeme.io) opgeslagen om je onze aanbiedingen en verzendcoupons te sturen. Je kunt je altijd afmelden via de link in elke e-mail.",
+ "Brevo / systeme.io: newsletter": "<strong>Brevo / systeme.io</strong>: nieuwsbrief",
  "Sending…": "Bezig met verzenden…",
 };

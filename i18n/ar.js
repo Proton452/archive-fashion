@@ -401,7 +401,7 @@ window.I18N_DICT = {
  "Tap to copy the link": "اضغط لنسخ الرابط",
  "Confirmation email: after a collab request, we send one email to the address you gave, to confirm we received it.": "<strong>بريد التأكيد:</strong> بعد طلب التعاون، نرسل رسالة واحدة إلى العنوان الذي قدّمته لتأكيد استلامه.",
  "Zoho Mail: confirmation email for collab requests": "<strong>Zoho Mail</strong>: بريد تأكيد طلبات التعاون",
- "Newsletter: if you sign up with your email, it is saved in Brevo to send you our promos and shipping coupons. You can unsubscribe at any time with the link in each email.": "<strong>النشرة البريدية:</strong> إذا اشتركت ببريدك الإلكتروني، يُحفظ لدى Brevo لنرسل لك عروضنا وقسائم الشحن. يمكنك إلغاء الاشتراك في أي وقت عبر الرابط الموجود في كل رسالة.",
- "Brevo: newsletter": "<strong>Brevo</strong>: النشرة البريدية",
+ "Newsletter: if you sign up with your email, it is saved with our email service (Brevo or systeme.io) to send you our promos and shipping coupons. You can unsubscribe at any time with the link in each email.": "<strong>النشرة البريدية:</strong> إذا اشتركت ببريدك الإلكتروني، يُحفظ لدى خدمة البريد لدينا (Brevo أو systeme.io) لنرسل لك عروضنا وقسائم الشحن. يمكنك إلغاء الاشتراك في أي وقت عبر الرابط الموجود في كل رسالة.",
+ "Brevo / systeme.io: newsletter": "<strong>Brevo / systeme.io</strong>: النشرة البريدية",
  "Sending…": "جارٍ الإرسال…",
 };
