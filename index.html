@@ -265,6 +265,19 @@
       </div>
       <div class="shelves" id="shelves" hidden></div>
       <div class="collection__grid" id="productsGrid"></div>
+      <script>/* Room kept for the Best sellers row from the first paint (user 2026-12-28: on Men <-> Women « les trucs
+         bougent »: the row came after the first paint and pushed the catalogue ~460 px down). Grey cards as wide as a
+         column, only when the page opens on « All »; js/shelves.js puts the real row in their place */
+      (function () {
+        var box = document.getElementById('shelves'), grid = document.getElementById('productsGrid'), tab = document.querySelector('.cat-tab.is-active');
+        if (!box || !grid || !tab || tab.getAttribute('data-cat') !== 'all' || /[?&]show=/.test(location.search) || /^#p=/.test(location.hash)) return;
+        var col = parseFloat(getComputedStyle(grid).gridTemplateColumns);
+        if (col > 0) box.style.setProperty('--shelf-w', col + 'px');
+        var card = '<div class="skeleton-card"><div class="skeleton-card__image"></div><div class="skeleton-card__info"><span class="skeleton-card__line"></span><span class="skeleton-card__line skeleton-card__line--short"></span></div></div>';
+        box.innerHTML = '<section class="shelf shelf--wait" aria-hidden="true"><div class="shelf__head"><h2 class="shelf__title">&nbsp;</h2></div><div class="shelf__track">' + card + card + card + card + card + card + '</div></section>' +
+          '<div class="shelf__head shelf__head--all shelf--wait" aria-hidden="true"><h2 class="shelf__title">&nbsp;</h2></div>';
+        box.hidden = false;
+      })();</script>
       <div class="collection__loading" id="loading" role="status">
         <span class="visually-hidden">Loading collection</span>
         <div class="collection__grid" aria-hidden="true">
@@ -476,7 +489,7 @@
     update();
   })();
   </script>
-  <script src="js/shelves.js?v=80"></script>
+  <script src="js/shelves.js?v=81"></script>
   <script src="js/views.js"></script>
   <script src="/js/shine.js"></script>
   <script>window.STEPS_PLURAL = true;</script>
