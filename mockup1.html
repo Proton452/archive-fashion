@@ -65,12 +65,12 @@
   <link rel="preconnect" href="https://img.theqcbook.com">
   <link rel="preconnect" href="https://photostore.b-cdn.net">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/mockup1.css?v=92">
+  <link rel="stylesheet" href="css/mockup1.css?v=93">
   <script>/* Arrived with the Men / Women switch: keep the switch still and only fade the hero in (js/gender-switch.js sets the flag) */
     try { if (sessionStorage.getItem('gender-switch')) { sessionStorage.removeItem('gender-switch'); document.documentElement.classList.add('from-switch'); } } catch (e) {}
   </script>
   <script src="js/prices.js"></script>
-  <script>window.I18N_V = 101;   /* bump with every change to i18n/*.js, or Safari keeps the old translations */</script>
+  <script>window.I18N_V = 102;   /* bump with every change to i18n/*.js, or Safari keeps the old translations */</script>
   <script src="js/i18n.js?v=88"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-H85B12JS2Y"></script>
   <script>
@@ -287,7 +287,8 @@
         </div>
         <div class="home-news__field">
           <input class="home-news__input" type="email" name="email" placeholder="your@email.com" autocomplete="email" aria-label="Your e-mail">
-          <button class="home-news__btn" type="submit">Sign me up</button>
+          <input class="home-news__trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="home-news__btn" type="submit"><span class="home-news__btn-text">Sign me up</span><svg class="home-news__tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
           <p class="home-news__note">No spam, unsubscribe in 1 click</p>
           <p class="home-news__msg" role="status" hidden>Coming soon</p>
         </div>
@@ -382,7 +383,7 @@
   <script src="js/football.js"></script>
   <script src="js/main.js?v=77"></script>
   <script src="js/reviews.js?v=77"></script>
-  <script src="js/home-end.js?v=101"></script>
+  <script src="js/home-end.js?v=102"></script>
   <script>/* /mockup1: the tabs row shows it goes on with white fades at its ends (no arrows: user didn't like them);
      a mouse wheel over the row slides it sideways on computer, and lets the page scroll once at an end */
   (function () {

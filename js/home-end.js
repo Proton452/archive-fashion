@@ -24,15 +24,40 @@
   document.addEventListener('localechange', () => { if (data) draw(data); });
 })();
 
-/* Weekly e-mail form: not connected yet, nothing is sent or stored; says « Coming soon » (user) */
+/* E-mail sign-up (user 2026-12-28): sent to /api/newsletter (Brevo list). On success the button turns into a
+   green tick and the field says « C'est noté ! »; until Brevo is set up (503) it says « Bientôt disponible ».
+   A hidden "website" field and the time on the page keep bots out (see api/newsletter.js) */
 (function () {
   const form = document.getElementById('homeNews');
   if (!form) return;
-  form.addEventListener('submit', e => {
+  const t = s => (window.t ? window.t(s) : s);
+  const input = form.querySelector('.home-news__input'), btn = form.querySelector('.home-news__btn');
+  const note = form.querySelector('.home-news__note'), msg = form.querySelector('.home-news__msg');
+  const born = Date.now();
+  const say = (text, bad) => { msg.textContent = t(text); msg.hidden = false; msg.classList.toggle('is-bad', !!bad); if (note) note.hidden = true; };
+  input.addEventListener('input', () => { if (!msg.hidden && msg.classList.contains('is-bad')) { msg.hidden = true; if (note) note.hidden = false; } });
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    form.querySelector('.home-news__msg').hidden = false;
-    const note = form.querySelector('.home-news__note');
-    if (note) note.hidden = true;   // the message takes its place
+    if (form.classList.contains('is-sending') || form.classList.contains('is-done')) return;
+    const email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say('Enter a valid e-mail address', true); input.focus(); return; }
+    form.classList.add('is-sending');
+    let status = 0;
+    try {
+      const r = await fetch('/api/newsletter', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email, website: form.website ? form.website.value : '', elapsed: Date.now() - born, lang: document.documentElement.lang || '' }) });
+      status = r.status;
+    } catch (err) {}
+    form.classList.remove('is-sending');
+    if (status === 200) {
+      form.classList.add('is-done');
+      btn.setAttribute('aria-label', t("You're on the list!"));
+      input.disabled = true;
+      say("You're on the list!");
+      if (window.gtag) gtag('event', 'newsletter_signup');
+    } else if (status === 503) say('Coming soon');
+    else if (status === 400) say('Enter a valid e-mail address', true);
+    else say('Something went wrong, try again', true);
   });
 })();
 

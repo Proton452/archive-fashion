@@ -298,6 +298,9 @@ window.I18N_DICT = {
  "Tip: for each order, create a new account to get the bonuses again": "Astuce : à chaque commande, recrée un compte pour retoucher les bonus",
  "Get our exclusive promos and shipping coupons by email": "Reçois nos offres exclusives et coupons livraison par mail",
  "No spam, unsubscribe in 1 click": "Pas de spam, désinscription en 1 clic",
+ "You're on the list!": "C'est noté !",
+ "Enter a valid e-mail address": "Entre une adresse e-mail valide",
+ "Something went wrong, try again": "Oups, réessaie dans un instant",
  "See more items": "Voir plus d'articles",
  "2 min": "2 min",
  "Create account": "Créer un compte",
@@ -445,6 +448,8 @@ window.I18N_DICT = {
  "Tap to copy the link": "Touche pour copier le lien",
  "Confirmation email: after a collab request, we send one email to the address you gave, to confirm we received it.": "<strong>E-mail de confirmation :</strong> après une demande de collab, on envoie un seul e-mail à l'adresse que tu as donnée, pour confirmer qu'on l'a bien reçue.",
  "Zoho Mail: confirmation email for collab requests": "<strong>Zoho Mail</strong> : e-mail de confirmation des demandes de collab",
+ "Newsletter: if you sign up with your email, it is saved in Brevo to send you our promos and shipping coupons. You can unsubscribe at any time with the link in each email.": "<strong>Newsletter :</strong> si tu t'inscris avec ton e-mail, il est enregistré chez Brevo pour t'envoyer nos offres et coupons livraison. Tu peux te désinscrire à tout moment avec le lien présent dans chaque e-mail.",
+ "Brevo: newsletter": "<strong>Brevo</strong> : newsletter",
  "Sending…": "Envoi en cours…",
  // /mockup1 (v1 Grok top bar and nav button), 2026-12-27
  "Real photos before shipping": "Vraies photos avant l'envoi",

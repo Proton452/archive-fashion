@@ -7184,3 +7184,18 @@ html.at-bottom { background-color: #fff; }
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .home-news__note { position: static; flex-basis: 100%; text-align: center; }
 }
+
+/* E-mail sign-up connected (Brevo): sending = button dimmed; done = the button turns green and a tick draws
+   itself (stroke animation, 0.4 s), « C'est noté ! » under the field; errors in red. Hidden trap field for bots */
+.home-news__trap { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; border: 0; padding: 0; }
+.home-news__btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 112px; transition: background-color 0.3s ease, opacity 0.2s ease; }
+.home-news.is-sending .home-news__btn { opacity: 0.6; cursor: progress; }
+.home-news__tick { position: absolute; width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 22; opacity: 0; }
+.home-news.is-done .home-news__btn, .home-news.is-done .home-news__btn:hover { background: #16A34A; cursor: default; }
+.home-news.is-done .home-news__btn-text { opacity: 0; }
+.home-news.is-done .home-news__tick { opacity: 1; animation: home-tick 0.4s 0.1s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+@keyframes home-tick { to { stroke-dashoffset: 0; } }
+.home-news.is-done .home-news__msg { color: #16A34A; font-weight: 500; }
+.home-news__msg.is-bad { color: var(--accent); }
+.home-news__input:disabled { background: #FAFAFA; color: rgba(29, 29, 29, 0.6); }
+@media (prefers-reduced-motion: reduce) { .home-news.is-done .home-news__tick { animation: none; stroke-dashoffset: 0; } }

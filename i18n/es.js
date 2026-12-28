@@ -397,5 +397,7 @@ window.I18N_DICT = {
  "Tap to copy the link": "Toca para copiar el enlace",
  "Confirmation email: after a collab request, we send one email to the address you gave, to confirm we received it.": "<strong>Correo de confirmación:</strong> después de una solicitud de colaboración, enviamos un solo correo a la dirección que diste para confirmar que la recibimos.",
  "Zoho Mail: confirmation email for collab requests": "<strong>Zoho Mail</strong>: correo de confirmación de las solicitudes de colaboración",
+ "Newsletter: if you sign up with your email, it is saved in Brevo to send you our promos and shipping coupons. You can unsubscribe at any time with the link in each email.": "<strong>Newsletter:</strong> si te suscribes con tu correo, se guarda en Brevo para enviarte nuestras ofertas y cupones de envío. Puedes darte de baja en cualquier momento con el enlace de cada correo.",
+ "Brevo: newsletter": "<strong>Brevo</strong>: newsletter",
  "Sending…": "Enviando…",
 };
