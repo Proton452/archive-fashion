@@ -7175,3 +7175,4 @@ html.at-bottom { background-color: #fff; }
 .home-cta__again { margin: 8px 0 0; font-size: 13.5px; font-weight: 500; color: var(--text); }
 .home-faq .faq-item__a a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
 .home-cta__sub { max-width: 660px; }
+.home-cta__sub a { color: var(--text); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
