@@ -7305,3 +7305,31 @@ html.at-end .chat-bubble, html.at-end .back-to-top { opacity: 0 !important; poin
   .photos-sheet, .chat-panel { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
   .chat-panel { border-left: 0; border-right: 0; border-bottom: 0; }   /* full width: the grey 1 px line ran down both screen edges */
 }
+
+/* Steps card, phones too (user 2026-12-28): built like a product card, as on computers. The grey only as tall
+   as the product photos (a square) with title, 3 steps and the button inside; « How it works → » under it on
+   white, on the line of the product names. The Trustpilot line and the button's coupons line don't fit a
+   ~170 px square: they go (the score is on every review section, the offer in the button's other places).
+   From 341 px: on 320 px phones the square is 146 px and nothing fits, the old card stays there */
+@media (min-width: 341px) and (max-width: 839px), (min-width: 341px) and (max-width: 1023px) and (hover: none), (min-width: 341px) and (max-width: 1023px) and (pointer: coarse) {
+  .collection__grid > .steps-card .steps-card__title { margin-bottom: 7px; }
+  .collection__grid > .steps-card .steps-card__cta { margin-top: 9px; }
+  .collection__grid > .steps-card {
+    position: relative; isolation: isolate; background: none; box-shadow: none; border-radius: 0;
+    padding: 0 10px; height: auto; aspect-ratio: 1; align-self: start; box-sizing: border-box;
+    justify-content: center; overflow: visible; contain: layout style; gap: 0;
+  }
+  .collection__grid > .steps-card::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; background: #F5F5F5; border-radius: var(--phone-photo-r, 8px);
+  }
+  .collection__grid > .steps-card .steps-card__eyebrow,
+  .collection__grid > .steps-card .steps-card__proof,
+  .collection__grid > .steps-card .btn-two__sub { display: none; }
+  .collection__grid > .steps-card .steps-card__more {
+    display: inline-flex; position: absolute; top: calc(100% + 10px); left: 4px; right: auto; margin: 0; justify-content: flex-start;
+  }
+}
+@media (min-width: 341px) and (max-width: 379px) {
+  .collection__grid > .steps-card .steps-card__title { margin-bottom: 4px; }
+  .collection__grid > .steps-card .steps-card__cta { margin-top: 6px; }
+}
