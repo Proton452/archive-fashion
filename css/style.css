@@ -7441,9 +7441,9 @@ html.at-foot.nav-hidden:not(.chat-open) .tabbar { transform: none; opacity: 1; v
 @media (max-width: 480px) { .skeleton-card .skeleton-card__info { height: 66px; } }
 /* Men <-> Women: the tabs row swaps at once (user 2026-12-28): cross-faded, the two pages' tabs were written over each
    other for a moment (« Football » on « Robes »…) */
-html.vt-keep #catTabsWrapper, html.from-switch #catTabsWrapper { view-transition-name: shop-tabs; }   /* the wrapper, so the white end fade (its ::after) comes with the new tabs at once */
-::view-transition-old(shop-tabs) { animation: none; opacity: 0; }
-::view-transition-new(shop-tabs) { animation: none; }
+/* (Tabs row no longer a separate block during Men <-> Women, user 2026-12-28: in Safari the tabs « montent » for a
+   moment. It now changes with the page: the old row stays until the new page is ready, then one short cross-fade, in
+   which « Tout » and « Meilleures ventes », the same on both pages, don't change at all) */
 /* Men | Women in the phone bar: no shrink on press (user 2026-12-28: « l'écriture s'agrandit »: the word shrank under
    the finger and grew back while the white pill slid); only the pill moves */
 .tabbar__opt:active { transform: none; }
@@ -7509,3 +7509,8 @@ html.nav-in .hero__content > *, html.nav-in .page-hero > *, html.nav-in .product
 @keyframes vt-page-in { from { opacity: 0; } }
 html.nav-in:not(.from-switch)::view-transition-old(root) { animation: vt-page-out 0.2s cubic-bezier(0.4, 0, 0.2, 1) both !important; opacity: 1; }
 html.nav-in:not(.from-switch)::view-transition-new(root) { animation: vt-page-in 0.2s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
+/* Page cross-fade: what is the same on both pages stays exactly as it is (user 2026-12-28: « Tout », « Meilleures
+   ventes » paled during Men <-> Women). The browser keeps identical pixels steady with a « plus-lighter » blend, but it
+   sets it through its own animation, which our animation rules replaced: set here for good */
+::view-transition-image-pair(root) { isolation: isolate; }
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: plus-lighter; }
