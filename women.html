@@ -62,7 +62,7 @@
   <link rel="preconnect" href="https://photostore.b-cdn.net">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="/assets/lovio-mark-132.png" as="image" fetchpriority="high">   <!-- logo heart ready before the page shows (it was missing for ~0.1 s on Men <-> Women) -->
-  <link rel="stylesheet" href="css/style.css?v=211">
+  <link rel="stylesheet" href="css/style.css?v=212">
   <script>/* Arrived with the Men / Women switch: keep the switch still and only fade the hero in (js/gender-switch.js sets the flag) */
     try { if (sessionStorage.getItem('gender-switch')) { sessionStorage.removeItem('gender-switch'); document.documentElement.classList.add('from-switch'); } } catch (e) {}
   </script>
@@ -70,6 +70,15 @@
      The old page's picture stays on top until the new first cards and their photos are ready (max 0.9 s; « is-wait » = photos held back on purpose), then fades */
     (function () {
       var de = document.documentElement;
+      /* the whole top (black banner, logo, links, search, profile, sign-up button) stays still: one named block during
+         the page change only (a name on .nav would stop the soft blur under the bars, so it's removed right after) */
+      if (de.classList.contains('from-switch')) {
+        de.classList.add('vt-on');
+        addEventListener('pagereveal', function (e) {
+          if (e.viewTransition) e.viewTransition.finished.then(function () { de.classList.remove('vt-on'); }, function () { de.classList.remove('vt-on'); });
+          else de.classList.remove('vt-on');
+        });
+      }
       if (!de.classList.contains('from-switch') || !de.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       addEventListener('pagereveal', function (e) {
         var vt = e.viewTransition; if (!vt) return;

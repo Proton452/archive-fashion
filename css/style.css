@@ -7471,3 +7471,10 @@ html.from-switch::view-transition-new(root) { animation: none; }
    shown, new hidden; the script after the from-switch flag then fades from one to the other */
 html.from-switch::view-transition-old(root) { opacity: 1; }
 html.from-switch::view-transition-new(root) { opacity: 0; }
+/* Men <-> Women: everything identical at the top stays still, no fade (user 2026-12-28: « le bandeau pas besoin de
+   remettre une animation »). Black banner, logo, links, search, profile and sign-up button in one block (.nav: the
+   links' box is display: contents, so its own name did nothing). Old page: html.vt-keep (js/scroll-nav.js, top of the
+   page on screen); new page: html.vt-on, removed when the change is over */
+html.vt-keep .nav, html.vt-on .nav { view-transition-name: site-header; }
+::view-transition-old(site-header) { animation: none; opacity: 0; }
+::view-transition-new(site-header) { animation: none; }
