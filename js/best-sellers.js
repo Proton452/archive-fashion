@@ -11,10 +11,15 @@ const BestSellers = (() => {
   function load() {
     const ctrl  = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+    // Last list kept in the browser: if the sheet answers late or not at all (cold server, Google slow), the
+    // Best sellers row still shows with it instead of vanishing (user 2026-12-28: « des fois au hard refresh les
+    // meilleures ventes ne s'affichent pas »)
+    const KEY = 'lgf-best';
+    const saved = () => { try { return new Set(JSON.parse(localStorage.getItem(KEY) || '[]').map(String)); } catch (e) { return new Set(); } };
     return fetch('/api/best-sellers', { signal: ctrl.signal })
       .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
-      .then(ids => new Set(ids.map(String)))
-      .catch(err => { console.warn('[Lovegobuy Finds] Best sellers not loaded:', err); return new Set(); })
+      .then(ids => { if (!ids.length) throw new Error('empty'); try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) {} return new Set(ids.map(String)); })
+      .catch(err => { console.warn('[Lovio] Best sellers not loaded, last list used:', err); return saved(); })
       .finally(() => clearTimeout(timer));
   }
 
