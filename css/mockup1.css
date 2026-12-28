@@ -7281,3 +7281,6 @@ html.at-end .chat-bubble, html.at-end .back-to-top { opacity: 0 !important; poin
   .photos-sheet.has-qc-grid .photos-info.at-end .photos-buy { box-shadow: none; }
   .photos-sheet.has-qc-grid .photos-note { position: sticky; bottom: -24px; z-index: 1; background: #fff; margin: -30px -24px -24px; padding: 22px 24px 24px; }
 }
+/* Buy button, Styles side scrolled to the end: the red glow under it (left from the old style) came back there,
+   so it didn't look like the Real photos side (user 2026-12-28). Flat on both */
+@media (min-width: 701px) { .photos-sheet.is-styles .photos-info.at-end .photos-buy { box-shadow: none; } }
