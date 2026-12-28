@@ -7333,3 +7333,6 @@ html.at-end .chat-bubble, html.at-end .back-to-top { opacity: 0 !important; poin
   .collection__grid > .steps-card .steps-card__title { margin-bottom: 4px; }
   .collection__grid > .steps-card .steps-card__cta { margin-top: 6px; }
 }
+/* Steps card button without its arrow (user 2026-12-28: a red button needs none, it only took room); the grey
+   « How it works → » text link keeps its arrow (it says the text is a link) */
+.steps-card__cta .btn-arrow { display: none !important; }
