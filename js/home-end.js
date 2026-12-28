@@ -15,7 +15,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function draw(list) {
     box.innerHTML = list.map(r => {
-      const photo = '<div class="home-review__photo"><img src="' + esc(r.media.src) + '" alt="" loading="lazy" draggable="false"></div>';
+      const photo = '<div class="home-review__photo"><img src="' + esc(r.media.src) + '" alt="" loading="lazy" decoding="async" draggable="false"></div>';
       if (r.todo || !r.text) return '<article class="home-review home-review--photo is-pending">' + photo +
         '<div class="home-review__stars" aria-label="' + r.rating + '/5">' + '★'.repeat(r.rating) + '</div><p class="home-review__text" aria-hidden="true"><span class="home-review__bar"></span><span class="home-review__bar"></span><span class="home-review__bar home-review__bar--short"></span></p>' +
         '<footer class="home-review__foot" aria-hidden="true"><span class="home-review__bar home-review__bar--name"></span></footer></article>';
