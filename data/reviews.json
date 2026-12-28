@@ -41,30 +41,30 @@
    "_original": "Trustpilot, in French: Super, j'ai reçu mon colis en 12 jours et c'est pas cher, vous pouvez foncer."
   },
   {
-   "name": "",
-   "country": "",
+   "name": "Alice M.",
+   "country": "France",
    "rating": 5,
-   "text": "",
+   "text": "\"It was my first order and it was great. I thought it would be slow and unreliable, but in the end it's fast and safe, and shipping by the kilo is cheap.\"",
    "type": "photo",
    "media": {
     "src": "https://photostore.b-cdn.net/reviews/avis-fille-2.webp",
     "alt": ""
    },
    "photo_file": "avis fille 2.jpeg",
-   "todo": true
+   "_original": "Trustpilot, given by the user in French (2026-12-29): C'était ma première commande et c'était top. Je pensais que ce serait long et peu fiable, mais au final c'est rapide et sûr, et la livraison au kilo est pas chère."
   },
   {
    "name": "Lola G.",
    "country": "Spain",
    "rating": 5,
-   "text": "\"It was my first order and it was great. I thought it would be slow and unreliable, but in the end it's fast and safe, and shipping by the kilo is cheap.\"",
+   "text": "",
    "type": "photo",
    "media": {
     "src": "https://photostore.b-cdn.net/reviews/avis-fille-1.webp",
     "alt": ""
    },
    "photo_file": "avis fille 1.jpg",
-   "_original": "Trustpilot, given by the user in French (2026-12-29): C'était ma première commande et c'était top. Je pensais que ce serait long et peu fiable, mais au final c'est rapide et sûr, et la livraison au kilo est pas chère."
+   "todo": true
   },
   {
    "name": "Emma A.",
