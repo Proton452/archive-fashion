@@ -6,6 +6,21 @@
     (function () { try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
       if (/^(Asia\/(Shanghai|Chongqing|Chungking|Harbin|Urumqi|Kashgar|Hong_Kong|Macau|Macao)|PRC|Hongkong)$/.test(z))
         document.documentElement.classList.add('no-tip'); } catch (e) {} })();</script>
+  <script>/* Page reached from another page of the site (not a reload, not a new visit): no entrance animation and the
+     top bar stays still, only the content cross-fades (user 2026-12-28: the light animation only when arriving on the
+     site). html.nav-in for the page, html.vt-on names the top bar during the change only (it would stop the blur) */
+    (function () {
+      var de = document.documentElement;
+      try {
+        var n = performance.getEntriesByType('navigation')[0];
+        if (!document.referrer || new URL(document.referrer).origin !== location.origin || !n || n.type === 'reload') return;
+        de.classList.add('nav-in', 'vt-on');
+        var off = function () { de.classList.remove('vt-on'); };
+        addEventListener('pagereveal', function (e) { if (e.viewTransition) e.viewTransition.finished.then(off, off); else off(); });
+        setTimeout(off, 3000);
+      } catch (e) {}
+    })();
+  </script>
   <meta charset="UTF-8">
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,7 +49,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="/assets/lovio-mark-132.png" as="image" fetchpriority="high">   <!-- logo heart ready before the page shows (it was missing for ~0.1 s on Men <-> Women) -->
-  <link rel="stylesheet" href="css/style.css?v=220">
+  <link rel="stylesheet" href="css/style.css?v=221">
   <script src="js/prices.js"></script>
   <script>window.I18N_V = 117;   /* bump with every change to i18n/*.js, or Safari keeps the old translations */</script>
   <script>window.FAQ_IN_PROFILE = true; window.NAV_HIDE_ALL = true; window.NAMES_PLUS = true;   /* new design (v1 Grok, 2026-12-28): FAQ in the profile menu */</script>
@@ -142,7 +157,7 @@
 
   <script src="js/partner.js"></script>
   <script src="js/nav.js"></script>
-  <script src="js/scroll-nav.js" defer></script>
+  <script src="js/scroll-nav.js?v=78" defer></script>
   <script src="js/chat.js" defer></script>
   <script src="js/clicks.js" defer></script>
   <script src="js/go.js" defer></script>

@@ -243,6 +243,10 @@
     const hero = document.querySelector('.hero');
     const top = hero && hero.getBoundingClientRect().bottom > 0;
     document.documentElement.classList.toggle('vt-keep', sw && !!top);
+    // any page change inside the site: the top bar keeps still if it's on screen (css html.vt-nav .nav)
+    const nav = document.getElementById('nav');
+    const nr = nav && nav.getBoundingClientRect();
+    document.documentElement.classList.toggle('vt-nav', !!nr && nr.bottom > 0 && !document.documentElement.classList.contains('nav-hidden'));
   });
 
   measureBar();

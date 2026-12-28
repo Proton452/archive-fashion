@@ -7500,3 +7500,12 @@ html.from-switch::view-transition-new(site-header), html.from-switch::view-trans
 html.from-switch::view-transition-new(shop-toolbar), html.from-switch::view-transition-new(tabbar) { animation: none; opacity: 0; }
 html.from-switch::view-transition-new(site-header):only-child, html.from-switch::view-transition-new(site-brand):only-child,
 html.from-switch::view-transition-new(shop-toolbar):only-child, html.from-switch::view-transition-new(tabbar):only-child { opacity: 1; }
+/* Light entrance only when arriving on the site; a page change inside the site keeps the top bar still and only
+   cross-fades the content in 0.2 s (user 2026-12-28). html.nav-in set in each page's <head>; html.vt-nav on the page
+   left (js/scroll-nav.js, top bar on screen), html.vt-on on the new one, during the change only */
+html.vt-nav .nav { view-transition-name: site-header; }
+html.nav-in .hero__content > *, html.nav-in .page-hero > *, html.nav-in .product-card.first-in { animation: none; }
+@keyframes vt-page-out { to { opacity: 0; } }
+@keyframes vt-page-in { from { opacity: 0; } }
+html.nav-in:not(.from-switch)::view-transition-old(root) { animation: vt-page-out 0.2s cubic-bezier(0.4, 0, 0.2, 1) both !important; opacity: 1; }
+html.nav-in:not(.from-switch)::view-transition-new(root) { animation: vt-page-in 0.2s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
