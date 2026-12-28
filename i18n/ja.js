@@ -462,7 +462,7 @@ window.I18N_DICT = {
   "4.3/5 on Trustpilot, from more than 750 reviews": "<strong>Trustpilot で 4.3/5</strong>（750件以上のレビュー）",
   "You order on their platform, they buy your items from the sellers": "彼らのプラットフォームで注文すると、販売者から商品を購入してくれます",
   "They receive them in their warehouse and send you real photos before anything ships": "倉庫で受け取り、発送前に<strong>実物写真</strong>を送ってくれます",
-  "Run a trial parcel (about 15 CNY, around €2): you get the real weight and the right rate": "<strong>テスト小包</strong>（約15元、約2€）で実際の重さと正しい料金がわかります",
+  "When you pay for shipping, you can tick the trial parcel option (optional, about 15 CNY, around €2): you get the real weight and the right rate": "送料を支払うときに<strong>テスト小包</strong>オプションを選べます（任意、約15元・約2€）。実際の重さと正しい料金がわかります",
   "Remove the boxes and group several items into one parcel at the warehouse": "<strong>箱を外し</strong>、倉庫で複数の商品を1つの小包にまとめましょう",
   "Apply your shipping coupons": "<strong>送料クーポン</strong>を使いましょう",
   "Yes: your items reach the warehouse in 2 to 5 days": "はい：商品は<strong>2〜5日</strong>で倉庫に届きます",
