@@ -28,17 +28,17 @@
    "photo_file": "avis 14.png"
   },
   {
-   "name": "",
-   "country": "",
+   "name": "Arthur B.",
+   "country": "United Kingdom",
    "rating": 5,
-   "text": "",
+   "text": "\"Great, I got my parcel in 12 days and it's cheap, you can go for it.\"",
    "type": "photo",
    "media": {
     "src": "https://photostore.b-cdn.net/reviews/avis-3.webp",
     "alt": ""
    },
-   "todo": true,
-   "photo_file": "avis 3.png"
+   "photo_file": "avis 3.png",
+   "_original": "Trustpilot, in French: Super, j'ai reçu mon colis en 12 jours et c'est pas cher, vous pouvez foncer."
   },
   {
    "name": "Hugo B.",

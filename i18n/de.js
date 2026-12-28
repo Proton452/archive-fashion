@@ -275,6 +275,7 @@ window.I18N_DICT = {
  "Still have questions? Read the FAQ": "Noch Fragen? Lies die FAQ",
  "Reviews | Lovio": "Bewertungen | Lovio",
  "Ordered. Received. Approved.": "Bestellt. Erhalten. Für gut befunden.",
+ "\"Great, I got my parcel in 12 days and it's cheap, you can go for it.\"": "„Super, mein Paket kam in 12 Tagen an und es ist günstig, ihr könnt loslegen.“",
  "\"Wasn't sure at first but gave it a shot. Jersey came exactly as described, packaging was solid. Takes a few weeks but nothing crazy. Will be ordering again for sure.\"": "„War mir erst unsicher, hab's aber probiert. Das Trikot kam genau wie beschrieben, die Verpackung war stabil. Dauert ein paar Wochen, aber nichts Wildes. Bestelle auf jeden Fall wieder.“",
  "France": "Frankreich",
  "Netherlands": "Niederlande",

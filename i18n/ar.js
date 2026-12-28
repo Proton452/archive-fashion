@@ -278,6 +278,7 @@ window.I18N_DICT = {
  "Still have questions? Read the FAQ": "لديك أسئلة أخرى؟ اقرأ الأسئلة الشائعة",
  "Reviews | Lovio": "التقييمات | Lovio",
  "Ordered. Received. Approved.": "طلبت. استلمت. أعجبني.",
+ "\"Great, I got my parcel in 12 days and it's cheap, you can go for it.\"": "«رائع، وصلني الطرد خلال 12 يومًا وهو ليس غاليًا، يمكنكم الإقدام دون تردد.»",
  "\"Wasn't sure at first but gave it a shot. Jersey came exactly as described, packaging was solid. Takes a few weeks but nothing crazy. Will be ordering again for sure.\"": "«لم أكن متأكدًا في البداية لكنني جرّبت. وصل القميص تمامًا كما هو موصوف والتغليف كان متينًا. يستغرق بضعة أسابيع لكن لا شيء مبالغ فيه. سأطلب مرة أخرى بالتأكيد.»",
  "France": "فرنسا",
  "Netherlands": "هولندا",
