@@ -7456,7 +7456,7 @@ html.vt-keep #catTabs, html.from-switch #catTabs { view-transition-name: shop-ta
    The kept parts (logo, bar, tabs, search, bottom bar) snap to their place at once: their boxes animated from the old
    page's size / place (logo still shrunk after scrolling, Safari's address bar changing the screen height…) and
    looked like a zoom. Only the page content cross-fades */
-html.from-switch::view-transition-group(*) { animation: none !important; }
+html.from-switch::view-transition-group(*) { animation-duration: 0s !important; animation-delay: 0s !important; animation-fill-mode: both !important; }   /* not « animation: none »: Safari then drew the kept parts at the top-left corner (user video: « Inscris-toi » over the logo, search / Catégorie / Prix gone) */
 html.from-switch::view-transition-old(root) { animation-duration: 0.18s; }
 html.from-switch::view-transition-new(root) { animation-duration: 0.18s; }
 /* Men <-> Women « trop brusque » (user 2026-12-28): Men -> grey loading page -> Women was two fades through an almost
