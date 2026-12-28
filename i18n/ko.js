@@ -462,7 +462,7 @@ window.I18N_DICT = {
   "4.3/5 on Trustpilot, from more than 750 reviews": "<strong>Trustpilot 4.3/5</strong>, 750개 이상의 리뷰",
   "You order on their platform, they buy your items from the sellers": "그들의 플랫폼에서 주문하면 판매자에게서 상품을 구매해 줍니다",
   "They receive them in their warehouse and send you real photos before anything ships": "창고에서 받아 발송 전에 <strong>실제 사진</strong>을 보내 줍니다",
-  "When paying for shipping, tick the trial parcel option (about 15 CNY, around €2) to get the real weight and the right rate": "배송비를 결제할 때 <strong>테스트 소포</strong> 옵션을 선택하세요(약 15위안·약 2€). 실제 무게와 정확한 요금을 알 수 있어요",
+  "When paying for shipping, always tick the trial parcel option (about 15 CNY, around €2): without it, the estimated rate is often much higher than the real one": "배송비를 결제할 때 항상 <strong>테스트 소포</strong> 옵션을 선택하세요(약 15위안·약 2€). 선택하지 않으면 예상 요금이 실제보다 훨씬 비싼 경우가 많아요",
   "Remove the boxes and group several items into one parcel at the warehouse": "<strong>박스를 빼고</strong> 창고에서 여러 상품을 한 소포로 묶으세요",
   "Apply your shipping coupons": "<strong>배송 쿠폰</strong>을 적용하세요",
   "Yes: your items reach the warehouse in 2 to 5 days": "네: 상품은 <strong>2~5일</strong> 안에 창고에 도착해요",
