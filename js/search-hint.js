@@ -19,6 +19,10 @@
   const BRANDS = WOMEN
     ? ['Prada', 'Louis Vuitton', 'Ralph Lauren', 'Moncler', 'Alo', 'Chanel']
     : ['Stone Island', 'Chanel Runner', 'Moncler', 'Jordan 4', 'Acne Studios', 'Canada Goose', 'Prada Cup', 'Dior B22', 'Margiela'];
+  // Page options (mockup1.html): MEN replaces the Men list; DOTS types / erases "…" as ".", "..", "…" (one
+  // character, it popped in at once, user 2026-12-28)
+  const OPT = window.SEARCH_HINT || {};
+  if (!WOMEN && OPT.men) BRANDS.splice(0, BRANDS.length, ...OPT.men);
   // Computers, after "Search" in each language
   const GENERIC = {
     en: ['a brand…', 'an item…'],        fr: ['une marque…', 'un article…'],
@@ -81,11 +85,17 @@
       } else {
         // erase like a held backspace, then type the next one
         while (cur.length) {
+          if (OPT.dots && cur.endsWith('…')) {
+            for (const d of ['..', '.']) { set(cur.slice(0, -1) + d); if (!(await wait(ERASE_MS, id))) return; }
+          }
           set(cur.slice(0, -1));
           if (!(await wait(ERASE_MS, id))) return;
         }
         if (!(await wait(GAP_MS, id))) return;
         for (let k = 1; k <= next.length; k++) {
+          if (OPT.dots && next[k - 1] === '…') {
+            for (const d of ['.', '..']) { set(next.slice(0, k - 1) + d); if (!(await wait(TYPE_MS, id))) return; }
+          }
           set(next.slice(0, k));
           if (!(await wait(TYPE_MS, id))) return;
         }

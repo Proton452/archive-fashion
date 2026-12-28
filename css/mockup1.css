@@ -7289,3 +7289,22 @@ html.at-end .chat-bubble, html.at-end .back-to-top { opacity: 0 !important; poin
 .product-card .product-card__image > img { transition: transform 0.55s var(--ease-out), opacity 0.2s ease-out; }
 .product-card .product-card__image > img.is-wait { opacity: 0; transition: none; }
 @media (prefers-reduced-motion: reduce) { .product-card .product-card__image > img { transition: none; } }
+
+/* Red Sign up button shows the offer (user 2026-12-28, idea from JVJ): « Inscris-toi · 500 € de coupons livraison »
+   on computers (« livraison » added: « 500 € de coupons » alone read like money off the items); phones: on two
+   lines, the offer small under « Inscris-toi » */
+.nav__cta-offer strong { font-weight: 700; }
+/* Two lines everywhere: on one line (« Inscris-toi · 500 € de coupons livraison », 425 px) the search ran over
+   the logo from 1280 to 1440 px; stacked it is narrower than the old one-line button (~200 vs 240 px) */
+.nav__cta.nav__cta--v1 { flex-direction: column; justify-content: center; gap: 1px; height: 44px; padding: 0 20px; line-height: 1.1; }
+.nav__cta-sub { display: inline-flex; font-size: 11.5px; font-weight: 500; white-space: nowrap; }
+.nav__cta-dot { display: none; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .nav__cta.nav__cta--v1 { height: 42px; padding: 0 16px; }
+  .nav__cta-sub { font-size: 10.5px; }
+}
+/* 840–1279 px computers: no room for the offer line (search ran over the logo), « Inscris-toi » alone as before */
+@media (min-width: 1024px) and (max-width: 1279px), (min-width: 840px) and (max-width: 1279px) and (hover: hover) and (pointer: fine) {
+  .nav__cta.nav__cta--v1 { height: 40px; padding: 0 18px; }
+  .nav__cta-sub { display: none; }
+}
