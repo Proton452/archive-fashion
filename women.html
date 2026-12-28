@@ -114,7 +114,7 @@
             if (!grid || !grid.querySelector('.product-card')) return false;
             if (sh && sh.querySelector('.shelf--wait')) return false;
             var imgs = document.querySelectorAll('#shelves .product-card img, #productsGrid > .product-card img'), h = innerHeight;
-            for (var i = 0; i < imgs.length; i++) { var r = imgs[i].getBoundingClientRect(); if (r.top < h && r.bottom > 0 && r.width && !imgs[i].complete && !imgs[i].classList.contains('is-wait')) return false; }
+            for (var i = 0; i < imgs.length; i++) { var r = imgs[i].getBoundingClientRect(); if (r.top < h && r.bottom > 0 && r.width && (!imgs[i].complete || imgs[i].classList.contains('is-wait'))) return false; }
             return true;
           }
           (function tick() { if (done) return; if (ready() || performance.now() - t0 > 900) go(); else requestAnimationFrame(tick); })();
