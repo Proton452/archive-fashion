@@ -41,6 +41,45 @@
    "_original": "Trustpilot, in French: Super, j'ai reçu mon colis en 12 jours et c'est pas cher, vous pouvez foncer."
   },
   {
+   "name": "",
+   "country": "",
+   "rating": 5,
+   "text": "",
+   "type": "photo",
+   "media": {
+    "src": "https://photostore.b-cdn.net/reviews/avis-fille-2.webp",
+    "alt": ""
+   },
+   "photo_file": "avis fille 2.jpeg",
+   "todo": true
+  },
+  {
+   "name": "",
+   "country": "",
+   "rating": 5,
+   "text": "",
+   "type": "photo",
+   "media": {
+    "src": "https://photostore.b-cdn.net/reviews/avis-fille-1.webp",
+    "alt": ""
+   },
+   "photo_file": "avis fille 1.jpg",
+   "todo": true
+  },
+  {
+   "name": "",
+   "country": "",
+   "rating": 5,
+   "text": "",
+   "type": "photo",
+   "media": {
+    "src": "https://photostore.b-cdn.net/reviews/avis-fille-3.webp",
+    "alt": ""
+   },
+   "photo_file": "avis 1 fille.jpeg",
+   "todo": true
+  },
+  {
    "name": "Hugo B.",
    "country": "France",
    "rating": 5,

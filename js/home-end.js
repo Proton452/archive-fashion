@@ -7,6 +7,10 @@
   // photo on top of each card; until the Trustpilot text of that review is pasted into data/reviews.json
   // (verbatim, "todo" removed), the text / name stay grey placeholders (stars shown: 5/5 for all three, user 2026-12-28) (never invented text)
   const PICK = ['avis-10.webp', 'avis-3.webp', 'avis-14b.webp'];   // Arthur B. (avis 3) 2nd, then Jonas L. (user 2026-12-28, after their photos were swapped)
+  // Women page: its own three photos (user 2026-12-29: « avis fille 2 », then « avis fille 1 », then « avis 1 fille »),
+  // grey text / name until their Trustpilot reviews are given
+  const PICK_W = ['avis-fille-2.webp', 'avis-fille-1.webp', 'avis-fille-3.webp'];
+  const pick = /women/.test(location.pathname) ? PICK_W : PICK;
   const t = s => (window.t ? window.t(s) : s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function draw(list) {
@@ -24,7 +28,7 @@
   }
   let data = null;
   fetch('/data/reviews.json').then(r => r.json()).then(d => {
-    data = PICK.map(f => d.reviews.find(r => r.media && r.media.src && r.media.src.endsWith('/' + f))).filter(Boolean);
+    data = pick.map(f => d.reviews.find(r => r.media && r.media.src && r.media.src.endsWith('/' + f))).filter(Boolean);
     draw(data);
   }).catch(() => { box.closest('.home-reviews').hidden = true; });
   document.addEventListener('localechange', () => { if (data) draw(data); });
