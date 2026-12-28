@@ -19,7 +19,7 @@
   const BRANDS = WOMEN
     ? ['Prada', 'Louis Vuitton', 'Ralph Lauren', 'Moncler', 'Alo', 'Chanel']
     : ['Stone Island', 'Chanel Runner', 'Moncler', 'Jordan 4', 'Acne Studios', 'Canada Goose', 'Prada Cup', 'Dior B22', 'Margiela'];
-  // Page options (mockup1.html): MEN replaces the Men list; DOTS types / erases "…" as ".", "..", "…" (one
+  // Page options (set in index.html / women.html): MEN replaces the Men list; DOTS types / erases "…" as ".", "..", "…" (one
   // character, it popped in at once, user 2026-12-28)
   const OPT = window.SEARCH_HINT || {};
   if (!WOMEN && OPT.men) BRANDS.splice(0, BRANDS.length, ...OPT.men);

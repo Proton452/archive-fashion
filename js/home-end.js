@@ -1,4 +1,4 @@
-/* End of /mockup1 (Grok "pc" mock-up, user 2026-12-27): three real Trustpilot reviews from data/reviews.json
+/* End of the Men / Women pages (Grok "pc" mock-up, user 2026-12-27): three real Trustpilot reviews from data/reviews.json
    (verbatim, never rewritten; translated like on /reviews), picked by name */
 (function () {
   const box = document.getElementById('homeReviews');
@@ -102,7 +102,7 @@
 })();
 
 /* Round buttons hidden at the very end of the page (user 2026-12-28): html.at-end once the sign-up box reaches
-   the lower part of the screen (css/mockup1.css); they come back when scrolling up */
+   the lower part of the screen (css/style.css); they come back when scrolling up */
 (function () {
   const cta = document.querySelector('.home-cta');
   if (!cta) return;
@@ -111,7 +111,7 @@
     ticking = false;
     const end = cta.getBoundingClientRect().top < window.innerHeight - 120;
     document.documentElement.classList.toggle('at-end', end);
-    // footer on screen: the phone's bottom bar comes back (css/mockup1.css html.at-foot), so the room kept for it
+    // footer on screen: the phone's bottom bar comes back (css/style.css html.at-foot), so the room kept for it
     // under « Conditions et confidentialité » isn't left as a blank band (user 2026-12-28)
     const foot = document.querySelector('.footer');
     document.documentElement.classList.toggle('at-foot', !!foot && foot.getBoundingClientRect().top < window.innerHeight - 60);
