@@ -7526,3 +7526,6 @@ html.nav-in:not(.from-switch)::view-transition-new(root) { animation: vt-page-in
 /* Line under the active link sliding to the clicked one (computers, js/scroll-nav.js slideLine, user 2026-12-28) */
 .nav__line { position: absolute; z-index: 2; pointer-events: none; transform-origin: left center; }
 .nav.is-line-moving .nav__link.is-active-page::after { visibility: hidden; }
+/* End-of-page FAQ answers a bit darker (user 2026-12-28: « trop clair »): 82 % black instead of 70 %, still lighter
+   than the questions (black) */
+.home-faq__points li, .home-faq .faq-item__a p { color: rgba(29, 29, 29, 0.82); }
