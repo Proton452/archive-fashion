@@ -7249,3 +7249,4 @@ main input:focus { -webkit-user-select: text !important; user-select: text !impo
 /* Stars of the end-of-page reviews in dark grey like every other star of the site (user 2026-12-28: « noir gris »;
    green was the only extra colour on the page) */
 .home-review__stars, .home-reviews__star { color: #454545; }
+.home-reviews__star { color: var(--text); }   /* same black as « 4,3 sur Trustpilot » right after it (user 2026-12-28) */
