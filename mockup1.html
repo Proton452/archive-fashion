@@ -6,6 +6,30 @@
     (function () { try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
       if (/^(Asia\/(Shanghai|Chongqing|Chungking|Harbin|Urumqi|Kashgar|Hong_Kong|Macau|Macao)|PRC|Hongkong)$/.test(z))
         document.documentElement.classList.add('no-tip'); } catch (e) {} })();</script>
+  <!-- Item photos fade in once loaded (0.2 s, no movement; user 2026-12-28): they arrive one by one, without it they
+       popped onto the page. Only photos not ready when their card is added wait (cached ones show at once);
+       a photo that fails keeps trying (main.js) and is shown anyway after 8 s. CSS: img.is-wait -->
+  <script>(function () {
+    var SEL = '.product-card__image > img';
+    function hold(img) {
+      if (img.complete && img.naturalWidth) return;
+      img.classList.add('is-wait');
+      var show = function () { img.classList.remove('is-wait'); };
+      img.addEventListener('load', show, { once: true });
+      setTimeout(show, 8000);
+    }
+    new MutationObserver(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        var added = list[i].addedNodes;
+        for (var j = 0; j < added.length; j++) {
+          var n = added[j];
+          if (n.nodeType !== 1) continue;
+          if (n.matches(SEL)) hold(n);
+          else if (n.querySelectorAll) { var imgs = n.querySelectorAll(SEL); for (var k = 0; k < imgs.length; k++) hold(imgs[k]); }
+        }
+      }
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  })();</script>
   <meta charset="UTF-8">
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -70,7 +94,7 @@
   <link rel="preconnect" href="https://img.theqcbook.com">
   <link rel="preconnect" href="https://photostore.b-cdn.net">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/mockup1.css?v=115">
+  <link rel="stylesheet" href="css/mockup1.css?v=116">
   <script>/* Arrived with the Men / Women switch: keep the switch still and only fade the hero in (js/gender-switch.js sets the flag) */
     try { if (sessionStorage.getItem('gender-switch')) { sessionStorage.removeItem('gender-switch'); document.documentElement.classList.add('from-switch'); } } catch (e) {}
   </script>

@@ -7284,3 +7284,8 @@ html.at-end .chat-bubble, html.at-end .back-to-top { opacity: 0 !important; poin
 /* Buy button, Styles side scrolled to the end: the red glow under it (left from the old style) came back there,
    so it didn't look like the Real photos side (user 2026-12-28). Flat on both */
 @media (min-width: 701px) { .photos-sheet.is-styles .photos-info.at-end .photos-buy { box-shadow: none; } }
+
+/* Item photos fade in once loaded (script in mockup1.html's <head>): 0.2 s, opacity only */
+.product-card .product-card__image > img { transition: transform 0.55s var(--ease-out), opacity 0.2s ease-out; }
+.product-card .product-card__image > img.is-wait { opacity: 0; transition: none; }
+@media (prefers-reduced-motion: reduce) { .product-card .product-card__image > img { transition: none; } }
