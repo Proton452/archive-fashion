@@ -373,3 +373,6 @@ Le sheet doit être partagé en « Lecture pour tous avec le lien ».
 
 ## GA4 : paramètre `click_source` (2026-12-28)
 - Le paramètre `source` des événements `click_product`, `click_signup`, `click_discord` et `chat_open` est renommé `click_source` (mêmes valeurs : card, shelf_best, shelf_new, real_photos, profile_menu, steps_card, chat, teaser). `source` est un nom réservé de GA4 (source de trafic) : des valeurs comme `card` risquaient de fausser l'origine des visites. Les notes plus haut qui disent « source … » parlent maintenant de `click_source`. À déclarer dans GA4 : Admin → Définitions personnalisées → dimension « click_source » (portée Événement).
+
+## /mockup1 : « Voir plus » (2026-12-28)
+- Arrêt du catalogue avant le bouton « Voir plus » : 28 emplacements sur téléphone (`window.LOAD_MORE_PHONE`), 40 sur ordinateur (`window.LOAD_MORE_DESK`), puis autant à chaque clic ; une rangée de moins quand la rangée Meilleures ventes est affichée (capNow, js/main.js). Le 1er lot respecte l'arrêt et compte la place de la vignette 3 étapes (rangées toujours pleines). Bouton vers 4,5 écrans (téléphone 390 px) / 4,8 (ordi 1440 px). Avant : 48 partout. À juger avec GA4 (`click_product` par visite) une fois /mockup1 en page d'accueil.
