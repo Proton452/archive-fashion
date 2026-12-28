@@ -952,6 +952,16 @@ function showMore() {
   if (fill) appendNextBatch(fill, true);
   if (displayedCount >= visibleProducts.length) return;
   hideMore();
+  // window.LOAD_MORE_PEEK (/mockup1, user 2026-12-28: « people may think that's all »): the next row shows its top,
+  // fading out under the button, so the list visibly goes on. Those cards are already counted (the button's
+  // click shows them whole, they open the next batch); not clickable / focusable while they peek
+  let peek = [];
+  if (window.LOAD_MORE_PEEK) {
+    const before = grid.querySelectorAll(':scope > .product-card').length;
+    appendNextBatch(Math.min(cols, visibleProducts.length - displayedCount), true);
+    peek = [...grid.querySelectorAll(':scope > .product-card')].slice(before);
+    peek.forEach(c => { c.classList.add('is-peek'); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a, button').forEach(a => a.setAttribute('tabindex', '-1')); if (c.matches('a')) c.setAttribute('tabindex', '-1'); });
+  }
   const tr = s => (window.t ? t(s) : s);
   const fmt = n => n.toLocaleString(document.documentElement.lang || 'en');
   moreBox = document.createElement('div');
@@ -975,11 +985,13 @@ function showMore() {
   const all = moreClicks >= MORE_CLICKS;
   moreBox.querySelector('.load-more__btn').textContent = left <= (all ? MORE_STEP : MORE_NEXT) ? tr('See the last {n} items').replace('{n}', fmt(left)) : tr(all ? 'See all' : 'See more items');
   moreBox.querySelector('.load-more__btn').addEventListener('click', () => {
+    peek.forEach(c => { c.classList.remove('is-peek'); c.removeAttribute('aria-hidden'); c.removeAttribute('tabindex'); c.querySelectorAll('[tabindex="-1"]').forEach(a => a.removeAttribute('tabindex')); });
     hideMore();
     moreCap = all ? Infinity : displayedCount + MORE_NEXT;   // « whole catalogue »: loads by itself while scrolling (7 000+ cards at once would freeze a phone)
     moreClicks++;
     appendInChunks(all ? PAGE_SIZE : MORE_NEXT);
   });
+  if (peek.length) moreBox.classList.add('has-peek');
   grid.after(moreBox);
 }
 
