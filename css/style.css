@@ -7488,3 +7488,15 @@ html.vt-keep .nav, html.vt-on .nav { view-transition-name: site-header; }
 /* Men <-> Women: the « order in 3 steps » card is there at once, like the product cards around it (user 2026-12-28:
    « animation bizarre »: it faded and rose on its own after the page change, the cards around it didn't) */
 .from-switch #productsGrid > .steps-card { opacity: 1; transform: none; transition: none; }
+/* Tabs row end fade: there at once (it faded in over 0.2 s, so it came after the page change, user 2026-12-28) */
+.cat-tabs-wrapper::after, .cat-tabs-wrapper::before { transition: none; }
+/* Men <-> Women: the parts that are the same on both pages show the OLD page's picture until the change is over
+   (user 2026-12-28: Catégorie, Prix, the search bar « se rechargent »: Safari shows the new page while it is still
+   being built). The switch to the live page happens at the end, when everything is ready and identical. If the old
+   page had no picture of it (scrolled down), the new one shows at once (:only-child) */
+html.from-switch::view-transition-old(site-header), html.from-switch::view-transition-old(site-brand),
+html.from-switch::view-transition-old(shop-toolbar), html.from-switch::view-transition-old(tabbar) { animation: none; opacity: 1; }
+html.from-switch::view-transition-new(site-header), html.from-switch::view-transition-new(site-brand),
+html.from-switch::view-transition-new(shop-toolbar), html.from-switch::view-transition-new(tabbar) { animation: none; opacity: 0; }
+html.from-switch::view-transition-new(site-header):only-child, html.from-switch::view-transition-new(site-brand):only-child,
+html.from-switch::view-transition-new(shop-toolbar):only-child, html.from-switch::view-transition-new(tabbar):only-child { opacity: 1; }

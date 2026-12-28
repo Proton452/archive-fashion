@@ -62,7 +62,7 @@
   <link rel="preconnect" href="https://photostore.b-cdn.net">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="/assets/lovio-mark-132.png" as="image" fetchpriority="high">   <!-- logo heart ready before the page shows (it was missing for ~0.1 s on Men <-> Women) -->
-  <link rel="stylesheet" href="css/style.css?v=217">
+  <link rel="stylesheet" href="css/style.css?v=219">
   <script>/* Arrived with the Men / Women switch: keep the switch still and only fade the hero in (js/gender-switch.js sets the flag) */
     try { if (sessionStorage.getItem('gender-switch')) { sessionStorage.removeItem('gender-switch'); document.documentElement.classList.add('from-switch'); } } catch (e) {}
   </script>
@@ -210,51 +210,6 @@
         </div>
         <script>/* Favorites / Recently viewed tabs: shown before the first paint, so they don't pop in (js/favorites.js, js/recent.js keep them updated) */
         try { var pg = /women/.test(location.pathname) ? 'women' : 'men'; [['favs-', 'favorites'], ['recent-', 'recent']].forEach(function (k) { if ((JSON.parse(localStorage.getItem(k[0] + pg)) || []).length) document.querySelector('.cat-tab[data-cat="' + k[1] + '"]').hidden = false; }); } catch (e) {}</script>
-  <script>/* Tabs row (run right after the row, before the first paint: at the end of the page the end fade came late after a page change, user 2026-12-28): the row shows it goes on with white fades at its ends (no arrows: user didn't like them);
-     a mouse wheel over the row slides it sideways on computer, and lets the page scroll once at an end */
-  (function () {
-    var row = document.getElementById('catTabs'), wrap = document.getElementById('catTabsWrapper');
-    if (!row || !wrap) return;
-    var update = function () {
-      var x = Math.abs(row.scrollLeft), max = row.scrollWidth - row.clientWidth;
-      wrap.classList.toggle('has-before', x > 4);
-      if (x > 4) wrap.style.removeProperty('--cut');
-      wrap.classList.toggle('has-after', x < max - 4);
-    };
-    /* when the window is narrowed the row must visibly end on a half-cut word (user): if its edge falls in the
-       gap between two tabs it looked finished, so the row is narrowed until the next tab is cut about midway */
-    var cut = function () {
-      wrap.style.removeProperty('--cut');
-      var max = row.scrollWidth - row.clientWidth;
-      if (max <= 4 || row.scrollLeft > 4) return update();
-      var edge = row.getBoundingClientRect().right, tabs = row.querySelectorAll('.cat-tab:not([hidden])'), hide = 0;
-      for (var i = 0; i < tabs.length; i++) {
-        var r = tabs[i].getBoundingClientRect();
-        if (r.right <= edge) continue;
-        var shown = edge - r.left;                     /* part of the first cut tab still on screen */
-        if (shown > r.width * 0.7) hide = shown - r.width * 0.55;          /* nearly whole: hide more of it */
-        else if (shown < r.width * 0.45 && i) {                             /* only the gap shows: cut the one before */
-          var p = tabs[i - 1].getBoundingClientRect(); hide = edge - (p.left + p.width * 0.55);
-        }
-        break;
-      }
-      /* a solid white band at the row's end (Category / Price don't move) */
-      if (hide > 0) wrap.style.setProperty('--cut', Math.round(hide) + 'px');
-      update();
-    };
-    row.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', cut);
-    new MutationObserver(update).observe(row, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
-    cut(); if (document.fonts) document.fonts.ready.then(cut);
-    row.addEventListener('wheel', function (e) {
-      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-      var max = row.scrollWidth - row.clientWidth, x = row.scrollLeft;
-      if (max <= 0 || (e.deltaY < 0 && x <= 0) || (e.deltaY > 0 && x >= max - 1)) return;
-      e.preventDefault(); row.scrollLeft = x + e.deltaY;
-    }, { passive: false });
-    update();
-  })();
-  </script>
       </div>
 
       <!-- SUB-CATEGORY CHIPS (filled by JS for the current tab) -->
@@ -294,6 +249,52 @@
       if (desk.addEventListener) desk.addEventListener('change', place); else desk.addListener(place);
     })();
     </script>
+  <script>/* Tabs row (run right after the shop bar (Catégorie / Prix must be there: they set the row's width), before the first paint: at the end of the page the end fade came late after a page change, user 2026-12-28): the row shows it goes on with white fades at its ends (no arrows: user didn't like them);
+     a mouse wheel over the row slides it sideways on computer, and lets the page scroll once at an end */
+  (function () {
+    var row = document.getElementById('catTabs'), wrap = document.getElementById('catTabsWrapper');
+    if (!row || !wrap) return;
+    var update = function () {
+      var x = Math.abs(row.scrollLeft), max = row.scrollWidth - row.clientWidth;
+      wrap.classList.toggle('has-before', x > 4);
+      if (x > 4) wrap.style.removeProperty('--cut');
+      wrap.classList.toggle('has-after', x < max - 4);
+    };
+    /* when the window is narrowed the row must visibly end on a half-cut word (user): if its edge falls in the
+       gap between two tabs it looked finished, so the row is narrowed until the next tab is cut about midway */
+    var cut = function () {
+      wrap.style.removeProperty('--cut');
+      var max = row.scrollWidth - row.clientWidth;
+      if (max <= 4 || row.scrollLeft > 4) return update();
+      var edge = row.getBoundingClientRect().right, tabs = row.querySelectorAll('.cat-tab:not([hidden])'), hide = 0;
+      for (var i = 0; i < tabs.length; i++) {
+        var r = tabs[i].getBoundingClientRect();
+        if (r.right <= edge) continue;
+        var shown = edge - r.left;                     /* part of the first cut tab still on screen */
+        if (shown > r.width * 0.7) hide = shown - r.width * 0.55;          /* nearly whole: hide more of it */
+        else if (shown < r.width * 0.45 && i) {                             /* only the gap shows: cut the one before */
+          var p = tabs[i - 1].getBoundingClientRect(); hide = edge - (p.left + p.width * 0.55);
+        }
+        break;
+      }
+      /* a solid white band at the row's end (Category / Price don't move) */
+      if (hide > 0) wrap.style.setProperty('--cut', Math.round(hide) + 'px');
+      update();
+    };
+    row.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', cut);
+    if (window.ResizeObserver) new ResizeObserver(function () { cut(); }).observe(row);   /* row width changes (search moved, fonts…) */
+    new MutationObserver(update).observe(row, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    cut(); if (document.fonts) document.fonts.ready.then(cut);
+    row.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      var max = row.scrollWidth - row.clientWidth, x = row.scrollLeft;
+      if (max <= 0 || (e.deltaY < 0 && x <= 0) || (e.deltaY > 0 && x >= max - 1)) return;
+      e.preventDefault(); row.scrollLeft = x + e.deltaY;
+    }, { passive: false });
+    update();
+  })();
+  </script>
 
 
     <!-- PRODUCTS -->
