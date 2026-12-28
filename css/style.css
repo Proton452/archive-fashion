@@ -7441,7 +7441,7 @@ html.at-foot.nav-hidden:not(.chat-open) .tabbar { transform: none; opacity: 1; v
 @media (max-width: 480px) { .skeleton-card .skeleton-card__info { height: 66px; } }
 /* Men <-> Women: the tabs row swaps at once (user 2026-12-28): cross-faded, the two pages' tabs were written over each
    other for a moment (« Football » on « Robes »…) */
-html.vt-keep #catTabs, html.from-switch #catTabs { view-transition-name: shop-tabs; }
+html.vt-keep #catTabsWrapper, html.from-switch #catTabsWrapper { view-transition-name: shop-tabs; }   /* the wrapper, so the white end fade (its ::after) comes with the new tabs at once */
 ::view-transition-old(shop-tabs) { animation: none; opacity: 0; }
 ::view-transition-new(shop-tabs) { animation: none; }
 /* Men | Women in the phone bar: no shrink on press (user 2026-12-28: « l'écriture s'agrandit »: the word shrank under
