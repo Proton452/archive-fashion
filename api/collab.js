@@ -22,6 +22,8 @@ const CONFIRM = {
   it: { subject: "La tua richiesta di collab con Lovio è arrivata", hi: "Ciao {name},", body: ["Grazie per la tua richiesta di collab con Lovio, è arrivata.", "Diamo un’occhiata al tuo profilo e ti rispondiamo via email nei prossimi giorni."], bye: "A presto,", team: 'Il team Lovio', auto: 'Questa email è inviata automaticamente, per favore non rispondere.' },
   nl: { subject: "Je collab-aanvraag bij Lovio is binnen", hi: "Hoi {name},", body: ["Bedankt voor je collab-aanvraag bij Lovio, hij is goed binnengekomen.", "We bekijken je profiel en laten binnen een paar dagen per e-mail van ons horen."], bye: "Tot snel,", team: 'Het Lovio-team', auto: 'Deze e-mail is automatisch verzonden, je kunt er niet op antwoorden.' },
   ar: { subject: "وصل طلب التعاون الخاص بك مع Lovio", hi: "مرحبًا {name}،", body: ["شكرًا على طلب التعاون مع Lovio، وقد وصل إلينا.", "سنطّلع على حسابك ونرد عليك عبر البريد الإلكتروني خلال الأيام القادمة."], bye: "إلى اللقاء،", team: 'فريق Lovio', auto: 'تم إرسال هذا البريد تلقائيًا، يُرجى عدم الرد عليه.' },
+  ja: { subject: "Lovio へのコラボのお申し込みを受け付けました", hi: "{name} さん、こんにちは。", body: ["Lovio へのコラボのお申し込みありがとうございます。無事に受け付けました。", "プロフィールを確認し、数日以内にメールでご連絡します。"], bye: "どうぞよろしくお願いします。", team: 'Lovio チーム', auto: 'このメールは自動送信されています。返信はご遠慮ください。' },
+  ko: { subject: "Lovio 콜라보 신청이 접수되었어요", hi: "{name} 님, 안녕하세요.", body: ["Lovio 콜라보 신청 감사합니다. 잘 접수되었어요.", "프로필을 확인한 뒤 며칠 안에 이메일로 연락드릴게요."], bye: "곧 다시 연락드릴게요.", team: 'Lovio 팀', auto: '이 메일은 자동으로 발송되었어요. 회신하지 말아 주세요.' },
 };
 const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function confirmEmail(name, lang) {

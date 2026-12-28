@@ -20,6 +20,8 @@
     { code: 'de', name: 'Deutsch' },
     { code: 'it', name: 'Italiano' },
     { code: 'nl', name: 'Nederlands' },
+    { code: 'ja', name: '日本語' },
+    { code: 'ko', name: '한국어' },
     { code: 'ar', name: 'العربية', rtl: true },
   ];
   const STORE_KEY = 'lang';

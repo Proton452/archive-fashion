@@ -25,6 +25,7 @@
     es: ['una marca…', 'un artículo…'],  pt: ['uma marca…', 'um artigo…'],
     it: ['un marchio…', 'un articolo…'], de: ['nach einer Marke…', 'nach einem Artikel…'],
     nl: ['een merk…', 'een artikel…'],   ar: ['عن ماركة…', 'عن منتج…'],
+    ja: ['ブランド…', 'アイテム…'],       ko: ['브랜드…', '상품…'],
   };
   const TYPE_MS = 75, ERASE_MS = 38, HOLD_MS = 2200, GAP_MS = 350, FIRST_MS = 1500, STILL_MS = 4000;
   const phone = window.matchMedia('(max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse)');

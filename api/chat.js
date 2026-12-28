@@ -309,7 +309,7 @@ module.exports = async (req, res) => {
 
   // Site settings of the visitor (language + currency picker)
   const currency = Prices.RATES[body.currency] ? body.currency : Prices.DEFAULT;
-  const LANG_NAMES = { en: 'English', fr: 'French', es: 'Spanish', pt: 'Portuguese', de: 'German', it: 'Italian', nl: 'Dutch', ar: 'Arabic' };
+  const LANG_NAMES = { en: 'English', fr: 'French', es: 'Spanish', pt: 'Portuguese', de: 'German', it: 'Italian', nl: 'Dutch', ar: 'Arabic', ja: 'Japanese', ko: 'Korean' };
   const siteLang = LANG_NAMES[body.lang] || 'English';
   // Name of the assistant shown in the chat (js/chat.js changes it after 20 minutes without messages);
   // only names from the list are accepted

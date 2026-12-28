@@ -91,6 +91,8 @@
     it: [['Buongiorno', 'Buongiorno', 'Buonasera'], [13, 17]],
     nl: [['Goedemorgen', 'Goedemiddag', 'Goedenavond'], [12, 18]],
     ar: [['صباح الخير', 'مساء الخير', 'مساء الخير'], [12, 18]],
+    ja: [['おはようございます', 'こんにちは', 'こんばんは'], [11, 18]],
+    ko: [['안녕하세요', '안녕하세요', '안녕하세요'], [12, 18]],
   };
   function greeting(i) {
     const [words, [noon, eve]] = HELLO[(window.I18N && I18N.lang) || 'en'] || HELLO.en;

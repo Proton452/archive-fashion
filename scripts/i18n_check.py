@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ['index.html', 'women.html', 'faq.html', 'how-to-order.html', 'reviews.html', 'legal.html', 'collab.html', 'collab-thanks.html']
-LANGS = ['fr', 'es', 'pt', 'de', 'it', 'nl', 'ar']
+LANGS = ['fr', 'es', 'pt', 'de', 'it', 'nl', 'ar', 'ja', 'ko']
 INLINE = {'strong', 'em', 'b', 'i', 'a', 'br', 'span', 'small', 'u'}
 SKIP = {'script', 'style', 'svg', 'noscript', 'head'}
 VOID = {'br', 'img', 'input', 'meta', 'link', 'hr', 'source', 'wbr', 'area', 'base', 'col', 'embed', 'track'}
@@ -161,6 +161,7 @@ def load_dict(lang):
         return None
     src = f.read_text(encoding='utf-8')
     body = src[src.index('{'):src.rindex('}') + 1]
+    body = re.sub(r'(?m)^\s*//.*$', '', body)   # comment lines in the dictionary
     return json.loads(re.sub(r',\s*}$', '}', body))   # JS allows a comma after the last entry, JSON doesn't
 
 

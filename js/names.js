@@ -6,7 +6,7 @@
    as "hat", "suit") stays as it is. Romance languages and Arabic put the kind first, German and Dutch
    after the brand. English: unchanged. */
 (function () {
-  const LANGS = ['fr', 'es', 'pt', 'de', 'it', 'nl', 'ar'];
+  const LANGS = ['fr', 'es', 'pt', 'de', 'it', 'nl', 'ar', 'ja', 'ko'];
   const KIND_FIRST = { fr: 1, es: 1, pt: 1, it: 1, ar: 1 };
   //                      fr                         es                            pt                          de                    it                           nl                    ar
   // "Hoodie" in the data also names crew-neck sweatshirts (no hood, e.g. item 7806064757): translated with
@@ -102,9 +102,45 @@
     'luggage':         ['Valise',                    'Maleta',                  'Mala de viagem',     'Koffer',          'Valigia',              'Koffer',        'حقيبة سفر'],
     'building blocks': ['Jeu de construction',       'Bloques de construcción', 'Blocos de montar',   'Bausteine',       'Mattoncini',           'Bouwstenen',    'مكعبات بناء'],
   });
+
+  // Japanese and Korean (added 2026-12-28): kind after the brand, like the visitors read it there
+  // ("Ralph Lauren セーター" / "Ralph Lauren 스웨터"); the same kinds as above, [ja, ko]
+  const JK = {
+    't-shirt': ['Tシャツ', '티셔츠'], 'hoodie': ['スウェット', '맨투맨'], 'zipper hoodie': ['ジップスウェット', '집업 맨투맨'],
+    'shorts': ['ショートパンツ', '반바지'], 'set': ['セットアップ', '세트'], 'tracksuit': ['ジャージ上下', '트레이닝복'],
+    'jersey': ['ユニフォーム', '유니폼'], 'pants': ['パンツ', '바지'], 'sweatpants': ['スウェットパンツ', '트레이닝 바지'],
+    'jeans': ['ジーンズ', '청바지'], 'dress': ['ワンピース', '원피스'], 'short skirt': ['ミニスカート', '미니스커트'],
+    'shirt': ['シャツ', '셔츠'], 'long sleeves': ['ロングスリーブTシャツ', '긴소매 티셔츠'], 'polo': ['ポロシャツ', '폴로 셔츠'],
+    'sweater': ['セーター', '스웨터'], 'jacket': ['ジャケット', '재킷'], 'down jacket': ['ダウンジャケット', '패딩'],
+    'puffer jacket': ['ダウンジャケット', '패딩'], 'quilted jacket': ['キルティングジャケット', '퀼팅 재킷'], 'coat': ['コート', '코트'],
+    'underwear': ['下着', '속옷'], 'socks': ['ソックス', '양말'], 'scarf': ['マフラー', '목도리'], 'knitted hat': ['ニット帽', '비니'],
+    'cap': ['キャップ', '캡 모자'], 'tie': ['ネクタイ', '넥타이'], 'belt': ['ベルト', '벨트'], 'watch': ['腕時計', '시계'],
+    'watch box': ['時計ケース', '시계 케이스'], 'sunglasses': ['サングラス', '선글라스'], 'glasses': ['メガネ', '안경'],
+    'bag': ['バッグ', '가방'], 'handbag': ['ハンドバッグ', '핸드백'], 'crossbody bag': ['ショルダーバッグ', '크로스백'],
+    'tote bag': ['トートバッグ', '토트백'], 'duffle bag': ['ボストンバッグ', '더플백'], 'backpack': ['リュック', '백팩'],
+    'wallet': ['財布', '지갑'], 'phone case': ['スマホケース', '휴대폰 케이스'], 'perfume': ['香水', '향수'],
+    'bracelet': ['ブレスレット', '팔찌'], 'bangle': ['バングル', '뱅글'], 'necklace': ['ネックレス', '목걸이'], 'ring': ['リング', '반지'],
+    'earrings': ['ピアス', '귀걸이'], 'jewelry': ['ジュエリー', '주얼리'], 'headband': ['ヘアバンド', '헤어밴드'],
+    'headphones': ['ヘッドホン', '헤드폰'], 'decor': ['インテリア', '인테리어 소품'], 'sneakers': ['スニーカー', '스니커즈'],
+    'sneaker': ['スニーカー', '스니커즈'], 'leather sneakers': ['レザースニーカー', '가죽 스니커즈'],
+    'running sneakers': ['ランニングシューズ', '러닝화'], 'low-top sneakers': ['ローカットスニーカー', '로우탑 스니커즈'],
+    'high heel': ['ハイヒール', '하이힐'], 'slide': ['サンダル', '슬리퍼'], 'slipper': ['スリッパ', '슬리퍼'],
+    'boots': ['ブーツ', '부츠'], 'beanie': ['ニット帽', '비니'], 'gloves': ['手袋', '장갑'], 'swim shorts': ['スイムショーツ', '수영 반바지'],
+    'sandals': ['サンダル', '샌들'], 'loafers': ['ローファー', '로퍼'], 'pillow': ['クッション', '쿠션'], 'blanket': ['ブランケット', '담요'],
+    'windbreaker': ['ウインドブレーカー', '바람막이'],
+  };
+  JK['long sleeve'] = JK['long sleeves']; JK['zip hoodie'] = JK['zipper hoodie']; JK['hoodies'] = JK['hoodie'];
+  if (window.NAMES_PLUS) Object.assign(JK, {
+    'suit': JK['set'], 'knitted hat': JK['beanie'], 'puffers': JK['down jacket'], 'warm': JK['down jacket'],
+    'cardigan': ['カーディガン', '가디건'], 'eyeglasses': ['メガネ', '안경'], 'track pants': ['トラックパンツ', '트랙 팬츠'],
+    'shoulder bag': ['ショルダーバッグ', '숄더백'], 'accessory': ['アクセサリー', '액세서리'], 'hair styler': ['ヘアアイロン', '고데기'],
+    'mat': ['マット', '매트'], 'figurine': ['フィギュア', '피규어'], 'luggage': ['スーツケース', '캐리어'], 'building blocks': ['ブロック', '블록'],
+  });
+  Object.keys(JK).forEach(k => { if (D[k]) D[k] = D[k].concat(JK[k]); });
+  const VEST_JK_PUFFER = ['ダウンベスト', '패딩 조끼'], VEST_JK_TOP = ['タンクトップ', '민소매 티셔츠'];
   // "Vest": a padded sleeveless jacket among coats (Moncler, TNF), a tank top elsewhere (Alo)
-  const VEST_PUFFER = ['Doudoune sans manches', 'Chaleco acolchado', 'Colete acolchoado', 'Steppweste', 'Gilet imbottito', 'Bodywarmer', 'سترة بدون أكمام'];
-  const VEST_TOP    = ['Débardeur', 'Camiseta de tirantes', 'Regata', 'Tanktop', 'Canotta', 'Tanktop', 'قميص بدون أكمام'];
+  const VEST_PUFFER = ['Doudoune sans manches', 'Chaleco acolchado', 'Colete acolchoado', 'Steppweste', 'Gilet imbottito', 'Bodywarmer', 'سترة بدون أكمام'].concat(VEST_JK_PUFFER);
+  const VEST_TOP    = ['Débardeur', 'Camiseta de tirantes', 'Regata', 'Tanktop', 'Canotta', 'Tanktop', 'قميص بدون أكمام'].concat(VEST_JK_TOP);
 
   // name, brand, category from the data; fmt: the page's formatName (capitalises the brand like before)
   window.localName = function (name, brand, cat, fmt) {
