@@ -31,6 +31,8 @@
   form.addEventListener('submit', e => {
     e.preventDefault();
     form.querySelector('.home-news__msg').hidden = false;
+    const note = form.querySelector('.home-news__note');
+    if (note) note.hidden = true;   // the message takes its place
   });
 })();
 

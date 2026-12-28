@@ -7179,3 +7179,8 @@ html.at-bottom { background-color: #fff; }
 /* the Trustpilot line: never underlined, even on hover (user); a click still opens Trustpilot */
 .home-reviews__tp, .home-reviews__tp * { text-decoration: none !important; }
 .home-news__title { margin: 0; }
+/* reassurance line under the e-mail field (user), same spot as the « Bientôt disponible » message */
+.home-news__note { position: absolute; top: calc(100% + 6px); left: 18px; margin: 0; font-size: 12px; color: rgba(29, 29, 29, 0.5); }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .home-news__note { position: static; flex-basis: 100%; text-align: center; }
+}
