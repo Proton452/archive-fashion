@@ -15,7 +15,9 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function draw(list) {
     box.innerHTML = list.map(r => {
-      const photo = '<div class="home-review__photo"><img src="' + esc(r.media.src) + '" alt="" loading="lazy" decoding="async" draggable="false"></div>';
+      // Bunny serves it 1100 px wide (sharp on a phone's card), less for Safari to decode and shrink while scrolling
+      const src = r.media.src + (r.media.src.includes('b-cdn.net') ? '?width=1100&quality=82' : '');
+      const photo = '<div class="home-review__photo"><img src="' + esc(src) + '" alt="" loading="lazy" decoding="async" draggable="false"></div>';
       if (r.todo || !r.text) return '<article class="home-review home-review--photo is-pending">' + photo +
         '<div class="home-review__stars" aria-label="' + r.rating + '/5">' + '★'.repeat(r.rating) + '</div><p class="home-review__text" aria-hidden="true"><span class="home-review__bar"></span><span class="home-review__bar"></span><span class="home-review__bar home-review__bar--short"></span></p>' +
         '<footer class="home-review__foot" aria-hidden="true"><span class="home-review__bar home-review__bar--name"></span></footer></article>';
@@ -30,8 +32,16 @@
   fetch('/data/reviews.json').then(r => r.json()).then(d => {
     data = pick.map(f => d.reviews.find(r => r.media && r.media.src && r.media.src.endsWith('/' + f))).filter(Boolean);
     draw(data);
+    warm();
   }).catch(() => { box.closest('.home-reviews').hidden = true; });
   document.addEventListener('localechange', () => { if (data) draw(data); });
+  // Fetch and decode the photos ahead, once the page is loaded and quiet, so arriving at the reviews costs nothing
+  // (a very slight jolt was felt there in Safari, user 2026-12-29)
+  function warm() {
+    const go = () => box.querySelectorAll('img').forEach(img => { img.loading = 'eager'; if (img.decode) img.decode().catch(() => {}); });
+    const idle = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 3000 }) : setTimeout(go, 1500));
+    if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+  }
 })();
 
 /* E-mail sign-up (user 2026-12-28): sent to /api/newsletter (Brevo list). On success the button turns into a
