@@ -7346,3 +7346,24 @@ html.at-end .chat-bubble, html.at-end .back-to-top { opacity: 0 !important; poin
 @media (max-width: 380px) { .chat-teaser__text { white-space: normal; padding-top: 6px; padding-bottom: 6px; } }
 /* bottom of the page: the teaser goes with the chat button (js/home-end.js retires it for the visit) */
 html.at-end .chat-teaser { opacity: 0 !important; pointer-events: none !important; }
+
+/* Black strip on phones: the Trustpilot score instead of « Real photos before shipping » (user 2026-12-28: the
+   photos are already said by the 3-steps card and the « Photos » pills; the phone had no rating left at the top,
+   and a number is the stronger reassurance for a first visit). Short text there, « (750+ reviews) » on computers */
+.topbar__tp-short { display: none; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .topbar > .topbar__item:first-child, .topbar > .topbar__item:first-child + .topbar__sep { display: none; }
+  .topbar__tp, .topbar__sep--tp { display: inline-flex; }
+  .topbar__tp-long { display: none; }
+  .topbar__tp-short { display: inline; }
+  .topbar__tp { gap: 5px; white-space: nowrap; }
+  .topbar__stars { font-size: 11px; letter-spacing: 0.5px; }
+}
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  /* one star on phones (5 stars + « Lovegobuy sur Trustpilot » + « Comment commander » ran ~20 px past a 390 px screen) */
+  .topbar__stars { font-size: 0; letter-spacing: 0; }
+  .topbar__stars::before { content: '★'; font-size: 12px; }
+  .topbar { gap: 10px; }
+}
+@media (max-width: 374px) { .topbar { font-size: 12px; gap: 8px; } .topbar__tp { gap: 4px; } }
+@media (max-width: 340px) { .topbar { font-size: 11px; gap: 7px; } }

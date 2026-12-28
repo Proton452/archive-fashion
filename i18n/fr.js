@@ -459,5 +459,6 @@ window.I18N_DICT = {
  // /mockup1 (v1 Grok top bar and nav button), 2026-12-27
  "Real photos before shipping": "Vraies photos avant l'envoi",
  "Lovegobuy on Trustpilot (750+ reviews)": "Lovegobuy sur Trustpilot (+750 avis)",
+ "Lovegobuy on Trustpilot": "Lovegobuy sur Trustpilot",
  "500€ coupons": "500 € de coupons",
 };

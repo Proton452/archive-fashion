@@ -452,6 +452,7 @@ window.I18N_DICT = {
  "Sending…": "送信中…",
  "Real photos before shipping": "発送前に実物写真",
  "Lovegobuy on Trustpilot (750+ reviews)": "Trustpilot の Lovegobuy（750件以上のレビュー）",
+ "Lovegobuy on Trustpilot": "Trustpilot の Lovegobuy",
  "500€ coupons": "500€のクーポン",
  "Men / Women": "メンズ / レディース",
  "Join the Discord": "Discord に参加",

@@ -452,6 +452,7 @@ window.I18N_DICT = {
  "Sending…": "보내는 중…",
  "Real photos before shipping": "발송 전 실물 사진",
  "Lovegobuy on Trustpilot (750+ reviews)": "Trustpilot의 Lovegobuy (리뷰 750개 이상)",
+ "Lovegobuy on Trustpilot": "Trustpilot의 Lovegobuy",
  "500€ coupons": "500€ 쿠폰",
  "Men / Women": "남성 / 여성",
  "Join the Discord": "Discord 참여하기",
