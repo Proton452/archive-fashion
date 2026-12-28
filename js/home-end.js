@@ -109,7 +109,15 @@
   let ticking = false;
   const check = () => {
     ticking = false;
-    document.documentElement.classList.toggle('at-end', cta.getBoundingClientRect().top < window.innerHeight - 120);
+    const end = cta.getBoundingClientRect().top < window.innerHeight - 120;
+    document.documentElement.classList.toggle('at-end', end);
+    // Reaching the sign-up box retires « Need help ordering? » for this visit (Grok / user 2026-12-28): back up
+    // in the catalogue only the chat button returns. Same flag as its × (js/chat.js DISMISSED_KEY), no event sent
+    if (end) {
+      try { sessionStorage.setItem('lgf-chat-teaser-off', '1'); } catch (e) {}
+      const tz = document.querySelector('.chat-teaser');
+      if (tz) { tz.classList.remove('is-visible'); setTimeout(() => tz.remove(), 250); }
+    }
   };
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
   window.addEventListener('resize', check);

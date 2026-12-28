@@ -7336,3 +7336,13 @@ html.at-end .chat-bubble, html.at-end .back-to-top { opacity: 0 !important; poin
 /* Steps card button without its arrow (user 2026-12-28: a red button needs none, it only took room); the grey
    « How it works → » text link keeps its arrow (it says the text is a link) */
 .steps-card__cta .btn-arrow { display: none !important; }
+
+/* « Besoin d'aide pour commander ? » like the rest of /mockup1 (user 2026-12-28): a pill (search, Category,
+   Sign up are pills; it was a 12 px rounded box), fine grey outline + soft shadow, as tall as a pill button */
+.chat-teaser { border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px #E5E5E5, 0 8px 24px -10px rgba(0, 0, 0, 0.22); }
+.chat-teaser__text { padding: 0 0.2rem 0 1.1rem; min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap; }
+.chat-teaser__close { width: 30px; height: 30px; margin-right: 7px; color: rgba(29, 29, 29, 0.4); }
+@media (hover: hover) { .chat-teaser__close:hover { background: #F5F5F5; color: var(--text); } }
+@media (max-width: 380px) { .chat-teaser__text { white-space: normal; padding-top: 6px; padding-bottom: 6px; } }
+/* bottom of the page: the teaser goes with the chat button (js/home-end.js retires it for the visit) */
+html.at-end .chat-teaser { opacity: 0 !important; pointer-events: none !important; }
