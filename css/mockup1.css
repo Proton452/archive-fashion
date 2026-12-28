@@ -7215,3 +7215,9 @@ html.at-bottom { background-color: #fff; }
    25 / 14), and on the phone on the cards' left edge like everything else (it was 6 px further in) */
 .football-notice { margin-top: -7px; margin-bottom: 16px; }
 @media (max-width: 768px) { .football-notice { padding: 0; margin-top: -5px; margin-bottom: 14px; } }
+
+/* Gap between « Un modèle précis en tête ? Rechercher » and « +30 000 commandes » (user 2026-12-28: too big):
+   112 → 72 px on computer, 88 → 56 px on the phone; still a bit more than between the end-of-page blocks (40-56 px),
+   so the catalogue and the end of the page stay apart */
+.collection { padding-bottom: 32px; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .collection { padding-bottom: 24px; } }
