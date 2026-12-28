@@ -457,4 +457,18 @@ window.I18N_DICT = {
  "Men / Women": "メンズ / レディース",
  "Join the Discord": "Discord に参加",
  "Collab": "コラボ",
+  // end-of-page FAQ in short points (2026-12-28)
+  "4.3/5 on Trustpilot, from more than 750 reviews": "<strong>Trustpilot で 4.3/5</strong>（750件以上のレビュー）",
+  "You order on their platform, they buy your items from the sellers": "彼らのプラットフォームで注文すると、販売者から商品を購入してくれます",
+  "They receive them in their warehouse and send you real photos before anything ships": "倉庫で受け取り、発送前に<strong>実物写真</strong>を送ってくれます",
+  "Run a trial parcel (about 15 CNY, around €2): you get the real weight and the right rate": "<strong>テスト小包</strong>（約15元、約2€）で実際の重さと正しい料金がわかります",
+  "Remove the boxes and group several items into one parcel at the warehouse": "<strong>箱を外し</strong>、倉庫で複数の商品を1つの小包にまとめましょう",
+  "Apply your shipping coupons": "<strong>送料クーポン</strong>を使いましょう",
+  "Yes: your items reach the warehouse in 2 to 5 days": "はい：商品は<strong>2〜5日</strong>で倉庫に届きます",
+  "Lovegobuy takes real photos of them, you check them before paying for shipping": "Lovegobuy が<strong>実物写真</strong>を撮影し、送料を払う前に確認できます",
+  "A detail or a size isn't right? You can ask for an exchange or a return": "細部やサイズが合わない？<strong>交換または返品</strong>を依頼できます",
+  "2 to 5 days to the warehouse": "倉庫まで<strong>2〜5日</strong>",
+  "Then about 1 to 2 weeks to your home, depending on the shipping line you choose": "その後、選んだ配送ラインにより約<strong>1〜2週間</strong>でお届け",
+  "A tracking number to follow your parcel at every step": "各段階で追跡できる<strong>追跡番号</strong>付き",
+  "Tip: for each order, create a new account via our link to get the bonuses again": "ヒント：注文のたびに<a href=\"https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED\" target=\"_blank\" rel=\"noopener noreferrer\">私たちのリンク</a>から新しいアカウントを作ると、特典をもう一度受け取れます。",
 };

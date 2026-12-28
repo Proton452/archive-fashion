@@ -457,4 +457,18 @@ window.I18N_DICT = {
  "Men / Women": "남성 / 여성",
  "Join the Discord": "Discord 참여하기",
  "Collab": "콜라보",
+  // end-of-page FAQ in short points (2026-12-28)
+  "4.3/5 on Trustpilot, from more than 750 reviews": "<strong>Trustpilot 4.3/5</strong>, 750개 이상의 리뷰",
+  "You order on their platform, they buy your items from the sellers": "그들의 플랫폼에서 주문하면 판매자에게서 상품을 구매해 줍니다",
+  "They receive them in their warehouse and send you real photos before anything ships": "창고에서 받아 발송 전에 <strong>실제 사진</strong>을 보내 줍니다",
+  "Run a trial parcel (about 15 CNY, around €2): you get the real weight and the right rate": "<strong>테스트 소포</strong>(약 15위안, 약 2€)로 실제 무게와 정확한 요금을 알 수 있어요",
+  "Remove the boxes and group several items into one parcel at the warehouse": "<strong>박스를 빼고</strong> 창고에서 여러 상품을 한 소포로 묶으세요",
+  "Apply your shipping coupons": "<strong>배송 쿠폰</strong>을 적용하세요",
+  "Yes: your items reach the warehouse in 2 to 5 days": "네: 상품은 <strong>2~5일</strong> 안에 창고에 도착해요",
+  "Lovegobuy takes real photos of them, you check them before paying for shipping": "Lovegobuy가 <strong>실제 사진</strong>을 찍고, 배송비를 내기 전에 확인할 수 있어요",
+  "A detail or a size isn't right? You can ask for an exchange or a return": "디테일이나 사이즈가 맞지 않나요? <strong>교환이나 반품</strong>을 요청할 수 있어요",
+  "2 to 5 days to the warehouse": "창고까지 <strong>2~5일</strong>",
+  "Then about 1 to 2 weeks to your home, depending on the shipping line you choose": "이후 선택한 배송 라인에 따라 약 <strong>1~2주</strong> 후 도착",
+  "A tracking number to follow your parcel at every step": "모든 단계를 확인할 수 있는 <strong>운송장 번호</strong>",
+  "Tip: for each order, create a new account via our link to get the bonuses again": "팁: 주문할 때마다 <a href=\"https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED\" target=\"_blank\" rel=\"noopener noreferrer\">저희 링크</a>로 새 계정을 만들면 혜택을 다시 받을 수 있어요",
 };

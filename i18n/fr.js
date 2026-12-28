@@ -461,4 +461,18 @@ window.I18N_DICT = {
  "Lovegobuy on Trustpilot (750+ reviews)": "Lovegobuy sur Trustpilot (+750 avis)",
  "Lovegobuy on Trustpilot": "Lovegobuy sur Trustpilot",
  "500€ coupons": "500 € de coupons",
+  // end-of-page FAQ in short points (2026-12-28)
+  "4.3/5 on Trustpilot, from more than 750 reviews": "<strong>4,3/5 sur Trustpilot</strong>, d'après plus de 750 avis",
+  "You order on their platform, they buy your items from the sellers": "Tu commandes sur leur plateforme, ils achètent tes articles auprès des vendeurs",
+  "They receive them in their warehouse and send you real photos before anything ships": "Ils les réceptionnent dans leur entrepôt et t'envoient de <strong>vraies photos</strong> avant toute expédition",
+  "Run a trial parcel (about 15 CNY, around €2): you get the real weight and the right rate": "Lance un <strong>colis d'essai</strong> (environ 15 CNY, soit à peu près 2 €) : tu as le vrai poids et le bon tarif",
+  "Remove the boxes and group several items into one parcel at the warehouse": "<strong>Retire les boîtes</strong> et regroupe plusieurs articles en un seul colis à l'entrepôt",
+  "Apply your shipping coupons": "Applique tes <strong>coupons livraison</strong>",
+  "Yes: your items reach the warehouse in 2 to 5 days": "Oui : tes articles arrivent à l'entrepôt en <strong>2 à 5 jours</strong>",
+  "Lovegobuy takes real photos of them, you check them before paying for shipping": "Lovegobuy en prend de <strong>vraies photos</strong>, tu les vérifies avant de payer la livraison",
+  "A detail or a size isn't right? You can ask for an exchange or a return": "Un détail ou une taille ne convient pas ? Tu peux demander un <strong>échange ou un retour</strong>",
+  "2 to 5 days to the warehouse": "<strong>2 à 5 jours</strong> jusqu'à l'entrepôt",
+  "Then about 1 to 2 weeks to your home, depending on the shipping line you choose": "Puis environ <strong>1 à 2 semaines</strong> jusqu'à chez toi, selon la ligne choisie",
+  "A tracking number to follow your parcel at every step": "Un <strong>numéro de suivi</strong> pour suivre ton colis à chaque étape",
+  "Tip: for each order, create a new account via our link to get the bonuses again": "Astuce : à chaque commande, recrée un compte via <a href=\"https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED\" target=\"_blank\" rel=\"noopener noreferrer\">notre lien</a> pour retoucher les bonus",
 };

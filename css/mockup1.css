@@ -7400,3 +7400,15 @@ html.at-foot.nav-hidden:not(.chat-open) .tabbar { transform: none; opacity: 1; v
 }
 .collection:has(.load-more.has-peek) { --peek-h: 130px; }
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .collection:has(.load-more.has-peek) { --peek-h: 84px; } }
+
+/* End-of-page FAQ answers in short points (user 2026-12-28: the paragraphs made big blocks on phones, nobody wants
+   to read them): one idea per line, the key fact in black, a small grey dot, text aligned with the question */
+.home-faq .faq-item__a { padding: 0 2px; }
+.home-faq__points { list-style: none; margin: 0; padding: 0 0 18px; display: flex; flex-direction: column; gap: 9px; }
+.home-faq__points li { position: relative; padding-inline-start: 16px; font-size: 14.5px; line-height: 1.5; color: rgba(29, 29, 29, 0.7); }
+.home-faq__points li::before { content: ''; position: absolute; inset-inline-start: 2px; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: rgba(29, 29, 29, 0.3); }
+.home-faq__points strong { font-weight: 600; color: var(--text); }
+.home-faq__points .tip-again { margin-top: 3px; padding: 10px 12px; border-radius: 10px; background: #F5F5F5; font-size: 13.5px; }
+.home-faq__points .tip-again::before { display: none; }
+.home-faq__points a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.home-faq__points { max-width: 760px; }   /* computers: the tip box no longer runs across the whole page */
