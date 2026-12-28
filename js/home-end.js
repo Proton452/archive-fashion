@@ -13,7 +13,7 @@
       if (/^".*"$/.test(text)) text = '« ' + text.slice(1, -1) + ' »';
       return '<article class="home-review"><div class="home-review__stars" aria-label="' + r.rating + '/5">' + '★'.repeat(r.rating) +
         '</div><p class="home-review__text">' + esc(text) + '</p><footer class="home-review__foot"><strong>' + esc(r.name) + '</strong>' +
-        flag + '<span class="home-review__country">' + esc(t(r.country)) + '</span><span class="home-review__src">' + esc(t('Trustpilot review')) + '</span></footer></article>';
+        flag + '</footer></article>';   // name + flag only (user: the flag already says the country; no « Avis Trustpilot »)
     }).join('');
   }
   let data = null;
