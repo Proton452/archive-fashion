@@ -5,7 +5,7 @@
   if (!box) return;
   // The three customer photos chosen by the user (2026-12-28: avis 10, avis 14, avis 3, in this order, on Bunny):
   // photo on top of each card; until the Trustpilot text of that review is pasted into data/reviews.json
-  // (verbatim, "todo" removed), the stars / text / name stay grey placeholders (never invented text)
+  // (verbatim, "todo" removed), the text / name stay grey placeholders (stars shown: 5/5 for all three, user 2026-12-28) (never invented text)
   const PICK = ['avis-10.webp', 'avis-14b.webp', 'avis-3.webp'];
   const t = s => (window.t ? window.t(s) : s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -13,7 +13,7 @@
     box.innerHTML = list.map(r => {
       const photo = '<div class="home-review__photo"><img src="' + esc(r.media.src) + '" alt="" loading="lazy" draggable="false"></div>';
       if (r.todo || !r.text) return '<article class="home-review home-review--photo is-pending">' + photo +
-        '<div class="home-review__stars" aria-hidden="true">★★★★★</div><p class="home-review__text" aria-hidden="true"><span class="home-review__bar"></span><span class="home-review__bar"></span><span class="home-review__bar home-review__bar--short"></span></p>' +
+        '<div class="home-review__stars" aria-label="' + r.rating + '/5">' + '★'.repeat(r.rating) + '</div><p class="home-review__text" aria-hidden="true"><span class="home-review__bar"></span><span class="home-review__bar"></span><span class="home-review__bar home-review__bar--short"></span></p>' +
         '<footer class="home-review__foot" aria-hidden="true"><span class="home-review__bar home-review__bar--name"></span></footer></article>';
       let text = t(r.text).trim();   // the reviews carry their own quotes ("…" in English, « … » once translated)
       if (/^".*"$/.test(text)) text = '« ' + text.slice(1, -1) + ' »';
