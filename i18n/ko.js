@@ -470,5 +470,5 @@ window.I18N_DICT = {
   "2 to 5 days to the warehouse": "창고까지 <strong>2~5일</strong>",
   "Then about 1 to 2 weeks to your home, depending on the shipping line you choose": "이후 선택한 배송 라인에 따라 약 <strong>1~2주</strong> 후 도착",
   "A tracking number to follow your parcel at every step": "모든 단계를 확인할 수 있는 <strong>운송장 번호</strong>",
-  "Tip: for each order, create a new account via our link to get the bonuses again": "팁: 주문할 때마다 <a href=\"https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED\" target=\"_blank\" rel=\"noopener noreferrer\">저희 링크</a>로 새 계정을 만들면 혜택을 다시 받을 수 있어요",
+  "Tip: for each order, create a new account via our exclusive link to get the bonuses again": "팁: 주문할 때마다 <a href=\"https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED\" target=\"_blank\" rel=\"noopener noreferrer\">저희 전용 링크</a>로 새 계정을 만들면 혜택을 다시 받을 수 있어요",
 };

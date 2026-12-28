@@ -474,5 +474,5 @@ window.I18N_DICT = {
   "2 to 5 days to the warehouse": "<strong>2 à 5 jours</strong> jusqu'à l'entrepôt",
   "Then about 1 to 2 weeks to your home, depending on the shipping line you choose": "Puis environ <strong>1 à 2 semaines</strong> jusqu'à chez toi, selon la ligne choisie",
   "A tracking number to follow your parcel at every step": "Un <strong>numéro de suivi</strong> pour suivre ton colis à chaque étape",
-  "Tip: for each order, create a new account via our link to get the bonuses again": "Astuce : à chaque commande, recrée un compte via <a href=\"https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED\" target=\"_blank\" rel=\"noopener noreferrer\">notre lien</a> pour retoucher les bonus",
+  "Tip: for each order, create a new account via our exclusive link to get the bonuses again": "Astuce : à chaque commande, recrée un compte via <a href=\"https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED\" target=\"_blank\" rel=\"noopener noreferrer\">notre lien exclusif</a> pour retoucher les bonus",
 };
