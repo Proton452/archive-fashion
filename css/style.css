@@ -7452,3 +7452,10 @@ html.vt-keep #catTabs, html.from-switch #catTabs { view-transition-name: shop-ta
 @media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
   .nav__link.is-active-page { font-weight: 500; }
 }
+/* Men <-> Women: nothing grows or slides during the page change (user 2026-12-28: « ça fait le truc d'agrandissement »).
+   The kept parts (logo, bar, tabs, search, bottom bar) snap to their place at once: their boxes animated from the old
+   page's size / place (logo still shrunk after scrolling, Safari's address bar changing the screen height…) and
+   looked like a zoom. Only the page content cross-fades */
+html.from-switch::view-transition-group(*) { animation: none !important; }
+html.from-switch::view-transition-old(root) { animation-duration: 0.18s; }
+html.from-switch::view-transition-new(root) { animation-duration: 0.18s; }
