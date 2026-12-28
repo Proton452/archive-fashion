@@ -7250,3 +7250,25 @@ main input:focus { -webkit-user-select: text !important; user-select: text !impo
    green was the only extra colour on the page) */
 .home-review__stars, .home-reviews__star { color: #454545; }
 .home-reviews__star { color: var(--text); }   /* same black as « 4,3 sur Trustpilot » right after it (user 2026-12-28) */
+
+/* End of the page on the catalogue's edges (user 2026-12-28: everything on the grid). It was 1120 px centred
+   (160–1280 at 1440 px) while the cards and the footer logo start at 72 px */
+.home-end { max-width: var(--max-w); width: 100%; box-sizing: border-box; padding-left: var(--pad-x); padding-right: var(--pad-x); }
+@media (min-width: 1441px) { .home-end { max-width: none; } }
+
+/* « A specific model in mind? Search »: « Search » was black semibold, too dark next to the grey line (user) */
+.load-more__search { font-weight: 500; color: rgba(29, 29, 29, 0.78); text-decoration-color: rgba(29, 29, 29, 0.3); }
+@media (hover: hover) { .load-more__search:hover { color: var(--text); text-decoration-color: currentColor; text-decoration-thickness: 1px; } }
+
+/* Round buttons (chat, back to top) fade out at the very end of the page, where they covered the sign-up box,
+   the collab line and the footer (html.at-end, js/home-end.js) */
+.chat-bubble, .back-to-top { transition: opacity 0.25s ease, transform 0.25s ease; }
+html.at-end .chat-bubble, html.at-end .back-to-top { opacity: 0 !important; pointer-events: none !important; transform: scale(0.9); }
+/* Wide screens: the catalogue goes past 1440 px (aligned on the search bar), the footer does too now, so the
+   logo stays on the same edge as the cards and the end of the page */
+@media (min-width: 1441px) { .footer__inner { max-width: none; } }
+/* Phones: boxes on the product cards' edges (10 px); texts keep the bars' 16 px edge */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .home-cta { margin-left: calc(10px - var(--pad-x)); margin-right: calc(10px - var(--pad-x)); }
+  .home-reviews__grid { padding-left: 10px; padding-right: 10px; scroll-padding-left: 10px; }
+}

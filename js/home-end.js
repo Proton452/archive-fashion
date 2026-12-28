@@ -100,3 +100,18 @@
     before = null;
   });
 })();
+
+/* Round buttons hidden at the very end of the page (user 2026-12-28): html.at-end once the sign-up box reaches
+   the lower part of the screen (css/mockup1.css); they come back when scrolling up */
+(function () {
+  const cta = document.querySelector('.home-cta');
+  if (!cta) return;
+  let ticking = false;
+  const check = () => {
+    ticking = false;
+    document.documentElement.classList.toggle('at-end', cta.getBoundingClientRect().top < window.innerHeight - 120);
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
+  window.addEventListener('resize', check);
+  check();
+})();
