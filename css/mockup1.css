@@ -7206,4 +7206,4 @@ html.at-bottom { background-color: #fff; }
 .home-review__text { flex: 0 0 auto; margin: 12px 0 14px; }
 .home-review__foot { padding-top: 0; border-top: 0; }
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .home-review { padding: 18px 20px; } }
-.home-reviews__grid { align-items: start; }   /* each card its own height: stretched to the longest, the short ones had a hole */
+.home-reviews__grid { align-items: stretch; }   /* all cards the same height (user 2026-12-28), name right under the text */
