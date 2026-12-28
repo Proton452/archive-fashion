@@ -42,8 +42,8 @@ async function toSysteme(apiKey, email, locale) {
     const t = await fetch(base + '/contacts/' + id + '/tags', { method: 'POST', headers: H, body: JSON.stringify({ tagId: tag }) });
     if (!t.ok && t.status !== 422) throw new Error('tag ' + t.status);
   }
-  // Language tag (user 2026-12-28: one newsletter in French, one in English for the others…): « Langue FR »,
-  // « Langue EN »… from the site language of the visitor, created in systeme.io the first time it's needed.
+  // Language tag (user 2026-12-28: one newsletter in French, one in English for the others…): « FR »,
+  // « EN »… from the site language of the visitor, created in systeme.io the first time it's needed.
   // Best effort: a failure here never fails the sign-up
   if (id) {
     try {
@@ -52,9 +52,9 @@ async function toSysteme(apiKey, email, locale) {
     } catch (e) { console.error('systeme.io lang tag', e && e.message); }
   }
 }
-const TAG_IDS = {};   // « Langue FR » → id, per server instance
+const TAG_IDS = {};   // « FR » → id, per server instance
 async function langTag(base, H, lang) {
-  const name = 'Langue ' + lang.toUpperCase();
+  const name = lang.toUpperCase();   // just « FR », « EN »… (user: « Langue » adds nothing)
   if (TAG_IDS[name]) return TAG_IDS[name];
   let after = '';
   for (let page = 0; page < 10; page++) {   // list the account's tags (100 a page)
