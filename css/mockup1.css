@@ -7298,3 +7298,10 @@ html.at-end .chat-bubble, html.at-end .back-to-top { opacity: 0 !important; poin
   /* « € ⇅ » (as on the main site): the arrow alone didn't say sort by what; the symbol follows the currency (data-cur, main.js) */
   .toolbar__sort::before { content: attr(data-cur); order: -2; font-size: 14px; font-weight: 600; line-height: 1; }
 }
+
+/* Phones: the Photos window and the chat rise from the bottom and touch it: bottom corners square, like iOS
+   sheets (rounded, they left two grey notches against the screen's edge, user 2026-12-28) */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .photos-sheet, .chat-panel { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+  .chat-panel { border-left: 0; border-right: 0; border-bottom: 0; }   /* full width: the grey 1 px line ran down both screen edges */
+}
