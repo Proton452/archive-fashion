@@ -81,7 +81,6 @@ img {
 button { background: none; border: none; cursor: pointer; font-family: inherit; }
 a { text-decoration: none; color: inherit; }
 
-::selection { background: rgba(235, 45, 42, 0.55); color: #fff; }
 
 /* Page scrollbar: visible enough to grab on a long catalog, still discreet */
 /* Firefox only: in Chrome these standard properties would override the styles below */
@@ -7375,9 +7374,7 @@ html.at-end .chat-teaser { opacity: 0 !important; pointer-events: none !importan
   .footer { padding-bottom: 20px; }
 }
 
-/* Selected text (copying): a light Lovio tint, the text stays its own colour (user 2026-12-28: the 55 % red with
-   white letters looked loud and read badly) */
-::selection { background: rgba(235, 45, 42, 0.16); color: inherit; }
+/* Selected text: the browser's own colour (user 2026-12-28, after a pink tint: red stays for the important actions) */
 
 /* Photos window: no light line around the pictures (user 2026-12-28). (1) the window's 1 px grey ring ran along
    the big, often dark, photo as a thin white line: the backdrop already sets the white window apart, the soft
