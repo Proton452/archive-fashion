@@ -263,7 +263,7 @@ window.I18N_DICT = {
  "See the whole catalogue": "Voir tout le catalogue",
  "A specific model in mind?": "Un modèle précis en tête ?",
  "Search": "Rechercher",
- "They ordered via Lovegobuy": "Ils ont commandé via Lovegobuy",
+ "They order through Lovio": "Ils passent par Lovio",
  "4.3 on Trustpilot · Lovegobuy · 750+ reviews": "<strong>4,3 sur Trustpilot</strong> · Lovegobuy · +750 avis",
  "4.3 on Trustpilot (Lovegobuy · 750+ reviews)": "4,3 sur Trustpilot (Lovegobuy · +750 avis)",
  "Real QC photos": "Vraies photos avant l'envoi",

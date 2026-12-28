@@ -263,7 +263,7 @@ window.I18N_DICT = {
  "See the whole catalogue": "カタログをすべて見る",
  "A specific model in mind?": "探しているモデルがある？",
  "Search": "検索",
- "They ordered via Lovegobuy": "Lovegobuy で注文した人たちの声",
+ "They order through Lovio": "みんなLovioから注文しています",
  "4.3 on Trustpilot · Lovegobuy · 750+ reviews": "<strong>Trustpilot で4.3</strong> · Lovegobuy · 750件以上のレビュー",
  "4.3 on Trustpilot (Lovegobuy · 750+ reviews)": "Trustpilot で4.3（Lovegobuy · 750件以上のレビュー）",
  "Real QC photos": "発送前に実物写真",
