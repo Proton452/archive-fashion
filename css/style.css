@@ -7324,8 +7324,10 @@ html.at-end .chat-bubble, html.at-end .back-to-top { opacity: 0 !important; poin
     content: ''; position: absolute; inset: 0; z-index: -1; background: #F5F5F5; border-radius: var(--phone-photo-r, 8px);
   }
   .collection__grid > .steps-card .steps-card__eyebrow,
-  .collection__grid > .steps-card .steps-card__proof,
-  .collection__grid > .steps-card .btn-two__sub { display: none; }
+  .collection__grid > .steps-card .steps-card__proof { display: none; }
+  /* the button's « €500 shipping coupons » line is back (user 2026-12-28), on one line, small: measured inside the
+     square at 360-430 px in every language */
+  .collection__grid > .steps-card .btn-two__sub { display: block; white-space: nowrap; font-size: 10px; }
   .collection__grid > .steps-card .steps-card__more {
     display: inline-flex; position: absolute; top: calc(100% + 10px); left: 4px; right: auto; margin: 0; justify-content: flex-start;
   }
