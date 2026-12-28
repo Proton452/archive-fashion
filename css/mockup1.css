@@ -7221,3 +7221,12 @@ html.at-bottom { background-color: #fff; }
    so the catalogue and the end of the page stay apart */
 .collection { padding-bottom: 32px; }
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .collection { padding-bottom: 24px; } }
+
+/* Copying (user 2026-12-28: « on peut copier que les trucs pertinents »): nothing in the page can be highlighted
+   (titles, catalogue, hints, buttons, footer…) except the texts someone may really want to keep or paste:
+   the review quotes, the FAQ answers and the sign-up offer text (with its link) */
+main, main *, .collab-strip, .collab-strip * { -webkit-user-select: none !important; user-select: none !important; }
+.home-review__text, .home-faq .faq-item__a, .home-faq .faq-item__a *, .home-cta__sub, .home-cta__sub *, .home-cta__again {
+  -webkit-user-select: text !important; user-select: text !important;
+}
+main input:focus { -webkit-user-select: text !important; user-select: text !important; }
