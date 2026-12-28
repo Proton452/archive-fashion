@@ -7395,7 +7395,8 @@ html.at-foot.nav-hidden:not(.chat-open) .tabbar { transform: none; opacity: 1; v
 /* « See more »: the next row peeks out under the button and fades to white (js/main.js LOAD_MORE_PEEK, user
    2026-12-28): the list visibly goes on, nobody takes the button for the end of the catalogue */
 .collection__grid { --peek-h: 130px; }
-@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .collection__grid { --peek-h: 84px; } }
+/* phones: 104 px (84 showed little more than grey and the heart, 120 proposed; the user chose in between, 2026-12-28) */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .collection__grid { --peek-h: 104px; } }
 .collection__grid > .product-card.is-peek { height: var(--peek-h); overflow: hidden; pointer-events: none; }
 .load-more.has-peek {
   position: relative; z-index: 2; margin-top: calc(-1 * var(--peek-h, 84px));
@@ -7403,7 +7404,7 @@ html.at-foot.nav-hidden:not(.chat-open) .tabbar { transform: none; opacity: 1; v
   background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff calc(var(--peek-h, 84px) - 34px));
 }
 .collection:has(.load-more.has-peek) { --peek-h: 130px; }
-@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .collection:has(.load-more.has-peek) { --peek-h: 84px; } }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .collection:has(.load-more.has-peek) { --peek-h: 104px; } }
 
 /* Pages without the catalogue (Reviews, FAQ, How to order…): no search bar in the nav to push the profile icon and
    « Sign up » to the right, so the button sat on the centred logo; both go to the right like on the catalogue */
