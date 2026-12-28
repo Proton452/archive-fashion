@@ -93,6 +93,7 @@
   <link rel="preconnect" href="https://img.theqcbook.com">
   <link rel="preconnect" href="https://photostore.b-cdn.net">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/lovio-mark-132.png" as="image" fetchpriority="high">   <!-- logo heart ready before the page shows (it was missing for ~0.1 s on Men <-> Women) -->
   <link rel="stylesheet" href="css/style.css?v=206">
   <script>/* Arrived with the Men / Women switch: keep the switch still and only fade the hero in (js/gender-switch.js sets the flag) */
     try { if (sessionStorage.getItem('gender-switch')) { sessionStorage.removeItem('gender-switch'); document.documentElement.classList.add('from-switch'); } } catch (e) {}
@@ -122,7 +123,7 @@
       <span class="topbar__sep topbar__sep--tp" aria-hidden="true"></span>
       <a class="topbar__link" href="/how-to-order"><span>How to order</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
-    <a href="/" class="nav__brand" aria-label="Lovio"><img class="nav__brand-logo" src="/assets/lovio-mark-132.png" alt="" width="51" height="44" aria-hidden="true"><svg class="lovio-word nav__brand-word" viewBox="0 0 172.48 49.19" width="172.48" height="49.19" aria-hidden="true" focusable="false"><use href="#lovio"/></svg></a>
+    <a href="/" class="nav__brand" aria-label="Lovio"><img class="nav__brand-logo" src="/assets/lovio-mark-132.png" decoding="sync" fetchpriority="high" alt="" width="51" height="44" aria-hidden="true"><svg class="lovio-word nav__brand-word" viewBox="0 0 172.48 49.19" width="172.48" height="49.19" aria-hidden="true" focusable="false"><use href="#lovio"/></svg></a>
 
     <div class="nav__center">
       <div class="nav__pill">
