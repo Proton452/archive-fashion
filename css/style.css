@@ -7422,3 +7422,5 @@ html.at-foot.nav-hidden:not(.chat-open) .tabbar { transform: none; opacity: 1; v
 .home-faq__points strong { font-weight: inherit; color: inherit; }
 /* « via our exclusive link » made the line longer: no lone last word (« offert ») */
 .home-cta__sub { max-width: 680px; text-wrap: balance; }
+/* The FAQ tip as a plain line like Apple's help pages (user 2026-12-28: the grey box wasn't Apple-like) */
+.home-faq__points .tip-again { margin-top: 2px; padding: 0; border-radius: 0; background: none; font-size: 14.5px; }
