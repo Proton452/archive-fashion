@@ -63,6 +63,9 @@
       media = '<button type="button" class="review-card__photo review-card__photo--zoom" data-src="' + esc(r.media.src) + '" aria-label="' + esc(t('Enlarge photo')) + '">' +
         '<img src="' + esc(r.media.src) + '" alt="' + esc(r.media.alt || '') + '" loading="lazy"></button>';
     }
+    if (!isReal(r)) return '<div class="review-card review-card--pending">' + media +
+      '<div class="review-card__stars review-card__pending" aria-hidden="true">★★★★★</div><p class="review-card__text review-card__pending" aria-hidden="true">…</p>' +
+      '<div class="review-card__author review-card__pending" aria-hidden="true"><strong>…</strong></div></div>';
     return '<div class="review-card' + (media ? '' : ' review-card--text') + '">' + media +
       '<div class="review-card__stars">' + stars(r.rating) + '</div>' +
       '<p class="review-card__text">' + esc(t(r.text)) + '</p>' + (media ? '' : '<button type="button" class="review-card__more" hidden>' + esc(t('Read more')) + '</button>') + author(r) + '</div>';
@@ -81,7 +84,9 @@
   let data = [];
   function render() {
     if (wall) {
-      const media = data.filter(r => isReal(r) && r.type !== 'text');
+      // Photo / video reviews whose photo is there but whose Trustpilot text isn't pasted yet: the photo
+      // shows, with a grey "…" skeleton for the stars, text and name (never invented text)
+      const media = data.filter(r => (isReal(r) || (r.todo && r.media && (r.media.src || r.media.ytid))) && r.type !== 'text');
       const texts = data.filter(r => isReal(r) && r.type === 'text');
       const empty = Math.min(SKELETON_WALL, data.filter(r => !isReal(r) && r.type === 'text').length);
       const cell = html => html;   // plain grid now (cards in rows)
