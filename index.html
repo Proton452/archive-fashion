@@ -99,7 +99,7 @@
     try { if (sessionStorage.getItem('gender-switch')) { sessionStorage.removeItem('gender-switch'); document.documentElement.classList.add('from-switch'); } } catch (e) {}
   </script>
   <script>/* Men <-> Women: one cross-fade from the old catalogue straight to the new one (no grey loading page between).
-     The old page's picture stays on top until the new first cards and their photos are ready (max 1.2 s), then fades */
+     The old page's picture stays on top until the new first cards and their photos are ready (max 0.9 s; « is-wait » = photos held back on purpose), then fades */
     (function () {
       var de = document.documentElement;
       if (!de.classList.contains('from-switch') || !de.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -120,10 +120,10 @@
             if (!grid || !grid.querySelector('.product-card')) return false;
             if (sh && sh.querySelector('.shelf--wait')) return false;
             var imgs = document.querySelectorAll('#shelves .product-card img, #productsGrid > .product-card img'), h = innerHeight;
-            for (var i = 0; i < imgs.length; i++) { var r = imgs[i].getBoundingClientRect(); if (r.top < h && r.bottom > 0 && r.width && !imgs[i].complete) return false; }
+            for (var i = 0; i < imgs.length; i++) { var r = imgs[i].getBoundingClientRect(); if (r.top < h && r.bottom > 0 && r.width && !imgs[i].complete && !imgs[i].classList.contains('is-wait')) return false; }
             return true;
           }
-          (function tick() { if (done) return; if (ready() || performance.now() - t0 > 1200) go(); else requestAnimationFrame(tick); })();
+          (function tick() { if (done) return; if (ready() || performance.now() - t0 > 900) go(); else requestAnimationFrame(tick); })();
         }).catch(function () {});
       });
     })();
