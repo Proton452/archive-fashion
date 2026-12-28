@@ -182,12 +182,13 @@
       if (!thumb) return;
       e.preventDefault();
       const cur = document.querySelector('.nav__link.is-active-page');
+      const line = slideLine(cur, a);   // computers: the line under the current link slides to the clicked one
       if (cur) cur.classList.remove('is-active-page');
       a.classList.add('is-active-page');
       placeThumb(true);
       // no visible pill (new design: the link is underlined, the line moves at once): open the page now,
       // waiting 0.3 s for nothing made Men <-> Women feel slow (user 2026-12-28)
-      const wait = matchMedia('(prefers-reduced-motion: reduce)').matches || !thumb.offsetWidth ? 0 : 300;
+      const wait = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : thumb.offsetWidth ? 300 : line ? 230 : 0;
       setTimeout(() => { location.href = a.getAttribute('href'); }, wait);   // with the creator code (/women/<code>), read now
     });
   });
@@ -217,6 +218,33 @@
   // here, then the page cross-fade carries it to its place on the next page, view-transition-name)
   const pill = document.querySelector('.nav__pill');
   let thumb = null;
+  // Computers (new design): the active link is underlined (css ::after). On click the line slides from the current
+  // link to the clicked one (0.22 s), then the page opens with the line already there (user 2026-12-28). A separate
+  // line in the bar does the slide (the links have no common box: .nav__pill is display: contents); the css line is hidden
+  // meanwhile (.nav.is-line-moving), the moved one stays until the page changes (same place as the new page's)
+  function slideLine(from, to) {
+    if (!from || !to || from === to || thumb.offsetWidth || matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+    const st = getComputedStyle(from, '::after');
+    if (st.content === 'none' || !parseFloat(st.height)) return null;
+    const inL = parseFloat(st.left) || 0, inR = parseFloat(st.right) || 0, h = parseFloat(st.height), b = parseFloat(st.bottom) || 0;
+    const nav = document.getElementById('nav');
+    if (!nav) return null;
+    const box = el => { const r = el.getBoundingClientRect(), n = nav.getBoundingClientRect(); return { x: r.left - n.left + inL, w: r.width - inL - inR, y: r.bottom - n.top - b - h }; };
+    const f = box(from);
+    const ln = document.createElement('span');
+    ln.className = 'nav__line';
+    ln.setAttribute('aria-hidden', 'true');
+    Object.assign(ln.style, { left: f.x + 'px', top: f.y + 'px', width: f.w + 'px', height: h + 'px', background: st.backgroundColor, borderRadius: st.borderRadius });
+    nav.appendChild(ln);   // inside the bar: it is in the bar's picture at the page change
+    nav.classList.add('is-line-moving');
+    requestAnimationFrame(() => {   // measured once the clicked link is the active one (its weight may change its width)
+      const t = box(to);
+      ln.animate([{ transform: 'none', width: f.w + 'px' }, { transform: 'translateX(' + (t.x - f.x) + 'px)', width: t.w + 'px' }],
+        { duration: 220, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' });
+    });
+    addEventListener('pageshow', e => { if (e.persisted) { ln.remove(); nav.classList.remove('is-line-moving'); } }, { once: true });
+    return ln;
+  }
   function placeThumb(animate) {
     const on = pill && pill.querySelector('.nav__link.is-active-page');
     if (!thumb || !on || !on.offsetWidth) { if (thumb) thumb.style.opacity = on ? '' : '0'; return; }
