@@ -47,7 +47,7 @@
     // only named in the top bar, and the Sign up button led there unannounced)
     const lgb = window.STEPS_LOVEGOBUY;
     li[0].textContent = t(lgb ? 'Create your Lovegobuy account' : 'Create your account');
-    li[1].textContent = t('Pick and pay for your item');
+    li[1].textContent = t(window.STEPS_PLURAL ? 'Pick and pay for your items' : 'Pick and pay for your item');   // plural on /mockup1 (user 2026-12-28: people buy several)
     // « Colis d'essai » (Rehearsal) on computers only: on phones it made step 3 three lines (user, 2026-12-21)
     li[2].innerHTML = '<span class="steps-card__long"></span><span class="steps-card__short"></span>';
     li[2].firstChild.textContent = t('Check the photos, then pay shipping with the "Rehearsal" option');

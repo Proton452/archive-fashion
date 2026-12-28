@@ -2,6 +2,7 @@
 window.I18N_DICT = {
  "First order?": "Primo ordine?",
  "Pick and pay for your item": "Scegli e paga l'articolo",
+ "Pick and pay for your items": "Scegli e paga gli articoli",
  "Check the photos, then pay shipping": "Guarda le foto e paga la spedizione",
  "Check the photos, then pay shipping with the \"Rehearsal\" option": "Guarda le foto e paga la spedizione con «Rehearsal»",
  "Your order in 3 steps": "Il tuo ordine in 3 passi",
