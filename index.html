@@ -145,8 +145,8 @@
             var grid = document.getElementById('productsGrid'), sh = document.getElementById('shelves');
             if (!grid || !grid.querySelector('.product-card')) return false;
             if (sh && sh.querySelector('.shelf--wait')) return false;
-            var imgs = document.querySelectorAll('#shelves .product-card img, #productsGrid > .product-card img'), h = innerHeight;
-            for (var i = 0; i < imgs.length; i++) { var r = imgs[i].getBoundingClientRect(); if (r.top < h && r.bottom > 0 && r.width && (!imgs[i].complete || imgs[i].classList.contains('is-wait'))) return false; }
+            var imgs = document.querySelectorAll('#shelves .product-card__image > img, #productsGrid > .product-card .product-card__image > img'), h = innerHeight;
+            for (var i = 0; i < imgs.length; i++) { var r = imgs[i].getBoundingClientRect(), tk = imgs[i].closest('.shelf__track'), c = tk ? tk.getBoundingClientRect() : { left: 0, right: innerWidth }; if (r.top < h && r.bottom > 0 && r.width && r.left < Math.min(c.right, innerWidth) - 1 && r.right > Math.max(c.left, 0) + 1 && (!imgs[i].complete || imgs[i].classList.contains('is-wait'))) return false; }
             return true;
           }
           (function tick() { if (done) return; if (ready() || performance.now() - t0 > 900) go(); else requestAnimationFrame(tick); })();
