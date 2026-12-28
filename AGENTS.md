@@ -48,7 +48,13 @@ archive-fashion/
 └── favicon.ico + assets/favicon-{32,48,192}.png, lovio-logo-{64,96}.png, apple-touch-icon.png  Icônes (cœur Lovio, ?v=4)
 ```
 
-## Design Lovio (branche dev) — fond à halo, verre façon iOS
+## Nouveau design en ligne (2026-12-28, demandé par l'utilisateur : « tout passer au design »)
+
+- /mockup1 est devenu la page d'accueil : `index.html` = mockup1.html sans `noindex`, avec js/analytics.js et Vercel Insights. `css/style.css` = copie de css/mockup1.css (+ règle « pages sans recherche » : icône profil et « Inscris-toi » poussés à droite). Les sections plus bas sur le halo rose, le verre et `js/halo.js` décrivent l'ANCIEN design (dernière version : git b0d8d4a ; copie double-clic « Site Lovio V3 » dans LGB).
+- Toutes les pages (Femme, Avis, FAQ, Comment commander, Légal, Collab, Merci) : bandeau noir `.topbar` (Trustpilot + Comment commander ›), bouton `nav__cta--v1`, plus de halo.js, pied de page `.footer__id`, script `.no-tip` (Chine / HK / Macao), `window.I18N_V`. Réglages des scripts partagés par drapeaux dans chaque page (`FAQ_IN_PROFILE`, `NAV_HIDE_ALL`, `NAMES_PLUS` ; catalogues : `LOAD_MORE*`, `QC_GRID`, `BUY_EXT_ICON`, `SHELF_NO_NUDGE`, `SEARCH_HINT`, `STEPS_*`).
+- Femme = même mise en page que Homme : recherche dans la barre sur ordi, « Tout » en 1er onglet, bouton « Voir plus » (24 téléphone / 40 ordi, rangée suivante en fondu : bloc copié de main.js dans women.js), fin de page `home-end` (avis, inscription, e-mail, FAQ ; js/reviews.js + js/home-end.js), FAQ en accordéon dans women.js.
+- /mockup1 reste la page de travail (mockup1.html + css/mockup1.css) : un changement validé là doit être recopié dans index.html / style.css (et Femme / autres pages si concerné).
+
 
 - Inspiré de Cinejoy (boutons iOS), BeatLink (barre flottante) et ScaleLab (`/Users/tdt/Documents/ScaleLab`, fond à halo de `components/BackdropCanvas.tsx`).
 - **Police** : SF Pro sur Apple, Inter (Google Fonts) ailleurs (`--sans`, `--display`). Plus de Poppins ni DM Serif.

@@ -7,11 +7,11 @@
 /* --- Design Tokens --- */
 :root {
   --bg:          #FFFFFF;
-  --bg-alt:      #FFF1F0;   /* pale pink, alternates with white (reviews, size guide) */
+  --bg-alt:      #F5F5F5;   /* mockup1: very pale grey instead of pale pink */
   --bg-card:     #FFFFFF;
   --bg-hover:    #F2F2F2;
-  --text:        #241B19;
-  --text-muted:  #6F6867;   /* warm grey, goes with the logo's black */
+  --text:        #1d1d1d;
+  --text-muted:  #6a6a6a;   /* warm grey, goes with the logo's black */
   --border:      #E5E5E5;
   --accent:      #EB2D2A;   /* Lovio red (logo heart) */
   --accent-dark: #D51715;   /* hover, shadows */
@@ -24,11 +24,11 @@
   --sans:    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
 
   /* Lovio design: light page under a red / pink halo (js/halo.js), glass surfaces */
-  --page:         #F7F5F5;
+  --page:         #FFFFFF;   /* mockup1: plain white page, no pink halo (v1 Grok) */
   --glass:        rgba(255, 255, 255, 0.62);
-  --glass-bar:    rgba(250, 248, 248, 0.72);
+  --glass-bar:    rgba(250, 250, 250, 0.72);
   --glass-blur:   saturate(180%) blur(20px);
-  --glass-edge:   inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(255,255,255,0.55), 0 0 0 0.5px rgba(0,0,0,0.08), 0 10px 28px -14px rgba(60,20,20,0.18);
+  --glass-edge:   inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 0 rgba(255,255,255,0.55), 0 0 0 0.5px rgba(0,0,0,0.08), 0 10px 28px -14px rgba(0, 0, 0,0.18);
   --capsule:      rgba(255, 255, 255, 0.82);
   --capsule-edge: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255,255,255,0.7), 0 0 0 0.5px rgba(0,0,0,0.10), 0 1px 2px rgba(0,0,0,0.05);
   --track:        rgba(118, 118, 128, 0.10);   /* iOS segmented-control track */
@@ -81,24 +81,13 @@ img {
 button { background: none; border: none; cursor: pointer; font-family: inherit; }
 a { text-decoration: none; color: inherit; }
 
-::selection { background: rgba(235, 45, 42, 0.55); color: #fff; }
 
 /* Page scrollbar: visible enough to grab on a long catalog, still discreet */
 /* Firefox only: in Chrome these standard properties would override the styles below */
 @supports not selector(::-webkit-scrollbar) {
-  html { scrollbar-color: #A69E9D transparent; }
   .chat-panel__input { scrollbar-width: thin; }
 }
-::-webkit-scrollbar { width: 12px; height: 12px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb {
-  background: rgba(166, 158, 157, 0.7);   /* the site's warm grey #A69E9D (title's 2nd line), a bit see-through: full was too strong; --text-muted on hover */
-  border: 3px solid transparent;
-  border-radius: 999px;
-  background-clip: padding-box;
-}
-::-webkit-scrollbar-thumb:hover { background-color: rgba(111, 104, 103, 0.8); }
-::-webkit-scrollbar-button { display: none; }
+/* page scrollbar: the browser's own (see the end of the file) */
 
 /* ================================================
    TOP BANNER
@@ -679,14 +668,14 @@ a.reviews__tp-inline {
 .hero__tp-stars { color: var(--tp-ink); font-size: 0.75rem; letter-spacing: 1px; }
 .hero__tp-half {
   display: inline-block;
-  background: linear-gradient(90deg, var(--tp-ink) 50%, #D9CFCD 50%);
+  background: linear-gradient(90deg, var(--tp-ink) 50%, #d1d1d1 50%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 /* Stars and score: a dark grey between the title's black and the text's grey, so they lead the line without shouting */
-.hero__tp-badge { --tp-ink: #4A4342; }
+.hero__tp-badge { --tp-ink: #454545; }
 .hero__tp-score { color: var(--tp-ink); font-weight: 600; }
 
 .hero__tp-count { color: var(--text-muted); }
@@ -1741,7 +1730,7 @@ a.reviews__tp-inline {
 
 .reviews__tp-stars { color: var(--text); font-size: 1rem; letter-spacing: 2px; }
 .reviews__tp-star-half {
-  background: linear-gradient(90deg, var(--text) 50%, #D9CFCD 50%);
+  background: linear-gradient(90deg, var(--text) 50%, #d1d1d1 50%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -2729,9 +2718,9 @@ a.reviews__tp-inline {
 /* One gentle pulse when the teaser appears */
 .chat-bubble.is-pulsing { animation: chat-pulse 1.1s var(--ease-out) 2; }
 @keyframes chat-pulse {   /* keeps the white ring, a soft dark ring grows around it */
-  0%   { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 10px 24px -8px rgba(36, 27, 25, 0.55), 0 0 0 1.5px rgba(36, 27, 25, 0.35); }
-  70%  { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 10px 24px -8px rgba(36, 27, 25, 0.55), 0 0 0 16px rgba(36, 27, 25, 0); }
-  100% { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 10px 24px -8px rgba(36, 27, 25, 0.55), 0 0 0 1.5px rgba(36, 27, 25, 0); }
+  0%   { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 10px 24px -8px rgba(29, 29, 29, 0.55), 0 0 0 1.5px rgba(29, 29, 29, 0.35); }
+  70%  { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 10px 24px -8px rgba(29, 29, 29, 0.55), 0 0 0 16px rgba(29, 29, 29, 0); }
+  100% { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 10px 24px -8px rgba(29, 29, 29, 0.55), 0 0 0 1.5px rgba(29, 29, 29, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .chat-bubble.is-pulsing { animation: none; }
@@ -3749,7 +3738,7 @@ a.reviews__tp-inline {
   transition: transform 0.38s var(--ease-slide), background-color 0.3s, box-shadow 0.3s;
 }
 /* Stuck: still no band, only the pills float over the products (frosted, below) */
-.cat-tabs-wrapper::after { background: linear-gradient(to right, rgba(250,248,248,0), rgba(250,248,248,0.95)); }
+.cat-tabs-wrapper::after { background: linear-gradient(to right, rgba(250,250,250,0), rgba(250,250,250,0.95)); }
 
 /* Links: an iOS segmented control (grey track, white thumb on the current page) */
 .nav__pill {
@@ -3796,12 +3785,12 @@ a.reviews__tp-inline {
   height: 40px;
   line-height: 40px;
   padding: 0 20px;
-  box-shadow: 0 6px 16px -8px rgba(36, 27, 25, 0.6);
+  box-shadow: 0 6px 16px -8px rgba(29, 29, 29, 0.6);
 }
 .btn--primary { box-shadow: 0 10px 24px -10px rgba(235, 45, 42, 0.7); }
 @media (hover: hover) {
   .btn--primary:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -10px rgba(235, 45, 42, 0.75); }
-  .nav__cta:hover { transform: none; background: #3a2e2b; }
+  .nav__cta:hover { transform: none; background: #323232; }
 }
 .btn--ghost {
   background: var(--capsule);
@@ -3819,7 +3808,7 @@ a.reviews__tp-inline {
   letter-spacing: -0.035em;
   line-height: 1.04;
 }
-.hero__title-accent { color: #A69E9D; }
+.hero__title-accent { color: #a0a0a0; }
 .hero__title-accent { display: inline-block; text-wrap: balance; }   /* phones: no lone last word ("less") on its own line */
 .hero__sub { line-height: 1.55; }
 
@@ -3871,7 +3860,7 @@ a.reviews__tp-inline {
 .cat-tab.is-active {
   background: var(--text);
   color: #fff;
-  box-shadow: 0 2px 6px -3px rgba(36, 27, 25, 0.4);   /* short enough to fit in the row's 6 px bottom padding: the old 0 4px 12px shadow was cut flat by the scrolling row, a dark line under the black pill (user) */
+  box-shadow: 0 2px 6px -3px rgba(29, 29, 29, 0.4);   /* short enough to fit in the row's 6 px bottom padding: the old 0 4px 12px shadow was cut flat by the scrolling row, a dark line under the black pill (user) */
 }
 .cat-page-link { padding-top: 8px; padding-bottom: 8px; }
 
@@ -3885,7 +3874,7 @@ a.reviews__tp-inline {
 @media (hover: hover) {
   .cat-chip:hover { background: #fff; color: var(--text); }
 }
-.cat-chip.is-active { background: var(--text); color: #fff; box-shadow: 0 2px 6px -3px rgba(36, 27, 25, 0.4); }   /* same short shadow as the tabs: not cut into a line by the row */
+.cat-chip.is-active { background: var(--text); color: #fff; box-shadow: 0 2px 6px -3px rgba(29, 29, 29, 0.4); }   /* same short shadow as the tabs: not cut into a line by the row */
 
 /* ── Search / Category / Price: iOS fields, no borders ── */
 .toolbar { padding-top: 6px; padding-bottom: 10px; }
@@ -3911,7 +3900,7 @@ a.reviews__tp-inline {
   background: #fff;
   border: 0;
   border-radius: 14px;
-  box-shadow: 0 0 0 0.5px rgba(0,0,0,0.08), 0 16px 40px -12px rgba(60, 20, 20, 0.25);
+  box-shadow: 0 0 0 0.5px rgba(0,0,0,0.08), 0 16px 40px -12px rgba(0, 0, 0, 0.25);
 }
 .toolbar__filter-item::before { border-radius: 5px; }
 
@@ -3922,13 +3911,13 @@ a.reviews__tp-inline {
   background: #fff;   /* solid white: the same on every card, wherever the halo is behind */
   border-radius: 22px;
   padding: 0;
-  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(60, 20, 20, 0.04), 0 10px 26px -14px rgba(60, 20, 20, 0.16);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 26px -14px rgba(0, 0, 0, 0.16);
   transition: box-shadow 0.3s var(--ease-out);
 }
 @media (hover: hover) {
   .product-card:hover {
     background: #fff;
-    box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(60, 20, 20, 0.05), 0 18px 36px -16px rgba(60, 20, 20, 0.24);
+    box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.05), 0 18px 36px -16px rgba(0, 0, 0, 0.24);
   }
 }
 /* The white photo runs to the card's edges (no pink rim around it); the card's rounded
@@ -3978,11 +3967,11 @@ a.reviews__tp-inline {
 .video-placeholder { border: 1.5px dashed rgba(235, 45, 42, 0.25); border-radius: 22px; }
 
 /* AI assistant button: same red pill as the main button */
-/* Translucent warm black (the logo's #241B19) at 88 % (85 % looked a little brown on white cards) with a blur behind: the glass feel of the site's
+/* Translucent warm black (the logo's #1d1d1d) at 88 % (85 % looked a little brown on white cards) with a blur behind: the glass feel of the site's
    other floating parts, still nearly black on white cards (75-80 % turned grey there; tested on a white
    and a black item, the icon reads on both — user's web designer's check). White ring kept */
-.chat-bubble { background: rgba(36, 27, 25, 0.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 10px 24px -8px rgba(36, 27, 25, 0.55); }   /* thin light glass edge (the 3 px white ring looked like a sticker on glass); still sets it apart from black items */
-@media (hover: hover) { .chat-bubble:hover { background: rgba(36, 27, 25, 0.95); } }
+.chat-bubble { background: rgba(29, 29, 29, 0.88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 10px 24px -8px rgba(29, 29, 29, 0.55); }   /* thin light glass edge (the 3 px white ring looked like a sticker on glass); still sets it apart from black items */
+@media (hover: hover) { .chat-bubble:hover { background: rgba(29, 29, 29, 0.95); } }
 
 /* ── Top bar: no bar at all, its pieces float on their own (iOS 26 / Cinejoy style).
    The links, the language, "Sign up" and the burger are pills; the logo stays bare,
@@ -4160,7 +4149,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 }
 .locale__btn svg { width: 21px; height: 21px; }
 @media (hover: hover) {
-  .locale__btn:hover { color: var(--text); background: rgba(36, 27, 25, 0.06); }
+  .locale__btn:hover { color: var(--text); background: rgba(29, 29, 29, 0.06); }
 }
 .locale-open .locale__btn { color: var(--text); }
 
@@ -4176,7 +4165,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   backdrop-filter: blur(20px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 30px -6px rgba(60, 20, 20, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 30px -6px rgba(0, 0, 0, 0.16);
 }
 .nav__link {
   height: 40px;
@@ -4184,7 +4173,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.005em;
-  color: rgba(36, 27, 25, 0.6);
+  color: rgba(29, 29, 29, 0.6);
 }
 @media (hover: hover) {
   .nav__link:hover { color: var(--text); }
@@ -4193,7 +4182,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   font-weight: 500;
   color: var(--text);
   background: #fff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.12);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(0, 0, 0, 0.12);
 }
 
 /* Links pill on smaller computers too (Mac Safari windows, 13" laptops): from 1024 px instead of
@@ -4225,12 +4214,12 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   backdrop-filter: blur(20px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: inset 0 1px 0 #fff, 0 8px 30px -8px rgba(60, 20, 20, 0.18);
+  box-shadow: inset 0 1px 0 #fff, 0 8px 30px -8px rgba(0, 0, 0, 0.18);
 }
-.nav__link { color: rgba(36, 27, 25, 0.6); }
+.nav__link { color: rgba(29, 29, 29, 0.6); }
 @media (hover: hover) { .nav__link:hover { color: var(--text); } }
-.nav__link.is-active-page { color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14); }
-.nav__pill-sep { flex: none; width: 1px; height: 18px; margin: 0 4px; border-radius: 1px; background: rgba(36, 27, 25, 0.14); }   /* fine line between the links and the profile icon, like Cinejoy's */
+.nav__link.is-active-page { color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(0, 0, 0, 0.14); }
+.nav__pill-sep { flex: none; width: 1px; height: 18px; margin: 0 4px; border-radius: 1px; background: rgba(29, 29, 29, 0.14); }   /* fine line between the links and the profile icon, like Cinejoy's */
 
 /* Secondary button ("How it works"): light iOS glass. Tried in the dark glass too, and in
    half-dark: on a light page a see-through dark turns grey and looks disabled. Only the links
@@ -4241,7 +4230,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   backdrop-filter: blur(20px) saturate(160%);
   color: var(--text);
   border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: inset 0 1px 0 #fff, 0 8px 24px -10px rgba(60, 20, 20, 0.22);
+  box-shadow: inset 0 1px 0 #fff, 0 8px 24px -10px rgba(0, 0, 0, 0.22);
 }
 @media (hover: hover) { .btn--ghost:hover { background: #fff; color: var(--text); } }
 
@@ -4257,12 +4246,12 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   transition: background-color 0.2s, color 0.2s;
 }
 .profile-btn--in-pill { margin-inline-end: 2px; }
-.profile-btn--in-pill .profile-btn__trigger { color: rgba(36, 27, 25, 0.6); }
+.profile-btn--in-pill .profile-btn__trigger { color: rgba(29, 29, 29, 0.6); }
 @media (hover: hover) {
-  .profile-btn__trigger:hover { background: rgba(36, 27, 25, 0.06); }
+  .profile-btn__trigger:hover { background: rgba(29, 29, 29, 0.06); }
   .profile-btn--in-pill .profile-btn__trigger:hover { color: var(--text); background: transparent; }   /* like the links: darker, no circle */
 }
-.profile-open .profile-btn--in-pill .profile-btn__trigger { color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 12px -2px rgba(60,20,20,.14); }
+.profile-open .profile-btn--in-pill .profile-btn__trigger { color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 12px -2px rgba(0, 0, 0,.14); }
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .profile-btn__trigger { width: 40px; height: 40px; }
 }
@@ -4279,7 +4268,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   background: rgba(255, 255, 255, 0.95);
   -webkit-backdrop-filter: blur(24px) saturate(170%);
   backdrop-filter: blur(24px) saturate(170%);
-  box-shadow: inset 0 1px 0 #fff, 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 24px 50px -16px rgba(60, 20, 20, 0.3);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 24px 50px -16px rgba(0, 0, 0, 0.3);
   z-index: 300;
   animation: profile-in 0.18s var(--ease-out);
 }
@@ -4304,9 +4293,9 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   cursor: pointer;
   transition: background-color 0.15s;
 }
-@media (hover: hover) { .profile-menu__row:hover { background: rgba(36, 27, 25, 0.05); } }
-.profile-menu__row:active { background: rgba(36, 27, 25, 0.08); }
-.profile-menu__row > svg:last-child { margin-inline-start: auto; color: #B9B1B0; flex-shrink: 0; }
+@media (hover: hover) { .profile-menu__row:hover { background: rgba(29, 29, 29, 0.05); } }
+.profile-menu__row:active { background: rgba(29, 29, 29, 0.08); }
+.profile-menu__row > svg:last-child { margin-inline-start: auto; color: #b3b3b3; flex-shrink: 0; }
 .profile-menu__value + svg { margin-inline-start: 6px !important; }
 .profile-menu__icon {
   display: grid;
@@ -4322,7 +4311,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 .profile-menu__title { white-space: nowrap; }
 .profile-menu__text small { margin-top: 2px; font-size: 12.5px; font-weight: 400; color: var(--text-muted); }
 .profile-menu__value { margin-inline-start: auto; padding-inline-start: 12px; font-size: 13px; color: var(--text-muted); white-space: nowrap; }
-.profile-menu__sep { height: 1px; margin: 4px 12px; background: rgba(36, 27, 25, 0.08); }
+.profile-menu__sep { height: 1px; margin: 4px 12px; background: rgba(29, 29, 29, 0.08); }
 [dir="rtl"] .profile-menu { right: auto; left: -8px; }
 [dir="rtl"] .profile-menu__row > svg:last-child { transform: scaleX(-1); }
 /* Phones / tablets: the profile icon is a round glass button like the burger next to it */
@@ -4378,7 +4367,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
     background: rgba(255, 255, 255, 0.72);
     -webkit-backdrop-filter: blur(24px) saturate(170%);
     backdrop-filter: blur(24px) saturate(170%);
-    box-shadow: inset 0 1px 0 #fff, 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 14px 34px -12px rgba(60, 20, 20, 0.3);
+    box-shadow: inset 0 1px 0 #fff, 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 14px 34px -12px rgba(0, 0, 0, 0.3);
     transition: transform 0.38s var(--ease-slide), opacity 0.3s;
     view-transition-name: tabbar;
   }
@@ -4419,7 +4408,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
     font-family: var(--sans);
     font-size: 15.5px;
     font-weight: 600;
-    color: rgba(36, 27, 25, 0.55);
+    color: rgba(29, 29, 29, 0.55);
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
     transition: color 0.2s;
@@ -4432,7 +4421,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
     width: 46px;
     height: 46px;
     border-radius: 999px;
-    color: rgba(36, 27, 25, 0.7);
+    color: rgba(29, 29, 29, 0.7);
     background: transparent;
     box-shadow: none;
     -webkit-backdrop-filter: none;
@@ -4478,7 +4467,7 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
   bottom: 6px;
   border-radius: 999px;
   background: #fff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(0, 0, 0, 0.14);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
@@ -4527,7 +4516,7 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
   -webkit-backdrop-filter: blur(24px) saturate(170%);
   backdrop-filter: blur(24px) saturate(170%);
   border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: inset 0 1px 0 #fff, 0 18px 40px -14px rgba(60, 20, 20, 0.28);
+  box-shadow: inset 0 1px 0 #fff, 0 18px 40px -14px rgba(0, 0, 0, 0.28);
   transform-origin: top right;
 }
 .profile-menu.is-closing { opacity: 0; transform: translateY(-4px) scale(0.98); transition: opacity 0.14s, transform 0.14s; }
@@ -4537,7 +4526,7 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
   [dir="rtl"] .profile-btn--in-pill .profile-menu { right: auto; left: -9px; transform-origin: top left; }
 }
 .profile-menu__row { gap: 10px; padding: 8px 10px; border-radius: 13px; font-size: 14px; }
-.profile-menu__icon { width: 20px; height: 20px; border-radius: 0; background: none; color: rgba(36, 27, 25, 0.62); }
+.profile-menu__icon { width: 20px; height: 20px; border-radius: 0; background: none; color: rgba(29, 29, 29, 0.62); }
 .profile-menu__icon svg { width: 18px; height: 18px; }
 .profile-menu__icon--red { background: none; color: var(--accent); }
 .profile-menu__text small { font-size: 12px; }
@@ -4545,14 +4534,14 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
 .profile-menu__sep { margin: 4px 10px; }
 /* Language / currency lists inside the menu */
 .profile-menu__back { font-weight: 600; color: var(--text); }
-.profile-menu__back > svg { color: rgba(36, 27, 25, 0.62); flex-shrink: 0; margin-inline-start: -2px; }
+.profile-menu__back > svg { color: rgba(29, 29, 29, 0.62); flex-shrink: 0; margin-inline-start: -2px; }
 [dir="rtl"] .profile-menu__back > svg { transform: scaleX(-1); }
 .profile-menu__choice { font-weight: 400; }
 .profile-menu__choice.is-on { font-weight: 600; }
 .profile-menu__check { width: 20px; flex-shrink: 0; color: var(--accent); line-height: 0; }
 /* Open: the same white pill as the current page's link (Men…). Was a see-through grey tint like
    Cinejoy's: on the pink glass it looked pinkish and blurry next to the crisp white pill */
-.profile-open .profile-btn--in-pill .profile-btn__trigger { color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14); }
+.profile-open .profile-btn--in-pill .profile-btn__trigger { color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(0, 0, 0, 0.14); }
 /* Phones / tablets: the same list, full width above the tab bar, rows big enough for a thumb */
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .profile-menu, .tabbar .profile-menu { width: auto; background: #fff; }   /* solid: products showed faintly through it */
@@ -4569,7 +4558,7 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
   -webkit-backdrop-filter: blur(20px) saturate(160%);
   backdrop-filter: blur(20px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: inset 0 1px 0 #fff, 0 8px 30px -8px rgba(60, 20, 20, 0.18);
+  box-shadow: inset 0 1px 0 #fff, 0 8px 30px -8px rgba(0, 0, 0, 0.18);
 }
 [dir="rtl"] .profile-menu--floating { transform-origin: top left; }
 
@@ -4587,18 +4576,18 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
 /* Computer menu reads like the bar: grey text (same as the links), black on hover, with the
    bar's white pill behind the row under the mouse */
 @media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
-  .profile-menu--floating .profile-menu__row { color: rgba(36, 27, 25, 0.6); transition: background-color 0.15s, color 0.15s, box-shadow 0.15s; }
+  .profile-menu--floating .profile-menu__row { color: rgba(29, 29, 29, 0.6); transition: background-color 0.15s, color 0.15s, box-shadow 0.15s; }
   .profile-menu--floating .profile-menu__icon { color: inherit; }
   .profile-menu--floating .profile-menu__icon--red { color: var(--accent); }
   .profile-menu--floating .profile-menu__value,
   .profile-menu--floating .profile-menu__text small,
-  .profile-menu--floating .profile-menu__row > svg:last-child { color: rgba(36, 27, 25, 0.42); }
+  .profile-menu--floating .profile-menu__row > svg:last-child { color: rgba(29, 29, 29, 0.42); }
   .profile-menu--floating .profile-menu__back,
   .profile-menu--floating .profile-menu__choice.is-on { color: var(--text); }
   .profile-menu--floating .profile-menu__row:hover {
     color: var(--text);
     background: #fff;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(0, 0, 0, 0.14);
   }
   .profile-menu--floating .profile-menu__row:active { background: #fff; }
 }
@@ -4644,7 +4633,7 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
   padding: 22px 20px;
   border-radius: 22px;
   background: #fff;
-  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(60, 20, 20, 0.05), 0 18px 36px -16px rgba(60, 20, 20, 0.24);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.05), 0 18px 36px -16px rgba(0, 0, 0, 0.24);
   font-family: var(--sans);
   color: var(--text);
   min-width: 0;
@@ -4652,7 +4641,7 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
 .steps-card__eyebrow { margin: 0; font-size: 13px; font-weight: 500; color: var(--accent); }
 .steps-card__title { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
 .steps-card__list { margin: 2px 0 4px; padding: 0; list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 8px; }
-.steps-card__list li { counter-increment: step; display: flex; align-items: flex-start; gap: 9px; font-size: 14px; line-height: 1.3; color: rgba(36, 27, 25, 0.75); }
+.steps-card__list li { counter-increment: step; display: flex; align-items: flex-start; gap: 9px; font-size: 14px; line-height: 1.3; color: rgba(29, 29, 29, 0.75); }
 .steps-card__list li::before {
   content: counter(step);
   flex: none;
@@ -4668,7 +4657,7 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
   font-weight: 700;
 }
 .steps-card__cta.btn { width: 100%; justify-content: center; text-align: center; white-space: normal; padding: 11px 14px; font-size: 14px; line-height: 1.25; }
-.steps-card__more { align-self: center; font-size: 13px; font-weight: 500; color: rgba(36, 27, 25, 0.6); text-decoration: none; }
+.steps-card__more { align-self: center; font-size: 13px; font-weight: 500; color: rgba(29, 29, 29, 0.6); text-decoration: none; }
 @media (hover: hover) { .steps-card__more:hover { color: var(--text); } }
 @media (max-width: 768px) {
   .steps-card { padding: 12px 11px; gap: 6px; border-radius: 18px; }
@@ -4705,30 +4694,6 @@ html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-to
    The track takes the halo's own colours along the right edge (same formula as js/halo.js:
    pink at the top fading to the page colour), the thumb is a soft rounded grey. Chrome and
    Safari read ::-webkit-scrollbar; Firefox only takes two flat colours */
-html::-webkit-scrollbar, body::-webkit-scrollbar { width: 12px; height: 12px; }
-html::-webkit-scrollbar-track, body::-webkit-scrollbar-track {
-  /* the halo's colours along the right edge, top and bottom 64 px blended like js/halo.js (EDGE)
-     — recompute both gradients if the halo or its edge colours change */
-  background: linear-gradient(to bottom, rgb(246, 223, 223) 0px, rgb(246, 221, 221) 16px, rgb(246, 218, 218) 32px, rgb(245, 215, 214) 48px, rgb(245, 214, 213) 64px, rgb(246, 221, 220) 20%, rgb(246, 227, 227) 30%, rgb(246, 233, 232) 40%, rgb(247, 237, 237) 50%, rgb(247, 241, 241) 60%, rgb(247, 243, 243) 70%, rgb(247, 245, 245) calc(100% - 64px), rgb(247, 242, 241) calc(100% - 32px), rgb(247, 239, 238) 100%);
-}
-html::-webkit-scrollbar-thumb, body::-webkit-scrollbar-thumb {
-  background: rgba(166, 158, 157, 0.7);   /* see the general rule above */
-  border-radius: 999px;
-  border: 3px solid transparent;
-  background-clip: padding-box;
-}
-html::-webkit-scrollbar-thumb:hover, body::-webkit-scrollbar-thumb:hover { background-color: rgba(111, 104, 103, 0.8); }   /* --text-muted softened: full was a jump from the pale thumb */
-/* Safari keeps a 12 px square for the arrow buttons at each end of the bar even with display: none; left
-   see-through, it showed html's background: pink, so a pink square at the bottom right until .at-bottom
-   (past the middle of the page) turned that background pale (user). No size, and in case Safari still
-   draws them, the track's own colour at each end */
-html::-webkit-scrollbar-button, body::-webkit-scrollbar-button { display: none; width: 0; height: 0; background: transparent; }
-html::-webkit-scrollbar-button:vertical:decrement, body::-webkit-scrollbar-button:vertical:decrement { background: rgb(246, 223, 223); }
-html::-webkit-scrollbar-button:vertical:increment, body::-webkit-scrollbar-button:vertical:increment { background: rgb(247, 239, 238); }
-html::-webkit-scrollbar-corner, body::-webkit-scrollbar-corner { background: rgb(247, 239, 238); }   /* the track's bottom colour: transparent showed html's pink top colour (a pink square in the bottom-right corner while in the top half of the page) */
-@supports (-moz-appearance: none) {
-  html { scrollbar-color: #A69E9D #F5E8E7; }
-}
 /* Safari: its page scrollbar showed a white strip behind its see-through track. The page's own
    background gets the halo colours along the right edge (fixed to the screen; the halo canvas
    covers it everywhere else), so the track shows them instead */
@@ -4769,8 +4734,8 @@ html::-webkit-scrollbar-corner, body::-webkit-scrollbar-corner { background: rgb
    the gap with the page's plain background colour, which was near-white under the pink halo. It
    takes the halo's average colour along that edge: pink at the top, almost the page colour at the
    bottom (js/halo.js switches .at-bottom once past the middle of the page) */
-html { background-color: rgb(246, 223, 223); }
-html.at-bottom { background-color: rgb(247, 239, 238); }
+html { background-color: rgb(255, 255, 255); }
+html.at-bottom { background-color: rgb(255, 255, 255); }
 
 
 /* (content-visibility: auto on the cards was tried for smoother scrolling: in Safari a fast scroll
@@ -4926,8 +4891,8 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
   padding-top: 0;
   padding-bottom: 0;
 }
-.toolbar__search::placeholder { color: rgba(36, 27, 25, 0.45); }
-.toolbar__search-icon { color: rgba(36, 27, 25, 0.5); }
+.toolbar__search::placeholder { color: rgba(29, 29, 29, 0.45); }
+.toolbar__search-icon { color: rgba(29, 29, 29, 0.5); }
 @media (hover: hover) {
   .toolbar__filter-btn:hover, .toolbar__sort:hover { background: #fff; color: var(--text); }
 }
@@ -4961,7 +4926,7 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
   padding: 6px;
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.97);
-  box-shadow: inset 0 1px 0 #fff, 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 18px 40px -14px rgba(60, 20, 20, 0.28);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 18px 40px -14px rgba(0, 0, 0, 0.28);
 }
 .toolbar__filter-dropdown.is-open { max-height: 360px; }
 .toolbar__filter-item {
@@ -4971,11 +4936,11 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
   gap: 10px;
   font-size: 14px;
   font-weight: 500;
-  color: rgba(36, 27, 25, 0.6);
+  color: rgba(29, 29, 29, 0.6);
   text-transform: none;
 }
-.toolbar__filter-item--all { color: rgba(36, 27, 25, 0.6); }
-@media (hover: hover) { .toolbar__filter-item:hover { background: rgba(36, 27, 25, 0.05); color: var(--text); } }
+.toolbar__filter-item--all { color: rgba(29, 29, 29, 0.6); }
+@media (hover: hover) { .toolbar__filter-item:hover { background: rgba(29, 29, 29, 0.05); color: var(--text); } }
 .toolbar__filter-item.is-active { color: var(--text); font-weight: 600; }
 .toolbar__filter-item::before, .toolbar__filter-item--all::before {
   display: block;
@@ -5022,18 +4987,18 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
 .profile-menu__check { color: var(--text); }
 /* Category / Price: grey at rest like the links bar, black on hover and when a filter / sort is on,
    so that state shows at a glance */
-.toolbar__filter-btn, .toolbar__sort { color: rgba(36, 27, 25, 0.6); transition: color 0.15s, background-color 0.15s; }
+.toolbar__filter-btn, .toolbar__sort { color: rgba(29, 29, 29, 0.6); transition: color 0.15s, background-color 0.15s; }
 @media (hover: hover) { .toolbar__filter-btn:hover, .toolbar__sort:hover { color: var(--text); } }
 .toolbar__filter-btn.is-active, .toolbar__sort.is-asc, .toolbar__sort.is-desc,
 .toolbar__filter-wrapper:has(.is-open) .toolbar__filter-btn { color: var(--text); }
 /* Category tabs (Best Sellers, All, Football…): grey and lighter at rest like the links and the
    toolbar, black on hover; the current tab stays the black pill with white text, the one thing that
    stands out */
-.cat-tab:not(.is-active) { color: rgba(36, 27, 25, 0.6); font-weight: 500; transition: color 0.15s, background-color 0.15s; }
+.cat-tab:not(.is-active) { color: rgba(29, 29, 29, 0.6); font-weight: 500; transition: color 0.15s, background-color 0.15s; }
 @media (hover: hover) { .cat-tab:not(.is-active):hover { color: var(--text); background: #fff; } }
 /* Sub-categories (leagues, clubs, the category chips of the other tabs): same rule as the tabs —
    grey at rest, black on hover, the chosen one the black pill */
-.cat-chip:not(.is-active) { color: rgba(36, 27, 25, 0.6); background: rgba(255, 255, 255, 0.9); transition: color 0.15s, background-color 0.15s; }
+.cat-chip:not(.is-active) { color: rgba(29, 29, 29, 0.6); background: rgba(255, 255, 255, 0.9); transition: color 0.15s, background-color 0.15s; }
 @media (hover: hover) { .cat-chip:not(.is-active):hover { color: var(--text); background: #fff; } }
 
 /* "Minimum order for football items: 15€" in the new style: a light glass pill like the toolbar
@@ -5050,8 +5015,8 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
   background: rgba(255, 255, 255, 0.9);
   box-shadow: var(--capsule-edge);
 }
-.football-notice__icon { width: 20px; height: 20px; background: none; border-radius: 0; color: rgba(36, 27, 25, 0.5); }
-.football-notice__title { font-size: 14px; font-weight: 500; color: rgba(36, 27, 25, 0.6); }
+.football-notice__icon { width: 20px; height: 20px; background: none; border-radius: 0; color: rgba(29, 29, 29, 0.5); }
+.football-notice__title { font-size: 14px; font-weight: 500; color: rgba(29, 29, 29, 0.6); }
 .football-notice__title strong { color: var(--text); font-weight: 600; }
 @media (max-width: 768px) {
   .football-notice { margin: 10px auto 10px; min-height: 36px; padding: 0 14px 0 10px; }
@@ -5065,34 +5030,34 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
 /* "Before you go" popup (football jerseys) in the new style: rounder card like the menus, softer
    page dimming, no pink icon square (the icon is gone), the amount in black like the notice, both
    buttons as round pills: Cancel in light grey glass, Continue stays red (it opens Lovegobuy) */
-.jersey-popup { background: rgba(36, 27, 25, 0.28); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.jersey-popup { background: rgba(29, 29, 29, 0.28); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .jersey-popup__box {
   border-radius: 28px;
   padding: 28px 24px 22px;
   max-width: 360px;
-  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 30px 70px -20px rgba(36, 27, 25, 0.45);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 30px 70px -20px rgba(29, 29, 29, 0.45);
 }
 .jersey-popup__icon { display: none; }
 .jersey-popup__title { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px; }
-.jersey-popup__text { font-size: 14.5px; color: rgba(36, 27, 25, 0.6); }
+.jersey-popup__text { font-size: 14.5px; color: rgba(29, 29, 29, 0.6); }
 .jersey-popup__text strong { color: var(--text); font-weight: 600; }
 .jersey-popup__actions { margin-top: 20px; gap: 8px; }
 .jersey-popup__cancel, .jersey-popup__confirm { height: 44px; border-radius: 999px; font-size: 14.5px; font-weight: 600; }
-.jersey-popup__cancel { background: rgba(36, 27, 25, 0.06); border: 0; color: var(--text); }
-@media (hover: hover) { .jersey-popup__cancel:hover { background: rgba(36, 27, 25, 0.1); } }
+.jersey-popup__cancel { background: rgba(29, 29, 29, 0.06); border: 0; color: var(--text); }
+@media (hover: hover) { .jersey-popup__cancel:hover { background: rgba(29, 29, 29, 0.1); } }
 .jersey-popup__confirm { border: 0; box-shadow: 0 10px 22px -10px rgba(235, 45, 42, 0.7); }
 
 /* "Photos" badge on the cards: same rule as the rest — grey text and a grey thin icon (no red),
    black on hover */
-.product-card__photos { color: rgba(36, 27, 25, 0.6); font-weight: 500; }
-.product-card__photos svg { color: rgba(36, 27, 25, 0.55); }
+.product-card__photos { color: rgba(29, 29, 29, 0.6); font-weight: 500; }
+.product-card__photos svg { color: rgba(29, 29, 29, 0.55); }
 @media (hover: hover) {
   .product-card__photos:hover { background: #fff; color: var(--text); }
   .product-card__photos:hover svg { color: var(--text); }
 }
 /* Empty heart in the site's warm grey (same as the Photos badge), darker on hover; a favourite stays
    the logo's red heart */
-.product-card__fav:not(.is-on), .photos-fav:not(.is-on) { color: rgba(36, 27, 25, 0.5); }
+.product-card__fav:not(.is-on), .photos-fav:not(.is-on) { color: rgba(29, 29, 29, 0.5); }
 @media (hover: hover) { .product-card__fav:not(.is-on):hover, .photos-fav:not(.is-on):hover { color: var(--text); } }
 
 /* ================================================================================
@@ -5100,23 +5065,23 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
    grey text, white pill under the chosen one), the item card without a border, the styles grid
    with the chosen style ringed in black (no red)
    ================================================================================ */
-.photos-tabs { border-radius: 999px; background: rgba(36, 27, 25, 0.06); padding: 4px; }
+.photos-tabs { border-radius: 999px; background: rgba(29, 29, 29, 0.06); padding: 4px; }
 .photos-tabs::before {
   border-radius: 999px;
   background: #fff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(0, 0, 0, 0.14);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.photos-tab { border-radius: 999px; padding: 9px 10px; font-size: 14px; font-weight: 500; color: rgba(36, 27, 25, 0.6); }
+.photos-tab { border-radius: 999px; padding: 9px 10px; font-size: 14px; font-weight: 500; color: rgba(29, 29, 29, 0.6); }
 .photos-tab.is-active { color: var(--text); }
 .photos-tab span { font-weight: 500; opacity: 0.55; }
 @media (hover: hover) { .photos-tab:not(.is-active):hover { color: var(--text); } }
-.photos-product { border: 0; border-radius: 22px; background: rgba(36, 27, 25, 0.035); }   /* same corners as the catalog cards (22 px, 18 px on phones): it's a small version of one */
+.photos-product { border: 0; border-radius: 22px; background: rgba(29, 29, 29, 0.035); }   /* same corners as the catalog cards (22 px, 18 px on phones): it's a small version of one */
 @media (max-width: 768px) { .photos-product { border-radius: 18px; } }
 .photos-product__img { border-radius: 12px; }
 .photos-style { border-radius: 14px; }
 .photos-style.is-active { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--text); }   /* Apple Store-style ring: thin black ring around the tile with a white gap (the 2 px border inside looked like a heavy frame) */
-.photos-jersey { border-radius: 14px; background: rgba(36, 27, 25, 0.05); }
+.photos-jersey { border-radius: 14px; background: rgba(29, 29, 29, 0.05); }
 .photos-jersey strong { color: var(--text); }
 
 /* Photos window, round 2:
@@ -5128,13 +5093,13 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
      track with a fine edge, 40 px buttons */
 .photos-info { scrollbar-width: none; }
 .photos-info::-webkit-scrollbar { display: none; }
-.photos-nav { color: rgba(36, 27, 25, 0.55); transition: color 0.15s, background-color 0.15s; }
+.photos-nav { color: rgba(29, 29, 29, 0.55); transition: color 0.15s, background-color 0.15s; }
 @media (hover: hover) { .photos-nav:hover { color: var(--text); background: #fff; } }
 .photos-tabs {
   padding: 5px;
   gap: 4px;
-  background: rgba(36, 27, 25, 0.04);
-  box-shadow: inset 0 0 0 1px rgba(36, 27, 25, 0.06);
+  background: rgba(29, 29, 29, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(29, 29, 29, 0.06);
 }
 .photos-tabs::before { top: 5px; bottom: 5px; inset-inline-start: 5px; width: calc(50% - 7px); }
 .photos-tabs.is-single::before { width: calc(100% - 10px); }
@@ -5143,7 +5108,7 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
 /* The close button sat on the end of the Styles | Real photos switch: room left for it (computers,
    where it is at the top of the side column); close icon grey like the arrows, black on hover */
 @media (min-width: 769px) { .photos-tabs { margin-inline-end: 44px; } }
-.photos-sheet__close { color: rgba(36, 27, 25, 0.6); transition: color 0.15s, background-color 0.15s; }
+.photos-sheet__close { color: rgba(29, 29, 29, 0.6); transition: color 0.15s, background-color 0.15s; }
 @media (hover: hover) { .photos-sheet__close:hover { color: var(--text); } }
 /* Photos window: no "brand · category" line under the name — the name already says it for 96 % of
    items, and where it doesn't the partner's brand is often wrong ("Unknown", "Y2K Style") */
@@ -5160,11 +5125,11 @@ html.bar-hidden body:has(.shop-bar.is-stuck) .nav::before, html.nav-hidden body:
 .skeleton-card,
 .steps-card { background: rgba(255, 255, 255, 0.8); }
 .product-card,
-.skeleton-card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 0 0.5px rgba(255, 255, 255, 0.7), 0 10px 26px -14px rgba(60, 20, 20, 0.16); }
+.skeleton-card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 0 0.5px rgba(255, 255, 255, 0.7), 0 10px 26px -14px rgba(0, 0, 0, 0.16); }
 @media (hover: hover) {
   .product-card:hover {
     background: rgba(255, 255, 255, 0.8);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 0 0.5px rgba(255, 255, 255, 0.7), 0 18px 36px -16px rgba(60, 20, 20, 0.24);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 0 0.5px rgba(255, 255, 255, 0.7), 0 18px 36px -16px rgba(0, 0, 0, 0.24);
   }
 }
 .product-card__image,
@@ -5225,7 +5190,7 @@ html:not(.from-switch)::view-transition-new(*) { animation-duration: 0s !importa
    it was pink (the colour for a rubber-band pull at the top). Now it's pink only at the very top of the
    page and pale below, so the bottom of the screen can't show pink; the top pull is still pink */
 html {
-  background-image: linear-gradient(to bottom, rgb(246, 223, 223) 0, rgb(247, 239, 238) 420px);
+  background-image: linear-gradient(to bottom, rgb(255, 255, 255) 0, rgb(255, 255, 255) 420px);
   background-repeat: no-repeat;
 }
 
@@ -5236,37 +5201,37 @@ html {
    light grey with no borders (like the Photos window's item card); no divider lines; rounder window.
    Only the "Sign up & get 500€ coupons" button stays red (the action that matters), now a pill
    ================================================================================ */
-@media (min-width: 481px) { .chat-panel { border: 0; border-radius: 26px; box-shadow: 0 0 0 0.5px rgba(36, 27, 25, 0.08), 0 24px 60px -12px rgba(60, 20, 20, 0.28); } }   /* computers / tablets only: the phone sheet keeps its square bottom and its white under-copy for Safari's bar */
+@media (min-width: 481px) { .chat-panel { border: 0; border-radius: 26px; box-shadow: 0 0 0 0.5px rgba(29, 29, 29, 0.08), 0 24px 60px -12px rgba(0, 0, 0, 0.28); } }   /* computers / tablets only: the phone sheet keeps its square bottom and its white under-copy for Safari's bar */
 @media (max-width: 480px) { .chat-panel { border-radius: 26px 26px 0 0; } }
 .chat-panel__header { border-bottom: 0; padding: 1rem 0.9rem 0.6rem 1.1rem; }
-.chat-avatar { background: rgba(36, 27, 25, 0.88); display: flex; align-items: center; justify-content: center; }
+.chat-avatar { background: rgba(29, 29, 29, 0.88); display: flex; align-items: center; justify-content: center; }
 .chat-avatar svg { width: 58%; height: 58%; }
 .chat-msg--bot::before {
-  background: rgba(36, 27, 25, 0.88) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 11.5a8.5 8 0 0 1-12.3 7.2L3.5 20l1.2-4.3A8.5 8 0 1 1 21 11.5z' fill='%23fff'/%3E%3Cpath d='M8.2 9h7.6M8.2 12h7.6M8.2 15h4.6' stroke='%23241B19' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") center / 58% no-repeat;
+  background: rgba(29, 29, 29, 0.88) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 11.5a8.5 8 0 0 1-12.3 7.2L3.5 20l1.2-4.3A8.5 8 0 1 1 21 11.5z' fill='%23fff'/%3E%3Cpath d='M8.2 9h7.6M8.2 12h7.6M8.2 15h4.6' stroke='%23241B19' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") center / 58% no-repeat;
 }
-.chat-panel__reset, .chat-panel__close { color: rgba(36, 27, 25, 0.55); border-radius: 50%; }
-.chat-quick__btn { border: 0; border-radius: 16px; background: rgba(36, 27, 25, 0.04); }
+.chat-panel__reset, .chat-panel__close { color: rgba(29, 29, 29, 0.55); border-radius: 50%; }
+.chat-quick__btn { border: 0; border-radius: 16px; background: rgba(29, 29, 29, 0.04); }
 @media (hover: hover) {
-  .chat-quick__btn:hover { background: rgba(36, 27, 25, 0.07); border-color: transparent; }
+  .chat-quick__btn:hover { background: rgba(29, 29, 29, 0.07); border-color: transparent; }
   .chat-quick__btn:hover .chat-quick__chevron { color: var(--text); }
 }
-.chat-msg--bot .chat-msg__bubble { background: rgba(36, 27, 25, 0.05); border-radius: 18px; border-bottom-left-radius: 6px; }
-.chat-msg--user .chat-msg__bubble { background: rgba(36, 27, 25, 0.9); color: #fff; border-radius: 18px; border-bottom-right-radius: 6px; }
+.chat-msg--bot .chat-msg__bubble { background: rgba(29, 29, 29, 0.05); border-radius: 18px; border-bottom-left-radius: 6px; }
+.chat-msg--user .chat-msg__bubble { background: rgba(29, 29, 29, 0.9); color: #fff; border-radius: 18px; border-bottom-right-radius: 6px; }
 .chat-list li::marker { color: var(--text-muted); }
-.chat-product { border: 0; background: rgba(36, 27, 25, 0.04); border-radius: 16px; }
-@media (hover: hover) { .chat-product:hover { border-color: transparent; background: rgba(36, 27, 25, 0.07); } }
+.chat-product { border: 0; background: rgba(29, 29, 29, 0.04); border-radius: 16px; }
+@media (hover: hover) { .chat-product:hover { border-color: transparent; background: rgba(29, 29, 29, 0.07); } }
 .chat-product__arrow { color: var(--text-muted); }
 .chat-action { border-radius: 999px; }
-.chat-action--howto { border: 0; background: rgba(36, 27, 25, 0.05); }
-@media (hover: hover) { .chat-action--howto:hover { border-color: transparent; color: var(--text); background: rgba(36, 27, 25, 0.08); } }
+.chat-action--howto { border: 0; background: rgba(29, 29, 29, 0.05); }
+@media (hover: hover) { .chat-action--howto:hover { border-color: transparent; color: var(--text); background: rgba(29, 29, 29, 0.08); } }
 .chat-panel__form { border-top: 0; padding-top: 0.5rem; }
 /* Text field built like the catalog's search bar (user): white pill, thin edge + soft shadow (--capsule-edge),
    light grey placeholder, no ring when typing */
 .chat-panel__input { border: 0; border-radius: 21px; background: #fff; box-shadow: var(--capsule-edge); transition: box-shadow 0.15s; }
-.chat-panel__input::placeholder { color: rgba(36, 27, 25, 0.45); }
+.chat-panel__input::placeholder { color: rgba(29, 29, 29, 0.45); }
 .chat-panel__input:focus, .chat-panel__input:focus-visible { border: 0; outline: none; background: #fff; box-shadow: var(--capsule-edge); }
 @media (hover: hover) and (pointer: fine) { .chat-panel__input { font-size: 14px; } }
-.chat-panel__send { background: rgba(36, 27, 25, 0.88); }
+.chat-panel__send { background: rgba(29, 29, 29, 0.88); }
 @media (hover: hover) { .chat-panel__send:hover:not(:disabled) { background: var(--text); } }
 /* Phones: the bottom bar (Men / Women…) sat over the chat's text field: hidden while the chat is open */
 html.chat-open .tabbar { opacity: 0; pointer-events: none; }
@@ -5281,7 +5246,7 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 /* The 3 questions as the site's pills (like the tabs and the search bar): white, thin capsule edge, grey
    text that turns black on hover, wrapping on several lines; no chevrons */
 .chat-quick { flex-direction: row; flex-wrap: wrap; gap: 8px; }
-.chat-quick__btn { width: auto; gap: 0; padding: 9px 15px; border-radius: 999px; background: #fff; box-shadow: var(--capsule-edge); color: rgba(36, 27, 25, 0.75); font-size: 14px; font-weight: 500; }
+.chat-quick__btn { width: auto; gap: 0; padding: 9px 15px; border-radius: 999px; background: #fff; box-shadow: var(--capsule-edge); color: rgba(29, 29, 29, 0.75); font-size: 14px; font-weight: 500; }
 .chat-quick__chevron { display: none; }
 @media (hover: hover) { .chat-quick__btn:hover { background: #fff; color: var(--text); } }
 
@@ -5291,7 +5256,7 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 .chat-typing span { width: 5px; height: 5px; }
 
 /* "Read" under the latest question (iMessage style, user): small grey text, fades in once */
-.chat-msg__read { margin-top: -2px; padding-right: 4px; font-size: 11px; font-weight: 500; color: rgba(36, 27, 25, 0.45); }
+.chat-msg__read { margin-top: -2px; padding-right: 4px; font-size: 11px; font-weight: 500; color: rgba(29, 29, 29, 0.45); }
 .chat-msg__read.is-new { animation: chat-read-in 0.25s ease-out both; }
 @keyframes chat-read-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .chat-msg__read.is-new { animation: none; } }
@@ -5299,14 +5264,14 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 /* Teaser next to the chat button ("Need help ordering?", "Stuck on Lovegobuy? Ask me"…) in the site's style:
    a white pill with the thin capsule edge and a soft shadow, like the tabs and the search bar, centred on
    the round button; grey ×, black on hover */
-.chat-teaser { border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.96); box-shadow: var(--capsule-edge), 0 10px 26px -10px rgba(60, 20, 20, 0.28); }
+.chat-teaser { border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.96); box-shadow: var(--capsule-edge), 0 10px 26px -10px rgba(0, 0, 0, 0.28); }
 .chat-teaser__text { padding: 0.62rem 0.25rem 0.62rem 1.05rem; font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap; }
-.chat-teaser__close { width: 28px; height: 28px; margin-right: 5px; color: rgba(36, 27, 25, 0.45); }
-@media (hover: hover) { .chat-teaser__close:hover { background: rgba(36, 27, 25, 0.06); color: var(--text); } }
+.chat-teaser__close { width: 28px; height: 28px; margin-right: 5px; color: rgba(29, 29, 29, 0.45); }
+@media (hover: hover) { .chat-teaser__close:hover { background: rgba(29, 29, 29, 0.06); color: var(--text); } }
 @media (max-width: 380px) { .chat-teaser__text { white-space: normal; } }   /* long translations on small phones */
 /* Error messages ("Connection failed…", "Chat is not configured yet."): same grey bubble as the answers,
    text in the softer grey, instead of the yellow warning box */
-.chat-msg--error .chat-msg__bubble { background: rgba(36, 27, 25, 0.05); color: var(--text-muted); }
+.chat-msg--error .chat-msg__bubble { background: rgba(29, 29, 29, 0.05); color: var(--text-muted); }
 .chat-panel__reset[hidden] { display: none; }
 
 /* Follow-up questions under the last answer: the welcome's pills, lined up with the answer bubbles */
@@ -5337,8 +5302,8 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
   .hero__ctas .btn--ghost {
     display: inline-flex; width: auto; min-height: 0; padding: 0.35rem 0.75rem;
     background: none; box-shadow: none; border: 0;
-    font-size: 14px; font-weight: 500; color: rgba(36, 27, 25, 0.6);
-    text-decoration: underline; text-decoration-color: rgba(36, 27, 25, 0.25); text-underline-offset: 3px;
+    font-size: 14px; font-weight: 500; color: rgba(29, 29, 29, 0.6);
+    text-decoration: underline; text-decoration-color: rgba(29, 29, 29, 0.25); text-underline-offset: 3px;
   }
 }
 .btn .btn-arrow, .photos-buy .btn-arrow, .chat-action .btn-arrow, .steps-card__cta .btn-arrow { margin-left: -0.1em; }   /* these buttons already put a gap between their parts */
@@ -5368,34 +5333,34 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
    ================================================================================ */
 /* -- How to order -- */
 .tl-step__num { color: var(--text); background: rgba(255, 255, 255, 0.85); border: 0; box-shadow: var(--capsule-edge); }
-.tl-step--key .tl-step__num { background: rgba(36, 27, 25, 0.88); color: #fff; box-shadow: none; }
-.tl-step--key .tl-step__body { background: rgba(255, 255, 255, 0.8); border: 0; border-radius: 22px; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(60, 20, 20, 0.04), 0 10px 26px -14px rgba(60, 20, 20, 0.16); }
-.tl-step__tag { color: rgba(36, 27, 25, 0.6); background: rgba(36, 27, 25, 0.06); }
-.tl-step__link, .legal__inner a { color: var(--text); font-weight: 500; text-decoration: underline; text-decoration-color: rgba(36, 27, 25, 0.3); text-underline-offset: 3px; }
+.tl-step--key .tl-step__num { background: rgba(29, 29, 29, 0.88); color: #fff; box-shadow: none; }
+.tl-step--key .tl-step__body { background: rgba(255, 255, 255, 0.8); border: 0; border-radius: 22px; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 26px -14px rgba(0, 0, 0, 0.16); }
+.tl-step__tag { color: rgba(29, 29, 29, 0.6); background: rgba(29, 29, 29, 0.06); }
+.tl-step__link, .legal__inner a { color: var(--text); font-weight: 500; text-decoration: underline; text-decoration-color: rgba(29, 29, 29, 0.3); text-underline-offset: 3px; }
 @media (hover: hover) { .tl-step__link:hover, .legal__inner a:hover { text-decoration-color: var(--text); } }
-.video-placeholder { border: 0; border-radius: 22px; background: rgba(255, 255, 255, 0.8); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 10px 26px -14px rgba(60, 20, 20, 0.16); }
-.video-placeholder__btn { background: rgba(36, 27, 25, 0.88); color: #fff; border: 0; }
+.video-placeholder { border: 0; border-radius: 22px; background: rgba(255, 255, 255, 0.8); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 10px 26px -14px rgba(0, 0, 0, 0.16); }
+.video-placeholder__btn { background: rgba(29, 29, 29, 0.88); color: #fff; border: 0; }
 /* tracking field like the search bar, its button in the chat's black (secondary action) */
 .track-box__input { border: 0; border-radius: 999px; background: #fff; box-shadow: var(--capsule-edge); }
 .track-box__input:focus { border: 0; outline: none; box-shadow: var(--capsule-edge); }
-.track-box__form .track-box__btn { background: rgba(36, 27, 25, 0.88); color: #fff; box-shadow: none; }
+.track-box__form .track-box__btn { background: rgba(29, 29, 29, 0.88); color: #fff; box-shadow: none; }
 @media (hover: hover) { .track-box__form .track-box__btn:hover { background: var(--text); } }
 /* -- FAQ -- */
-.faq__list { background: rgba(255, 255, 255, 0.8); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(60, 20, 20, 0.04), 0 10px 26px -14px rgba(60, 20, 20, 0.16); }
-.faq-item { border-bottom-color: rgba(36, 27, 25, 0.06); }
+.faq__list { background: rgba(255, 255, 255, 0.8); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 26px -14px rgba(0, 0, 0, 0.16); }
+.faq-item { border-bottom-color: rgba(29, 29, 29, 0.06); }
 .faq-item.is-open > .faq-item__q { color: var(--text); }
 .faq-item.is-open > .faq-item__q .faq-item__icon { color: var(--text); }
-@media (hover: hover) { .faq-item__q:hover { background: rgba(36, 27, 25, 0.025); } }
+@media (hover: hover) { .faq-item__q:hover { background: rgba(29, 29, 29, 0.025); } }
 /* -- Reviews -- */
-.review-card { background: rgba(255, 255, 255, 0.8); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(60, 20, 20, 0.04), 0 10px 26px -14px rgba(60, 20, 20, 0.16); }
-.review-card__stars { color: var(--tp-ink, #4A4342); }   /* same dark stars as the Trustpilot line */
-.review-card__avatar { background: rgba(36, 27, 25, 0.06); color: rgba(36, 27, 25, 0.7); }
+.review-card { background: rgba(255, 255, 255, 0.8); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 26px -14px rgba(0, 0, 0, 0.16); }
+.review-card__stars { color: var(--tp-ink, #454545); }   /* same dark stars as the Trustpilot line */
+.review-card__avatar { background: rgba(29, 29, 29, 0.06); color: rgba(29, 29, 29, 0.7); }
 .reviews__cta a, .reviews__cta-buttons a { text-decoration: none; }
 /* Phones, bottom bar: the current page (Reviews star, Help "?") and an open menu shown like the top bar's
    current link, a white pill with a black icon, instead of red on pink (old style) */
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .tabbar__icon.is-active, .help-open .tabbar__help .tabbar__icon, .profile-open .tabbar__profile .profile-btn__trigger {
-    color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14);
+    color: var(--text); background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(0, 0, 0, 0.14);
   }
 }
 
@@ -5413,7 +5378,7 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
   display: inline-flex; align-items: center; margin: 0; padding: 9px 18px; border: 0; border-radius: 999px;
   font-family: var(--sans); font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color 0.15s;
 }
-.faq__chat-btn { background: rgba(36, 27, 25, 0.88); color: #fff; }
+.faq__chat-btn { background: rgba(29, 29, 29, 0.88); color: #fff; }
 .faq__help-btns .faq__discord-btn { background: #fff; color: var(--text); box-shadow: var(--capsule-edge); }
 @media (hover: hover) {
   .faq__chat-btn:hover { background: var(--text); }
@@ -5426,9 +5391,9 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 /* Photo of a review: a button that opens it bigger */
 .review-card__photo--zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; font: inherit; }
 /* Text reviews (no photo) and grey skeletons until real Trustpilot reviews are pasted */
-.review-card--skeleton .review-card__stars { color: rgba(36, 27, 25, 0.12); }
-.review-card--skeleton .review-card__text, .review-card--skeleton strong { color: rgba(36, 27, 25, 0.3); }
-.review-card--skeleton .review-card__avatar { background: rgba(36, 27, 25, 0.06); }
+.review-card--skeleton .review-card__stars { color: rgba(29, 29, 29, 0.12); }
+.review-card--skeleton .review-card__text, .review-card--skeleton strong { color: rgba(29, 29, 29, 0.3); }
+.review-card--skeleton .review-card__avatar { background: rgba(29, 29, 29, 0.06); }
 /* Lightbox for review photos: page dimmed, the photo big, ✕ in the corner */
 .review-lightbox { position: fixed; inset: 0; z-index: 600; display: flex; align-items: center; justify-content: center; padding: 4vh 4vw; background: rgba(13, 13, 13, 0.6); opacity: 0; transition: opacity 0.2s ease; cursor: zoom-out; }
 .review-lightbox.is-open { opacity: 1; }
@@ -5448,7 +5413,7 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 .reviews-strip { margin: 0 auto 2.75rem; }
 .reviews-strip__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem 1.25rem; padding: 0 var(--pad-x); margin-bottom: 1rem; }
 .reviews-strip__head .page-hero__sub { margin: 0; }
-.reviews-strip__all { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 500; color: var(--text); text-decoration: underline; text-decoration-color: rgba(36, 27, 25, 0.3); text-underline-offset: 3px; }
+.reviews-strip__all { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 500; color: var(--text); text-decoration: underline; text-decoration-color: rgba(29, 29, 29, 0.3); text-underline-offset: 3px; }
 @media (hover: hover) { .reviews-strip__all:hover { text-decoration-color: var(--text); } }
 .rstrip { display: flex; flex-direction: column; gap: 12px; }
 .rstrip__row { overflow: hidden; direction: ltr; padding: 6px 0 14px;
@@ -5460,14 +5425,14 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 @keyframes rstrip-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 .rstrip:hover .rstrip__track, .rstrip:focus-within .rstrip__track, .rstrip__row:active .rstrip__track { animation-play-state: paused; }
 .rstrip__card { flex: 0 0 300px; height: 142px; margin: 0; padding: 14px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px;
-  background: rgba(255, 255, 255, 0.8); border-radius: 18px; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(60, 20, 20, 0.04), 0 10px 22px -14px rgba(60, 20, 20, 0.18); }
+  background: rgba(255, 255, 255, 0.8); border-radius: 18px; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 22px -14px rgba(0, 0, 0, 0.18); }
 [dir="rtl"] .rstrip__card { direction: rtl; }
-.rstrip__stars { font-size: 0.8rem; letter-spacing: 1px; color: var(--tp-ink, #4A4342); }
+.rstrip__stars { font-size: 0.8rem; letter-spacing: 1px; color: var(--tp-ink, #454545); }
 .rstrip__stars .review-card__star-empty { opacity: 0.3; }
 .rstrip__text { flex: 0 0 auto; margin: 0 0 auto; max-height: 4.5em; font-size: 13px; line-height: 1.5; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }   /* 3 lines, never over the name */
 .rstrip__card figcaption { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text); }
-.rstrip__card--skeleton .rstrip__stars { color: rgba(36, 27, 25, 0.12); }
-.rstrip__card--skeleton .rstrip__text, .rstrip__card--skeleton figcaption { color: rgba(36, 27, 25, 0.3); }
+.rstrip__card--skeleton .rstrip__stars { color: rgba(29, 29, 29, 0.12); }
+.rstrip__card--skeleton .rstrip__text, .rstrip__card--skeleton figcaption { color: rgba(29, 29, 29, 0.3); }
 @media (max-width: 768px) {
   .rstrip__row--2 { display: none; }   /* phones: one row */
   .rstrip__card { flex-basis: 260px; }
@@ -5499,10 +5464,10 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 @media (hover: hover) { .review-card:hover { border-color: transparent; transform: none; } }
 .review-card__photo { margin: 0; border-radius: 0; }
 .review-card__stars { margin: 16px 18px 8px; font-size: 0.85rem; }
-.review-card__text { margin: 0 18px 16px; font-size: 14px; line-height: 1.55; color: rgba(36, 27, 25, 0.78); }
+.review-card__text { margin: 0 18px 16px; font-size: 14px; line-height: 1.55; color: rgba(29, 29, 29, 0.78); }
 .review-card__author { margin: auto 18px 16px; }
 .review-card__author strong { font-size: 14px; }
-.review-card__check { color: rgba(36, 27, 25, 0.45); font-weight: 600; }
+.review-card__check { color: rgba(29, 29, 29, 0.45); font-weight: 600; }
 .review-card__avatar { width: 32px; height: 32px; font-size: 0.68rem; }
 /* Text reviews under the photo / video ones: columns (masonry), each card only as tall as its text, so
    short reviews leave no empty space (in a grid they took the height of the longest in their row) */
@@ -5528,7 +5493,7 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 .reviews__texts .review-card { margin: 0; }
 .reviews__texts .review-card__text { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 8px; }
 .reviews__texts .review-card.is-expanded .review-card__text { display: block; -webkit-line-clamp: unset; overflow: visible; }
-.review-card__more { align-self: flex-start; margin: 0 18px 12px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 500; color: var(--text); text-decoration: underline; text-decoration-color: rgba(36, 27, 25, 0.3); text-underline-offset: 3px; cursor: pointer; }
+.review-card__more { align-self: flex-start; margin: 0 18px 12px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 500; color: var(--text); text-decoration: underline; text-decoration-color: rgba(29, 29, 29, 0.3); text-underline-offset: 3px; cursor: pointer; }
 .review-card__more[hidden] { display: none; }
 .reviews__texts .review-card__author { margin-top: auto; }
 @media (max-width: 1100px) { .reviews__texts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -5548,14 +5513,14 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
     border: 1px solid rgba(255, 255, 255, 0.85);
     border-radius: 24px;
     padding: 6px;
-    box-shadow: inset 0 1px 0 #fff, 0 8px 30px -8px rgba(60, 20, 20, 0.22);
+    box-shadow: inset 0 1px 0 #fff, 0 8px 30px -8px rgba(0, 0, 0, 0.22);
   }
   .tabbar .profile-menu .profile-menu__row { color: var(--text); border-radius: 999px; padding: 11px 14px; font-size: 15px; }   /* black: no hover on a phone to turn grey into black, grey looked disabled (user) */
   .tabbar .profile-menu .profile-menu__icon { color: inherit; }
   .tabbar .profile-menu .profile-menu__icon--red { color: var(--accent); }
   .tabbar .profile-menu .profile-menu__value,
   .tabbar .profile-menu .profile-menu__text small,
-  .tabbar .profile-menu .profile-menu__row > svg:last-child { color: rgba(36, 27, 25, 0.42); }
+  .tabbar .profile-menu .profile-menu__row > svg:last-child { color: rgba(29, 29, 29, 0.42); }
   .tabbar .profile-menu .profile-menu__back,
   .tabbar .profile-menu .profile-menu__choice.is-on { color: var(--text); }
   .tabbar .profile-menu .profile-menu__sep { height: 0; margin: 3px 0; background: none; }
@@ -5608,29 +5573,29 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 @media (max-width: 768px) {
   .page-hero + .reviews { padding-top: 0; }
   .reviews__dots { display: flex; justify-content: center; gap: 7px; margin: 14px 0 6px; }
-  .reviews__dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(36, 27, 25, 0.2); transition: background 0.25s, transform 0.25s; cursor: pointer; }
+  .reviews__dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(29, 29, 29, 0.2); transition: background 0.25s, transform 0.25s; cursor: pointer; }
   .reviews__dot.is-on { background: var(--text); transform: scale(1.15); }
 }
 
 /* ─── /collab: request form (js/collab.js → api/collab.js → Google Sheet) ─── */
 .collab { padding: 0 var(--pad-x) 4rem; }
 .collab__card { position: relative; max-width: 640px; margin: 0 auto; padding: clamp(1.25rem, 4vw, 2rem); background: rgba(255, 255, 255, 0.85); border-radius: 24px;
-  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(60, 20, 20, 0.04), 0 18px 40px -24px rgba(60, 20, 20, 0.25); }
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04), 0 18px 40px -24px rgba(0, 0, 0, 0.25); }
 .collab__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 14px; }
 .collab__field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .collab__field--wide { grid-column: 1 / -1; }
 .collab__label { font-size: 13px; font-weight: 600; color: var(--text); }
 .collab__label em { font-style: normal; font-weight: 400; color: var(--text-muted); }
 .collab__input { width: 100%; min-width: 0; box-sizing: border-box; height: 46px; padding: 0 14px; font: inherit; font-size: 16px; color: var(--text);
-  background: #fff; border: 1px solid rgba(36, 27, 25, 0.14); border-radius: 14px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+  background: #fff; border: 1px solid rgba(29, 29, 29, 0.14); border-radius: 14px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
   -webkit-appearance: none; appearance: none; }
 select.collab__input { padding-right: 38px; cursor: pointer;
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='%23736A69' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center; }
 select.collab__input:invalid { color: var(--text-muted); }
 [dir="rtl"] select.collab__input { padding-right: 14px; padding-left: 38px; background-position: left 14px center; }
 .collab__textarea { height: auto; min-height: 110px; padding: 12px 14px; line-height: 1.5; resize: vertical; }
-.collab__input::placeholder { color: rgba(115, 106, 105, 0.7); }
-.collab__input:focus { border-color: rgba(36, 27, 25, 0.45); box-shadow: 0 0 0 3px rgba(36, 27, 25, 0.08); }
+.collab__input::placeholder { color: rgba(109, 109, 109, 0.7); }
+.collab__input:focus { border-color: rgba(29, 29, 29, 0.45); box-shadow: 0 0 0 3px rgba(29, 29, 29, 0.08); }
 .collab__input.is-invalid { border-color: #D93B36; box-shadow: 0 0 0 3px rgba(217, 59, 54, 0.12); }
 .collab__trap { position: absolute; inset: 0 auto auto 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; overflow: hidden; clip-path: inset(50%); pointer-events: none; }   /* not off to the left: in Arabic (right to left) that made the page thousands of px wide */
 .collab__consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 18px; font-size: 13px; line-height: 1.5; color: var(--text-muted); cursor: pointer; }
@@ -5657,12 +5622,12 @@ select.collab__input:invalid { color: var(--text-muted); }
   background: var(--capsule); box-shadow: var(--capsule-edge); border: 0; color: var(--text); }
 @media (hover: hover) { .collab-strip__btn:hover { background: #fff; color: var(--text); border-color: transparent; box-shadow: var(--capsule-edge); } }
 /* Collab strip button in black, so creators notice it (user); not red: red is the sign-up button */
-.collab-strip__btn { background: var(--text); color: #fff; box-shadow: 0 6px 16px -8px rgba(36, 27, 25, 0.6); }
-@media (hover: hover) { .collab-strip__btn:hover { background: #3a2e2b; color: #fff; box-shadow: 0 6px 16px -8px rgba(36, 27, 25, 0.6); } }
+.collab-strip__btn { background: var(--text); color: #fff; box-shadow: 0 6px 16px -8px rgba(29, 29, 29, 0.6); }
+@media (hover: hover) { .collab-strip__btn:hover { background: #323232; color: #fff; box-shadow: 0 6px 16px -8px rgba(29, 29, 29, 0.6); } }
 /* Steps card: Trustpilot proof line above the button (web designer) */
-.steps-card__proof { margin: 0; font-size: 12.5px; line-height: 1.3; color: rgba(36, 27, 25, 0.6); }
+.steps-card__proof { margin: 0; font-size: 12.5px; line-height: 1.3; color: rgba(29, 29, 29, 0.6); }
 .steps-card__proof strong { color: var(--text); font-weight: 700; }
-.steps-card__star { color: var(--tp-ink, #4A4342); }
+.steps-card__star { color: var(--tp-ink, #454545); }
 @media (max-width: 768px) { .steps-card__proof { font-size: 10.5px; } }
 @media (max-width: 400px) { .steps-card__proof { font-size: 10px; } }
 
@@ -5695,13 +5660,13 @@ select.collab__input:invalid { color: var(--text-muted); }
     -webkit-backdrop-filter: blur(20px) saturate(160%);
     backdrop-filter: blur(20px) saturate(160%);
     border: 1px solid rgba(255, 255, 255, 0.85);
-    box-shadow: inset 0 1px 0 #fff, 0 8px 30px -8px rgba(60, 20, 20, 0.18);
+    box-shadow: inset 0 1px 0 #fff, 0 8px 30px -8px rgba(0, 0, 0, 0.18);
   }
-  .tabbar__thumb { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14); }
+  .tabbar__thumb { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(0, 0, 0, 0.14); }
 }
 /* Men | Women on phones: same weight and grey as the computer links (500, 0.6), a bit bigger for the thumb */
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
-  .tabbar__opt { font-weight: 500; color: rgba(36, 27, 25, 0.6); }
+  .tabbar__opt { font-weight: 500; color: rgba(29, 29, 29, 0.6); }
   .tabbar__opt.is-active { color: var(--text); }
 }
 
@@ -5715,7 +5680,7 @@ select.collab__input:invalid { color: var(--text-muted); }
 .collab__step-head { display: flex; flex-direction: column; gap: 4px; padding: 0; margin: 0 0 4px; }
 .collab__step-title { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
 .collab__q { display: flex; flex-direction: column; gap: 4px; padding: 22px 0; min-width: 0; }
-.collab__q ~ .collab__q { border-top: 1px solid rgba(36, 27, 25, 0.08); }   /* ~ not +: the hidden bot field sits between two questions */
+.collab__q ~ .collab__q { border-top: 1px solid rgba(29, 29, 29, 0.08); }   /* ~ not +: the hidden bot field sits between two questions */
 .collab__q .collab__label { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
 .collab__q .collab__label em { font-weight: 400; }
 .collab__hint { font-size: 14px; line-height: 1.45; color: var(--text-muted); }
@@ -5729,7 +5694,7 @@ select.collab__input:invalid { color: var(--text-muted); }
 .collab__options.is-invalid { outline: 2px solid rgba(217, 59, 54, 0.45); outline-offset: 6px; }
 .collab__opt { display: flex; align-items: center; gap: 12px; min-height: 42px; font-size: 15.5px; color: var(--text); cursor: pointer; }
 .collab__opt input { flex: none; -webkit-appearance: none; appearance: none; width: 22px; height: 22px; margin: 0; background: #fff;
-  border: 1.5px solid rgba(36, 27, 25, 0.35); border-radius: 50%; cursor: pointer; display: grid; place-items: center; transition: border-color 0.15s, background 0.15s; }
+  border: 1.5px solid rgba(29, 29, 29, 0.35); border-radius: 50%; cursor: pointer; display: grid; place-items: center; transition: border-color 0.15s, background 0.15s; }
 .collab__opt input[type=checkbox] { border-radius: 6px; }
 .collab__opt input:checked { border-color: var(--text); }
 .collab__opt input[type=radio]:checked::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--text); }
@@ -5737,7 +5702,7 @@ select.collab__input:invalid { color: var(--text-muted); }
 .collab__opt input[type=checkbox]:checked::after { content: ""; width: 12px; height: 12px; background: #fff;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.5 3 3 6-7' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8.5 3 3 6-7' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
-.collab__opt input:focus-visible { box-shadow: 0 0 0 3px rgba(36, 27, 25, 0.1); }
+.collab__opt input:focus-visible { box-shadow: 0 0 0 3px rgba(29, 29, 29, 0.1); }
 .collab__opt input.is-invalid { border-color: #D93B36; }
 /* no darker circle on hover (user: "un cercle noir, c'est moche") */
 .collab__opt--consent { align-items: flex-start; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
@@ -5747,7 +5712,7 @@ select.collab__input:invalid { color: var(--text-muted); }
 .collab__buttons { display: flex; gap: 10px; flex: none; }
 .collab__buttons .collab__submit { width: auto; margin-top: 0; padding-left: 30px; padding-right: 30px; }
 .collab__back { justify-content: center; padding-left: 24px; padding-right: 24px; }
-.collab__progress { flex: 1; max-width: 200px; height: 6px; border-radius: 99px; background: rgba(36, 27, 25, 0.1); overflow: hidden; }
+.collab__progress { flex: 1; max-width: 200px; height: 6px; border-radius: 99px; background: rgba(29, 29, 29, 0.1); overflow: hidden; }
 .collab__progress span { display: block; height: 100%; border-radius: inherit; background: var(--text); }
 .collab__step-num { flex: none; font-size: 14px; color: var(--text-muted); }
 @media (max-width: 560px) {
@@ -5768,12 +5733,12 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
 .collab__done-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 /* Collab Next / Send / Discord in black, not red (user: red looked "pas pro"; red stays the Lovegobuy
    sign-up button only, like the black "Apply to collab" button) */
-.btn.collab__dark { background: var(--text); color: #fff; border-color: var(--text); box-shadow: 0 1px 2px rgba(36, 27, 25, 0.12); }
-@media (hover: hover) { .btn.collab__dark:hover { background: #3a2e2b; border-color: #3a2e2b; color: #fff; box-shadow: 0 1px 2px rgba(36, 27, 25, 0.12); transform: none; } }
-.btn.collab__dark:active { background: #3a2e2b; }
+.btn.collab__dark { background: var(--text); color: #fff; border-color: var(--text); box-shadow: 0 1px 2px rgba(29, 29, 29, 0.12); }
+@media (hover: hover) { .btn.collab__dark:hover { background: #323232; border-color: #323232; color: #fff; box-shadow: 0 1px 2px rgba(29, 29, 29, 0.12); transform: none; } }
+.btn.collab__dark:active { background: #323232; }
 /* Collab fields while typing: no dark ring around them (user: "un cercle noir", moche); the border only
    gets a little darker so you still see where you type */
-.collab__input:focus { border-color: rgba(36, 27, 25, 0.28); box-shadow: none; }
+.collab__input:focus { border-color: rgba(29, 29, 29, 0.28); box-shadow: none; }
 .collab__input.is-invalid:focus { border-color: #D93B36; }
 /* Arabic: links and emails are written left to right (the example "tiktok.com/@…" showed reversed) */
 [dir="rtl"] .collab__input[type=url], [dir="rtl"] .collab__input[type=email] { direction: ltr; text-align: right; }
@@ -5781,7 +5746,7 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
    (2 red circles, user) */
 .collab__input.is-invalid, .collab__input.is-invalid:focus { border-color: #D93B36; box-shadow: none; }
 /* Thank-you page: the thanks line easier to read (user: "on voit pas trop thanks") */
-.collab--thanks .collab__done-text { font-size: 16px; color: rgba(36, 27, 25, 0.72); margin: 2px 0 22px; }
+.collab--thanks .collab__done-text { font-size: 16px; color: rgba(29, 29, 29, 0.72); margin: 2px 0 22px; }
 /* iPhone Safari (iOS 26) solid bands at the top and bottom (user's tests ?edge=7 and ?edge=9, 2026-12-05):
    Safari fills its bars with a solid colour when a wide fixed / sticky element is at (or was last seen at)
    the screen's edge, and an invisible one (opacity 0) still counts.
@@ -5796,7 +5761,7 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
   .bar-hidden .shop-bar, .nav-hidden .shop-bar { transform: translateY(calc(-1 * (var(--header-h, 170px) + var(--nav-top) + 60px))); }
   .shop-bar { transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease, background-color 0.3s, box-shadow 0.3s, visibility 0s linear 0s; }
   .bar-hidden .shop-bar, .nav-hidden .shop-bar { visibility: hidden; transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease, background-color 0.3s, box-shadow 0.3s, visibility 0s linear 0.28s; }   /* hidden as soon as its fade (0.28 s) ends: Safari drops its top band only then (0.15 s was too fast, user) */   /* hidden as soon as its fade (0.28 s) ends: Safari changes its top band only then (user: the band lagged behind) */
-  .tabbar { box-shadow: inset 0 1px 0 #fff, 0 2px 10px -4px rgba(60, 20, 20, 0.2), 0 6px 18px -12px rgba(60, 20, 20, 0.2);
+  .tabbar { box-shadow: inset 0 1px 0 #fff, 0 2px 10px -4px rgba(0, 0, 0, 0.2), 0 6px 18px -12px rgba(0, 0, 0, 0.2);
     transition: transform 0.38s var(--ease-slide), bottom 0.38s var(--ease-slide), opacity 0.3s, visibility 0s linear 0s; }
   .nav-hidden .tabbar, html.chat-open .tabbar { visibility: hidden; transition: transform 0.38s var(--ease-slide), bottom 0.38s var(--ease-slide), opacity 0.3s, visibility 0s linear 0.38s; }
   /* bottom too: iPhone Safari's safe area changes while its address bar shrinks on scroll, and the bar
@@ -5885,12 +5850,12 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
   max-width: 80vw;
   padding: 0.62rem 1.1rem 0.62rem 0.95rem;
   border-radius: 999px;
-  background: rgba(36, 27, 25, 0.92);
+  background: rgba(29, 29, 29, 0.92);
   color: #fff;
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
-  box-shadow: 0 10px 26px -10px rgba(36, 27, 25, 0.45);
+  box-shadow: 0 10px 26px -10px rgba(29, 29, 29, 0.45);
   opacity: 0;
   translate: -50% 8px;
   pointer-events: none;
@@ -5956,7 +5921,7 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
   overflow: hidden;
   pointer-events: none;
   font-family: var(--sans);
-  color: rgba(36, 27, 25, 0.45);
+  color: rgba(29, 29, 29, 0.45);
   white-space: pre;
   opacity: 0;
 }
@@ -5994,7 +5959,7 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
     width: calc(50% - 4px);
     border-radius: 999px;
     background: #fff;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(60, 20, 20, 0.14);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 12px -2px rgba(0, 0, 0, 0.14);
     transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .cat-gender.is-second .cat-gender__thumb { translate: 100% 0; }
@@ -6010,7 +5975,7 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
     font-weight: 500;
     letter-spacing: -0.005em;
     white-space: nowrap;
-    color: rgba(36, 27, 25, 0.6);
+    color: rgba(29, 29, 29, 0.6);
     text-decoration: none;
     transition: color 0.2s;
   }
@@ -6021,7 +5986,7 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
     width: 1px;
     height: 22px;
     margin: 0 4px;
-    background: rgba(36, 27, 25, 0.15);
+    background: rgba(29, 29, 29, 0.15);
   }
 }
 @media (prefers-reduced-motion: reduce) { .cat-gender__thumb { transition: none; } }
@@ -6071,8 +6036,8 @@ html.t-nothumbs .card-styles { display: none !important; }
   height: 36px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 2px 8px rgba(36, 27, 25, 0.16);
-  color: #8A8180;
+  box-shadow: 0 2px 8px rgba(29, 29, 29, 0.16);
+  color: #838383;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
@@ -6099,7 +6064,7 @@ html.t-nothumbs .card-styles { display: none !important; }
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
-  box-shadow: 0 6px 20px rgba(36, 27, 25, 0.25);
+  box-shadow: 0 6px 20px rgba(29, 29, 29, 0.25);
 }
 .tri-pill__quit {
   border: 0;
@@ -6117,12 +6082,12 @@ html.t-nothumbs .card-styles { display: none !important; }
 .shelves { display: flex; flex-direction: column; gap: 22px; margin: 4px 0 0; }
 .shelves > .shelf__head--all { margin: 8px 0 12px; }   /* "Catalogue" title: the grid comes 12 px under it, like a row's cards */
 .shelf__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
-.shelf__title { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8A8180; margin: 0; }   /* small grey label (choice C of the user, 2026-12-18), a bit darker than #A69E9D so the rows stand out */
+.shelf__title { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #838383; margin: 0; }   /* small grey label (choice C of the user, 2026-12-18), a bit darker than #a0a0a0 so the rows stand out */
 .shelf__head { align-items: center; }
 .shelf__all {   /* "See all": an arrow in a small white circle (text kept for screen readers) */
   display: grid; place-items: center; width: 34px; height: 34px; flex: none; padding: 0; border-radius: 50%; cursor: pointer;
-  background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 4px 14px -6px rgba(60, 20, 20, 0.16);
-  color: rgba(36, 27, 25, 0.6); transition: color 0.15s, transform 0.15s;
+  background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.16);
+  color: rgba(29, 29, 29, 0.6); transition: color 0.15s, transform 0.15s;
 }
 .shelf__all:hover { color: var(--text); transform: translateX(2px); }
 .shelf__track {
@@ -6158,7 +6123,7 @@ html.t-nothumbs .card-styles { display: none !important; }
 .shelf__nav {
   position: absolute; top: calc(50% + 14px); z-index: 3; display: none; place-items: center;
   width: 42px; height: 42px; padding: 0; border-radius: 50%; cursor: pointer; translate: 0 -50%;
-  background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 6px 18px -6px rgba(60, 20, 20, 0.22);
+  background: rgba(255, 255, 255, 0.94); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.22);
   color: var(--text); opacity: 0; transition: opacity 0.2s, scale 0.15s;
 }
 .shelf__nav--prev { left: -14px; }
@@ -6176,4 +6141,1268 @@ html.t-nothumbs .card-styles { display: none !important; }
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .steps-card__long { display: none; }
   .steps-card__short { display: inline; }
+}
+
+/* ================================================================================
+   MOCKUP1 — v1 Grok direction (2026-12-27, user): white page, no halo (js/halo.js not
+   loaded by mockup1.html), very pale grey square behind each photo, card itself flat
+   (no white box, no shadow): name and price sit straight on the white page.
+   ================================================================================ */
+html, body { background: #fff; }
+.cat-tabs-wrapper::after { background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,0.95)); }
+.product-card,
+.skeleton-card,
+.product-card:hover {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  min-width: 0;   /* a grid item keeps its column width (without it the phone columns grew to fit the names) */
+}
+.product-card__image,
+.skeleton-card__image {
+  background: #F5F5F5;
+  border-radius: 8px;   /* v1 Grok: softly rounded, not a pill-like 16 px (user) */
+  overflow: hidden;
+}
+/* The partner photos have a white background: multiply melts it into the grey square */
+.product-card__image img { mix-blend-mode: multiply; }
+.product-card__info,
+.product-card .product-card__info { padding: 0.7rem 0.25rem 0.4rem; }
+@media (max-width: 768px) {
+  .product-card, .skeleton-card { border-radius: 0; }
+  .product-card__image, .skeleton-card__image { border-radius: 8px; }
+}
+/* Scrollbar: plain white track (the pink gradient matched the old halo), soft grey thumb kept */
+html.at-bottom { background-color: #fff; }
+/* Style thumbnails: same treatment as the big photo, their white background melts into the grey square */
+.card-style { background: #F5F5F5; }
+.card-style img { mix-blend-mode: multiply; }
+/* Safety: even if an old copy of the page still loads js/halo.js, no pink halo on /mockup1 */
+.halo-bg { display: none !important; }
+/* Style thumbnails like v1 Grok: 3 on every screen (the 4th hidden, "+N" counts it), a little
+   smaller, and "+N" in a small grey square the size of a thumbnail */
+.card-style[data-style="3"], .card-styles__more--wide { display: none; }
+.card-styles__more--phone { display: inline-flex; }
+.card-style { flex-basis: 30px; height: 30px; }
+.product-card .product-card__row { min-height: 30px; }
+.card-styles__more {
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 5px;
+  border-radius: 8px;
+  background: #F5F5F5;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+@media (min-width: 1440px) {
+  .card-style { flex-basis: 32px; height: 32px; }
+  .card-styles__more { min-width: 32px; height: 32px; }
+  .product-card .product-card__row { min-height: 32px; }
+}
+@media (max-width: 480px) {
+  .card-style { flex-basis: 25px; height: 25px; }
+  .card-styles__more { min-width: 25px; height: 25px; padding: 0 3px; border-radius: 6px; font-size: 0.66rem; }
+  .product-card .product-card__row { min-height: 25px; }
+}
+/* "Photos" pill and heart like v1 Grok (user, 2026-12-27): plain white pill, a little smaller,
+   very light shadow. Text and icon unchanged. The heart stays bare (a white circle was tried, user preferred without) */
+.product-card__image .product-card__photos {
+  background: #fff;
+  height: 26px;
+  padding-inline: 7px 9px;
+  gap: 4px;
+  font-size: 0.72rem;
+  box-shadow: 0 0 0 0.5px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.08);
+}
+.product-card__image .product-card__photos svg { width: 13px; height: 13px; }
+@media (max-width: 480px) {
+  .product-card__image .product-card__photos { height: 24px; padding-inline: 6px 8px; font-size: 0.68rem; top: 6px; inset-inline-end: 6px; }
+  .product-card__image .product-card__photos svg { width: 12px; height: 12px; }
+}
+
+/* ================================================================================
+   MOCKUP1 — v1 GROK LAYOUT (2026-12-27, user: « fait tout »)
+   Thin black trust bar on top, flat white nav (links left, logo centred, red Sign up right),
+   short one-line title, tabs + filters on one line, flat red buttons, flat cards and windows
+   (no glass, no blur), flat white bottom bar on phones, smaller chat bubble.
+   ================================================================================ */
+:root {
+  --nav-top: env(safe-area-inset-top, 0px);
+  --topbar-h: 34px;
+  --nav-h: calc(var(--topbar-h) + 64px);
+  --compact-shift: calc(-1 * var(--topbar-h));   /* on scroll the trust bar slides away, the nav row stays */
+  --compact-scale: 1;
+  /* every glass surface turns into plain white with a fine grey edge */
+  --glass: #fff;
+  --glass-bar: #fff;
+  --glass-blur: none;
+  --glass-edge: 0 0 0 1px #EBEBEB, 0 8px 24px -14px rgba(0, 0, 0, 0.14);
+  --capsule: #fff;
+  --capsule-edge: inset 0 0 0 1px #E5E5E5;
+  --line: #EBEBEB;
+}
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  :root { --topbar-h: 32px; --nav-h: calc(var(--topbar-h) + 58px); }
+}
+
+/* ── Nav: full-width white bar, fine line below ── */
+.nav, .nav.is-scrolled {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  gap: 0;
+  height: var(--nav-h);
+  padding: 0;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.nav::before, .shop-bar::before { display: none !important; }
+
+.topbar {
+  flex: 0 0 100%;
+  order: -1;
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 16px;
+  background: #141414;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.topbar__item { display: inline-flex; align-items: center; gap: 6px; color: #fff; }
+.topbar__tp { color: rgba(255, 255, 255, 0.85); }
+.topbar__tp strong { color: #fff; font-weight: 600; }
+.topbar__stars { letter-spacing: 1px; font-size: 12px; color: #fff; }
+.topbar__stars .hero__tp-half { background: linear-gradient(90deg, #fff 50%, rgba(255, 255, 255, 0.35) 50%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.topbar__sep { width: 1px; height: 14px; background: rgba(255, 255, 255, 0.3); }
+.topbar__link { display: inline-flex; align-items: center; gap: 4px; color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+@media (hover: hover) { .topbar__link:hover { opacity: 0.8; } .topbar__tp:hover { color: #fff; } }
+
+/* Red Sign up button, flat */
+.nav__cta.nav__cta--v1 {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: none;
+  transform: none;
+}
+@media (hover: hover) { .nav__cta.nav__cta--v1:hover { background: var(--accent-dark); transform: none; } }
+.nav__cta-sub { display: inline-flex; gap: 6px; }
+
+/* Computers: links left, logo centred, profile + Sign up right */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .nav__center, .nav__pill, .nav:not(.is-scrolled) .nav__pill { display: contents; }
+  .nav__pill-thumb, .nav__pill-sep { display: none !important; }
+  .nav__link, .nav__link.is-active-page {
+    position: relative;
+    height: 64px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    text-shadow: none;
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(29, 29, 29, 0.62);
+    animation: none;
+  }
+  .nav__link:first-of-type { margin-inline-start: 34px; }
+  .nav__link.is-active-page { color: var(--text); font-weight: 600; }
+  .nav__link.is-active-page::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 13px; height: 2px; border-radius: 1px; background: var(--text); }
+  @media (hover: hover) { .nav__link:hover, .nav__link.is-active-page:hover { color: var(--text); background: none; } }
+  .nav__brand, .nav-compact .nav__brand, .nav__brand:hover {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--topbar-h) + 32px);
+    transform: translate(-50%, -50%);
+  }
+  [dir="rtl"] .nav__brand, [dir="rtl"] .nav-compact .nav__brand, [dir="rtl"] .nav__brand:hover { transform: translate(50%, -50%); right: 50%; left: auto; }
+  .nav__brand .lovio-word { height: 30px; }
+  .nav__brand-logo { height: 38px; width: auto; }
+  .profile-btn--in-pill { order: 1; margin-inline-start: auto; }
+  .nav__right { order: 2; display: flex; height: 64px; padding-inline: 12px 48px; gap: 12px; }
+  .nav__burger { display: none !important; }
+}
+@media (min-width: 1024px) and (max-width: 1279px), (min-width: 840px) and (max-width: 1279px) and (hover: hover) and (pointer: fine) {
+  .nav__link { padding: 0 10px; font-size: 14px; }
+  .nav__link:first-of-type { margin-inline-start: 18px; }
+  .nav__link.is-active-page::after { left: 10px; right: 10px; }
+  .nav__right { padding-inline-end: 24px; }
+  .nav__cta-sub { display: none; }
+}
+
+/* Phones / tablets: logo left, compact red Sign up right; the trust bar keeps photos + How to order */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .topbar { font-size: 12.5px; gap: 12px; }
+  .topbar__tp, .topbar__sep--tp { display: none; }
+  .nav__brand { margin-inline-start: 16px; }
+  .nav__brand-logo { height: 34px; width: auto; }
+  .nav__brand .lovio-word { height: 26px; }
+  .nav__right { display: flex; margin-inline-start: auto; padding-inline-end: 16px; }
+  .nav__cta.nav__cta--v1 { display: inline-flex !important; height: 38px; padding: 0 16px; font-size: 14px; }
+  .nav__cta-sub { display: none; }
+}
+
+/* ── Short title instead of the big hero: one line, the Trustpilot line and the buttons are in the bars ── */
+.hero { padding-top: calc(var(--nav-h) + var(--nav-top) + 26px); padding-bottom: 0; border-bottom: 0; }
+.hero .hero__content { width: 100%; max-width: none; margin: 0; padding-bottom: 14px; gap: 0; align-items: flex-start; text-align: start; }
+.gender-switch, .hero__sub, .hero__ctas { display: none !important; }
+.hero__title { font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 700; text-align: start; margin: 0; max-width: none; }
+.hero__title br { display: none; }
+.hero__title-accent { display: inline; color: var(--text-muted); font-weight: 700; }
+.hero__title-accent::before { content: ' '; }
+@media (max-width: 600px) { .hero__title { font-size: 20px; } .hero { padding-top: calc(var(--nav-h) + var(--nav-top) + 18px); } }
+
+/* ── Tabs and filters: one line on computers, tabs as plain text (the current one a black pill) ── */
+.shop-bar, .shop-bar.is-stuck { background: #fff; box-shadow: none; }
+.shop-bar.is-stuck { border-bottom: 1px solid var(--line); }
+.cat-gender, .cat-gender-sep, .cat-page-link { display: none !important; }   /* Men / Women: nav links (computers), bottom bar (phones) */
+.cat-tab, .cat-tab:not(.is-active) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: rgba(29, 29, 29, 0.62);
+  font-weight: 500;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media (hover: hover) { .cat-tab:not(.is-active):hover { background: #F5F5F5; color: var(--text); } }
+.cat-tab.is-active { background: var(--text); color: #fff; box-shadow: none; }
+.cat-tabs-wrapper::after { background: linear-gradient(to right, rgba(255,255,255,0), #fff); }
+.toolbar__filter-btn, .toolbar__sort {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #E5E5E5;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.toolbar__search, .toolbar__search:focus {
+  background: #F5F5F5;
+  box-shadow: none;
+  border: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.toolbar__search:focus { box-shadow: inset 0 0 0 1px #D4D4D4; }
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .shop-bar { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
+  .cat-tabs-wrapper { flex: 1 1 0; min-width: 0; }
+  .toolbar { flex: 0 0 auto; width: auto; margin: 0; }
+  .toolbar__search-wrapper { width: 260px; flex: none; }
+  .cat-chips { flex: 0 0 100%; }
+}
+
+/* ── Flat red buttons: no gradient, no glow, no sheen ── */
+.btn--primary, .steps-card__cta, .jersey-popup__confirm, .photos-buy, .nav__mobile-cta, .chat-action--signup {
+  background: var(--accent);
+  background-image: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+.btn--primary::before, .btn--primary::after, .steps-card__cta::before, .steps-card__cta::after { display: none !important; }
+@media (hover: hover) {
+  .btn--primary:hover, .steps-card__cta:hover, .jersey-popup__confirm:hover, .photos-buy:hover { background: var(--accent-dark); box-shadow: none; }
+}
+
+/* ── "Your order in 3 steps" card: same grey square as the product photos ── */
+.steps-card {
+  background: #F5F5F5;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ── Phones: flat white bottom bar, fine line on top ── */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  :root { --tabbar-gap: 0px; }
+  .tabbar {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(var(--tabbar-h) + var(--sab));
+    padding: 6px 10px calc(6px + var(--sab));
+    border-radius: 0;
+    background: #fff;
+    border-top: 1px solid var(--line);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .nav-hidden .tabbar { transform: translateY(calc(100% + 4px)); }
+}
+@media (max-width: 839px) and (min-width: 600px), (max-width: 1023px) and (min-width: 600px) and (hover: none) {
+  .tabbar { left: 0; right: 0; width: auto; translate: none; }
+}
+
+/* ── Chat: smaller, quieter bubble; the "Need help ordering?" teaser and the panel flat ── */
+.chat-bubble {
+  width: 46px;
+  height: 46px;
+  background: var(--text);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.35);
+}
+.chat-bubble svg { width: 20px; height: 20px; }
+@media (hover: hover) { .chat-bubble:hover { background: #000; } }
+.chat-teaser {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.18);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.chat-panel {
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.chat-panel__header { background: #fff; border-bottom: 1px solid var(--line); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.chat-quick__btn, .chat-action, .chat-product { border-radius: 10px; box-shadow: none; }
+.chat-msg--bot .chat-msg__bubble { background: #F5F5F5; box-shadow: none; }
+
+/* ── Popups and menus: plain white, 12 px corners, light neutral shadow ── */
+.jersey-popup__box,
+.profile-menu,
+.locale-sheet,
+.toolbar__filter-dropdown,
+.photos-sheet {
+  background: #fff;
+  border-radius: 12px;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 0 0 1px var(--line), 0 20px 50px -20px rgba(0, 0, 0, 0.3);
+}
+.jersey-popup__icon { background: #F5F5F5; color: var(--text); }
+.jersey-popup__cancel { background: #F5F5F5; box-shadow: none; border: 0; }
+.jersey-popup__confirm { border-radius: 999px; }
+.photos-product, .photos-style, .photos-tabs { box-shadow: none; }
+.photos-style, .photos-product { border-radius: 8px; }
+
+/* ── Other boxes: football notice, back to top, collab strip, footer ── */
+.football-notice { background: #F5F5F5; border: 0; border-radius: 8px; box-shadow: none; }
+.back-to-top {
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line), 0 4px 12px -6px rgba(0, 0, 0, 0.2);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.collab-strip { border-top: 1px solid var(--line); }
+.collab-strip__btn { box-shadow: none; }
+.footer { border-top: 1px solid var(--line); }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .nav__brand, .nav__right { height: 58px; display: flex; align-items: center; }
+}
+.hero .hero__title { max-width: none; width: auto; }
+.hero .hero__title-accent { display: inline; }
+.hero .hero__title .hero__nowrap { white-space: normal; display: inline; }
+/* Phones, scrolled: the bar now sits right under the flat nav (the old -12 px pulled it over the Sign up button) */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .nav-compact:not(.nav-hidden):not(.bar-hidden) .shop-bar { transform: translateY(var(--compact-shift)); }
+}
+/* Football tab: the club / sub-category chips go under the tabs + filters line, not between them */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .cat-chips { order: 3; }
+}
+.jersey-popup__confirm span { white-space: nowrap; }
+.profile-menu, .profile-menu.profile-menu--floating, .locale-sheet {
+  background: #fff !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--line), 0 20px 50px -20px rgba(0, 0, 0, 0.3) !important;
+}
+/* No visible title, like v1 Grok (user, 2026-12-27): the h1 stays in the page for Google and screen
+   readers only; the tabs start right under the nav */
+.hero .hero__title {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.hero { padding-top: calc(var(--nav-h) + var(--nav-top) + 14px); }
+.hero .hero__content { padding-bottom: 0; }
+@media (max-width: 600px) { .hero { padding-top: calc(var(--nav-h) + var(--nav-top) + 10px); } }
+/* Profile icon in the flat nav: no white floating circle with a shadow when open (the old pill look);
+   a pale grey round highlight on hover and while its menu is open, like the tabs */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .profile-btn--in-pill .profile-btn__trigger { width: 40px; height: 40px; border-radius: 50%; color: rgba(29, 29, 29, 0.62); background: transparent; box-shadow: none; transition: color 0.2s, background-color 0.2s; }
+  .profile-btn--in-pill .profile-btn__trigger:hover { color: var(--text); background: #F5F5F5; }
+  .profile-open .profile-btn--in-pill .profile-btn__trigger { color: var(--text); background: #F5F5F5; box-shadow: none; }
+}
+
+/* Profile menu, flat like the rest (user: « quand on clique, c'est l'ancien style »): 12 px corners,
+   8 px rows, pale grey row under the mouse (no white floating pill with a shadow), black text */
+.profile-menu.profile-menu--floating,
+.tabbar .profile-menu,
+.profile-menu:not(.profile-menu--floating) {
+  border: 0;
+  border-radius: 12px;
+  padding: 6px;
+}
+.profile-menu--floating .profile-menu__row,
+.tabbar .profile-menu .profile-menu__row {
+  border-radius: 8px;
+  color: var(--text);
+  box-shadow: none;
+}
+.profile-menu--floating .profile-menu__row:hover,
+.profile-menu--floating .profile-menu__row:focus-visible,
+.tabbar .profile-menu .profile-menu__row:active {
+  background: #F5F5F5;
+  box-shadow: none;
+  color: var(--text);
+}
+.profile-menu--floating .profile-menu__value,
+.profile-menu--floating .profile-menu__text small,
+.profile-menu--floating .profile-menu__row > svg:last-child { color: rgba(29, 29, 29, 0.45); }
+.profile-menu--floating .profile-menu__sep,
+.tabbar .profile-menu .profile-menu__sep { height: 1px; margin: 4px 8px; background: var(--line); }
+/* Phones: the bottom bar's active Profile tab and the Men | Women switch, flat */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .tabbar__icon.is-active, .help-open .tabbar__help .tabbar__icon, .profile-open .tabbar__profile .profile-btn__trigger { color: var(--text); background: #F5F5F5; box-shadow: none; }
+  .tabbar__seg { background: #F5F5F5; box-shadow: none; }
+  .tabbar__thumb { background: #fff; box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(0, 0, 0, 0.06); }
+}
+/* Chat bubble: 46 px was too discreet (user didn't even notice it): 54 px, icon 23 px */
+.chat-bubble { width: 54px; height: 54px; }
+.chat-bubble svg { width: 23px; height: 23px; }
+/* Tabs row aligned (user: « Vus récemment n'est pas bien aligné »): the first visible tab, when it's
+   plain text (Favorites / Recently viewed / Best Sellers), starts its text at the grid's edge like the
+   buttons below and the products; and the tabs sit on the same centre line as Category / search / Price */
+/* (no negative margin on the first tab any more: it made the whole row jump 16 px when that tab was clicked; the
+   active pill's edge lines up with the grid instead, like the v1) */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .cat-tabs-wrapper { margin-top: -8px; }
+}
+/* Search bar in the nav on computers (moved there by the small script in mockup1.html) */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .toolbar__search-wrapper.is-in-nav { order: 1; flex: 0 0 auto; width: 260px; margin-inline-start: auto; margin-inline-end: 8px; }
+  .is-in-nav .toolbar__search { height: 40px; padding-top: 0; padding-bottom: 0; border-radius: 999px; font-size: 14px; }
+  .profile-btn--in-pill { order: 2; margin-inline-start: 0; }
+  .nav__right { order: 3; }
+}
+@media (min-width: 1024px) and (max-width: 1279px), (min-width: 840px) and (max-width: 1279px) and (hover: hover) and (pointer: fine) {
+  .toolbar__search-wrapper.is-in-nav { width: 190px; }
+}
+
+/* One left edge and one right edge for everything (user: « aligne à chaque fois »): the first nav link's
+   text, the first tab's text, the products all start at --pad-x; Sign up, Price and the products all end
+   at --pad-x from the right. The active tab's pill simply overhangs to the left (no jump on click) */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .nav__link:first-of-type { margin-inline-start: calc(var(--pad-x) - 14px); }
+  .nav__right { padding-inline-end: var(--pad-x); }
+  .cat-tabs { padding-inline-start: calc(var(--pad-x) - 16px); }
+}
+@media (min-width: 1024px) and (max-width: 1279px), (min-width: 840px) and (max-width: 1279px) and (hover: hover) and (pointer: fine) {
+  .nav__link:first-of-type { margin-inline-start: calc(var(--pad-x) - 10px); }
+  .nav__right { padding-inline-end: var(--pad-x); }
+}
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .cat-tab { padding-inline: 12px; }
+  .cat-tabs { padding-inline-start: 4px; }
+}
+/* Thin line under the tabs row, like under the nav (the products used to slide under it with no edge) */
+.shop-bar { border-bottom: 1px solid #EBEBEB; }
+/* Chat bubble: thin white ring back, so it stands out over black product photos */
+.chat-bubble { box-shadow: 0 0 0 2px #fff, 0 6px 18px -6px rgba(0, 0, 0, 0.35); }
+
+/* Category / Price like the v1: an icon on the left that says what the button does (filter lines, sort
+   arrows), dark text (they looked disabled in grey), same 1 px outline. The Price icon still shows the
+   sort state: both arrows = not sorted, one arrow up = cheapest first, down = most expensive first.
+   Phones show « Prix » again with the icon (« € ↕ » wasn't clear) */
+.toolbar__filter-btn, .toolbar__sort { display: inline-flex; align-items: center; gap: 7px; color: var(--text); font-weight: 500; }
+@media (hover: hover) { .toolbar__filter-btn:hover, .toolbar__sort:hover { color: var(--text); background: #F5F5F5; } }
+.toolbar__filter-btn .toolbar__chevron { display: none; }
+.toolbar__filter-btn::before, .toolbar__sort .toolbar__sort-chevron {
+  content: ''; order: -1; flex: none; width: 15px; height: 15px; opacity: 1; background-color: currentColor;
+  -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
+}
+.toolbar__filter-btn::before {
+  --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M7 12h10M10 17h4'/%3E%3C/svg%3E");
+}
+.toolbar__sort .toolbar__sort-chevron, .toolbar__sort.is-asc .toolbar__sort-chevron, .toolbar__sort.is-desc .toolbar__sort-chevron {
+  --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 19V5M4.5 8.5 8 5l3.5 3.5M16 5v14M12.5 15.5 16 19l3.5-3.5'/%3E%3C/svg%3E");
+  -webkit-mask-image: var(--ico); mask-image: var(--ico); transform: none;
+}
+.toolbar__sort.is-asc .toolbar__sort-chevron, .toolbar__sort.is-desc .toolbar__sort-chevron {
+  --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M7 10l5-5 5 5'/%3E%3C/svg%3E");
+}
+.toolbar__sort.is-desc .toolbar__sort-chevron { transform: rotate(180deg); }
+.toolbar__filter-btn.is-active, .toolbar__sort.is-asc, .toolbar__sort.is-desc { box-shadow: inset 0 0 0 1.5px var(--text); background: #fff; font-weight: 600; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .toolbar__sort { font-size: 14px; gap: 6px; padding: 0 13px; }
+  .toolbar__sort::before { content: none; }
+  .toolbar__filter-btn { gap: 6px; padding: 0 13px; }
+}
+/* Search hover: it turned white (old glass style) and vanished on the white nav; now a slightly darker grey */
+@media (hover: hover) { .toolbar__search:hover { background: #EDEDED; } .toolbar__search:focus { background: #F5F5F5; } }
+/* Category / Price text a notch softer (pure black outweighed the grey tabs next to it): dark grey,
+   black on hover / when used */
+.toolbar__filter-btn, .toolbar__sort { color: rgba(29, 29, 29, 0.78); }
+@media (hover: hover) { .toolbar__filter-btn:hover, .toolbar__sort:hover { color: var(--text); } }
+.toolbar__filter-btn.is-active, .toolbar__sort.is-asc, .toolbar__sort.is-desc,
+.toolbar__filter-wrapper:has(.is-open) .toolbar__filter-btn { color: var(--text); }
+/* Room under the tabs bar: since it got its line, the « Best Sellers » title (and the cards on the other
+   tabs) sat 4 px under it */
+.collection { padding-top: 24px; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .collection { padding-top: 18px; }
+}
+/* « Catalogue » title: same gap above it as above « Best Sellers » (28 px computer / 24 px phone, was 40 / 32) */
+.shelves > .shelf__head--all { margin-top: -4px; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .shelves > .shelf__head--all { margin-top: 0; }
+}
+/* Best Sellers row, computer: the « next » arrow was 90 % see-through white over the grey photos (washed out):
+   now solid white with a fine grey outline and a soft shadow, always fully visible; and the peeking 4th card
+   fades out by the grid's right edge instead of running 10 px past it */
+@media (hover: hover) and (pointer: fine) {
+  .shelf__nav { background: #fff; border: 1px solid #E5E5E5; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
+  .shelf__nav--next, .shelf:hover .shelf__nav { opacity: 1; }
+  .shelf__nav:hover { scale: 1; background: #F5F5F5; }
+}
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  /* 4 cards exactly as wide as the catalogue's, same gaps, the 4th ending on the grid's edge (the arrow says it goes on) */
+  .shelf__track { gap: 12px; }
+  .shelf__track > .product-card { flex-basis: calc((100% - (var(--cols) - 1) * 12px) / var(--cols)); }
+  .shelf__track { --cols: 4; }
+}
+/* same number of cards across as the catalogue's columns at every width */
+@media (max-width: 1200px) { .shelf__track { --cols: 3; } }
+@media (min-width: 1650px) { .shelf__track { --cols: 5; } }
+@media (min-width: 2050px) { .shelf__track { --cols: 6; } }
+@media (min-width: 2450px) { .shelf__track { --cols: 7; } }
+@media (min-width: 2850px) { .shelf__track { --cols: 8; } }
+/* Best Sellers row, computer: cut exactly at the grid's edges (the next card's grey edge showed faintly in the
+   old 16 px fade; the flat cards have no shadow left to keep room for) */
+@media (min-width: 768px) {
+  .shelf__track {
+    -webkit-mask-image: linear-gradient(to right, transparent 16px, #000 16px, #000 calc(100% - 16px), transparent calc(100% - 16px));
+            mask-image: linear-gradient(to right, transparent 16px, #000 16px, #000 calc(100% - 16px), transparent calc(100% - 16px));
+  }
+}
+
+/* Narrow computer windows (Safari made smaller): the centred logo ran into « FAQ » and the search.
+   Under 1200 px the « How to order » nav link goes (it stays in the black bar just above); under 1000 px
+   the search gets narrower */
+@media (max-width: 1200px) and (min-width: 840px) and (hover: hover) and (pointer: fine), (min-width: 1024px) and (max-width: 1200px) {
+  .nav__link[href="/faq"] { display: none; }   /* FAQ goes first, not « How to order » (user: it's what newcomers need); FAQ stays in the profile menu + footer */
+}
+@media (max-width: 999px) and (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .nav__link[href="/reviews"] { display: none; }   /* then Reviews (the Trustpilot score stays in the black bar) */
+}
+@media (max-width: 999px) and (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .toolbar__search-wrapper.is-in-nav { width: 128px; }
+}
+
+/* Photos window (Styles / Real photos), flat like the rest. The « 2 / 15 » counter keeps its see-through look (user) */
+.photos-tabs { background: #F5F5F5; box-shadow: none; }
+.photos-tabs::before { background: var(--text); box-shadow: none; }
+.photos-tab.is-active { color: #fff; }
+.photos-tab.is-active span { opacity: 0.7; }
+.photos-product { border-radius: 8px; background: #F5F5F5; }
+@media (max-width: 768px) { .photos-product { border-radius: 8px; } }
+.photos-product__img { border-radius: 6px; }
+.photos-style { border-radius: 8px; }
+.photos-jersey { border-radius: 8px; background: #F5F5F5; }
+.photos-nav { background: #fff; border: 1px solid #E5E5E5; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); color: var(--text); }
+@media (hover: hover) { .photos-nav:hover { background: #F5F5F5; } }
+@media (min-width: 769px) {
+  .photos-sheet__close { background: #F5F5F5; box-shadow: none; }
+  @media (hover: hover) { .photos-sheet__close:hover { background: #EBEBEB; color: var(--text); } }
+}
+@media (max-width: 768px) {
+  .photos-sheet__close { background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
+}
+/* Buy button, Styles tab: same flat button as on the Real photos tab (the red glow under it was left from the
+   old style); the white fade above it stays, it hides the style tiles scrolling under the button */
+@media (min-width: 701px) {
+  .photos-sheet.is-styles .photos-buy { box-shadow: 0 -12px 0 #fff, 0 -26px 22px 6px #fff; }
+}
+@media (max-width: 919px) and (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .nav__link { padding: 0 7px; }
+  .nav__link:first-of-type { margin-inline-start: calc(var(--pad-x) - 7px); }
+  .nav__link.is-active-page::after { left: 7px; right: 7px; }
+}
+/* Steps card proof on phones: « Lovegobuy : 4,3 sur Trustpilot » on one line (the review count wrapped alone) */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .steps-card__count { display: none; }
+}
+
+/* Steps card, computer: built like a product card (user): the grey only as tall as the product photos (a
+   square), everything inside it; « How it works » under it on white, on the line of the product names */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .collection__grid > .steps-card {
+    position: relative; isolation: isolate; background: none; box-shadow: none; border-radius: 0;
+    padding: 0 20px; height: auto; aspect-ratio: 1; align-self: start; box-sizing: border-box;
+    justify-content: center; overflow: visible; contain: layout style;
+  }
+  .collection__grid > .steps-card::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; background: #F5F5F5; border-radius: 8px;
+  }
+  .collection__grid > .steps-card .steps-card__more {
+    position: absolute; top: calc(100% + 10px); left: 4px; right: auto; margin: 0; justify-content: flex-start;
+  }
+}
+/* Steps numbers: white disc, black figure (was red on pink: a third red next to the eyebrow and the button) */
+.steps-card__list li::before { background: #fff; color: var(--text); font-weight: 700; box-shadow: 0 0 0 1px #E5E5E5; }
+/* « First order? » in dark grey: the Sign up button is the card's only red */
+.steps-card__eyebrow { color: rgba(29, 29, 29, 0.6); font-weight: 600; }
+
+/* « See more » under the catalogue (js/main.js, window.LOAD_MORE): count, thin progress bar, outlined button */
+.load-more { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 40px auto 8px; text-align: center; }
+.load-more__count { margin: 0; font-size: 13px; color: rgba(29, 29, 29, 0.6); }
+.load-more__bar { width: 200px; height: 2px; border-radius: 1px; background: #EBEBEB; overflow: hidden; }
+.load-more__bar span { display: block; height: 100%; background: var(--text); }
+.load-more__btn {
+  margin-top: 6px; height: 44px; padding: 0 28px; border: 0; border-radius: 999px; cursor: pointer;
+  background: #fff; box-shadow: inset 0 0 0 1px var(--text); color: var(--text);
+  font: 600 14px/1 var(--sans); transition: background-color 0.15s, color 0.15s;
+}
+@media (hover: hover) { .load-more__btn:hover { background: var(--text); color: #fff; } }
+
+/* Football minimum order: a plain note on the grid's left edge, like the « Best sellers » title (the grey capsule
+   floated in the middle with 36 px above it: it looked odd, user), small cart icon back */
+.football-notice {
+  width: auto; margin: 0 0 14px; padding: 0; min-height: 0; gap: 7px; justify-content: flex-start;
+  background: none; border-radius: 0; box-shadow: none;
+}
+.football-notice__icon { display: inline-flex; width: 16px; height: 16px; color: rgba(29, 29, 29, 0.55); }
+.football-notice__icon svg { width: 16px; height: 16px; }
+.football-notice__title { font-size: 13.5px; }
+@media (max-width: 768px) { .football-notice { padding: 0 6px; margin-bottom: 12px; } .football-notice__title { font-size: 13px; } }
+
+/* Football minimum: no cart icon after all (it read like an « add to cart » button); the plain grey line is enough */
+.football-notice__icon { display: none; }
+
+/* Sub-category chips (Winter > Coats & puffers…) closer under the tabs (user): ~12 px gap instead of 23
+   (computer) / 16 (phone); the chosen chip flat like the tabs (no shadow) */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .cat-chips { margin-top: -11px; }
+}
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .cat-chips { padding-top: 6px; }
+}
+.cat-chip.is-active, .cat-chips .is-active { box-shadow: none; }
+
+/* Tabs row arrows (script in mockup1.html): small white rounds over the row's ends, like the Best sellers arrow */
+.cat-tabs-wrapper { position: relative; }
+.tabs-arrow {
+  position: absolute; top: 50%; z-index: 3; translate: 0 -50%;
+  display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border-radius: 50%; cursor: pointer;
+  background: #fff; border: 1px solid #E5E5E5; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); color: var(--text);
+}
+.tabs-arrow[hidden] { display: none; }
+.tabs-arrow--next { right: 6px; }
+.tabs-arrow--prev { left: calc(var(--pad-x) - 22px); }
+@media (hover: hover) { .tabs-arrow:hover { background: #F5F5F5; } }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .tabs-arrow--next { right: 10px; }
+  .tabs-arrow--prev { left: 6px; }
+}
+/* a white fade at the start too once scrolled, so the arrow doesn't sit on a word */
+.cat-tabs-wrapper:has(.tabs-arrow--prev:not([hidden]))::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: calc(var(--pad-x) + 24px); z-index: 2; pointer-events: none;
+  background: linear-gradient(to left, rgba(255, 255, 255, 0), #fff 45%);
+}
+.cat-tabs-wrapper.has-more::after { width: 72px; background: linear-gradient(to right, rgba(255, 255, 255, 0), #fff 55%); }
+/* the end fades solid under the arrows (words showed through / past them) */
+.cat-tabs-wrapper.has-more::after { display: block; content: ""; z-index: 2; pointer-events: none; width: 88px; background: linear-gradient(to right, rgba(255, 255, 255, 0), #fff 45%); }
+/* Search: fine grey outline around the grey field so it reads at a glance (user), like Category / Price */
+.toolbar__search { box-shadow: inset 0 0 0 1px #E3E3E3; }
+.toolbar__search:focus { box-shadow: inset 0 0 0 1px #BDBDBD; background: #fff; }
+
+/* Tabs row: arrows removed (user); wider white fades at the ends instead, driven by has-before / has-after */
+.tabs-arrow { display: none !important; }
+.cat-tabs-wrapper.has-more::after { display: none; }
+.cat-tabs-wrapper.has-after::after {
+  display: block; content: ""; position: absolute; top: 0; bottom: 0; right: 0; left: auto; z-index: 2; pointer-events: none; opacity: 1;
+  width: 96px; background: linear-gradient(to right, rgba(255, 255, 255, 0), #fff 80%);
+}
+.cat-tabs-wrapper:has(.tabs-arrow--prev:not([hidden]))::before { content: none; }
+.cat-tabs-wrapper.has-before::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: calc(var(--pad-x) + 40px); z-index: 2; pointer-events: none;
+  background: linear-gradient(to left, rgba(255, 255, 255, 0), #fff 70%);
+}
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .cat-tabs-wrapper.has-after::after { width: 64px; }
+  .cat-tabs-wrapper.has-before::before { width: 48px; }
+}
+
+/* Tabs closer together (user: gap between Football, Winter, Tops… too wide): 28 px between words instead of 40,
+   first tab text still on the grid edge */
+.cat-tabs { gap: 4px; }
+.cat-tab { padding-inline: 12px; }
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .cat-tabs { padding-inline-start: calc(var(--pad-x) - 12px); }
+}
+/* end fade: lighter so the cut word stays readable, plus the solid band (--cut) the script sets so the row always
+   ends on a half-cut word when the window is narrowed */
+.cat-tabs-wrapper.has-after::after {
+  width: calc(56px + var(--cut, 0px));
+  background: linear-gradient(to left, #fff 0, #fff var(--cut, 0px), rgba(255, 255, 255, 0) 100%);
+}
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .cat-tabs-wrapper.has-after::after { width: calc(40px + var(--cut, 0px)); }
+}
+
+/* Tabs bar evenly spaced between its two lines (user: too much room): 12 px above and below the buttons / pills
+   instead of 20 above and 11 below */
+.shop-bar { margin-top: -8px; }
+.toolbar { padding-bottom: 11px; }
+/* the tabs row stuck out half a pixel above the bar once it sticks, and its white covered half the top line on the
+   left (user: two different lines when scrolling) */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .cat-tabs-wrapper { margin-top: -7px; }
+}
+
+/* Search in the nav ran under the Lovio logo between 1280 and 1440 px (FAQ back in the bar): its width now follows
+   the room left between the logo and the profile icon, 260 px at most, 16 px clear of the logo */
+@media (min-width: 1280px) {
+  .toolbar__search-wrapper.is-in-nav { width: min(260px, calc(50vw - 393px - var(--pad-x))); }
+}
+
+/* Computer Safari tints its top band from a fixed bar at the top: with the whole nav slid away (NAV_HIDE_ALL) it
+   still read the black top strip and went black (user). Once slid away the nav is now hidden for real, so Safari
+   shows the page under it; it's back at once on the way up */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .nav-hidden .nav {
+    visibility: hidden; opacity: 0;
+    transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease, visibility 0s linear 0.38s, background-color 0.3s, box-shadow 0.3s;
+  }
+}
+
+/* Search a little easier to spot on arrival (user): magnifier and example text darker (45-50 % → 65 %), still
+   lighter than Category / Price (78 %) so it reads as a field to fill, not as a button */
+.toolbar__search-icon { color: rgba(29, 29, 29, 0.65); }
+.toolbar__search::placeholder, .search-hint { color: rgba(29, 29, 29, 0.6); }
+
+/* Load more: no count / progress bar any more (user); under the button « A specific model in mind? Search », the
+   link puts the cursor in the search bar */
+.load-more { gap: 14px; margin-top: 36px; }
+.load-more__ask { margin: 0; font-size: 13.5px; color: rgba(29, 29, 29, 0.6); }
+.load-more__search {
+  padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--text); cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+}
+@media (hover: hover) { .load-more__search:hover { text-decoration-thickness: 2px; } }
+
+/* Search called from « A specific model in mind? Search »: black outline + two soft rings spreading out around the
+   field, so it's clear where to type (user); any time the field is in use its outline is black too */
+.toolbar__search:focus { box-shadow: inset 0 0 0 1.5px var(--text); background: #fff; }
+.toolbar__search-wrapper { border-radius: 999px; }
+.toolbar__search-wrapper.is-called { animation: search-call 0.8s ease-out 2; }
+@keyframes search-call {
+  0%   { box-shadow: 0 0 0 0 rgba(29, 29, 29, 0.28); }
+  100% { box-shadow: 0 0 0 10px rgba(29, 29, 29, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .toolbar__search-wrapper.is-called { animation: none; } }
+
+/* Search in use: the black outline was too hard and the rings didn't look pro (user). Now a calm focus state like
+   Apple / Stripe fields: mid-grey outline + a faint still halo around the field, no animation */
+.toolbar__search-wrapper.is-called { animation: none; }
+.toolbar__search:focus { background: #fff; box-shadow: inset 0 0 0 1px rgba(29, 29, 29, 0.38), 0 0 0 4px rgba(29, 29, 29, 0.07); }
+
+/* Buttons swapped (user): « See more items » filled black straight away (it's the main action at the end of the
+   list); « Apply to collab » takes the outlined look it had (white, fine black outline, black on hover) */
+.load-more__btn { background: var(--text); color: #fff; box-shadow: none; margin-top: 0; }
+@media (hover: hover) { .load-more__btn:hover { background: #323232; color: #fff; } }
+.collab-strip__btn {
+  height: 44px; padding: 0 28px; display: inline-flex; align-items: center; border: 0; border-radius: 999px;
+  background: #fff; color: var(--text); box-shadow: inset 0 0 0 1px var(--text);
+  font: 600 14px/1 var(--sans); letter-spacing: 0; transition: background-color 0.15s, color 0.15s;
+}
+@media (hover: hover) { .collab-strip__btn:hover { background: var(--text); color: #fff; box-shadow: inset 0 0 0 1px var(--text); border-color: transparent; } }
+
+/* Columns on computer (user): 4 cards across from 1024 px (was 3 up to 1200), 5 from 1600 (was 1650); 840-1023
+   keeps 3, phones 2. The Best sellers row follows the same count */
+@media (min-width: 1024px) and (max-width: 1599px) {
+  .collection__grid { grid-template-columns: repeat(4, 1fr); }
+  .shelf__track { --cols: 4; }
+}
+@media (min-width: 1600px) and (max-width: 2049px) {
+  .collection__grid { grid-template-columns: repeat(5, 1fr); }
+  .shelf__track { --cols: 5; }
+}
+/* 4 columns from 1024 px: the 3-steps card is only 220-280 px wide there, so between 1024 and 1279 it keeps the
+   essentials (title, steps, button) and drops the eyebrow, the Trustpilot line (it's in the top strip) and the
+   button's second line, so it stays square like the product photos */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .collection__grid > .steps-card .steps-card__eyebrow,
+  .collection__grid > .steps-card .steps-card__proof,
+  .collection__grid > .steps-card .btn-two__sub { display: none; }
+}
+
+/* More air between the cards on computer (user: it looked busy with 4 across): 16 px instead of 12, the Best
+   sellers row on the same gap so its cards stay exactly as wide as the grid's */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .collection__grid { gap: 16px; }
+  .shelf__track { gap: 16px; }
+  .shelf__track > .product-card { flex-basis: calc((100% - (var(--cols) - 1) * 16px) / var(--cols)); }
+}
+/* Search in use: no halo around it (user: looked semi-transparent, « vibe-coded »); white field + plain grey outline */
+.toolbar__search:focus { background: #fff; box-shadow: inset 0 0 0 1px rgba(29, 29, 29, 0.45); }
+/* 1024-1279 px: step 3 in its short form (no « Trial parcel » part, explained on How it works) so the button's
+   « €500 shipping coupons » line fits back (user) */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .collection__grid > .steps-card .steps-card__long { display: none; }
+  .collection__grid > .steps-card .steps-card__short { display: inline; }
+  .collection__grid > .steps-card .btn-two__sub { display: block; }
+}
+/* the coupons line on one line: no arrow in the button at these sizes, line a touch smaller. Same compact card
+   for 840-1023 px computer windows (3 across, 240-260 px: the full card ran 4 px past its square) */
+@media (min-width: 1024px) and (max-width: 1279px), (min-width: 840px) and (max-width: 1023px) and (hover: hover) and (pointer: fine) {
+  .collection__grid > .steps-card .steps-card__eyebrow,
+  .collection__grid > .steps-card .steps-card__proof,
+  .collection__grid > .steps-card .steps-card__long,
+  .collection__grid > .steps-card .steps-card__cta .btn-arrow { display: none; }
+  .collection__grid > .steps-card .steps-card__short { display: inline; }
+  .collection__grid > .steps-card .btn-two__sub { display: block; white-space: nowrap; font-size: 10.5px; }
+}
+
+/* Page scrollbar: the browser's own, like arntreal.com (user): on a Mac it's the thin bar that floats over the page
+   (the products show through it) and fades away when not scrolling; the drawn 12 px bar with its white strip is gone */
+
+/* ── End of the page (Grok "pc" mock-up, user): reviews, sign-up band, short FAQ ── */
+.home-end { max-width: 1120px; margin: 72px auto 0; padding: 0 var(--pad-x) 64px; box-sizing: content-box; }
+.home-end__eyebrow { margin: 0 0 8px; text-align: center; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(29, 29, 29, 0.6); }
+.home-end__title { margin: 0; text-align: center; font-size: clamp(24px, 2.4vw, 30px); font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+.home-end__more { font-size: 13.5px; color: rgba(29, 29, 29, 0.6); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; white-space: nowrap; }
+@media (hover: hover) { .home-end__more:hover { color: var(--text); } }
+.home-reviews__star { color: #00B67A; }
+.home-reviews__meta { position: relative; display: flex; justify-content: center; align-items: center; margin: 10px 0 28px; }
+.home-reviews__score { margin: 0; font-size: 14px; color: rgba(29, 29, 29, 0.7); }
+.home-reviews__score strong { color: var(--text); font-weight: 600; }
+.home-reviews__meta .home-end__more { position: absolute; right: 0; }
+.home-reviews__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.home-review { display: flex; flex-direction: column; padding: 24px; border: 1px solid #E5E5E5; border-radius: 12px; background: #fff; }
+.home-review__stars { color: #00B67A; font-size: 14px; letter-spacing: 3px; }
+.home-review__text { flex: 1; margin: 14px 0 22px; font-size: 15px; line-height: 1.55; color: var(--text); }
+.home-review__foot { display: flex; align-items: center; gap: 8px; padding-top: 16px; border-top: 1px solid #EBEBEB; font-size: 13px; color: rgba(29, 29, 29, 0.6); }
+.home-review__foot strong { color: var(--text); font-weight: 600; }
+.home-review__foot .cflag { width: 15px; height: 15px; display: block; }
+.home-review__src { margin-inline-start: auto; font-size: 12px; }
+
+.home-cta { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 56px; padding: 32px 36px; border: 1px solid #EBEBEB; border-radius: 16px; background: #F7F7F7; }
+.home-cta__proof { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 13.5px; color: rgba(29, 29, 29, 0.7); }
+.home-cta__dot { color: rgba(29, 29, 29, 0.35); }
+.home-cta__title { margin: 0 0 8px; font-size: clamp(19px, 1.7vw, 23px); font-weight: 700; letter-spacing: -0.015em; color: var(--text); }
+.home-cta__sub { margin: 0; font-size: 14.5px; color: rgba(29, 29, 29, 0.65); }
+.home-cta__actions { display: flex; flex-direction: column; align-items: center; gap: 12px; flex-shrink: 0; }
+.home-cta__btn { height: 46px; padding: 0 24px; display: inline-flex; align-items: center; border-radius: 999px; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+.home-cta__how { color: var(--text); }
+
+.home-faq { margin-top: 56px; padding: 0; background: none; }
+.home-faq__head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid #E5E5E5; }
+.home-faq__title { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+.home-faq .faq__list { max-width: none; margin: 0; }
+.home-faq .faq-item { border-bottom: 1px solid #E5E5E5; }
+.home-faq .faq-item:last-child { border-bottom: 1px solid #E5E5E5; }
+.home-faq .faq-item__q { width: 100%; padding: 18px 2px; font-size: 15px; font-weight: 500; color: var(--text); text-align: start; }
+.home-faq .faq-item.is-open > .faq-item__q { color: var(--text); }
+.home-faq .faq-item__a p { font-size: 14.5px; line-height: 1.6; color: rgba(29, 29, 29, 0.7); }
+
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .home-end { margin-top: 48px; padding-bottom: 40px; }
+  .home-reviews__meta { flex-direction: column; gap: 8px; margin-bottom: 20px; }
+  .home-reviews__meta .home-end__more { position: static; }
+  .home-reviews__grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 calc(-1 * var(--pad-x)); padding: 0 var(--pad-x); scrollbar-width: none; }
+  .home-reviews__grid::-webkit-scrollbar { display: none; }
+  .home-review { flex: 0 0 82%; scroll-snap-align: center; padding: 20px; }
+  .home-cta { flex-direction: column; align-items: stretch; text-align: center; gap: 20px; margin-top: 40px; padding: 24px 20px; }
+  .home-cta__proof { justify-content: center; }
+  .home-cta__btn { justify-content: center; white-space: normal; }
+  .home-faq { margin-top: 40px; }
+}
+/* end of page, round 2: less empty room above the reviews, the open FAQ row flat like the others (no card
+   shadow from the FAQ page's style), the sign-up title on one line on a computer */
+.home-end { margin-top: 32px; }
+.home-faq .faq-item, .home-faq .faq-item.is-open { box-shadow: none; background: none; border-radius: 0; margin: 0; }
+.home-faq .faq-item__a { padding-inline: 2px; }
+.home-cta__text { flex: 1; min-width: 0; }
+.home-cta__title { font-size: 21px; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .home-end { margin-top: 24px; }
+  .home-cta__title { font-size: 19px; }
+}
+.home-faq .faq__list { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+.home-faq .faq__list { border: 0; }
+
+/* Weekly e-mail row (look only for now) */
+.home-news { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 40px; padding-bottom: 32px; border-bottom: 1px solid #E5E5E5; }
+.home-news__title { margin: 0 0 4px; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+.home-news__sub { margin: 0; font-size: 13.5px; color: rgba(29, 29, 29, 0.6); }
+.home-news__field { position: relative; display: flex; gap: 8px; flex: 0 1 392px; }
+.home-news__input { flex: 1; min-width: 0; height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #E3E3E3; font: 15px var(--sans); color: var(--text); outline: none; }
+.home-news__input::placeholder { color: rgba(29, 29, 29, 0.45); }
+.home-news__input:focus { box-shadow: inset 0 0 0 1px rgba(29, 29, 29, 0.45); }
+.home-news__btn { height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--text); color: #fff; font: 600 14.5px var(--sans); cursor: pointer; }
+@media (hover: hover) { .home-news__btn:hover { background: #323232; } }
+.home-news__msg { position: absolute; top: calc(100% + 6px); left: 18px; margin: 0; font-size: 12.5px; color: rgba(29, 29, 29, 0.6); }
+.home-news + .home-faq { margin-top: 40px; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .home-news { flex-direction: column; align-items: stretch; text-align: center; gap: 16px; margin-top: 32px; }
+  .home-news__field { flex-basis: auto; }
+  .home-news__msg { position: static; flex-basis: 100%; }
+  .home-news__field { flex-wrap: wrap; }
+}
+/* sign-up band with the longer text (user's wording): the text column breathes, the title a bit bigger */
+.home-cta__title { font-size: 22px; margin-bottom: 10px; }
+.home-cta__sub { max-width: 620px; line-height: 1.6; }
+
+/* End-of-page FAQ: smooth open/close (user « pas ouf »). The old way animated max-height up to 1200px, so the
+   answer popped open in a few frames and closed after a dead pause. Now the row animates to the answer's real
+   height (grid 0fr → 1fr), the same speed both ways, the text fading and sliding in slightly, the + turning to × */
+.home-faq .faq-item__a,
+.home-faq .faq-item.is-open .faq-item__a {
+  display: grid; grid-template-rows: 0fr; max-height: none; opacity: 0;
+  transition: grid-template-rows 0.34s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.22s ease;
+}
+.home-faq .faq-item.is-open .faq-item__a { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows 0.34s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease 0.06s; }
+.home-faq .faq-item__a > * { min-height: 0; overflow: hidden; transform: translateY(-4px); transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1); }
+.home-faq .faq-item.is-open .faq-item__a > * { transform: none; }
+.home-faq .faq-item__icon { transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1); }
+.home-faq .faq-item__q { transition: background-color 0.2s ease; }
+@media (prefers-reduced-motion: reduce) { .home-faq .faq-item__a, .home-faq .faq-item__a > *, .home-faq .faq-item__icon { transition: none !important; } }
+/* the answer's bottom padding grows with the opening (it stayed 20px tall when closed) */
+.home-faq .faq-item__a > * { padding-bottom: 0; transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1), padding-bottom 0.34s cubic-bezier(0.32, 0.72, 0, 1); }
+.home-faq .faq-item.is-open .faq-item__a > * { padding-bottom: 1.25rem; }
+
+/* Collab strip and footer like the Grok "pc" mock-up (user): the strip on light grey; the © line under the
+   Lovio logo (year written 2027 here, not set by the script, user « comme ça on est préparé») */
+.collab-strip { background: #F7F7F7; border-top: 1px solid #EBEBEB; border-bottom: 1px solid #EBEBEB; padding-block: 1.25rem; }
+.collab-strip__btn { background: #fff; }
+.footer { border-top: 0; }
+.footer__id { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.footer__id .footer__copy { font-size: 12px; color: rgba(29, 29, 29, 0.6); }
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .footer__inner { justify-content: flex-start; }
+  .footer__links { margin-inline: auto; transform: translateX(calc(-1 * var(--footer-id-w, 0px) / 2)); }
+}
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .footer__inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .footer__links { margin: 0; transform: none; }
+}
+
+/* End-of-page FAQ, round 3 (user: still felt slow / a bit jerky). The grid 0fr→1fr trick with three stacked
+   transitions (rows, padding, slide) started fast then crept for a long tail. Now js/home-end.js animates the
+   answer's height in pixels (one animation, 260 ms open / 220 ms close, standard ease); CSS only holds the
+   end states */
+.home-faq .faq-item__a,
+.home-faq .faq-item.is-open .faq-item__a { display: block; grid-template-rows: none; max-height: none; height: 0; overflow: hidden; opacity: 1; transition: none; }
+.home-faq .faq-item.is-open .faq-item__a { height: auto; }
+.home-faq .faq-item__a > *,
+.home-faq .faq-item.is-open .faq-item__a > * { transform: none; padding-bottom: 1.25rem; transition: none; }
+.home-faq .faq-item__icon { transition: transform 0.26s cubic-bezier(0.2, 0, 0, 1); }
+/* less room between the FAQ and the collab strip (user): 64 → 40 px, like the Grok mock-up; 40 → 28 px on phones */
+.home-end { padding-bottom: 40px; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .home-end { padding-bottom: 28px; } }
+/* arrow links (Voir tous les avis, Voir comment commander, Voir toute la FAQ): no underline, the → already says
+   "link" (user: too many underlined things); the underline comes back on hover. « Rechercher », inside a
+   sentence with no arrow, stays underlined */
+.home-end__more { text-decoration: none; }
+@media (hover: hover) { .home-end__more:hover { text-decoration: underline; } }
+.home-cta__how { font-weight: 500; }
+/* the arrow links in black, medium weight (user: will people know they can click?): grey read like a caption */
+.home-end__more { color: var(--text); font-weight: 500; }
+.home-end__more span { display: inline-block; transition: transform 0.2s ease; }
+@media (hover: hover) { .home-end__more:hover span { transform: translateX(3px); } }
+/* arrow links, round 3 (user: a bit too dark; the moving arrow?): in-between grey, black + underline on hover,
+   the arrow stays still (the rest of the site has no such effect) */
+.home-end__more { color: rgba(29, 29, 29, 0.78); }
+.home-end__more span { transition: none; }
+@media (hover: hover) { .home-end__more:hover { color: var(--text); } .home-end__more:hover span { transform: none; } }
+
+/* End-of-page FAQ, round 4: same mechanism as /faq (max-height to the real height + fade, js/home-end.js sets
+   --faq-h); my own height animations removed */
+.home-faq .faq-item__a,
+.home-faq .faq-item.is-open .faq-item__a { height: auto; display: block; }
+.home-faq .faq-item__a { max-height: 0; opacity: 0; transition: max-height 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease; }
+.home-faq .faq-item.is-open .faq-item__a { max-height: var(--faq-h, 1200px); opacity: 1; transition: max-height 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease 0.04s; }
+.home-faq .faq-item__icon { transition: transform 0.28s var(--ease-out), color 0.2s; }
+/* « Voir comment commander » matters (user): black and underlined, so it reads as the second way in */
+.home-cta__how { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; font-weight: 600; }
+
+/* End-of-page FAQ, round 5 (Safari still jerky): no height transition any more; js/home-end.js moves what is
+   below with transforms and unrolls the answer with clip-path. Items and the footer get a white background so
+   the answer never shows through them while they slide */
+.home-faq .faq-item__a, .home-faq .faq-item.is-open .faq-item__a { transition: none; max-height: 0; opacity: 1; }
+.home-faq .faq-item.is-open .faq-item__a { max-height: none; }
+.home-faq .faq-item { position: relative; background: #fff; }
+.footer { position: relative; background: #fff; }
+.collab-strip { position: relative; }
+/* fewer lines (user: « trop de traits »): no line under the e-mail row nor under the « Questions fréquentes »
+   title; only the thin lines between the questions stay (they show where each one starts) */
+.home-news { border-bottom: 0; padding-bottom: 0; }
+.home-news + .home-faq { margin-top: 56px; }
+.home-faq__head { border-bottom: 0; padding-bottom: 6px; }
+.home-faq .faq-item:last-child { border-bottom: 0; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .home-news + .home-faq { margin-top: 44px; } }
+/* the Trustpilot line opens Lovegobuy's Trustpilot page (user); looks the same, underlined on hover */
+.home-reviews__tp { color: inherit; text-decoration: none; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+@media (hover: hover) { .home-reviews__tp:hover span:last-child { text-decoration: underline; } }
+/* sign-up band: the « already have an account? » line, smaller, under the text; FAQ answer links underlined */
+.home-cta__again { margin: 8px 0 0; font-size: 13.5px; font-weight: 500; color: var(--text); }
+.home-faq .faq-item__a a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+.home-cta__sub { max-width: 660px; }
+.home-cta__sub a { color: var(--text); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+/* the Trustpilot line: never underlined, even on hover (user); a click still opens Trustpilot */
+.home-reviews__tp, .home-reviews__tp * { text-decoration: none !important; }
+.home-news__title { margin: 0; }
+/* reassurance line under the e-mail field (user), same spot as the « Bientôt disponible » message */
+.home-news__note { position: absolute; top: calc(100% + 6px); left: 18px; margin: 0; font-size: 12px; color: rgba(29, 29, 29, 0.5); }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .home-news__note { position: static; flex-basis: 100%; text-align: center; }
+}
+
+/* E-mail sign-up connected (Brevo): sending = button dimmed; done = the button turns green and a tick draws
+   itself (stroke animation, 0.4 s), « C'est noté ! » under the field; errors in red. Hidden trap field for bots */
+.home-news__trap { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; border: 0; padding: 0; }
+.home-news__btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 112px; transition: background-color 0.3s ease, opacity 0.2s ease; }
+.home-news.is-sending .home-news__btn { opacity: 0.6; cursor: progress; }
+.home-news__tick { position: absolute; width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 22; opacity: 0; }
+.home-news.is-done .home-news__btn, .home-news.is-done .home-news__btn:hover { background: #16A34A; cursor: default; }
+.home-news.is-done .home-news__btn-text { opacity: 0; }
+.home-news.is-done .home-news__tick { opacity: 1; animation: home-tick 0.4s 0.1s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+@keyframes home-tick { to { stroke-dashoffset: 0; } }
+.home-news.is-done .home-news__msg { color: #16A34A; font-weight: 500; }
+.home-news__msg.is-bad { color: var(--accent); }
+.home-news__input:disabled { background: #FAFAFA; color: rgba(29, 29, 29, 0.6); }
+@media (prefers-reduced-motion: reduce) { .home-news.is-done .home-news__tick { animation: none; stroke-dashoffset: 0; } }
+
+/* Review cards (user 2026-12-28): no flag, no line between the review and the name, and the name right under the
+   text (the text used to stretch to push the name to the bottom: a big hole under the short reviews) */
+.home-review { padding: 22px 24px; }
+.home-review__text { flex: 0 0 auto; margin: 12px 0 14px; }
+.home-review__foot { padding-top: 0; border-top: 0; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .home-review { padding: 18px 20px; } }
+.home-reviews__grid { align-items: stretch; }   /* all cards the same height (user 2026-12-28), name right under the text */
+
+/* « Recrée un compte » tips: hidden in mainland China / Hong Kong / Macau (class set in <head> of mockup1.html) */
+.no-tip .home-cta__again, .no-tip .tip-again { display: none; }
+
+/* Football minimum (user 2026-12-28: « pas bien centré en hauteur »): same space above and below (18 / 16 px, it was
+   25 / 14), and on the phone on the cards' left edge like everything else (it was 6 px further in) */
+.football-notice { margin-top: -7px; margin-bottom: 16px; }
+@media (max-width: 768px) { .football-notice { padding: 0; margin-top: -5px; margin-bottom: 14px; } }
+
+/* Gap between « Un modèle précis en tête ? Rechercher » and « +30 000 commandes » (user 2026-12-28: too big):
+   112 → 72 px on computer, 88 → 56 px on the phone; still a bit more than between the end-of-page blocks (40-56 px),
+   so the catalogue and the end of the page stay apart */
+.collection { padding-bottom: 32px; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .collection { padding-bottom: 24px; } }
+
+/* Copying (user 2026-12-28: « on peut copier que les trucs pertinents »): nothing in the page can be highlighted
+   (titles, catalogue, hints, buttons, footer…) except the texts someone may really want to keep or paste:
+   the review quotes, the FAQ answers and the sign-up offer text (with its link) */
+main, main *, .collab-strip, .collab-strip * { -webkit-user-select: none !important; user-select: none !important; }
+.home-review__text, .home-faq .faq-item__a, .home-faq .faq-item__a *, .home-cta__sub, .home-cta__sub *, .home-cta__again {
+  -webkit-user-select: text !important; user-select: text !important;
+}
+main input:focus { -webkit-user-select: text !important; user-select: text !important; }
+
+/* Reviews at the end of the page = the 3 customer photos (user 2026-12-28): photo across the top of the card,
+   texts under it (grey placeholders until the Trustpilot texts are pasted) */
+.home-review--photo { overflow: hidden; }
+.home-review__photo { position: relative; overflow: hidden; margin: -22px -24px 18px; aspect-ratio: 6 / 5; background: #F2F2F2; }
+.home-review__photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; -webkit-touch-callout: none; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .home-review__photo { margin: -18px -20px 16px; }
+}
+.home-review__bar { display: block; height: 11px; margin: 0 0 9px; border-radius: 6px; background: rgba(29, 29, 29, 0.07); }
+.home-review__bar--short { width: 55%; }
+.home-review__bar--name { width: 72px; margin: 0; }
+/* Framing per photo (user 2026-12-28: « un peu coupées », 1st one higher): 5:4 frame shows more of each;
+   avis 10 is upright (window at the top, clothes below), so its frame sits on the clothes */
+.home-review__photo img[src$="avis-10.webp"] { object-position: 50% 70%; }   /* 6:5 frame (closest to the 3 photos), set by eye */
+/* avis 14: widened by the user (ChatGPT) and cut to 6:5 (avis-14b.webp), shown whole */
+/* Stars of the end-of-page reviews in dark grey like every other star of the site (user 2026-12-28: « noir gris »;
+   green was the only extra colour on the page) */
+.home-review__stars, .home-reviews__star { color: #454545; }
+.home-reviews__star { color: var(--text); }   /* same black as « 4,3 sur Trustpilot » right after it (user 2026-12-28) */
+
+/* End of the page on the catalogue's edges (user 2026-12-28: everything on the grid). It was 1120 px centred
+   (160–1280 at 1440 px) while the cards and the footer logo start at 72 px */
+.home-end { max-width: var(--max-w); width: 100%; box-sizing: border-box; padding-left: var(--pad-x); padding-right: var(--pad-x); }
+@media (min-width: 1441px) { .home-end { max-width: none; } }
+
+/* « A specific model in mind? Search »: « Search » was black semibold, too dark next to the grey line (user) */
+.load-more__search { font-weight: 500; color: rgba(29, 29, 29, 0.78); text-decoration-color: rgba(29, 29, 29, 0.3); }
+@media (hover: hover) { .load-more__search:hover { color: var(--text); text-decoration-color: currentColor; text-decoration-thickness: 1px; } }
+
+/* Round buttons (chat, back to top) fade out at the very end of the page, where they covered the sign-up box,
+   the collab line and the footer (html.at-end, js/home-end.js) */
+.chat-bubble, .back-to-top { transition: opacity 0.25s ease, transform 0.25s ease; }
+html.at-end .chat-bubble, html.at-end .back-to-top { opacity: 0 !important; pointer-events: none !important; transform: scale(0.9); }
+/* Wide screens: the catalogue goes past 1440 px (aligned on the search bar), the footer does too now, so the
+   logo stays on the same edge as the cards and the end of the page */
+@media (min-width: 1441px) { .footer__inner { max-width: none; } }
+/* Phones: boxes on the product cards' edges (10 px); texts keep the bars' 16 px edge */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .home-cta { margin-left: calc(10px - var(--pad-x)); margin-right: calc(10px - var(--pad-x)); }
+  .home-reviews__grid { padding-left: 10px; padding-right: 10px; scroll-padding-left: 10px; }
+}
+
+/* Real photos grid in the right column (window.QC_GRID, user 2026-12-28): warehouse photos fill their tile
+   (they aren't cut-outs like the styles); the Buy button stays pinned under the grid like on the Styles side */
+.photos-styles.is-qc .photos-style__img { object-fit: cover; padding: 0; }
+@media (min-width: 701px) {
+  .photos-sheet.has-qc-grid .photos-buy { position: sticky; bottom: 21px; z-index: 2; box-shadow: 0 -12px 0 #fff, 0 -26px 22px 6px #fff; transition: box-shadow 0.2s ease; }
+  .photos-sheet.has-qc-grid .photos-info.at-end .photos-buy { box-shadow: none; }
+  .photos-sheet.has-qc-grid .photos-note { position: sticky; bottom: -24px; z-index: 1; background: #fff; margin: -30px -24px -24px; padding: 22px 24px 24px; }
+}
+/* Buy button, Styles side scrolled to the end: the red glow under it (left from the old style) came back there,
+   so it didn't look like the Real photos side (user 2026-12-28). Flat on both */
+@media (min-width: 701px) { .photos-sheet.is-styles .photos-info.at-end .photos-buy { box-shadow: none; } }
+
+/* Item photos fade in once loaded (script in mockup1.html's <head>): 0.2 s, opacity only */
+.product-card .product-card__image > img { transition: transform 0.55s var(--ease-out), opacity 0.2s ease-out; }
+.product-card .product-card__image > img.is-wait { opacity: 0; transition: none; }
+@media (prefers-reduced-motion: reduce) { .product-card .product-card__image > img { transition: none; } }
+
+/* Phones: Price button = currency symbol + sort icon (user 2026-12-28); the word stays for screen readers
+   (font-size 0), the search gets the room */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .toolbar__sort { font-size: 0; gap: 4px; padding: 0 12px 0 13px; flex: none; justify-content: center; }
+  .toolbar__sort .toolbar__sort-chevron { width: 16px; height: 16px; }
+  /* « € ⇅ » (as on the main site): the arrow alone didn't say sort by what; the symbol follows the currency (data-cur, main.js) */
+  .toolbar__sort::before { content: attr(data-cur); order: -2; font-size: 14px; font-weight: 600; line-height: 1; }
+}
+
+/* Phones: the Photos window and the chat rise from the bottom and touch it: bottom corners square, like iOS
+   sheets (rounded, they left two grey notches against the screen's edge, user 2026-12-28) */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .photos-sheet, .chat-panel { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+  .chat-panel { border-left: 0; border-right: 0; border-bottom: 0; }   /* full width: the grey 1 px line ran down both screen edges */
+}
+
+/* Steps card, phones too (user 2026-12-28): built like a product card, as on computers. The grey only as tall
+   as the product photos (a square) with title, 3 steps and the button inside; « How it works → » under it on
+   white, on the line of the product names. The Trustpilot line and the button's coupons line don't fit a
+   ~170 px square: they go (the score is on every review section, the offer in the button's other places).
+   From 341 px: on 320 px phones the square is 146 px and nothing fits, the old card stays there */
+@media (min-width: 341px) and (max-width: 839px), (min-width: 341px) and (max-width: 1023px) and (hover: none), (min-width: 341px) and (max-width: 1023px) and (pointer: coarse) {
+  .collection__grid > .steps-card .steps-card__title { margin-bottom: 7px; }
+  .collection__grid > .steps-card .steps-card__cta { margin-top: 9px; }
+  .collection__grid > .steps-card {
+    position: relative; isolation: isolate; background: none; box-shadow: none; border-radius: 0;
+    padding: 0 10px; height: auto; aspect-ratio: 1; align-self: start; box-sizing: border-box;
+    justify-content: center; overflow: visible; contain: layout style; gap: 0;
+  }
+  .collection__grid > .steps-card::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; background: #F5F5F5; border-radius: var(--phone-photo-r, 8px);
+  }
+  .collection__grid > .steps-card .steps-card__eyebrow,
+  .collection__grid > .steps-card .steps-card__proof,
+  .collection__grid > .steps-card .btn-two__sub { display: none; }
+  .collection__grid > .steps-card .steps-card__more {
+    display: inline-flex; position: absolute; top: calc(100% + 10px); left: 4px; right: auto; margin: 0; justify-content: flex-start;
+  }
+}
+@media (min-width: 341px) and (max-width: 379px) {
+  .collection__grid > .steps-card .steps-card__title { margin-bottom: 4px; }
+  .collection__grid > .steps-card .steps-card__cta { margin-top: 6px; }
+}
+/* Steps card button without its arrow (user 2026-12-28: a red button needs none, it only took room); the grey
+   « How it works → » text link keeps its arrow (it says the text is a link) */
+.steps-card__cta .btn-arrow { display: none !important; }
+
+/* « Besoin d'aide pour commander ? » like the rest of /mockup1 (user 2026-12-28): a pill (search, Category,
+   Sign up are pills; it was a 12 px rounded box), fine grey outline + soft shadow, as tall as a pill button */
+.chat-teaser { border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px #E5E5E5, 0 8px 24px -10px rgba(0, 0, 0, 0.22); }
+.chat-teaser__text { padding: 0 0.2rem 0 1.1rem; min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 500; color: var(--text); white-space: nowrap; }
+.chat-teaser__close { width: 30px; height: 30px; margin-right: 7px; color: rgba(29, 29, 29, 0.4); }
+@media (hover: hover) { .chat-teaser__close:hover { background: #F5F5F5; color: var(--text); } }
+@media (max-width: 380px) { .chat-teaser__text { white-space: normal; padding-top: 6px; padding-bottom: 6px; } }
+/* bottom of the page: the teaser goes with the chat button (js/home-end.js retires it for the visit) */
+html.at-end .chat-teaser { opacity: 0 !important; pointer-events: none !important; }
+
+/* Black strip on phones: the Trustpilot score instead of « Real photos before shipping » (user 2026-12-28: the
+   photos are already said by the 3-steps card and the « Photos » pills; the phone had no rating left at the top,
+   and a number is the stronger reassurance for a first visit). Short text there, « (750+ reviews) » on computers */
+.topbar__tp-short { display: none; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .topbar > .topbar__item:first-child, .topbar > .topbar__item:first-child + .topbar__sep { display: none; }
+  .topbar__tp, .topbar__sep--tp { display: inline-flex; }
+  .topbar__tp-long { display: none; }
+  .topbar__tp-short { display: inline; }
+  .topbar__tp { gap: 5px; white-space: nowrap; }
+  .topbar__stars { font-size: 11px; letter-spacing: 0.5px; }
+}
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  /* one star on phones (5 stars + « Lovegobuy sur Trustpilot » + « Comment commander » ran ~20 px past a 390 px screen) */
+  .topbar__stars { font-size: 0; letter-spacing: 0; }
+  .topbar__stars::before { content: '★'; font-size: 12px; }
+  .topbar { gap: 10px; }
+}
+@media (max-width: 374px) { .topbar { font-size: 12px; gap: 8px; } .topbar__tp { gap: 4px; } }
+@media (max-width: 340px) { .topbar { font-size: 11px; gap: 7px; } }
+
+/* Phones, bottom of the page: 158 px of white under the footer (user 2026-12-28): the footer kept 82 px for the
+   chat button, which is now hidden at the end of the page (html.at-end), on top of the body's room for the bottom
+   bar. Only the bar's room is kept (it comes back when scrolling up and would cover the last links) */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .footer { padding-bottom: 20px; }
+}
+
+/* Selected text: the browser's own colour (user 2026-12-28, after a pink tint: red stays for the important actions) */
+
+/* Photos window: no light line around the pictures (user 2026-12-28). (1) the window's 1 px grey ring ran along
+   the big, often dark, photo as a thin white line: the backdrop already sets the white window apart, the soft
+   shadow stays; (2) real-photo thumbs: the cell's light grey showed through the rounded corners' anti-aliasing,
+   the picture itself is now rounded and the cell has no colour behind it */
+.photos-sheet { box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.3); }
+.photos-styles.is-qc .photos-style { background: transparent; }
+.photos-styles.is-qc .photos-style__img { border-radius: inherit; }
+
+/* Phones, footer on screen: the bottom bar comes back even while scrolling down (html.at-foot, js/home-end.js),
+   it fills the room kept for it under the last footer links (it looked like a blank band, user 2026-12-28) */
+html.at-foot.nav-hidden:not(.chat-open) .tabbar { transform: none; opacity: 1; visibility: visible; transition: transform 0.38s var(--ease-slide), opacity 0.3s, visibility 0s; }
+
+/* « See more »: the next row peeks out under the button and fades to white (js/main.js LOAD_MORE_PEEK, user
+   2026-12-28): the list visibly goes on, nobody takes the button for the end of the catalogue */
+.collection__grid { --peek-h: 130px; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .collection__grid { --peek-h: 84px; } }
+.collection__grid > .product-card.is-peek { height: var(--peek-h); overflow: hidden; pointer-events: none; }
+.load-more.has-peek {
+  position: relative; z-index: 2; margin-top: calc(-1 * var(--peek-h, 84px));
+  padding-top: calc(var(--peek-h, 84px) - 30px);
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff calc(var(--peek-h, 84px) - 34px));
+}
+.collection:has(.load-more.has-peek) { --peek-h: 130px; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .collection:has(.load-more.has-peek) { --peek-h: 84px; } }
+
+/* Pages without the catalogue (Reviews, FAQ, How to order…): no search bar in the nav to push the profile icon and
+   « Sign up » to the right, so the button sat on the centred logo; both go to the right like on the catalogue */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .nav:not(:has(.is-in-nav)) .profile-btn--in-pill { margin-inline-start: auto; }
 }

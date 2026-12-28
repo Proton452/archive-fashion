@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>/* « Recrée un compte » tips hidden for visitors in mainland China, Hong Kong or Macau (user 2026-12-28), from the
+     device's time zone (works behind a VPN too); set before the first paint so nothing flashes. CSS: .no-tip */
+    (function () { try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      if (/^(Asia\/(Shanghai|Chongqing|Chungking|Harbin|Urumqi|Kashgar|Hong_Kong|Macau|Macao)|PRC|Hongkong)$/.test(z))
+        document.documentElement.classList.add('no-tip'); } catch (e) {} })();</script>
   <meta charset="UTF-8">
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,9 +33,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=200">
   <script src="js/prices.js"></script>
-  <script src="js/i18n.js"></script>
+  <script>window.I18N_V = 113;   /* bump with every change to i18n/*.js, or Safari keeps the old translations */</script>
+  <script>window.FAQ_IN_PROFILE = true; window.NAV_HIDE_ALL = true; window.NAMES_PLUS = true;   /* new design (v1 Grok, 2026-12-28): FAQ in the profile menu */</script>
+  <script src="js/i18n.js?v=88"></script>
   <script src="/js/analytics.js" async></script>
   </head>
 <body>
@@ -39,6 +46,14 @@
 
   <!-- NAVBAR -->
   <nav class="nav" id="nav">
+    <!-- Thin black trust bar on top of the nav (v1 Grok, site since 2026-12-28), slides away with it on scroll -->
+    <div class="topbar">
+      <span class="topbar__item"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Real photos before shipping</span></span>
+      <span class="topbar__sep" aria-hidden="true"></span>
+      <a class="topbar__item topbar__tp" href="https://www.trustpilot.com/review/lovegobuy.com" target="_blank" rel="noopener noreferrer" data-trustpilot><span class="topbar__stars" aria-hidden="true">★★★★<span class="hero__tp-half">★</span></span><strong>4.3</strong><span class="topbar__tp-long">Lovegobuy on Trustpilot (750+ reviews)</span><span class="topbar__tp-short">Lovegobuy on Trustpilot</span></a>
+      <span class="topbar__sep topbar__sep--tp" aria-hidden="true"></span>
+      <a class="topbar__link" href="/how-to-order"><span>How to order</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
     <a href="/" class="nav__brand" aria-label="Lovio"><img class="nav__brand-logo" src="/assets/lovio-mark-132.png" alt="" width="51" height="44" aria-hidden="true"><svg class="lovio-word nav__brand-word" viewBox="0 0 172.48 49.19" width="172.48" height="49.19" aria-hidden="true" focusable="false"><use href="#lovio"/></svg></a>
     <div class="nav__center">
       <div class="nav__pill">
@@ -50,6 +65,7 @@
       </div>
     </div>
     <div class="nav__right">
+      <a href="https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED" target="_blank" rel="noopener noreferrer" class="nav__cta nav__cta--v1"><span>Sign up</span><span class="nav__cta-sub"><span aria-hidden="true">·</span><span>500€ coupons</span></span></a>
       <button class="nav__burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -60,7 +76,6 @@
        (the slowest): Chrome may paint right after it, by then the bars are there -->
   <script src="/js/tabbar.js"></script>
   <script src="/js/profile.js"></script>
-  <script src="/js/halo.js"></script>
   <script>I18N.mountPicker();</script>   <!-- language button before the first paint (js/i18n.js) -->
 
   <!-- MOBILE MENU -->
@@ -152,13 +167,16 @@
   </main>
 
   <div class="collab-strip">
-    <p class="collab-strip__text"><strong>Interested in working with us?</strong> Get paid to create.</p>
+    <p class="collab-strip__text"><strong>Interested in working with us?</strong> Get paid to create</p>
     <a href="/collab" class="collab-strip__btn">Apply to collab</a>
   </div>
 
   <footer class="footer">
     <div class="footer__inner">
-      <a href="/" class="footer__brand" aria-label="Lovio"><img class="footer__brand-logo" src="/assets/lovio-mark-66.png" alt="" width="23" height="20" aria-hidden="true"><svg class="lovio-word footer__brand-word" viewBox="0 0 172.48 49.19" width="172.48" height="49.19" aria-hidden="true" focusable="false"><use href="#lovio"/></svg></a>
+      <div class="footer__id">
+        <a href="/" class="footer__brand" aria-label="Lovio"><img class="footer__brand-logo" src="/assets/lovio-mark-66.png" alt="" width="23" height="20" aria-hidden="true"><svg class="lovio-word footer__brand-word" viewBox="0 0 172.48 49.19" width="172.48" height="49.19" aria-hidden="true" focusable="false"><use href="#lovio"/></svg></a>
+        <span class="footer__copy">© <span class="footer__year">2026</span> Lovio · All rights reserved</span>
+      </div>
       <nav class="footer__links" aria-label="Footer navigation">
         <a href="/how-to-order">How to order</a>
         <a href="/reviews">Reviews</a>
@@ -167,7 +185,6 @@
         <a href="/collab">Collab</a>
         <a href="/legal">Privacy &amp; Terms</a>
       </nav>
-      <span class="footer__copy">© <span class="footer__year">2026</span> Lovio · All rights reserved</span>
     </div>
   </footer>
 

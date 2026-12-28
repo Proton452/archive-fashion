@@ -317,6 +317,10 @@ function refillWhenIdle() {
 }
 window.addEventListener('scroll', refillWhenIdle, { passive: true });
 function appendInChunks(left) {
+  if (window.LOAD_MORE) {   // never past the « See more » stop (same as js/main.js)
+    left = Math.min(left, capNow() - displayedCount);
+    if (left <= 0) { showMore(); return; }
+  }
   const list = visibleProducts;
   const n = Math.min(CHUNK, left);
   appendNextBatch(n, left > n);
@@ -684,7 +688,87 @@ emptyReset.addEventListener('click', () => {
   generateFilterDropdown();
 });
 
+// ─── « See more » button (window.LOAD_MORE, /mockup1) ───
+// The catalogue stops loading by itself after MORE_STEP items, on a full row, and shows a button: the page
+// then has an end, so the footer (infos) can be reached (user). Two « See more » (+30), then « See the whole
+// catalogue » and it loads endlessly (until the next tab / search). Off on the real site (no flag)
+// window.LOAD_MORE_PHONE (/mockup1, user 2026-12-28): fewer per stop in the phone layout (48 = 24 rows of 2,
+// ~7.5 screens before the end of the page), read once at load
+const MORE_PHONE = window.LOAD_MORE_PHONE && window.matchMedia('(max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse)').matches ? window.LOAD_MORE_PHONE : 0;
+const MORE_DESK = window.LOAD_MORE_DESK || 48;   // computers: window.LOAD_MORE_DESK (/mockup1: 40, user 2026-12-28)
+const MORE_STEP = MORE_PHONE || MORE_DESK;      // first stop (48: 12 rows on a computer, full rows with 2, 3, 4 or 6 columns)
+const MORE_NEXT = MORE_PHONE || MORE_DESK;      // then +48 per click, twice (MORE_CLICKS), then « See the whole catalogue » = endless loading (user)
+const MORE_CLICKS = 2;
+let moreCap = MORE_STEP;
+let moreClicks = 0;
+let moreBox = null;
+// First stop one row shorter when the Best sellers row shows above the catalogue (user): same page length
+// (and one item fewer while the « first order » card takes a place in the grid, so the stop falls on a full row
+// without topping it up with a 13th row)
+function capNow() {
+  if (moreCap === Infinity) return moreCap;
+  let cap = moreCap - (grid.querySelector(':scope > .steps-card') ? 1 : 0);
+  const shelves = document.getElementById('shelves');
+  if (!moreClicks && shelves && !shelves.hidden && shelves.children.length) cap -= getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length;
+  return cap;
+}
+function hideMore() { if (moreBox) { moreBox.remove(); moreBox = null; } }
+function showMore() {
+  // fill the last row first (the "first order" card takes one place in the grid)
+  const cols = getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length;
+  const fill = (cols - grid.children.length % cols) % cols;
+  infiniteScrollObserver.unobserve(sentinel);
+  if (sentinel.parentNode) sentinel.remove();   // else the idle refill (refillWhenIdle) kept loading past the button
+  if (fill) appendNextBatch(fill, true);
+  if (displayedCount >= visibleProducts.length) return;
+  hideMore();
+  // window.LOAD_MORE_PEEK (/mockup1, user 2026-12-28: « people may think that's all »): the next row shows its top,
+  // fading out under the button, so the list visibly goes on. Those cards are already counted (the button's
+  // click shows them whole, they open the next batch); not clickable / focusable while they peek
+  let peek = [];
+  if (window.LOAD_MORE_PEEK) {
+    const before = grid.querySelectorAll(':scope > .product-card').length;
+    appendNextBatch(Math.min(cols, visibleProducts.length - displayedCount), true);
+    peek = [...grid.querySelectorAll(':scope > .product-card')].slice(before);
+    peek.forEach(c => { c.classList.add('is-peek'); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a, button').forEach(a => a.setAttribute('tabindex', '-1')); if (c.matches('a')) c.setAttribute('tabindex', '-1'); });
+  }
+  const tr = s => (window.t ? t(s) : s);
+  const fmt = n => n.toLocaleString(document.documentElement.lang || 'en');
+  moreBox = document.createElement('div');
+  moreBox.className = 'load-more';
+  // the button, then a way out to the search bar for people after one model (user, no count / progress bar)
+  moreBox.innerHTML = '<button class="load-more__btn" type="button"></button><p class="load-more__ask"><span></span> <button class="load-more__search" type="button"></button></p>';
+  moreBox.querySelector('.load-more__ask span').textContent = tr('A specific model in mind?');
+  moreBox.querySelector('.load-more__search').textContent = tr('Search');
+  moreBox.querySelector('.load-more__search').addEventListener('click', () => {
+    const input = document.getElementById('searchInput');
+    document.documentElement.classList.remove('nav-hidden', 'bar-hidden');   // bring the bars back (scroll-nav.js)
+    if (input) {
+      input.focus({ preventScroll: true });
+      // a short pulse around the field so the eye goes to it (css .is-called)
+      const w = input.closest('.toolbar__search-wrapper') || input;
+      w.classList.remove('is-called'); void w.offsetWidth; w.classList.add('is-called');
+      setTimeout(() => w.classList.remove('is-called'), 1700);
+    }
+  });
+  const left = visibleProducts.length - displayedCount;
+  const all = moreClicks >= MORE_CLICKS;
+  moreBox.querySelector('.load-more__btn').textContent = left <= (all ? MORE_STEP : MORE_NEXT) ? tr('See the last {n} items').replace('{n}', fmt(left)) : tr(all ? 'See all' : 'See more items');
+  moreBox.querySelector('.load-more__btn').addEventListener('click', () => {
+    peek.forEach(c => { c.classList.remove('is-peek'); c.removeAttribute('aria-hidden'); c.removeAttribute('tabindex'); c.querySelectorAll('[tabindex="-1"]').forEach(a => a.removeAttribute('tabindex')); });
+    hideMore();
+    moreCap = all ? Infinity : displayedCount + MORE_NEXT;   // « whole catalogue »: loads by itself while scrolling (7 000+ cards at once would freeze a phone)
+    moreClicks++;
+    appendInChunks(all ? PAGE_SIZE : MORE_NEXT);
+  });
+  if (peek.length) moreBox.classList.add('has-peek');
+  grid.after(moreBox);
+}
+
 function renderProducts(products) {
+  hideMore();
+  moreCap = MORE_STEP;
+  moreClicks = 0;
   infiniteScrollObserver.unobserve(sentinel);
   if (sentinel.parentNode) sentinel.parentNode.removeChild(sentinel);
 
@@ -708,7 +792,9 @@ function renderProducts(products) {
 
   emptyState.hidden = true;
   countEl.textContent = `— ${products.length} item${products.length > 1 ? 's' : ''}`;
-  appendNextBatch();
+  // a stop under 30 (phones) holds from the first batch; one card fewer for the « first order » card (js/steps-card.js)
+  const cap0 = window.LOAD_MORE ? capNow() : Infinity;
+  appendNextBatch(cap0 < PAGE_SIZE ? cap0 - 1 : PAGE_SIZE);
 }
 
 // ─── One product card (grid, and the rows above it: js/shelves.js) ───
@@ -759,7 +845,7 @@ function makeCard(p, globalIdx, delay = 0) {
         device: window.matchMedia('(hover: hover)').matches ? 'computer' : 'phone',
       });
       card.classList.add('is-held');
-      if (window.RealPhotos) RealPhotos.open(p.id, { style: style ? +style.dataset.style : 0 });
+      if (window.RealPhotos) RealPhotos.open(p.id, { style: style ? +(style.dataset.open ?? style.dataset.style) : 0 });
       return;
     }
     // Camera badge: open the real photos instead of Lovegobuy
@@ -838,6 +924,7 @@ function appendNextBatch(size = PAGE_SIZE, more = false) {   // more: other chun
   });
 
   if (!more && displayedCount < visibleProducts.length) {
+    if (window.LOAD_MORE && displayedCount >= capNow()) { showMore(); return; }
     grid.after(sentinel);
     infiniteScrollObserver.observe(sentinel);
     refillWhenIdle();   // keep a good stock below the screen while nothing moves
@@ -930,7 +1017,7 @@ grid.addEventListener('keydown', e => {
   if (style && (e.key === 'Enter' || e.key === ' ')) {
     e.preventDefault();
     const card = style.closest('.product-card');
-    if (card && card._product && window.RealPhotos) { card.classList.add('is-held'); RealPhotos.open(card._product.id, { style: +style.dataset.style }); }
+    if (card && card._product && window.RealPhotos) { card.classList.add('is-held'); RealPhotos.open(card._product.id, { style: +(style.dataset.open ?? style.dataset.style) }); }
     return;
   }
   const badge = e.target.closest('.product-card__photos');
@@ -983,3 +1070,13 @@ document.addEventListener('mouseout', e => {
 });
 
 loadProducts();
+
+// ─── FAQ accordion (end of the page, same as js/main.js) ───
+document.querySelectorAll('.faq-item__q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('is-open');
+    document.querySelectorAll('.faq-item.is-open').forEach(open => open.classList.remove('is-open'));
+    if (!isOpen) item.classList.add('is-open');
+  });
+});
