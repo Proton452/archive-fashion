@@ -2,17 +2,17 @@
  "_comment": "Customer reviews shown on /reviews and in the moving band of /how-to-order (js/reviews.js). Paste reviews VERBATIM from Trustpilot: name (first name + initial), country (France, Netherlands, Germany, Spain, United Kingdom… for the flag), rating 1-5, text between \"quotes\" like the others. Never invent or rewrite a review. To add one, fill an empty slot and remove its \"todo\": true. \"strip\": true also puts its text in the How to order band (aim for 10 to 15). Empty slots show as grey skeleton cards until filled. A new text also needs a line in each i18n/<lang>.js to be translated (else it shows in English).",
  "reviews": [
   {
-   "name": "",
-   "country": "",
+   "name": "Lucas T.",
+   "country": "France",
    "rating": 5,
-   "text": "",
+   "text": "\"First experience, nothing to complain about: incredible quality, fast customer service and the parcel arrived in 13 days. Just make sure to take the size shown in the seller's size guide.\"",
    "type": "photo",
    "media": {
     "src": "https://photostore.b-cdn.net/reviews/avis-10.webp",
     "alt": ""
    },
-   "todo": true,
-   "photo_file": "avis 10.png"
+   "photo_file": "avis 10.png",
+   "_original": "Trustpilot, in French: Première expérience, rien à redire : qualité incroyable, service client rapide et colis arrivé en 13 jours. Pensez juste à prendre la taille indiquée sur le guide des tailles du vendeur."
   },
   {
    "name": "Jonas L.",
