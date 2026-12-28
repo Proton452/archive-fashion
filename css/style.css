@@ -7444,3 +7444,11 @@ html.at-foot.nav-hidden:not(.chat-open) .tabbar { transform: none; opacity: 1; v
 html.vt-keep #catTabs, html.from-switch #catTabs { view-transition-name: shop-tabs; }
 ::view-transition-old(shop-tabs) { animation: none; opacity: 0; }
 ::view-transition-new(shop-tabs) { animation: none; }
+/* Men | Women in the phone bar: no shrink on press (user 2026-12-28: « l'écriture s'agrandit »: the word shrank under
+   the finger and grew back while the white pill slid); only the pill moves */
+.tabbar__opt:active { transform: none; }
+/* Nav links: the page you're on is black + underlined, same weight as the others (user 2026-12-28: going from
+   semibold to medium on click made « Femme » grow) */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .nav__link.is-active-page { font-weight: 500; }
+}
