@@ -280,7 +280,7 @@ window.I18N_DICT = {
  "Get it": "Recevoir",
  "Coming soon": "Bientôt disponible",
  "Ready to place your first order?": "Prêt à passer ta première commande ?",
- "Order in a few clicks and check real photos of your items before shipping. When you sign up with our link: up to €500 in shipping coupons, −30% on shipping and 1 free item.": "Commande en quelques clics et reçois de vraies photos de tes articles avant l'envoi.<br>À l'inscription avec <a href=\"https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED\" target=\"_blank\" rel=\"noopener noreferrer\">notre lien</a> : jusqu'à 500 € de coupons livraison, −30 % sur l'envoi et 1 article offert.",
+ "Order in a few clicks and check real photos of your items before shipping. When you sign up with our exclusive link: up to €500 in shipping coupons, −30% on shipping and 1 free item.": "Commande en quelques clics et reçois de vraies photos de tes articles avant l'envoi.<br>À l'inscription avec <a href=\"https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED\" target=\"_blank\" rel=\"noopener noreferrer\">notre lien exclusif</a> : jusqu'à 500 € de coupons livraison, −30 % sur l'envoi et 1 article offert.",
  "Activate my offer on Lovegobuy": "Activer mon offre sur Lovegobuy",
  "Get our best finds every week": "Reçois nos meilleures trouvailles chaque semaine",
  "New approved items and deals · 1 e-mail a week at most · Unsubscribe in 1 click": "Nouveaux articles validés et bons plans · 1 mail par semaine max · Désinscription en 1 clic",
