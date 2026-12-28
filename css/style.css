@@ -7514,3 +7514,7 @@ html.nav-in:not(.from-switch)::view-transition-new(root) { animation: vt-page-in
    sets it through its own animation, which our animation rules replaced: set here for good */
 ::view-transition-image-pair(root) { isolation: isolate; }
 ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: plus-lighter; }
+/* Men | Women pill of the phone bar: quicker slide (0.24 s, slight ease, no bounce) so the page can open sooner
+   (user 2026-12-28: the switch felt slow) */
+.tabbar__thumb { transition: translate 0.24s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.2s; }
+@media (prefers-reduced-motion: reduce) { .tabbar__thumb { transition: none; } }

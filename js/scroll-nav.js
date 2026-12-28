@@ -185,7 +185,9 @@
       if (cur) cur.classList.remove('is-active-page');
       a.classList.add('is-active-page');
       placeThumb(true);
-      const wait = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300;
+      // no visible pill (new design: the link is underlined, the line moves at once): open the page now,
+      // waiting 0.3 s for nothing made Men <-> Women feel slow (user 2026-12-28)
+      const wait = matchMedia('(prefers-reduced-motion: reduce)').matches || !thumb.offsetWidth ? 0 : 300;
       setTimeout(() => { location.href = a.getAttribute('href'); }, wait);   // with the creator code (/women/<code>), read now
     });
   });

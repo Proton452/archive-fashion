@@ -109,7 +109,7 @@
   <link rel="preconnect" href="https://photostore.b-cdn.net">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="/assets/lovio-mark-132.png" as="image" fetchpriority="high">   <!-- logo heart ready before the page shows (it was missing for ~0.1 s on Men <-> Women) -->
-  <link rel="stylesheet" href="css/style.css?v=223">
+  <link rel="stylesheet" href="css/style.css?v=224">
   <script>/* Arrived with the Men / Women switch: keep the switch still and only fade the hero in (js/gender-switch.js sets the flag) */
     try { if (sessionStorage.getItem('gender-switch')) { sessionStorage.removeItem('gender-switch'); document.documentElement.classList.add('from-switch'); } } catch (e) {}
     /* from another page of the site (Reviews, FAQ…): same smooth arrival as Men <-> Women */
@@ -136,7 +136,7 @@
           var hold = [de.animate({ opacity: [1, 1] }, { duration: 5000, pseudoElement: O }), de.animate({ opacity: [0, 0] }, { duration: 5000, pseudoElement: N })];
           function go() {
             if (done) return; done = true;
-            var k = { duration: 320, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' };
+            var k = { duration: 220, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' };
             de.animate({ opacity: [1, 0] }, Object.assign({ pseudoElement: O }, k));
             de.animate({ opacity: [0, 1] }, Object.assign({ pseudoElement: N }, k));
             hold.forEach(function (a) { a.cancel(); });
@@ -201,7 +201,7 @@
   <!-- Bottom tab bar, profile icon and halo built right here, before the first paint: Safari shows a new
        page before deferred scripts, so after a page change they were missing for a moment. Halo last
        (the slowest): Chrome may paint right after it, by then the bars are there -->
-  <script src="/js/tabbar.js"></script>
+  <script src="/js/tabbar.js?v=2"></script>
   <script src="/js/profile.js"></script>
   <script>I18N.mountPicker();</script>   <!-- language button before the first paint (js/i18n.js) -->
 
@@ -555,7 +555,7 @@
   <script>window.STEPS_PLURAL = true;</script>
   <script src="/js/steps-card.js?v=3"></script>
   <script src="js/search-hint.js?v=2" defer></script>
-  <script src="js/scroll-nav.js?v=78" defer></script>
+  <script src="js/scroll-nav.js?v=79" defer></script>
   <script src="js/gender-switch.js" defer></script>
   <script src="js/photos.js?v=79"></script>
   <script src="js/chat.js" defer></script>
