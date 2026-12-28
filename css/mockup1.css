@@ -7207,3 +7207,11 @@ html.at-bottom { background-color: #fff; }
 .home-review__foot { padding-top: 0; border-top: 0; }
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .home-review { padding: 18px 20px; } }
 .home-reviews__grid { align-items: stretch; }   /* all cards the same height (user 2026-12-28), name right under the text */
+
+/* « Recrée un compte » tips: hidden in mainland China / Hong Kong / Macau (class set in <head> of mockup1.html) */
+.no-tip .home-cta__again, .no-tip .tip-again { display: none; }
+
+/* Football minimum (user 2026-12-28: « pas bien centré en hauteur »): same space above and below (18 / 16 px, it was
+   25 / 14), and on the phone on the cards' left edge like everything else (it was 6 px further in) */
+.football-notice { margin-top: -7px; margin-bottom: 16px; }
+@media (max-width: 768px) { .football-notice { padding: 0; margin-top: -5px; margin-bottom: 14px; } }

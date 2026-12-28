@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>/* « Recrée un compte » tips hidden for visitors in mainland China, Hong Kong or Macau (user 2026-12-28), from the
+     device's time zone (works behind a VPN too); set before the first paint so nothing flashes. CSS: .no-tip */
+    (function () { try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      if (/^(Asia\/(Shanghai|Chongqing|Chungking|Harbin|Urumqi|Kashgar|Hong_Kong|Macau|Macao)|PRC|Hongkong)$/.test(z))
+        document.documentElement.classList.add('no-tip'); } catch (e) {} })();</script>
   <meta charset="UTF-8">
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -65,12 +70,12 @@
   <link rel="preconnect" href="https://img.theqcbook.com">
   <link rel="preconnect" href="https://photostore.b-cdn.net">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/mockup1.css?v=95">
+  <link rel="stylesheet" href="css/mockup1.css?v=97">
   <script>/* Arrived with the Men / Women switch: keep the switch still and only fade the hero in (js/gender-switch.js sets the flag) */
     try { if (sessionStorage.getItem('gender-switch')) { sessionStorage.removeItem('gender-switch'); document.documentElement.classList.add('from-switch'); } } catch (e) {}
   </script>
   <script src="js/prices.js"></script>
-  <script>window.I18N_V = 102;   /* bump with every change to i18n/*.js, or Safari keeps the old translations */</script>
+  <script>window.I18N_V = 103;   /* bump with every change to i18n/*.js, or Safari keeps the old translations */</script>
   <script src="js/i18n.js?v=88"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-H85B12JS2Y"></script>
   <script>
@@ -272,11 +277,6 @@
           <h2 class="home-cta__title">Ready to place your first order?</h2>
           <p class="home-cta__sub">Order in a few clicks and check real photos of your items before shipping.<br> When you sign up with <a href="https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED" target="_blank" rel="noopener noreferrer">our exclusive link</a>: up to €500 in shipping coupons, −30% on shipping and 1 free item.</p>
           <p class="home-cta__again">Tip: for each order, create a new account to get the bonuses again</p>
-          <script>/* Tip hidden for visitors in mainland China or Hong Kong (user 2026-12-28), from the device's time zone
-             (works behind a VPN too); hidden before the first paint, so it never flashes */
-            (function () { try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-              if (/^(Asia\/(Shanghai|Chongqing|Chungking|Harbin|Urumqi|Kashgar|Hong_Kong)|PRC|Hongkong)$/.test(z))
-                document.currentScript.previousElementSibling.hidden = true; } catch (e) {} })();</script>
         </div>
         <div class="home-cta__actions">
           <a href="https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED" target="_blank" rel="noopener noreferrer" class="btn btn--primary home-cta__btn"><span>Activate my offer on Lovegobuy</span></a>
@@ -321,7 +321,7 @@
               <span class="faq-item__icon">+</span>
             </button>
             <div class="faq-item__a">
-              <p>The price shown at first is an estimate, often too high: run a trial parcel (about 15 CNY, around €2) to get the real weight and the right rate. Remove the boxes, group several items into one parcel at the warehouse and apply your shipping coupons. Tip: for each order, create a new account via <a href="https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED" target="_blank" rel="noopener noreferrer">our link</a> to get the bonuses again.</p>
+              <p>The price shown at first is an estimate, often too high: run a trial parcel (about 15 CNY, around €2) to get the real weight and the right rate. Remove the boxes, group several items into one parcel at the warehouse and apply your shipping coupons. <span class="tip-again">Tip: for each order, create a new account via <a href="https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED" target="_blank" rel="noopener noreferrer">our link</a> to get the bonuses again.</span></p>
             </div>
           </div>
 
