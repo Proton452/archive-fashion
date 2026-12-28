@@ -7529,3 +7529,5 @@ html.nav-in:not(.from-switch)::view-transition-new(root) { animation: vt-page-in
 /* End-of-page FAQ answers a bit darker (user 2026-12-28: « trop clair »): 82 % black instead of 70 %, still lighter
    than the questions (black) */
 .home-faq__points li, .home-faq .faq-item__a p { color: rgba(29, 29, 29, 0.82); }
+/* their dots a bit darker to go with the darker text (user 2026-12-28): 45 % black instead of 30 % */
+.home-faq__points li::before { background: rgba(29, 29, 29, 0.45); }
