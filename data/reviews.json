@@ -2,7 +2,7 @@
  "_comment": "Customer reviews shown on /reviews and in the moving band of /how-to-order (js/reviews.js). Paste reviews VERBATIM from Trustpilot: name (first name + initial), country (France, Netherlands, Germany, Spain, United Kingdom… for the flag), rating 1-5, text between \"quotes\" like the others. Never invent or rewrite a review. To add one, fill an empty slot and remove its \"todo\": true. \"strip\": true also puts its text in the How to order band (aim for 10 to 15). Empty slots show as grey skeleton cards until filled. A new text also needs a line in each i18n/<lang>.js to be translated (else it shows in English).",
  "reviews": [
   {
-   "name": "Lucas T.",
+   "name": "Lucas H.",
    "country": "France",
    "rating": 5,
    "text": "\"First experience, nothing to complain about: incredible quality, fast customer service and the parcel arrived in 13 days. Just make sure to follow the seller's size guide carefully.\"",
