@@ -6,7 +6,7 @@
   // The three customer photos chosen by the user (2026-12-28: avis 10, avis 14, avis 3, in this order, on Bunny):
   // photo on top of each card; until the Trustpilot text of that review is pasted into data/reviews.json
   // (verbatim, "todo" removed), the stars / text / name stay grey placeholders (never invented text)
-  const PICK = ['avis-10.webp', 'avis-14.webp', 'avis-3.webp'];
+  const PICK = ['avis-10.webp', 'avis-14b.webp', 'avis-3.webp'];
   const t = s => (window.t ? window.t(s) : s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function draw(list) {

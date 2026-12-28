@@ -7246,4 +7246,4 @@ main input:focus { -webkit-user-select: text !important; user-select: text !impo
 /* Framing per photo (user 2026-12-28: « un peu coupées », 1st one higher): 5:4 frame shows more of each;
    avis 10 is upright (window at the top, clothes below), so its frame sits on the clothes */
 .home-review__photo img[src$="avis-10.webp"] { object-position: 50% 70%; }   /* 6:5 frame (closest to the 3 photos), set by eye */
-.home-review__photo img[src$="avis-14.webp"] { object-position: 50% 60%; }
+/* avis 14: widened by the user (ChatGPT) and cut to 6:5 (avis-14b.webp), shown whole */
