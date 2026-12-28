@@ -42,6 +42,35 @@ async function toSysteme(apiKey, email, locale) {
     const t = await fetch(base + '/contacts/' + id + '/tags', { method: 'POST', headers: H, body: JSON.stringify({ tagId: tag }) });
     if (!t.ok && t.status !== 422) throw new Error('tag ' + t.status);
   }
+  // Language tag (user 2026-12-28: one newsletter in French, one in English for the others…): « Langue FR »,
+  // « Langue EN »… from the site language of the visitor, created in systeme.io the first time it's needed.
+  // Best effort: a failure here never fails the sign-up
+  if (id) {
+    try {
+      const tid = await langTag(base, H, /^[a-z]{2}$/.test(locale) ? locale : 'en');
+      if (tid) await fetch(base + '/contacts/' + id + '/tags', { method: 'POST', headers: H, body: JSON.stringify({ tagId: tid }) });
+    } catch (e) { console.error('systeme.io lang tag', e && e.message); }
+  }
+}
+const TAG_IDS = {};   // « Langue FR » → id, per server instance
+async function langTag(base, H, lang) {
+  const name = 'Langue ' + lang.toUpperCase();
+  if (TAG_IDS[name]) return TAG_IDS[name];
+  let after = '';
+  for (let page = 0; page < 10; page++) {   // list the account's tags (100 a page)
+    const r = await fetch(base + '/tags?limit=100' + (after ? '&startingAfter=' + after : ''), { headers: H });
+    if (!r.ok) break;
+    const j = await r.json().catch(() => ({}));
+    const items = j.items || [];
+    items.forEach(t => { if (t && t.name) TAG_IDS[t.name] = t.id; });
+    if (TAG_IDS[name] || !j.hasMore || !items.length) break;
+    after = items[items.length - 1].id;
+  }
+  if (TAG_IDS[name]) return TAG_IDS[name];
+  const c = await fetch(base + '/tags', { method: 'POST', headers: H, body: JSON.stringify({ name }) });
+  if (!c.ok) throw new Error('create tag ' + c.status);
+  const made = await c.json().catch(() => ({}));
+  return (TAG_IDS[name] = made.id);
 }
 
 module.exports = async (req, res) => {
@@ -62,7 +91,7 @@ module.exports = async (req, res) => {
   if (!allowed(ip)) { res.status(429).json({ error: 'too many' }); return; }
 
   if (sys) {   // systeme.io wins if both are set
-    try { await toSysteme(sys, email, clean(body.lang, 2)); res.status(200).json({ ok: true }); }
+    try { await toSysteme(sys, email, clean(body.lang, 2).toLowerCase()); res.status(200).json({ ok: true }); }
     catch (e) { console.error('systeme.io', e && e.message); res.status(502).json({ error: 'provider' }); }
     return;
   }
