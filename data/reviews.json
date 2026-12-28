@@ -57,14 +57,14 @@
    "name": "Lola G.",
    "country": "Spain",
    "rating": 5,
-   "text": "",
+   "text": "\"I ordered several items, including bags and sweaters. The parcel arrived faster than expected, top quality for the price and everything looked like the photos.\"",
    "type": "photo",
    "media": {
     "src": "https://photostore.b-cdn.net/reviews/avis-fille-1.webp",
     "alt": ""
    },
    "photo_file": "avis fille 1.jpg",
-   "todo": true
+   "_original": "Trustpilot, given by the user in French (2026-12-29): J'ai commandé plusieurs articles, dont des sacs et des pulls. Colis arrivé plus vite que prévu, qualité top pour le prix et tout ressemblait aux photos."
   },
   {
    "name": "Emma A.",

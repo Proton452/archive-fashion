@@ -324,6 +324,7 @@ window.I18N_DICT = {
  "\"The quality and accuracy of the photos are perfect, order tracking is well done, support replies fast and the packaging is very clean, I recommend it.\"": "“사진의 화질과 정확도가 완벽하고, 주문 추적도 잘 되어 있어요. 고객 지원도 빨리 답해 주고 포장도 아주 깔끔해요. 추천해요.”",
  "\"First experience, nothing to complain about: incredible quality, fast customer service and the parcel arrived in 13 days. Just make sure to follow the seller's size guide carefully.\"": "“첫 주문이었는데 흠잡을 데가 없어요. 품질이 놀랍고, 고객 서비스도 빠르고, 택배는 13일 만에 도착했어요. 판매자 사이즈표만 잘 따라 주세요.”",
  "\"It was my first order and it was great. I thought it would be slow and unreliable, but in the end it's fast and safe, and shipping by the kilo is cheap.\"": "“첫 주문이었는데 정말 좋았어요. 오래 걸리고 믿기 어려울 줄 알았는데, 막상 해 보니 빠르고 안전하고, kg당 배송비도 저렴해요.”",
+ "\"I ordered several items, including bags and sweaters. The parcel arrived faster than expected, top quality for the price and everything looked like the photos.\"": "“가방이랑 니트를 포함해 여러 개를 주문했어요. 택배가 예상보다 빨리 왔고, 가격 대비 품질 최고에 전부 사진이랑 똑같았어요.”",
  "\"There are plenty of clothing options, and the quality is checked before shipping.\"": "“옷 종류가 정말 다양하고, 발송 전에 품질을 확인해 줘요.”",
  "\"Wasn't sure at first but gave it a shot. Jersey came exactly as described, packaging was solid. Takes a few weeks but nothing crazy. Will be ordering again for sure.\"": "“처음엔 반신반의했지만 시도해 봤어요. 유니폼은 설명 그대로 왔고 포장도 튼튼했어요. 몇 주 걸리지만 심하지 않아요. 꼭 또 주문할 거예요.”",
  "France": "프랑스",
