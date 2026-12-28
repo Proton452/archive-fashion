@@ -62,9 +62,39 @@
   <link rel="preconnect" href="https://photostore.b-cdn.net">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="/assets/lovio-mark-132.png" as="image" fetchpriority="high">   <!-- logo heart ready before the page shows (it was missing for ~0.1 s on Men <-> Women) -->
-  <link rel="stylesheet" href="css/style.css?v=209">
+  <link rel="stylesheet" href="css/style.css?v=210">
   <script>/* Arrived with the Men / Women switch: keep the switch still and only fade the hero in (js/gender-switch.js sets the flag) */
     try { if (sessionStorage.getItem('gender-switch')) { sessionStorage.removeItem('gender-switch'); document.documentElement.classList.add('from-switch'); } } catch (e) {}
+  </script>
+  <script>/* Men <-> Women: one cross-fade from the old catalogue straight to the new one (no grey loading page between).
+     The old page's picture stays on top until the new first cards and their photos are ready (max 1.2 s), then fades */
+    (function () {
+      var de = document.documentElement;
+      if (!de.classList.contains('from-switch') || !de.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      addEventListener('pagereveal', function (e) {
+        var vt = e.viewTransition; if (!vt) return;
+        vt.ready.then(function () {
+          var O = '::view-transition-old(root)', N = '::view-transition-new(root)', t0 = performance.now(), done = false;
+          var hold = [de.animate({ opacity: [1, 1] }, { duration: 5000, pseudoElement: O }), de.animate({ opacity: [0, 0] }, { duration: 5000, pseudoElement: N })];
+          function go() {
+            if (done) return; done = true;
+            var k = { duration: 320, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' };
+            de.animate({ opacity: [1, 0] }, Object.assign({ pseudoElement: O }, k));
+            de.animate({ opacity: [0, 1] }, Object.assign({ pseudoElement: N }, k));
+            hold.forEach(function (a) { a.cancel(); });
+          }
+          function ready() {
+            var grid = document.getElementById('productsGrid'), sh = document.getElementById('shelves');
+            if (!grid || !grid.querySelector('.product-card')) return false;
+            if (sh && sh.querySelector('.shelf--wait')) return false;
+            var imgs = document.querySelectorAll('#shelves .product-card img, #productsGrid > .product-card img'), h = innerHeight;
+            for (var i = 0; i < imgs.length; i++) { var r = imgs[i].getBoundingClientRect(); if (r.top < h && r.bottom > 0 && r.width && !imgs[i].complete) return false; }
+            return true;
+          }
+          (function tick() { if (done) return; if (ready() || performance.now() - t0 > 1200) go(); else requestAnimationFrame(tick); })();
+        }).catch(function () {});
+      });
+    })();
   </script>
   <script src="js/prices.js"></script>
   <script>window.I18N_V = 117;   /* bump with every change to i18n/*.js, or Safari keeps the old translations */</script>
