@@ -6343,7 +6343,7 @@ html.at-bottom { background-color: #fff; }
   .nav__burger { display: none !important; }
 }
 @media (min-width: 1024px) and (max-width: 1279px), (min-width: 840px) and (max-width: 1279px) and (hover: hover) and (pointer: fine) {
-  .nav__link { padding: 0 10px; font-size: 14px; }
+  .nav__link, .nav__link.is-active-page { padding: 0 10px; font-size: 14px; }   /* active link same size (it was 15 px: the word grew on click, user 2026-12-28) */
   .nav__link:first-of-type { margin-inline-start: 18px; }
   .nav__link.is-active-page::after { left: 10px; right: 10px; }
   .nav__right { padding-inline-end: 24px; }
@@ -7464,3 +7464,10 @@ html.from-switch::view-transition-new(root) { animation-duration: 0.18s; }
    cross-fade straight to them: driven by the small script after the from-switch flag in index.html / women.html */
 html.from-switch::view-transition-old(root),
 html.from-switch::view-transition-new(root) { animation: none; }
+/* Top bar links: no spring on click (the word shrank to 87 % then bounced bigger, user 2026-12-28) */
+.nav__link.is-pressed { animation: none; }
+/* Men <-> Women in Safari (user's video 2026-12-28): Safari paints the new page once before the script holding the old
+   one runs: blank page for ~0.1 s, then the old page back, then the fade. Set from the very first frame here: old page
+   shown, new hidden; the script after the from-switch flag then fades from one to the other */
+html.from-switch::view-transition-old(root) { opacity: 1; }
+html.from-switch::view-transition-new(root) { opacity: 0; }
