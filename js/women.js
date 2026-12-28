@@ -626,7 +626,9 @@ function applyFilters() {
   const prevY = window.scrollY;
   const stickAt = shopBarStickPoint();
   renderProducts(filtered);
-  if (window.Shelves) Shelves.render(currentCategoryTab === 'all' && !searchQuery && !selectedFilters.size && !sortOrder, filtered);
+  // shelves.js comes after this script: if the catalogue is ready before it has loaded (hard refresh in Safari, user
+  // 2026-12-28: Best sellers stayed grey), the call is kept and shelves.js makes it when it arrives
+  if (window.Shelves) Shelves.render(currentCategoryTab === 'all' && !searchQuery && !selectedFilters.size && !sortOrder, filtered); else window.SHELF_PENDING = [currentCategoryTab === 'all' && !searchQuery && !selectedFilters.size && !sortOrder, filtered];
   const targetY = (stickAt !== null && prevY > stickAt) ? stickAt : prevY;
   if (window.scrollY !== targetY) window.scrollTo({ top: targetY, behavior: 'instant' });
 }

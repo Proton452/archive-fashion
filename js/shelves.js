@@ -206,4 +206,6 @@
 
   // `list` = the catalogue in its order on screen, to know which pieces it already shows near the top
   window.Shelves = { render: (show, list) => { if (list) catalog = list; if (show) size(); render(show); } };
+  // the catalogue was ready before this script (see main.js / women.js): draw the row now
+  if (window.SHELF_PENDING) { const [show, list] = window.SHELF_PENDING; window.SHELF_PENDING = null; Shelves.render(show, list); }
 })();
