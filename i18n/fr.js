@@ -466,7 +466,7 @@ window.I18N_DICT = {
   "4.3/5 on Trustpilot, from more than 750 reviews": "<strong>4,3/5 sur Trustpilot</strong>, d'après plus de 750 avis",
   "You order on their platform, they buy your items from the sellers": "Tu commandes sur leur plateforme, ils achètent tes articles auprès des vendeurs",
   "They receive them in their warehouse and send you real photos before anything ships": "Ils les réceptionnent dans leur entrepôt et t'envoient de <strong>vraies photos</strong> avant toute expédition",
-  "When you pay for shipping, you can tick the trial parcel option (optional, about 15 CNY, around €2): you get the real weight and the right rate": "Au moment de payer la livraison, tu peux cocher l'option <strong>colis d'essai</strong> (facultatif, environ 15 CNY, soit à peu près 2 €) : tu as le vrai poids et le bon tarif",
+  "When paying for shipping, tick the trial parcel option (about 15 CNY, around €2) to get the real weight and the right rate": "Au moment de payer la livraison, coche l'option <strong>colis d'essai</strong> (environ 15 CNY, soit à peu près 2 €) pour obtenir le vrai poids et le bon tarif",
   "Remove the boxes and group several items into one parcel at the warehouse": "<strong>Retire les boîtes</strong> et regroupe plusieurs articles en un seul colis à l'entrepôt",
   "Apply your shipping coupons": "Applique tes <strong>coupons de livraison</strong>",
   "Yes: your items reach the warehouse in 2 to 5 days": "Oui : tes articles arrivent à l'entrepôt en <strong>2 à 5 jours</strong>",
