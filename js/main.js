@@ -1002,7 +1002,10 @@ function renderProducts(products) {
 
   emptyState.hidden = true;
   countEl.textContent = `— ${products.length} item${products.length > 1 ? 's' : ''}`;
-  appendNextBatch();
+  // a stop under 30 (phones, /mockup1) holds from the first batch; one card fewer, as the « first order » card
+  // (js/steps-card.js) is only added after this batch and takes a place (else the last row had one card)
+  const cap0 = window.LOAD_MORE ? capNow() : Infinity;
+  appendNextBatch(cap0 < PAGE_SIZE ? cap0 - 1 : PAGE_SIZE);
 }
 
 // ─── One product card (grid, and the rows above it: js/shelves.js) ───
