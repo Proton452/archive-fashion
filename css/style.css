@@ -4489,10 +4489,10 @@ body:not(:has(#shopBar)) .nav.is-scrolled::before,
 /* Only for Men <-> Women, with the top of the page on screen (html.vt-keep on the page left, set by
    js/scroll-nav.js; .from-switch on the new one). Otherwise (e.g. the logo clicked at the bottom of
    the page) these parts were off screen on the old page and slid in from the top, over the title */
-html.vt-keep .hero__title-accent, html.from-switch .hero__title-accent { view-transition-name: hero-accent; }
-html.vt-keep .hero__sub, html.from-switch .hero__sub { view-transition-name: hero-sub; }
-html.vt-keep .hero__ctas, html.from-switch .hero__ctas { view-transition-name: hero-ctas; }
-html.vt-keep .hero__tp-badge, html.from-switch .hero__tp-badge { view-transition-name: hero-tp; }
+/* (hero part hidden in the new design: no view-transition-name, or the page change showed it, « bien moins cher ») */
+/* (hero part hidden in the new design: no view-transition-name, or the page change showed it, « bien moins cher ») */
+/* (hero part hidden in the new design: no view-transition-name, or the page change showed it, « bien moins cher ») */
+/* (hero part hidden in the new design: no view-transition-name, or the page change showed it, « bien moins cher ») */
 html.vt-keep #toolbar, html.from-switch #toolbar { view-transition-name: shop-toolbar; }
 ::view-transition-old(site-brand), ::view-transition-old(site-links), ::view-transition-old(tabbar), ::view-transition-old(hero-accent),
 ::view-transition-old(hero-sub), ::view-transition-old(hero-ctas), ::view-transition-old(hero-tp),
@@ -7424,3 +7424,23 @@ html.at-foot.nav-hidden:not(.chat-open) .tabbar { transform: none; opacity: 1; v
 .home-cta__sub { max-width: 680px; text-wrap: balance; }
 /* The FAQ tip as a plain line like Apple's help pages (user 2026-12-28: the grey box wasn't Apple-like) */
 .home-faq__points .tip-again { margin-top: 2px; padding: 0; border-radius: 0; background: none; font-size: 14.5px; }
+
+/* Grey cards holding the Best sellers row's place while the catalogue loads (js/shelves.js hold()): same width as
+   the row's cards, so nothing moves when the real row comes in */
+.shelf__track > .skeleton-card { flex: 0 0 var(--shelf-w, calc((100% - 3 * var(--grid-gap, 16px)) / 4.25)); min-width: 0; }
+@media (max-width: 767px) {
+  .shelf__track > .skeleton-card { flex-basis: calc((100% + var(--pad-x, 16px) - 2 * var(--grid-gap, 12px)) / 2.4); }
+}
+.shelf--wait .shelf__title { visibility: hidden; }
+.shelf--wait .shelf__track { overflow: hidden; }
+/* Grey loading cards exactly as tall as the real cards (measured 2026-12-28: they were 9 to 19 px taller, so the
+   catalogue moved up when the real cards came in) */
+.skeleton-card .skeleton-card__info { box-sizing: border-box; height: 75px; overflow: hidden; }
+@media (max-width: 1439px) { .skeleton-card .skeleton-card__info { height: 73px; } }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .skeleton-card .skeleton-card__info { height: 71px; } }
+@media (max-width: 480px) { .skeleton-card .skeleton-card__info { height: 66px; } }
+/* Men <-> Women: the tabs row swaps at once (user 2026-12-28): cross-faded, the two pages' tabs were written over each
+   other for a moment (« Football » on « Robes »…) */
+html.vt-keep #catTabs, html.from-switch #catTabs { view-transition-name: shop-tabs; }
+::view-transition-old(shop-tabs) { animation: none; opacity: 0; }
+::view-transition-new(shop-tabs) { animation: none; }

@@ -200,6 +200,21 @@
   let sizeTimer;
   window.addEventListener('resize', () => { clearTimeout(sizeTimer); sizeTimer = setTimeout(size, 100); });
 
+  // Room kept for the rows while the catalogue loads (user 2026-12-28: on Men <-> Women « les trucs bougent »): the
+  // Best sellers row arrived after the first paint and pushed the whole catalogue ~460 px down (310 on a phone).
+  // Grey cards of the same size hold its place from the start, the real row replaces them in place. Only when the
+  // page opens on « All » (the only tab with rows); titles hidden until the real ones (else English for a moment)
+  (function hold() {
+    const tab = document.querySelector('.cat-tab.is-active');
+    if (!tab || tab.dataset.cat !== 'all' || /[?&]show=/.test(location.search) || /^#p=/.test(location.hash)) return;
+    size();
+    const card = '<div class="skeleton-card"><div class="skeleton-card__image"></div><div class="skeleton-card__info"><span class="skeleton-card__line"></span><span class="skeleton-card__line skeleton-card__line--short"></span></div></div>';
+    box.innerHTML = '<section class="shelf shelf--wait" aria-hidden="true"><div class="shelf__head"><h2 class="shelf__title">&nbsp;</h2></div><div class="shelf__track">' + card.repeat(6) + '</div></section>' +
+      '<div class="shelf__head shelf__head--all shelf--wait" aria-hidden="true"><h2 class="shelf__title">&nbsp;</h2></div>';
+    box.hidden = false;
+    shown = true;
+  })();
+
   // `list` = the catalogue in its order on screen, to know which pieces it already shows near the top
   window.Shelves = { render: (show, list) => { if (list) catalog = list; if (show) size(); render(show); } };
 })();
