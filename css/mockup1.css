@@ -7199,3 +7199,11 @@ html.at-bottom { background-color: #fff; }
 .home-news__msg.is-bad { color: var(--accent); }
 .home-news__input:disabled { background: #FAFAFA; color: rgba(29, 29, 29, 0.6); }
 @media (prefers-reduced-motion: reduce) { .home-news.is-done .home-news__tick { animation: none; stroke-dashoffset: 0; } }
+
+/* Review cards (user 2026-12-28): no flag, no line between the review and the name, and the name right under the
+   text (the text used to stretch to push the name to the bottom: a big hole under the short reviews) */
+.home-review { padding: 22px 24px; }
+.home-review__text { flex: 0 0 auto; margin: 12px 0 14px; }
+.home-review__foot { padding-top: 0; border-top: 0; }
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) { .home-review { padding: 18px 20px; } }
+.home-reviews__grid { align-items: start; }   /* each card its own height: stretched to the longest, the short ones had a hole */

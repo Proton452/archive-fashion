@@ -8,12 +8,11 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function draw(list) {
     box.innerHTML = list.map(r => {
-      const flag = window.ReviewKit ? ReviewKit.flagOf(r.country) : '';
       let text = t(r.text).trim();   // the reviews carry their own quotes ("…" in English, « … » once translated)
       if (/^".*"$/.test(text)) text = '« ' + text.slice(1, -1) + ' »';
+      text = text.replace(/^« /, '«\u00a0').replace(/ »$/, '\u00a0»');   // never a lone « » » on the last line
       return '<article class="home-review"><div class="home-review__stars" aria-label="' + r.rating + '/5">' + '★'.repeat(r.rating) +
-        '</div><p class="home-review__text">' + esc(text) + '</p><footer class="home-review__foot"><strong>' + esc(r.name) + '</strong>' +
-        flag + '</footer></article>';   // name + flag only (user: the flag already says the country; no « Avis Trustpilot »)
+        '</div><p class="home-review__text">' + esc(text) + '</p><footer class="home-review__foot"><strong>' + esc(r.name) + '</strong></footer></article>';   // name only (user 2026-12-28: no flag, no « Avis Trustpilot », no line above)
     }).join('');
   }
   let data = null;
