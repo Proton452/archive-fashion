@@ -24,7 +24,7 @@
 })();
 
 /* E-mail sign-up (user 2026-12-28): sent to /api/newsletter (Brevo list). On success the button turns into a
-   green tick and the field says « C'est noté ! »; until Brevo is set up (503) it says « Bientôt disponible ».
+   green tick and the field says « Inscription confirmée »; until Brevo is set up (503) it says « Bientôt disponible ».
    A hidden "website" field and the time on the page keep bots out (see api/newsletter.js) */
 (function () {
   const form = document.getElementById('homeNews');
@@ -50,9 +50,9 @@
     form.classList.remove('is-sending');
     if (status === 200) {
       form.classList.add('is-done');
-      btn.setAttribute('aria-label', t("You're on the list!"));
+      btn.setAttribute('aria-label', t("Subscription confirmed"));
       input.disabled = true;
-      say("You're on the list!");
+      say("Subscription confirmed");
       if (window.gtag) gtag('event', 'newsletter_signup');
     } else if (status === 503) say('Coming soon');
     else if (status === 400) say('Enter a valid e-mail address', true);

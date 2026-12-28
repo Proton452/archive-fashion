@@ -298,7 +298,7 @@ window.I18N_DICT = {
  "Tip: for each order, create a new account to get the bonuses again": "Astuce : à chaque commande, recrée un compte pour retoucher les bonus",
  "Get our exclusive promos and shipping coupons by email": "Reçois nos offres exclusives et coupons livraison par mail",
  "No spam, unsubscribe in 1 click": "Pas de spam, désinscription en 1 clic",
- "You're on the list!": "C'est noté !",
+ "Subscription confirmed": "Inscription confirmée",
  "Enter a valid e-mail address": "Entre une adresse e-mail valide",
  "Something went wrong, try again": "Oups, réessaie dans un instant",
  "See more items": "Voir plus d'articles",
