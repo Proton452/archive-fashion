@@ -15,29 +15,29 @@
    "_original": "Trustpilot, in French: Première expérience, rien à redire: qualité incroyable, service client rapide et colis arrivé en 13 jours. Pensez juste à bien suivre le guide des tailles du vendeur."
   },
   {
-   "name": "Jonas L.",
-   "country": "Netherlands",
-   "rating": 5,
-   "text": "\"The quality and accuracy of the photos are perfect, order tracking is well done, support replies fast and the packaging is very clean, I recommend it.\"",
-   "type": "photo",
-   "media": {
-    "src": "https://photostore.b-cdn.net/reviews/avis-14b.webp",
-    "alt": ""
-   },
-   "photo_file": "avis 14.png",
-   "_original": "Trustpilot, in French: La qualité et la précision des photos sont parfaites, le suivi des commandes est bien fait, le support répond vite et l'emballage est très propre, je recommande."
-  },
-  {
    "name": "Arthur B.",
    "country": "United Kingdom",
    "rating": 5,
-   "text": "\"Great, I got my parcel in 12 days and it's cheap, you can go for it.\"",
+   "text": "\"The quality and accuracy of the photos are perfect, order tracking is well done, support replies fast and the packaging is very clean, I recommend it.\"",
    "type": "photo",
    "media": {
     "src": "https://photostore.b-cdn.net/reviews/avis-3.webp",
     "alt": ""
    },
    "photo_file": "avis 3.png",
+   "_original": "Trustpilot, in French: La qualité et la précision des photos sont parfaites, le suivi des commandes est bien fait, le support répond vite et l'emballage est très propre, je recommande."
+  },
+  {
+   "name": "Jonas L.",
+   "country": "Netherlands",
+   "rating": 5,
+   "text": "\"Great, I got my parcel in 12 days and it's cheap, you can go for it.\"",
+   "type": "photo",
+   "media": {
+    "src": "https://photostore.b-cdn.net/reviews/avis-14b.webp",
+    "alt": ""
+   },
+   "photo_file": "avis 14.png",
    "_original": "Trustpilot, in French: Super, j'ai reçu mon colis en 12 jours et c'est pas cher, vous pouvez foncer."
   },
   {
