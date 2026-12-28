@@ -914,8 +914,11 @@ emptyReset.addEventListener('click', () => {
 // The catalogue stops loading by itself after MORE_STEP items, on a full row, and shows a button: the page
 // then has an end, so the footer (infos) can be reached (user). Two « See more » (+30), then « See the whole
 // catalogue » and it loads endlessly (until the next tab / search). Off on the real site (no flag)
-const MORE_STEP = 48;      // first stop (48: 12 rows on a computer, full rows with 2, 3, 4 or 6 columns)
-const MORE_NEXT = 48;      // then +48 per click, twice (MORE_CLICKS), then « See the whole catalogue » = endless loading (user)
+// window.LOAD_MORE_PHONE (/mockup1, user 2026-12-28): fewer per stop in the phone layout (48 = 24 rows of 2,
+// ~7.5 screens before the end of the page), read once at load
+const MORE_PHONE = window.LOAD_MORE_PHONE && window.matchMedia('(max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse)').matches ? window.LOAD_MORE_PHONE : 0;
+const MORE_STEP = MORE_PHONE || 48;      // first stop (48: 12 rows on a computer, full rows with 2, 3, 4 or 6 columns)
+const MORE_NEXT = MORE_PHONE || 48;      // then +48 per click, twice (MORE_CLICKS), then « See the whole catalogue » = endless loading (user)
 const MORE_CLICKS = 2;
 let moreCap = MORE_STEP;
 let moreClicks = 0;
