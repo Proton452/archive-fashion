@@ -67,17 +67,17 @@
    "todo": true
   },
   {
-   "name": "",
-   "country": "",
+   "name": "Emma A.",
+   "country": "United States",
    "rating": 5,
-   "text": "",
+   "text": "\"There are plenty of clothing options, and the quality is checked before shipping.\"",
    "type": "photo",
    "media": {
     "src": "https://photostore.b-cdn.net/reviews/avis-fille-3f.webp",
     "alt": ""
    },
    "photo_file": "avis 1 fille.jpeg",
-   "todo": true
+   "_original": "Trustpilot, given by the user in French (2026-12-29): Il y a plein de choix de vêtements, et la qualité est vérifiée avant l'envoi."
   },
   {
    "name": "Hugo B.",

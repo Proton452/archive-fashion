@@ -323,6 +323,7 @@ window.I18N_DICT = {
  "\"Great, I got my parcel in 12 days and it's cheap, you can go for it.\"": "「最高です。12日で荷物が届いて、値段も安いです。迷わずどうぞ。」",
  "\"The quality and accuracy of the photos are perfect, order tracking is well done, support replies fast and the packaging is very clean, I recommend it.\"": "「写真の画質と正確さは完璧で、注文の追跡もしっかりしています。サポートの返信も早く、梱包もとてもきれいです。おすすめです。」",
  "\"First experience, nothing to complain about: incredible quality, fast customer service and the parcel arrived in 13 days. Just make sure to follow the seller's size guide carefully.\"": "「初めての注文でしたが、文句なしです。品質は驚くほど良く、カスタマーサービスの対応も早く、荷物は13日で届きました。販売者のサイズ表だけはしっかり確認してください。」",
+ "\"There are plenty of clothing options, and the quality is checked before shipping.\"": "「服の種類がとても豊富で、発送前に品質をチェックしてもらえます。」",
  "\"Wasn't sure at first but gave it a shot. Jersey came exactly as described, packaging was solid. Takes a few weeks but nothing crazy. Will be ordering again for sure.\"": "「最初は半信半疑でしたが試してみました。ユニフォームは説明どおりで、梱包もしっかりしていました。数週間かかりますが、気になるほどではありません。また絶対注文します」",
  "France": "フランス",
  "Netherlands": "オランダ",
