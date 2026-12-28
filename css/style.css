@@ -6943,10 +6943,11 @@ html.at-bottom { background-color: #fff; }
 }
 @media (hover: hover) { .collab-strip__btn:hover { background: var(--text); color: #fff; box-shadow: inset 0 0 0 1px var(--text); border-color: transparent; } }
 
-/* Columns on computer (user): 4 cards across from 1024 px (was 3 up to 1200), 5 from 1600 (was 1650); 840-1023
-   keeps 3, phones 2. The Best sellers row follows the same count. 4 only from 1100 tried (2026-12-28): the user then
-   saw 3 most of the time in his Safari window and wants 4 more often; under 1024 the cards would go under 210 px */
-@media (min-width: 1024px) and (max-width: 1599px) {
+/* Columns on computer (user): 4 cards across from 940 px (was 3 up to 1200, then 4 from 1024), 5 from 1600 (was
+   1650); 840-939 keeps 3, phones 2. The Best sellers row follows the same count. 4 only from 1100 tried (2026-12-28):
+   the user then saw 3 most of the time and wants 4 more often. 940 = lowest with cards of 200 px where the « Order in
+   3 steps » card still fits in French (at 900 it didn't) and few names are cut (measured fr / de / pt / en, PLN) */
+@media (min-width: 1024px) and (max-width: 1599px), (min-width: 940px) and (max-width: 1599px) and (hover: hover) and (pointer: fine) {
   .collection__grid { grid-template-columns: repeat(4, 1fr); }
   .shelf__track { --cols: 4; }
 }
