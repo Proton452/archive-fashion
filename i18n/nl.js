@@ -1,6 +1,7 @@
 /* Generated translations — English text → nl. Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
  "When you sign up: €500 in shipping coupons, −30% on shipping and 1 free item": "Bij je aanmelding: €500 aan verzendcoupons, −30% op de verzending en 1 gratis artikel",
+ "When you sign up via our exclusive link: €500 in shipping coupons, −30% on shipping and 1 free item": "Bij je aanmelding via onze exclusieve link: €500 aan verzendcoupons, −30% op de verzending en 1 gratis artikel",
  "First order?": "Eerste bestelling?",
  "Pick and pay for your item": "Kies en betaal je artikel",
  "Pick and pay for your items": "Kies en betaal je artikelen",

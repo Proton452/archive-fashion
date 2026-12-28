@@ -1,6 +1,7 @@
 /* Generated translations — English text → ko (2026-12-28). Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
  "When you sign up: €500 in shipping coupons, −30% on shipping and 1 free item": "가입 시: 500€ 배송 쿠폰, 배송비 30% 할인, 상품 1개 무료",
+ "When you sign up via our exclusive link: €500 in shipping coupons, −30% on shipping and 1 free item": "전용 링크로 가입 시: 500€ 배송 쿠폰, 배송비 30% 할인, 상품 1개 무료",
  "First order?": "첫 주문인가요?",
  "Pick and pay for your item": "상품을 고르고 결제하기",
  "Pick and pay for your items": "상품을 고르고 결제하기",

@@ -1,6 +1,7 @@
 /* Generated translations — English text → ja (2026-12-28). Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
  "When you sign up: €500 in shipping coupons, −30% on shipping and 1 free item": "登録すると：500€分の送料クーポン、送料30%オフ、アイテム1点無料",
+ "When you sign up via our exclusive link: €500 in shipping coupons, −30% on shipping and 1 free item": "限定リンクから登録すると：500€分の送料クーポン、送料30%オフ、アイテム1点無料",
  "First order?": "初めての注文？",
  "Pick and pay for your item": "アイテムを選んで支払う",
  "Pick and pay for your items": "アイテムを選んで支払う",

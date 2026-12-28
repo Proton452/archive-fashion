@@ -1,6 +1,7 @@
 /* Generated translations — English text → it. Check with: python scripts/i18n_check.py */
 window.I18N_DICT = {
  "When you sign up: €500 in shipping coupons, −30% on shipping and 1 free item": "All'iscrizione: 500 € di coupon spedizione, −30% sulla spedizione e 1 articolo in regalo",
+ "When you sign up via our exclusive link: €500 in shipping coupons, −30% on shipping and 1 free item": "All'iscrizione con il nostro link esclusivo: 500 € di coupon spedizione, −30% sulla spedizione e 1 articolo in regalo",
  "First order?": "Primo ordine?",
  "Pick and pay for your item": "Scegli e paga l'articolo",
  "Pick and pay for your items": "Scegli e paga gli articoli",

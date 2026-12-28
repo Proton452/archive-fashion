@@ -297,6 +297,7 @@ window.I18N_DICT = {
  "Interested in working with us? Get paid to create": "<strong>Envie de collaborer avec nous ?</strong> Crée du contenu, on te rémunère",
  "30,000+ orders": "+30 000 commandes",
  "When you sign up: €500 in shipping coupons, −30% on shipping and 1 free item": "À l'inscription : 500 € de coupons livraison, −30 % sur l'envoi et 1 article offert",
+ "When you sign up via our exclusive link: €500 in shipping coupons, −30% on shipping and 1 free item": "À l'inscription via notre lien exclusif : 500 € de coupons livraison, −30 % sur l'envoi et 1 article offert",
  "Tip: for each order, create a new account to get the bonuses again": "Astuce : à chaque commande, recrée un compte pour récupérer les bonus",
  "Get our exclusive promos and shipping coupons by email": "Reçois nos offres exclusives et coupons livraison par mail",
  "No spam, unsubscribe in 1 click": "Pas de spam, désinscription en 1 clic",

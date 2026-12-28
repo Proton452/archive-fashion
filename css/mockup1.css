@@ -7412,3 +7412,7 @@ html.at-foot.nav-hidden:not(.chat-open) .tabbar { transform: none; opacity: 1; v
 .home-faq__points .tip-again::before { display: none; }
 .home-faq__points a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .home-faq__points { max-width: 760px; }   /* computers: the tip box no longer runs across the whole page */
+/* FAQ points like Apple's help pages (user 2026-12-28): plain text, no bold words in every line */
+.home-faq__points strong { font-weight: inherit; color: inherit; }
+/* « via our exclusive link » made the line longer: no lone last word (« offert ») */
+.home-cta__sub { max-width: 680px; text-wrap: balance; }
