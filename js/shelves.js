@@ -2,7 +2,7 @@
    Rows above the catalogue, "All" tab only (no search, filter or price sort): 16 pieces each, swiped sideways:
    Best sellers (the sheet's order; no arrow to the tab since 2026-12-18, user: the tab is right above), then New in. Same for everyone (a "Recently viewed"
    row for visitors coming back was weighed and left out for now: a small gain, kept simple to judge). Decided with the
-   user, 2026-12-18; clicks tracked as click_product source shelf_best / shelf_new, to review after 2 weeks.
+   user, 2026-12-18; clicks tracked as click_product click_source shelf_best / shelf_new, to review after 2 weeks.
    New in = the newest photos of the catalogue (photo ids grow with time), without the pieces sent to the end
    (Season.dated, 👎 of the sort mode); ❤️ first among them.
 ============================================== */

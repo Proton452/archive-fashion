@@ -1062,7 +1062,7 @@ function makeCard(p, globalIdx, delay = 0) {
       if (window.RealPhotos) RealPhotos.open(p.id, { tab: 'qc' });   // Photos pill: straight to the real photos
       return;
     }
-    gaEvent('click_product', { item_name: name, item_id: Favs.key(p), item_brand: p.brand || '', price, item_type: p.article, source: card.dataset.shelf ? 'shelf_' + card.dataset.shelf : 'card' });   // shelf_best / shelf_new: rows above the catalogue (js/shelves.js)
+    gaEvent('click_product', { item_name: name, item_id: Favs.key(p), item_brand: p.brand || '', price, item_type: p.article, click_source: card.dataset.shelf ? 'shelf_' + card.dataset.shelf : 'card' });   // shelf_best / shelf_new: rows above the catalogue (js/shelves.js)
     if (window.ItemViews) ItemViews.select(p);
     Recent.add(Favs.key(p));
     if (isFootball && link && currentCategoryTab === 'football' && !jerseyPopupDismissed) {

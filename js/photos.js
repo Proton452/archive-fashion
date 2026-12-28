@@ -150,7 +150,7 @@
       });
     }));
     modal.querySelector('.photos-buy').addEventListener('click', () => {
-      gaEvent('click_product', { item_name: item && item.n, item_id: itemId, source: 'real_photos' });
+      gaEvent('click_product', { item_name: item && item.n, item_id: itemId, click_source: 'real_photos' });
     });
 
     // The photo under the finger becomes the current one

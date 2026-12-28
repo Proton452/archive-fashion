@@ -33,7 +33,7 @@
       '<a class="steps-card__cta btn btn--primary" target="_blank" rel="noopener noreferrer" data-track="Steps card signup"></a>' +
       '<a class="steps-card__more" href="/how-to-order" data-track="Steps card how it works"></a>';
     el.querySelector('.steps-card__cta').addEventListener('click', () => {
-      if (typeof gtag === 'function') gtag('event', 'click_signup', { source: 'steps_card', transport_type: 'beacon' });
+      if (typeof gtag === 'function') gtag('event', 'click_signup', { click_source: 'steps_card', transport_type: 'beacon' });
     });
     fill(el);
     return el;

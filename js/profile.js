@@ -90,7 +90,7 @@
     s.rel = 'noopener noreferrer';
     s.addEventListener('click', () => {
       close();
-      if (typeof gtag === 'function') gtag('event', 'click_signup', { source: 'profile_menu', transport_type: 'beacon' });
+      if (typeof gtag === 'function') gtag('event', 'click_signup', { click_source: 'profile_menu', transport_type: 'beacon' });
     });
     const fav = count('favs-'), rec = count('recent-');
     const f = row(ICON.heart, t('Favorites'), '', fav ? String(fav) : '');

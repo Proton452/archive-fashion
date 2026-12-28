@@ -333,7 +333,7 @@
     a.rel = 'noopener noreferrer';
     a.addEventListener('click', () => {
       if (kind === 'signup') a.href = withPartnerCode(SIGNUP_URL);
-      track(kind === 'signup' ? 'click_signup' : 'click_discord', { source: 'chat' });
+      track(kind === 'signup' ? 'click_signup' : 'click_discord', { click_source: 'chat' });
     });
     return a;
   }
@@ -839,7 +839,7 @@
     open.addEventListener('click', () => {
       track('chat_teaser_click', { trigger });
       setOpen(true);
-      track('chat_open', { source: 'teaser', trigger });
+      track('chat_open', { click_source: 'teaser', trigger });
     });
     const close = el('button', 'chat-teaser__close');
     close.type = 'button';
