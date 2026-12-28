@@ -322,7 +322,7 @@ window.I18N_DICT = {
  "Ordered. Received. Approved.": "Commandé. Reçu. Validé.",
  "\"Great, I got my parcel in 12 days and it's cheap, you can go for it.\"": "« Super, j'ai reçu mon colis en 12 jours et c'est pas cher, vous pouvez foncer. »",
  "\"The quality and accuracy of the photos are perfect, order tracking is well done, support replies fast and the packaging is very clean, I recommend it.\"": "« La qualité et la précision des photos sont parfaites, le suivi des commandes est bien fait, le support répond vite et l'emballage est très propre, je recommande. »",
- "\"First experience, nothing to complain about: incredible quality, fast customer service and the parcel arrived in 13 days. Just make sure to take the size shown in the seller's size guide.\"": "« Première expérience, rien à redire : qualité incroyable, service client rapide et colis arrivé en 13 jours. Pensez juste à prendre la taille indiquée sur le guide des tailles du vendeur. »",
+ "\"First experience, nothing to complain about: incredible quality, fast customer service and the parcel arrived in 13 days. Just make sure to follow the seller's size guide carefully.\"": "« Première expérience, rien à redire : qualité incroyable, service client rapide et colis arrivé en 13 jours. Pensez juste à bien suivre le guide des tailles du vendeur. »",
  "\"Wasn't sure at first but gave it a shot. Jersey came exactly as described, packaging was solid. Takes a few weeks but nothing crazy. Will be ordering again for sure.\"": "« J'hésitais au début mais j'ai tenté. Le maillot est arrivé exactement comme décrit, l'emballage était solide. Ça prend quelques semaines, mais rien de fou. Je recommanderai c'est sûr. »",
  "France": "France",
  "Netherlands": "Pays-Bas",

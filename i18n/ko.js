@@ -320,7 +320,7 @@ window.I18N_DICT = {
  "Ordered. Received. Approved.": "주문. 도착. 만족.",
  "\"Great, I got my parcel in 12 days and it's cheap, you can go for it.\"": "“최고예요. 12일 만에 택배를 받았고 가격도 저렴해요. 망설이지 말고 주문하세요.”",
  "\"The quality and accuracy of the photos are perfect, order tracking is well done, support replies fast and the packaging is very clean, I recommend it.\"": "“사진의 화질과 정확도가 완벽하고, 주문 추적도 잘 되어 있어요. 고객 지원도 빨리 답해 주고 포장도 아주 깔끔해요. 추천해요.”",
- "\"First experience, nothing to complain about: incredible quality, fast customer service and the parcel arrived in 13 days. Just make sure to take the size shown in the seller's size guide.\"": "“첫 주문이었는데 흠잡을 데가 없어요. 품질이 놀랍고, 고객 서비스도 빠르고, 택배는 13일 만에 도착했어요. 사이즈는 판매자 사이즈표에 나온 걸로 고르세요.”",
+ "\"First experience, nothing to complain about: incredible quality, fast customer service and the parcel arrived in 13 days. Just make sure to follow the seller's size guide carefully.\"": "“첫 주문이었는데 흠잡을 데가 없어요. 품질이 놀랍고, 고객 서비스도 빠르고, 택배는 13일 만에 도착했어요. 판매자 사이즈표만 잘 따라 주세요.”",
  "\"Wasn't sure at first but gave it a shot. Jersey came exactly as described, packaging was solid. Takes a few weeks but nothing crazy. Will be ordering again for sure.\"": "“처음엔 반신반의했지만 시도해 봤어요. 유니폼은 설명 그대로 왔고 포장도 튼튼했어요. 몇 주 걸리지만 심하지 않아요. 꼭 또 주문할 거예요.”",
  "France": "프랑스",
  "Netherlands": "네덜란드",
