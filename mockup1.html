@@ -272,6 +272,11 @@
           <h2 class="home-cta__title">Ready to place your first order?</h2>
           <p class="home-cta__sub">Order in a few clicks and check real photos of your items before shipping.<br> When you sign up with <a href="https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED" target="_blank" rel="noopener noreferrer">our exclusive link</a>: up to €500 in shipping coupons, −30% on shipping and 1 free item.</p>
           <p class="home-cta__again">Tip: for each order, create a new account to get the bonuses again</p>
+          <script>/* Tip hidden for visitors in mainland China or Hong Kong (user 2026-12-28), from the device's time zone
+             (works behind a VPN too); hidden before the first paint, so it never flashes */
+            (function () { try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+              if (/^(Asia\/(Shanghai|Chongqing|Chungking|Harbin|Urumqi|Kashgar|Hong_Kong)|PRC|Hongkong)$/.test(z))
+                document.currentScript.previousElementSibling.hidden = true; } catch (e) {} })();</script>
         </div>
         <div class="home-cta__actions">
           <a href="https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED" target="_blank" rel="noopener noreferrer" class="btn btn--primary home-cta__btn"><span>Activate my offer on Lovegobuy</span></a>
