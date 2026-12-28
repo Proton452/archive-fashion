@@ -46,6 +46,23 @@
   const box = hint.firstChild;
   let prefix = '', cur = '';
   const set = s => { cur = s; box.textContent = prefix + s; };
+  // Where the typing is, kept over a page change (Men <-> Women, user 2026-12-28: « Ston » started again from
+  // « Search… » on the new page; now the word goes on). phase: type / hold / erase, target = the whole text
+  let phase = 'hold', target = '', since = 0;
+  const mark = (ph, tg) => { phase = ph; if (tg !== undefined) target = tg; since = Date.now(); };
+  let saved = null;
+  try {
+    const n = performance.getEntriesByType('navigation')[0];
+    saved = JSON.parse(sessionStorage.getItem('search-hint') || 'null');
+    sessionStorage.removeItem('search-hint');
+    if (!saved || Date.now() - saved.at > 5000 || (n && n.type === 'reload')) saved = null;
+  } catch (e) { saved = null; }
+  const keep = () => {
+    if (!hint.classList.contains('is-on')) return;
+    try { sessionStorage.setItem('search-hint', JSON.stringify({ cur, target, phase, left: Math.max(0, HOLD_MS - (Date.now() - since)), phone: phone.matches, lang: lang(), at: Date.now() })); } catch (e) {}
+  };
+  addEventListener('pageswap', keep);
+  addEventListener('pagehide', keep);
 
   const searchWord = () => t('Search…').replace(/\s*(…|\.\.\.)\s*$/, '');
   const lang = () => (document.documentElement.lang || 'en').slice(0, 2);
@@ -75,8 +92,27 @@
 
   async function loop(id) {
     let list = items(), i = 0;
-    set(list[0]);
-    if (!(await wait(FIRST_MS, id))) return;
+    const r = saved && saved.phone === phone.matches && saved.lang === lang() && !still.matches ? saved : null;
+    saved = null;
+    if (r) {
+      // go on from where the previous page was: finish typing the word, hold it, then this page's list
+      set(r.cur);
+      const k = list.indexOf(r.target);
+      i = k >= 0 ? k : 0;   // a word of the other page's list: then this page's first brand
+      if (r.phase === 'type' && r.target.startsWith(r.cur)) {
+        mark('type', r.target);
+        for (let n = r.cur.length + 1; n <= r.target.length; n++) { set(r.target.slice(0, n)); if (!(await wait(TYPE_MS, id))) return; }
+        mark('hold');
+        if (!(await wait(HOLD_MS, id))) return;
+      } else if (r.phase === 'hold') {
+        mark('hold', r.target);
+        if (!(await wait(Math.max(300, r.left), id))) return;
+      }
+    } else {
+      set(list[0]);
+      mark('hold', list[0]);
+      if (!(await wait(FIRST_MS, id))) return;
+    }
     for (;;) {
       const next = list[(i + 1) % list.length];
       if (still.matches) {
@@ -84,6 +120,7 @@
         set(next);
       } else {
         // erase like a held backspace, then type the next one
+        mark('erase');
         while (cur.length) {
           if (OPT.dots && cur.endsWith('…')) {
             for (const d of ['..', '.']) { set(cur.slice(0, -1) + d); if (!(await wait(ERASE_MS, id))) return; }
@@ -92,6 +129,7 @@
           if (!(await wait(ERASE_MS, id))) return;
         }
         if (!(await wait(GAP_MS, id))) return;
+        mark('type', next);
         for (let k = 1; k <= next.length; k++) {
           if (OPT.dots && next[k - 1] === '…') {
             for (const d of ['.', '..']) { set(next.slice(0, k - 1) + d); if (!(await wait(TYPE_MS, id))) return; }
@@ -99,6 +137,7 @@
           set(next.slice(0, k));
           if (!(await wait(TYPE_MS, id))) return;
         }
+        mark('hold');
         if (!(await wait(HOLD_MS, id))) return;
       }
       i = (i + 1) % list.length;
