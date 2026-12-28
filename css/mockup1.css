@@ -7374,3 +7374,7 @@ html.at-end .chat-teaser { opacity: 0 !important; pointer-events: none !importan
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .footer { padding-bottom: 20px; }
 }
+
+/* Selected text (copying): a light Lovio tint, the text stays its own colour (user 2026-12-28: the 55 % red with
+   white letters looked loud and read badly) */
+::selection { background: rgba(235, 45, 42, 0.16); color: inherit; }
