@@ -7176,3 +7176,5 @@ html.at-bottom { background-color: #fff; }
 .home-faq .faq-item__a a { color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
 .home-cta__sub { max-width: 660px; }
 .home-cta__sub a { color: var(--text); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+/* the Trustpilot line: never underlined, even on hover (user); a click still opens Trustpilot */
+.home-reviews__tp, .home-reviews__tp * { text-decoration: none !important; }
