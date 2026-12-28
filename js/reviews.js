@@ -156,6 +156,15 @@
   const rowsState = [];
   let held = false, visible = true, rate = 1, raf = 0, last = 0;
   function startBand() {
+    // During a page change (html.vt-on, set in the <head>) Safari ran the band too fast in the cross-fade picture,
+    // then it jumped back ~5 px when the page showed (« les avis reculent puis avancent », user video 2026-12-28):
+    // the band waits, still, until the change is over
+    const de = document.documentElement;
+    if (de.classList.contains('vt-on')) {
+      const mo = new MutationObserver(() => { if (!de.classList.contains('vt-on')) { mo.disconnect(); startBand(); } });
+      mo.observe(de, { attributes: true, attributeFilter: ['class'] });
+      return;
+    }
     rowsState.forEach(s => s.anim && s.anim.cancel());
     rowsState.length = 0;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
