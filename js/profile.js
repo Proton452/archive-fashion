@@ -27,6 +27,7 @@
     chev:  svg('<path d="m9 6 6 6-6 6"/>', 15),
     back:  svg('<path d="m15 6-6 6 6 6"/>', 17),
     cam:   svg('<rect x="3" y="7" width="13" height="11" rx="2.5"/><path d="m16 11 4.5-2.5v8L16 14"/>'),
+    star:  svg('<path d="m12 3.8 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8Z"/>'),
     faq:   svg('<path d="M20 11.5a8 7.5 0 0 1-11.6 6.7L4 19.5l1.2-3.8A8 7.5 0 1 1 20 11.5Z"/><path d="M10 9.4a2.1 2.1 0 1 1 2.9 1.9c-.5.2-.9.7-.9 1.2v.3M12 15.2v.1"/>'),
     check: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   };
@@ -120,6 +121,18 @@
     // Phones / tablets: the FAQ lives here (the bottom bar keeps How to order and Reviews; user). On
     // computers it's in the top bar already, except on a page that hides it there in narrow windows
     // (window.FAQ_IN_PROFILE, /mockup1): then it comes here while the bar's FAQ link is hidden
+    // Reviews too: narrow computer windows (< 1000 px) hide it in the top bar for the logo, it was nowhere else
+    // (user 2026-12-28: « on voit pas »); phones have it in the bottom bar
+    const barRev = document.querySelector('.nav__link[href="/reviews"]');
+    if (window.matchMedia(DESK).matches && barRev && !barRev.offsetParent) {
+      const v = document.createElement('a');
+      v.className = 'profile-menu__row';
+      v.href = withCode('/reviews');
+      v.innerHTML = '<span class="profile-menu__icon">' + ICON.star + '</span><span class="profile-menu__text"><span class="profile-menu__title"></span></span>' + ICON.chev;
+      v.querySelector('.profile-menu__title').textContent = t('Reviews');
+      v.addEventListener('click', () => close());
+      menu.append(v);
+    }
     const barFaq = window.FAQ_IN_PROFILE && document.querySelector('.nav__link[href="/faq"]');
     if (!window.matchMedia(DESK).matches || (barFaq && !barFaq.offsetParent)) {
       const q = document.createElement('a');
