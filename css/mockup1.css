@@ -7383,3 +7383,7 @@ html.at-end .chat-teaser { opacity: 0 !important; pointer-events: none !importan
 .photos-sheet { box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.3); }
 .photos-styles.is-qc .photos-style { background: transparent; }
 .photos-styles.is-qc .photos-style__img { border-radius: inherit; }
+
+/* Phones, footer on screen: the bottom bar comes back even while scrolling down (html.at-foot, js/home-end.js),
+   it fills the room kept for it under the last footer links (it looked like a blank band, user 2026-12-28) */
+html.at-foot.nav-hidden:not(.chat-open) .tabbar { transform: none; opacity: 1; visibility: visible; transition: transform 0.38s var(--ease-slide), opacity 0.3s, visibility 0s; }

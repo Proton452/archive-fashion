@@ -111,6 +111,10 @@
     ticking = false;
     const end = cta.getBoundingClientRect().top < window.innerHeight - 120;
     document.documentElement.classList.toggle('at-end', end);
+    // footer on screen: the phone's bottom bar comes back (css/mockup1.css html.at-foot), so the room kept for it
+    // under « Conditions et confidentialité » isn't left as a blank band (user 2026-12-28)
+    const foot = document.querySelector('.footer');
+    document.documentElement.classList.toggle('at-foot', !!foot && foot.getBoundingClientRect().top < window.innerHeight - 60);
     // Reaching the sign-up box retires « Need help ordering? » for this visit (Grok / user 2026-12-28): back up
     // in the catalogue only the chat button returns. Same flag as its × (js/chat.js DISMISSED_KEY), no event sent
     if (end) {
