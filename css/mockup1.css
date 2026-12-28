@@ -7367,3 +7367,10 @@ html.at-end .chat-teaser { opacity: 0 !important; pointer-events: none !importan
 }
 @media (max-width: 374px) { .topbar { font-size: 12px; gap: 8px; } .topbar__tp { gap: 4px; } }
 @media (max-width: 340px) { .topbar { font-size: 11px; gap: 7px; } }
+
+/* Phones, bottom of the page: 158 px of white under the footer (user 2026-12-28): the footer kept 82 px for the
+   chat button, which is now hidden at the end of the page (html.at-end), on top of the body's room for the bottom
+   bar. Only the bar's room is kept (it comes back when scrolling up and would cover the last links) */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .footer { padding-bottom: 20px; }
+}
