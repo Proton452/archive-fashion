@@ -7378,3 +7378,11 @@ html.at-end .chat-teaser { opacity: 0 !important; pointer-events: none !importan
 /* Selected text (copying): a light Lovio tint, the text stays its own colour (user 2026-12-28: the 55 % red with
    white letters looked loud and read badly) */
 ::selection { background: rgba(235, 45, 42, 0.16); color: inherit; }
+
+/* Photos window: no light line around the pictures (user 2026-12-28). (1) the window's 1 px grey ring ran along
+   the big, often dark, photo as a thin white line: the backdrop already sets the white window apart, the soft
+   shadow stays; (2) real-photo thumbs: the cell's light grey showed through the rounded corners' anti-aliasing,
+   the picture itself is now rounded and the cell has no colour behind it */
+.photos-sheet { box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.3); }
+.photos-styles.is-qc .photos-style { background: transparent; }
+.photos-styles.is-qc .photos-style__img { border-radius: inherit; }
