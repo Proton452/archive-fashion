@@ -7595,9 +7595,17 @@ html.vt-on .card-style img { transition: none; }
 }
 
 /* Phones: chat button, its « Need help ordering? » message and the ↑ button move together with the bottom bar, same
-   time and same curve (user, 2026-12-29: the message lagged behind; the button had lost its slide and jumped) */
+   time and same curve (user, 2026-12-29: the message lagged behind, then « c'est brusque » on the way back up). They
+   slide with transform like the bar, not by changing « bottom » (laid out again on every frame, stutters while an
+   iPhone scrolls) nor with « translate » (measured in WebKit: frozen, then a 50 px jump). visibility: the ↑ button vanished at once instead of fading */
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
-  .chat-bubble, .chat-teaser, .back-to-top { transition: bottom 0.45s var(--ease-slide), opacity 0.25s ease, transform 0.25s ease; }
+  .chat-bubble, .chat-teaser, .back-to-top { --down: calc(var(--tabbar-h) + var(--tabbar-gap) + 14px - 1rem); transition: transform 0.45s var(--ease-slide), opacity 0.25s ease, visibility 0.25s; will-change: transform; }
+  .chat-bubble:active { transition-duration: 0.15s; }
+  .nav-hidden .chat-bubble { bottom: calc(var(--tabbar-h) + var(--tabbar-gap) + 14px + var(--sab)); }
+  .nav-hidden .chat-teaser { bottom: calc(var(--tabbar-h) + var(--tabbar-gap) + 19px + var(--sab)); }
+  .nav-hidden .back-to-top { bottom: calc(var(--tabbar-h) + var(--tabbar-gap) + 14px + 50px + 12px + var(--sab)); }
+  .nav-hidden:not(.at-foot) :is(.chat-bubble, .chat-teaser, .back-to-top) { transform: translateY(var(--down)); }
+  .nav-hidden:not(.at-foot) .chat-bubble:active { transform: translateY(var(--down)) scale(0.94); }
 }
 @media (prefers-reduced-motion: reduce) { .chat-bubble, .chat-teaser, .back-to-top { transition: none; } }
 
