@@ -75,7 +75,7 @@ document.querySelectorAll('.nav__link').forEach(link => {
 });
 
 if (backToTop) {
-  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  backToTop.addEventListener('click', () => (window.goTop ? goTop() : window.scrollTo({ top: 0, behavior: 'smooth' })));   // js/scroll-nav.js
 }
 
 const burger    = document.getElementById('navBurger');

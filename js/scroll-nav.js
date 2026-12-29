@@ -116,6 +116,9 @@
   // a fixed bar this far from the top edge isn't taken. Computers keep plain sticky.
   const PHONE_LAYOUT = window.matchMedia('(max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse)');
   let spacer = null;
+  let barGap = 0;   // the bar's own margin (-8 px), 0 once fixed (css .is-fixed)
+  const readGap = () => { if (shopBar && !shopBar.classList.contains('is-fixed')) barGap = parseFloat(getComputedStyle(shopBar).marginTop) || 0; };
+  readGap();
   if (shopBar) {
     spacer = document.createElement('div');
     spacer.className = 'shop-bar-spacer';
@@ -129,25 +132,40 @@
     if (!shopBar) return;
     const fixed = shopBar.classList.contains('is-fixed');
     const stickTop = parseFloat(getComputedStyle(shopBar).top) || 0;
-    // where the bar would be in the page: its own spot, or the spacer's while it is fixed
-    const top = (fixed ? spacer : shopBar).getBoundingClientRect().top;
+    // where the bar would be in the page: right under the block above it. Not read on the bar itself: while it slides
+    // in or out its transform gave a wrong place, and back at the top it stayed marked as stuck (user 2026-12-29)
+    const above = shopBar.previousElementSibling;
+    const top = above ? above.getBoundingClientRect().bottom + barGap : (fixed ? spacer : shopBar).getBoundingClientRect().top;
     const stuck = top <= stickTop + 1;
     setClass(shopBar, 'is-stuck', stuck);
     const wantFixed = stuck && PHONE_LAYOUT.matches;
     if (wantFixed !== fixed) {
       spacer.style.height = wantFixed ? shopBar.offsetHeight + 'px' : '';
+      spacer.style.marginTop = wantFixed ? barGap + 'px' : '';   // same gap as the bar: the catalogue jumped 8 px
       setClass(shopBar, 'is-fixed', wantFixed);
     }
   }
 
+  let restTimer = 0;
   window.addEventListener('scroll', () => {
     if (!ticking) {
       ticking = true;
       requestAnimationFrame(update);
     }
+    clearTimeout(restTimer);
+    restTimer = setTimeout(update, 160);   // once more when the page is still: the bars always end in the right state
   }, { passive: true });
 
-  window.addEventListener('resize', () => { measureBar(); update(); }, { passive: true });
+  window.addEventListener('resize', () => { readGap(); measureBar(); update(); }, { passive: true });
+
+  // Back to the top (↑ button, tap on the current page in the phone bar): from far down, straight to just under the
+  // first screen, then a short glide. The whole catalogue rushed past before (user 2026-12-29)
+  window.goTop = () => {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const near = Math.round(window.innerHeight * 0.8);
+    if (window.scrollY > near * 3) window.scrollTo({ top: near, behavior: 'instant' });
+    window.scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' });
+  };
 
   // Men <-> Women from the top bar: the next page skips its full hero entrance (same flag
   // as the phone switch, js/gender-switch.js), so with the page cross-fade it feels like one page

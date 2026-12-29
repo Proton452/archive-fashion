@@ -45,7 +45,7 @@
       document.head.appendChild(l);
     }, { passive: true });
     a.addEventListener('click', e => {
-      if (page === key) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      if (page === key) { e.preventDefault(); if (window.goTop) goTop(); else window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
       // the next catalog page skips its full hero entrance (same flag as the hero switch)
       if (onCatalog) { try { sessionStorage.setItem('gender-switch', '1'); } catch (err) {} }
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
