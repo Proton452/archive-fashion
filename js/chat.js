@@ -855,13 +855,7 @@
     placeTeaser();
     requestAnimationFrame(() => teaser && teaser.classList.add('is-visible'));
     track('chat_teaser_show', { trigger });
-
-    // One gentle pulse on the bubble to draw the eye to the corner
-    bubble.classList.remove('is-pulsing');
-    void bubble.offsetWidth;
-    bubble.classList.add('is-pulsing');
   }
-  bubble.addEventListener('animationend', () => bubble.classList.remove('is-pulsing'));
 
   document.addEventListener('localechange', () => {
     applyTexts();
