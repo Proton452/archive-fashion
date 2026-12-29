@@ -7622,7 +7622,11 @@ html.vt-on .card-style img { transition: none; }
   :root .chat-bubble, :root.nav-hidden .chat-bubble { width: var(--bub); height: var(--bub); right: 12px; bottom: calc(var(--tabbar-gap) + var(--sab) + (var(--tabbar-h) - var(--bub)) / 2); }
   :root .chat-teaser, :root.nav-hidden .chat-teaser { right: 12px !important; max-width: calc(100vw - 24px) !important; bottom: calc(var(--tabbar-gap) + var(--sab) + var(--tabbar-h) + 10px); }
   :root.nav-hidden:not(.at-foot) :is(.chat-bubble, .chat-teaser) { transform: translateY(calc(var(--tabbar-h) + var(--tabbar-gap) + var(--sab) + 24px)); opacity: 0; visibility: hidden; }
-  :root .chat-teaser::after { content: ''; position: absolute; right: calc(var(--bub) / 2 - 6px); bottom: -6px; width: 12px; height: 12px; rotate: 45deg; background: #fff; border: solid #E5E5E5; border-width: 0 1px 1px 0; border-bottom-right-radius: 3px; }
+  /* the point: one drawn line that runs into the message's outline on both sides (a turned square left a notch, and its
+     right side fell in the round corner: user, 2026-12-29). That corner is a little less round so the point fits before it */
+  :root .chat-teaser { border-radius: 22px 22px calc(var(--bub) / 2 - 7px) 22px; }
+  :root .chat-teaser::after { content: ''; position: absolute; right: calc(var(--bub) / 2 - 7px); bottom: -8px; width: 14px; height: 9px; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M0 0V1.5C1.4 1.5 2.1 2 2.9 2.9L5.8 6.6Q7 8.1 8.2 6.6L11.1 2.9C11.9 2 12.6 1.5 14 1.5V0Z' fill='%23fff'/%3E%3Cpath d='M0 1.5C1.4 1.5 2.1 2 2.9 2.9L5.8 6.6Q7 8.1 8.2 6.6L11.1 2.9C11.9 2 12.6 1.5 14 1.5' fill='none' stroke='%23E5E5E5'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 }
 @media (min-width: 341px) and (max-width: 384px) { :root { --bub: 46px; } }
 
