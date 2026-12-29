@@ -7563,3 +7563,26 @@ html.vt-on .card-style img { transition: none; }
 .tabbar__thumb { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }   /* no 1 px ring: it looked like a second circle (user) */
 .tabbar__opt { color: rgba(29, 29, 29, 0.8); }
 .tabbar__opt.is-active { color: var(--text); }
+
+/* Phones: the bottom bar floats again, rounded like it was on the pink Lovio (user, 2026-12-29: the flat one was
+   « juste un rectangle »), but solid white: no see-through, no blur (scrolling stuttered with it). 79 % wide on
+   phones = under Safari's ~80 %, see the iPhone Safari note above. To go back to the flat bar: remove this block */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  :root { --tabbar-gap: 10px; }
+  .tabbar {
+    left: 10.5%;
+    right: 10.5%;
+    bottom: calc(var(--tabbar-gap) + var(--sab));
+    height: var(--tabbar-h);
+    padding: 5px 8px 5px 5px;
+    border: 0;
+    border-radius: 999px;
+    box-shadow: 0 0 0 1px rgba(29, 29, 29, 0.07), 0 4px 14px -4px rgba(0, 0, 0, 0.18);
+  }
+  [dir="rtl"] .tabbar { padding: 5px 5px 5px 8px; }
+  .nav-hidden .tabbar { transform: translateY(calc(100% + var(--tabbar-gap) + var(--sab) + 24px)); }
+}
+@media (max-width: 839px) and (min-width: 600px), (max-width: 1023px) and (min-width: 600px) and (hover: none), (max-width: 1023px) and (min-width: 600px) and (pointer: coarse) {
+  .tabbar { left: 50%; right: auto; width: 440px; translate: -50% 0; }
+}
+@media (max-width: 340px) { .tabbar { left: 12px; right: 12px; } }

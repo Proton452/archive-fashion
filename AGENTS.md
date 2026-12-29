@@ -398,3 +398,5 @@ Le sheet doit être partagé en « Lecture pour tous avec le lien ».
 **Recherche immobile (2026-12-29)** : une lettre tapée qui donne exactement les mêmes articles dans le même ordre ne refait plus la grille (`applyFilters(true)` + `shownQuery` dans main.js et women.js). Seulement pour la frappe : onglets, filtres, tri et recherche vidée refont tout comme avant.
 
 **Homme | Femme sur téléphone (2026-12-29)** : juste milieu demandé par l’utilisateur (ni noir ni gras) : bouton blanc gardé, fond #EBEBEB, l’autre mot à 0,8 au lieu de 0,6 ; même graisse pour les deux.
+
+**Barre du bas flottante, blanc plein (2026-12-29)** : l’utilisateur trouvait la barre collée en bas « juste un rectangle » : forme arrondie de l’ancien Lovio rose (79  0e large, 10 px du bas), sans transparence ni flou. Dernier bloc de style.css : le retirer = retour à la barre rectangle. À confirmer sur son iPhone (barre d’adresse de Safari juste dessous).
