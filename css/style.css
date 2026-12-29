@@ -7630,3 +7630,15 @@ html.vt-on .card-style img { transition: none; }
    2026-12-29: contrast 2.6, 4.5 is the usual minimum). The small arrows are only decoration: a bit lighter */
 :is(.tabbar .profile-menu, .profile-menu--floating) :is(.profile-menu__value, .profile-menu__text small) { color: rgba(29, 29, 29, 0.66); }
 :is(.tabbar .profile-menu, .profile-menu--floating) .profile-menu__row > svg:last-child { color: rgba(29, 29, 29, 0.55); }
+
+/* « 500 € en coupons de livraison » (user, 2026-12-29: « coupons livraison » wasn't proper French) is 3 letters longer:
+   small phones get a little less padding / a slightly smaller text so it stays on one line inside its button */
+@media (max-width: 389px) {
+  .collection__grid > .steps-card .steps-card__cta { padding-left: 4px; padding-right: 4px; }
+  .collection__grid > .steps-card .btn-two__sub { font-size: 9px; letter-spacing: -0.01em; white-space: nowrap; }
+  .btn[href*="invite_code"]:not(.steps-card__cta) { padding-left: 12px; padding-right: 12px; font-size: 13.5px; letter-spacing: -0.01em; }
+}
+@media (max-width: 345px) {
+  .collection__grid > .steps-card .btn-two__sub { font-size: 8px; }
+  .btn[href*="invite_code"]:not(.steps-card__cta) { font-size: 11px; }
+}
