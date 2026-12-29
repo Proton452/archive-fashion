@@ -31,7 +31,7 @@
     faq:   svg('<path d="M20 11.5a8 7.5 0 0 1-11.6 6.7L4 19.5l1.2-3.8A8 7.5 0 1 1 20 11.5Z"/><path d="M10 9.4a2.1 2.1 0 1 1 2.9 1.9c-.5.2-.9.7-.9 1.2v.3M12 15.2v.1"/>'),
     check: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   };
-  const CURRENCY_NAMES = { EUR: 'Euro', USD: 'Dollar', GBP: 'Pound', PLN: 'Złoty', CNY: 'Yuan' };   // as in js/i18n.js
+  const CURRENCY_NAMES = { EUR: 'Euro', USD: 'Dollar', GBP: 'Pound', PLN: 'Złoty', BRL: 'Real', CNY: 'Yuan' };   // as in js/i18n.js
 
   const count = key => { try { return (JSON.parse(localStorage.getItem(key + PAGE)) || []).length; } catch (e) { return 0; } };
 

@@ -346,6 +346,7 @@ window.I18N_DICT = {
  "Dollar": "ドル",
  "Pound": "ポンド",
  "Złoty": "ズウォティ",
+ "Real": "レアル",
  "Yuan": "人民元",
  "See real photos": "実物写真を見る",
  "Real photos": "実物写真",

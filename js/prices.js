@@ -7,14 +7,15 @@
 
 (function (root) {
   // Value of 1 CNY on Lovegobuy, read from its product pages on 2026-12-29 (4 items per currency)
-  // (595 ¥ = 91.21 €, 442 ¥ = 72.35 $, 850 ¥ = 108.88 £, 442 ¥ = 300.73 zł). Update when Lovegobuy's rates move.
+  // (595 ¥ = 91.21 €, 442 ¥ = 72.35 $, 850 ¥ = 108.88 £, 442 ¥ = 300.73 zł, 323 ¥ = 300.13 R$). Update when Lovegobuy's rates move.
   // CNY is the catalog's own currency: no conversion.
-  const RATES = { EUR: 0.1533, USD: 0.1637, GBP: 0.128098, PLN: 0.6804, CNY: 1 };
+  const RATES = { EUR: 0.1533, USD: 0.1637, GBP: 0.128098, PLN: 0.6804, BRL: 0.9292, CNY: 1 };
   const CURRENCIES = {
     EUR: { symbol: '€', name: 'Euro' },
     USD: { symbol: '$', name: 'US Dollar' },
     GBP: { symbol: '£', name: 'British Pound' },
     PLN: { symbol: 'zł', name: 'Polish Złoty' },
+    BRL: { symbol: 'R$', name: 'Brazilian Real' },
     CNY: { symbol: '¥', name: 'Chinese Yuan' },
   };
   const DEFAULT = 'EUR';
@@ -35,6 +36,7 @@
     if (tz === 'Europe/Warsaw') return 'PLN';
     if (/^Europe\/(London|Belfast|Guernsey|Isle_of_Man|Jersey)$/.test(tz)) return 'GBP';
     if (/^Asia\/(Shanghai|Chongqing|Chungking|Harbin|Urumqi)$/.test(tz) || tz === 'PRC') return 'CNY';
+    if (/^America\/(Sao_Paulo|Araguaina|Bahia|Belem|Boa_Vista|Campo_Grande|Cuiaba|Eirunepe|Fortaleza|Maceio|Manaus|Noronha|Porto_Velho|Recife|Rio_Branco|Porto_Acre|Santarem)$|^Brazil\//.test(tz)) return 'BRL';
     // Euro (or CFP franc, tied to it) outside Europe: French overseas, Cyprus
     if (/^America\/(Martinique|Guadeloupe|Cayenne|St_Barthelemy|Marigot|Miquelon)$/.test(tz)) return 'EUR';
     if (/^Pacific\/(Noumea|Tahiti|Marquesas|Gambier|Wallis)$/.test(tz)) return 'EUR';
@@ -79,6 +81,7 @@
   function withSymbol(n, cur) {
     if (cur === 'EUR') return `${n}€`;
     if (cur === 'PLN') return `${n} zł`;
+    if (cur === 'BRL') return `R$ ${n}`;
     return `${CURRENCIES[cur].symbol}${n}`;
   }
 
@@ -93,7 +96,7 @@
   function parseToCny(str) {
     if (!str) return null;
     const s = String(str);
-    const cur = /\$|usd/i.test(s) ? 'USD' : /£|gbp/i.test(s) ? 'GBP' : /zł|pln/i.test(s) ? 'PLN' : /¥|cny|rmb|yuan/i.test(s) ? 'CNY' : 'EUR';
+    const cur = /r\$|brl/i.test(s) ? 'BRL' : /\$|usd/i.test(s) ? 'USD' : /£|gbp/i.test(s) ? 'GBP' : /zł|pln/i.test(s) ? 'PLN' : /¥|cny|rmb|yuan/i.test(s) ? 'CNY' : 'EUR';
     const val = parseFloat(s.replace(',', '.').replace(/[^\d.]/g, ''));
     if (isNaN(val)) return null;
     return val / RATES[cur];

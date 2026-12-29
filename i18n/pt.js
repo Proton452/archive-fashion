@@ -302,6 +302,7 @@ window.I18N_DICT = {
  "Dollar": "Dólar",
  "Pound": "Libra",
  "Złoty": "Zlóti",
+ "Real": "Real",
  "Yuan": "Yuan",
  "See real photos": "Ver fotos reais",
  "Real photos": "Fotos reais",
