@@ -6,8 +6,8 @@
    (.nav-hidden, js/scroll-nav.js). Every page; built before i18n translates the page. */
 (function () {
   const t = s => (window.t ? window.t(s) : s);
-  // Test /1 /2 /4 (barre.html): the version chosen in this tab only, styles « barre-2 » / « barre-4 » in style.css
-  try { const v = sessionStorage.getItem('barre-test'); if (v === '2' || v === '4') document.documentElement.classList.add('barre-' + v); } catch (e) {}
+  // Test /3 /4 (barre.html): the version chosen in this tab only, styles « barre-3 » / « barre-4 » in style.css
+  try { const v = sessionStorage.getItem('barre-test'); if (v === '3' || v === '4') document.documentElement.classList.add('barre-' + v); } catch (e) {}
   const path = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
   // Any other address (/football, /best-sellers…) is the Men catalog (vercel.json serves index.html)
   const OTHER = ['women', 'reviews', 'faq', 'how-to-order', 'legal', 'collab', 'go', '404'];
