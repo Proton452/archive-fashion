@@ -79,9 +79,17 @@
     const cur = page === 'women' ? 1 : 0;
     const span = () => opts[1].offsetLeft - opts[0].offsetLeft;   // negative in Arabic (Men on the right)
     const mark = i => opts.forEach((o, k) => o.classList.toggle('is-active', k === i));
-    const soft = v => 0.025 * (1 - Math.exp(-v / 0.025));   // past an end it gives a little (2 px), inside the grey track
+    // Soft pill (« trop droit », user): a bit smaller while held, longer half way, and pressed flat against an end
+    // (its outer edge stays inside the grey track)
+    const shape = () => {
+      const at = Math.min(1, Math.max(0, p)), over = p - at;
+      const flat = 0.09 * (1 - Math.exp(-Math.abs(over) / 0.35));
+      const mid = Math.sin(Math.PI * at);
+      thumb.style.translate = (at + Math.sign(over) * flat / 2) * span() + 'px 0';
+      thumb.style.scale = (0.97 + 0.13 * mid - flat) + ' ' + (0.96 - 0.05 * mid + flat * 0.25);
+    };
     let pid = null, x0 = 0, y0 = 0, trail = [], p = cur, drag = false, block = false, leaving = false;
-    const drop = () => { pid = null; drag = false; seg.classList.remove('is-dragging'); thumb.style.translate = ''; };
+    const drop = () => { pid = null; drag = false; seg.classList.remove('is-dragging'); thumb.style.translate = thumb.style.scale = ''; };
     seg.addEventListener('pointerdown', e => {
       if (pid !== null || leaving || (e.pointerType === 'mouse' && e.button)) return;
       pid = e.pointerId; x0 = e.clientX; y0 = e.clientY; trail = [[e.timeStamp, e.clientX]]; p = cur; drag = block = false;
@@ -105,7 +113,7 @@
       p = cur + dx / span();
       trail.push([e.timeStamp, e.clientX]);
       while (trail.length > 2 && e.timeStamp - trail[0][0] > 100) trail.shift();   // the last 0.1 s: the finger's speed
-      thumb.style.translate = (p > 1 ? 1 + soft(p - 1) : p < 0 ? -soft(-p) : p) * span() + 'px 0';
+      shape();
       mark(p > 0.5 ? 1 : 0);
     });
     seg.addEventListener('pointerup', e => {
@@ -115,14 +123,15 @@
       const speed = (e.clientX - trail[0][1]) / Math.max(1, e.timeStamp - trail[0][0]) / span() * (cur ? -1 : 1) * Math.abs(span());   // px per ms towards the other side
       const to = speed > 0.45 && moved > 0.3 ? 1 - cur : moved > 0.5 && speed > -0.3 ? 1 - cur : cur;   // a flick back cancels; a flick needs a third of the way (15 % changed page too easily, user)
       drop();
-      void thumb.offsetWidth;
+      seg.classList.add('is-landing');   // small bounce (css)
+      setTimeout(() => seg.classList.remove('is-landing'), 420);
       seg.classList.toggle('is-second', to === 1);
       mark(to);
       if (to === cur) return;
       leaving = true;
       if (typeof gaEvent === 'function') gaEvent('click_gender_switch', { to: to ? 'women' : 'men', from: 'swipe' });
       try { sessionStorage.setItem('gender-switch', '1'); } catch (err) {}
-      setTimeout(() => { location.href = opts[to].getAttribute('href'); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220);
+      setTimeout(() => { location.href = opts[to].getAttribute('href'); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300);   // the bounce is seen before the page changes
     });
     seg.addEventListener('pointercancel', e => {
       if (e.pointerId !== pid) return;
