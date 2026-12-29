@@ -78,6 +78,12 @@ _bunny_map = Path(__file__).resolve().parent / 'qc_bunny.json'
 BUNNY_QC = json.loads(_bunny_map.read_text(encoding='utf-8')) if _bunny_map.exists() else {}
 
 
+# Mistakes of the partner's file, fixed at every build: {item id: (name, brand, category)}
+ITEM_FIXES = {
+    '7806004781': ('Essentials Duffle Bag', 'Essentials', 'Duffels'),   # listed as « Fear of God T-Shirt », it's a bag (user, 2026-12-29)
+}
+
+
 def clean_category(raw):
     key = raw.strip().lower()
     if key in WATCH_BRANDS:
@@ -159,6 +165,8 @@ def main():
             len(qc),
             len(styles),
         ]
+        if link.group(1) in ITEM_FIXES:
+            item[0], item[1], item[2] = ITEM_FIXES[link.group(1)]
         if styles[:4] != list(range(min(4, len(styles)))):
             item.append(styles[:4])
         out[gender].append(item)

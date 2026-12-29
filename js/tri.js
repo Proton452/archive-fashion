@@ -13,6 +13,9 @@ const Tri = (() => {
   const TIMEOUT_MS = 3000;
   const TOP = 250;            // liked items go somewhere in the first TOP cards (more of them near the top)
   const BIAS = 1.6;           // > 1: places drawn closer to the top (user 2026-12-17: « pas forcément tous top 120, ça peut dépasser »)
+  // Liked items whose place the user asked for (2026-12-29: « vers le milieu » of the liked ones, they came last):
+  // 0 = first card, 1 = end of the liked ones
+  const PLACED = { '7926942581': 0.38, '7809034226': 0.53, '7809028274': 0.48, '7805992893': 0.43, '7806024301': 0.58 };
   const DISLIKED_FROM = 0.7;  // disliked: in the last 30 % of the clothes
   const PAGE = /women/.test(location.pathname) ? 'women' : 'men';
 
@@ -68,7 +71,7 @@ const Tri = (() => {
     // Liked: their places among the first TOP cards (3 × their number if there are many), more often near the top
     const room = Math.max(TOP, liked.length * 3);
     const head = clothes.splice(0, Math.max(0, room - liked.length));
-    liked.map(p => [p, Math.floor(Math.pow(rand(id(p) + ':l'), BIAS) * room)]).sort((a, b) => a[1] - b[1])
+    liked.map(p => [p, Math.floor((PLACED[id(p)] ?? Math.pow(rand(id(p) + ':l'), BIAS)) * room)]).sort((a, b) => a[1] - b[1])
       .forEach(([p, at]) => head.splice(Math.min(at, head.length), 0, p));
     return head.concat(clothes, after);
   }
