@@ -461,7 +461,7 @@
   };
   // Pieces in the ribbon: 4 kept by the owner + the Men best sellers (since 2026-12-18), from /api/picks (14, in a logical order: a coat, another piece, a coat…) —
   // [photo url, LoveGoBuy item id (a card opens the catalogue /football, the FOOTBALL code, not the piece itself:
-  // user 2026-12-18; before /football#p=<id> opened its window), brand, price in yuan (in € as the site: floor(¥ × 0.1413)), 'zoom'?].
+  // user 2026-12-18; before /football#p=<id> opened its window), brand, price in yuan (in € as the site: floor(¥ × 0.1533)), 'zoom'?].
   // Shown at once: the list saved at the last visit, else this one (list of 2026-12-18); the fresh list replaces it
   // only if it comes before the ribbon appears (no jump in front of the visitor), and is saved for next time
   var PICKS = [
@@ -558,7 +558,7 @@
   function ribbon(list) {
     var one = list.map(function (p) {
       return '<a class="pick' + (p[4] ? ' zoom' : '') + '" href="' + CONFIG.catalog + '"><div class="pin"><figure><img src="' + esc(p[0]) + '" alt="" width="132" height="132"></figure>'
-        + '<span><i>' + esc(p[2]) + '</i><b>' + Math.floor(p[3] * 0.1413) + ' €</b></span></div></a>';
+        + '<span><i>' + esc(p[2]) + '</i><b>' + Math.floor(p[3] * 0.1533) + ' €</b></span></div></a>';
     }).join('');
     $('#track').innerHTML = one + one.replace(/<a class/g, '<a tabindex="-1" aria-hidden="true" class');   // second copy: the loop joins up
   }

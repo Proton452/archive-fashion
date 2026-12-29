@@ -6,10 +6,10 @@
 ============================================== */
 
 (function (root) {
-  // Value of 1 CNY on Lovegobuy, read from its product pages on 2026-09-28
-  // (88 ¥ = 12.43 €, 544 ¥ = 87.47 $, 680 ¥ = 82.55 £, 150 ¥ = 92.65 zł). Update when Lovegobuy's rates move.
+  // Value of 1 CNY on Lovegobuy, read from its product pages on 2026-12-29 (4 items per currency)
+  // (595 ¥ = 91.21 €, 442 ¥ = 72.35 $, 850 ¥ = 108.88 £, 442 ¥ = 300.73 zł). Update when Lovegobuy's rates move.
   // CNY is the catalog's own currency: no conversion.
-  const RATES = { EUR: 0.1413, USD: 0.1608, GBP: 0.1214, PLN: 0.61771, CNY: 1 };
+  const RATES = { EUR: 0.1533, USD: 0.1637, GBP: 0.128098, PLN: 0.6804, CNY: 1 };
   const CURRENCIES = {
     EUR: { symbol: '€', name: 'Euro' },
     USD: { symbol: '$', name: 'US Dollar' },
