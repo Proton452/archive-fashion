@@ -404,3 +404,5 @@ Le sheet doit être partagé en « Lecture pour tous avec le lien ».
 **Homme | Femme sur téléphone, choix final (2026-12-29)** : barre flottante blanc plein, bouton blanc dans un fond gris #EBEBEB (choisi par l’utilisateur après essais sur son téléphone). Refusés : bouton gris sans fond (« ca manque de truc »), bouton noir (« on voit pas le reste »), verre transparent (moins net sur les articles noirs).
 
 **Bulle de chat, message et bouton ↑ sur téléphone (2026-12-29)** : ils suivent la barre du bas avec `transform` (0,45 s, même courbe). Ne pas revenir à `bottom` (saccade pendant le défilement sur iPhone) ni à `translate` (figé puis saut de 50 px dans WebKit, mesuré).
+
+**Lien de test /3 (2026-12-29, provisoire)** : bulle de chat à côté de la barre du bas, sans bouton ↑ sur téléphone (classe `chat-side`, posée par js/tabbar.js si `sessionStorage barre-test` = chat). À valider sur l’iPhone de l’utilisateur (bande de couleur de Safari). Ensuite : garder ou retirer, avec barre.html, la ligne de vercel.json et celle de tabbar.js.

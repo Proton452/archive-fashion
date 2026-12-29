@@ -77,7 +77,7 @@
   <link rel="preconnect" href="https://photostore.b-cdn.net">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="/assets/lovio-mark-132.png" as="image" fetchpriority="high">   <!-- logo heart ready before the page shows (it was missing for ~0.1 s on Men <-> Women) -->
-  <link rel="stylesheet" href="css/style.css?v=249">
+  <link rel="stylesheet" href="css/style.css?v=250">
   <script>/* Arrived with the Men / Women switch: keep the switch still and only fade the hero in (js/gender-switch.js sets the flag) */
     try { if (sessionStorage.getItem('gender-switch')) { sessionStorage.removeItem('gender-switch'); document.documentElement.classList.add('from-switch'); } } catch (e) {}
     /* from another page of the site (Reviews, FAQ…): same smooth arrival as Men <-> Women */
@@ -185,7 +185,7 @@
   <!-- Bottom tab bar, profile icon and halo built right here, before the first paint: Safari shows a new
        page before deferred scripts, so after a page change they were missing for a moment. Halo last
        (the slowest): Chrome may paint right after it, by then the bars are there -->
-  <script src="/js/tabbar.js?v=6"></script>
+  <script src="/js/tabbar.js?v=7"></script>
   <script src="/js/profile.js?v=3"></script>
   <script>I18N.mountPicker();</script>   <!-- language button before the first paint (js/i18n.js) -->
 
