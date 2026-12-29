@@ -6,8 +6,6 @@
    (.nav-hidden, js/scroll-nav.js). Every page; built before i18n translates the page. */
 (function () {
   const t = s => (window.t ? window.t(s) : s);
-  // Test /3 (barre.html): chat button beside the bar, in this tab only, style « chat-side » at the end of style.css
-  try { if (sessionStorage.getItem('barre-test') === 'chat') document.documentElement.classList.add('chat-side'); } catch (e) {}
   const path = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
   // Any other address (/football, /best-sellers…) is the Men catalog (vercel.json serves index.html)
   const OTHER = ['women', 'reviews', 'faq', 'how-to-order', 'legal', 'collab', 'go', '404'];

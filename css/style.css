@@ -7612,17 +7612,17 @@ html.vt-on .card-style img { transition: none; }
   .home-review--photo .home-review__photo { margin: -19px -21px 16px; }
 }
 
-/* Test /3 (barre.html, 2026-12-29), only in the tab that opened the link: on phones the chat button sits beside the
-   bottom bar (above it, it covered prices and the red button of the 3-steps card); it slides away and comes back with the bar
+/* Phones: the chat button sits beside the bottom bar, tried by the user on his iPhone (2026-12-29, no colour band)
+   (above it, it covered prices and the red button of the 3-steps card); it slides away and comes back with the bar
    (left alone in the corner it looked odd, user); its message goes above it, with a small point towards it; no ↑ button (tapping the current Men / Women goes back to the top). Under 341 px the bar needs
    the whole width: nothing changes. The bar stays 79 % wide (iPhone Safari's colour band, see above) */
 @media (min-width: 341px) and (max-width: 599px) {
-  .chat-side { --bub: 50px; }
-  .chat-side .tabbar { left: 12px; right: auto; width: 79%; }
-  .chat-side .back-to-top { display: none; }
-  .chat-side .chat-bubble, .chat-side.nav-hidden .chat-bubble { width: var(--bub); height: var(--bub); right: 12px; bottom: calc(var(--tabbar-gap) + var(--sab) + (var(--tabbar-h) - var(--bub)) / 2); }
-  .chat-side .chat-teaser, .chat-side.nav-hidden .chat-teaser { right: 12px !important; max-width: calc(100vw - 24px) !important; bottom: calc(var(--tabbar-gap) + var(--sab) + var(--tabbar-h) + 10px); }
-  .chat-side.nav-hidden:not(.at-foot) :is(.chat-bubble, .chat-teaser) { transform: translateY(calc(var(--tabbar-h) + var(--tabbar-gap) + var(--sab) + 24px)); opacity: 0; visibility: hidden; }
-  .chat-side .chat-teaser::after { content: ''; position: absolute; right: calc(var(--bub) / 2 - 6px); bottom: -6px; width: 12px; height: 12px; rotate: 45deg; background: #fff; border: solid #E5E5E5; border-width: 0 1px 1px 0; border-bottom-right-radius: 3px; }
+  :root { --bub: 50px; }
+  :root .tabbar { left: 12px; right: auto; width: 79%; }
+  :root .back-to-top { display: none; }
+  :root .chat-bubble, :root.nav-hidden .chat-bubble { width: var(--bub); height: var(--bub); right: 12px; bottom: calc(var(--tabbar-gap) + var(--sab) + (var(--tabbar-h) - var(--bub)) / 2); }
+  :root .chat-teaser, :root.nav-hidden .chat-teaser { right: 12px !important; max-width: calc(100vw - 24px) !important; bottom: calc(var(--tabbar-gap) + var(--sab) + var(--tabbar-h) + 10px); }
+  :root.nav-hidden:not(.at-foot) :is(.chat-bubble, .chat-teaser) { transform: translateY(calc(var(--tabbar-h) + var(--tabbar-gap) + var(--sab) + 24px)); opacity: 0; visibility: hidden; }
+  :root .chat-teaser::after { content: ''; position: absolute; right: calc(var(--bub) / 2 - 6px); bottom: -6px; width: 12px; height: 12px; rotate: 45deg; background: #fff; border: solid #E5E5E5; border-width: 0 1px 1px 0; border-bottom-right-radius: 3px; }
 }
-@media (min-width: 341px) and (max-width: 384px) { .chat-side { --bub: 46px; } }
+@media (min-width: 341px) and (max-width: 384px) { :root { --bub: 46px; } }
