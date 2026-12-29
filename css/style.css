@@ -7651,5 +7651,6 @@ html.vt-on .card-style img { transition: none; }
 .tabbar__seg { touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .tabbar__opt { touch-action: pan-y; }
 .tabbar__seg.is-dragging .tabbar__thumb { transition: scale 0.09s linear; }
+.tabbar__seg.is-landing .tabbar__opt { transition: color 0.2s, translate 0.3s cubic-bezier(0.3, 1.25, 0.5, 1); }
 .tabbar__seg.is-landing .tabbar__thumb { transition: translate 0.3s cubic-bezier(0.3, 1.25, 0.5, 1), scale 0.4s cubic-bezier(0.34, 1.7, 0.6, 1); }
 @media (prefers-reduced-motion: reduce) { .tabbar__seg:is(.is-dragging, .is-landing) .tabbar__thumb { transition: none; } }

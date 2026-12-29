@@ -83,13 +83,14 @@
     // (its outer edge stays inside the grey track)
     const shape = () => {
       const at = Math.min(1, Math.max(0, p)), over = p - at;
-      const flat = 0.09 * (1 - Math.exp(-Math.abs(over) / 0.35));
+      const flat = 0.16 * (1 - Math.exp(-Math.abs(over) / 0.28));
       const mid = Math.sin(Math.PI * at);
       thumb.style.translate = (at + Math.sign(over) * flat / 2) * span() + 'px 0';
-      thumb.style.scale = (0.97 + 0.13 * mid - flat) + ' ' + (0.96 - 0.05 * mid + flat * 0.25);
+      thumb.style.scale = (0.97 + 0.13 * mid - flat) + ' ' + (0.96 - 0.05 * mid + flat * 0.35);
+      opts.forEach((o, k) => { o.style.translate = over && k === at ? Math.sign(over) * flat / 2 * span() + 'px 0' : ''; });   // the word stays centred in the pill
     };
     let pid = null, x0 = 0, y0 = 0, trail = [], p = cur, drag = false, block = false, leaving = false;
-    const drop = () => { pid = null; drag = false; seg.classList.remove('is-dragging'); thumb.style.translate = thumb.style.scale = ''; };
+    const drop = () => { pid = null; drag = false; seg.classList.remove('is-dragging'); thumb.style.translate = thumb.style.scale = ''; opts.forEach(o => { o.style.translate = ''; }); };
     seg.addEventListener('pointerdown', e => {
       if (pid !== null || leaving || (e.pointerType === 'mouse' && e.button)) return;
       pid = e.pointerId; x0 = e.clientX; y0 = e.clientY; trail = [[e.timeStamp, e.clientX]]; p = cur; drag = block = false;
