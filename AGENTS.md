@@ -401,6 +401,4 @@ Le sheet doit être partagé en « Lecture pour tous avec le lien ».
 
 **Barre du bas flottante, blanc plein (2026-12-29)** : l’utilisateur trouvait la barre collée en bas « juste un rectangle » : forme arrondie de l’ancien Lovio rose (79  0e large, 10 px du bas), sans transparence ni flou. Dernier bloc de style.css : le retirer = retour à la barre rectangle. À confirmer sur son iPhone (barre d’adresse de Safari juste dessous).
 
-**Homme | Femme sans fond gris sur téléphone (2026-12-29)** : l’utilisateur voyait « un autre cercle » autour de Homme (bouton blanc dans fond gris dans barre blanche). Le bouton choisi est maintenant gris (#EBEBEB), posé sur la barre, comme l’icône active. Remplace le « juste milieu » du même jour.
-
-**Liens de test /3 /4 (2026-12-29, provisoires)** : barre.html retient la version de la barre du bas dans l’onglet (`sessionStorage barre-test`), js/tabbar.js pose `barre-3` (verre transparent de l’ancien Lovio) ou `barre-4` (blanc plein, fond gris + bouton blanc), dernier bloc de style.css. /2 (bouton noir) refusé par l’utilisateur : « on voit pas le reste ». Une fois le choix fait : garder ses styles, retirer barre.html, la ligne de vercel.json, celle de tabbar.js et le bloc.
+**Homme | Femme sur téléphone, choix final (2026-12-29)** : barre flottante blanc plein, bouton blanc dans un fond gris #EBEBEB (choisi par l’utilisateur après essais sur son téléphone). Refusés : bouton gris sans fond (« ca manque de truc »), bouton noir (« on voit pas le reste »), verre transparent (moins net sur les articles noirs).

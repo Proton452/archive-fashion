@@ -13,7 +13,6 @@
     { "src": "/collab/thanks", "dest": "/collab-thanks.html" },
     { "src": "/go", "dest": "/go.html" },
     { "src": "/tri(/[^/]*)?/?", "dest": "/tri.html" },
-    { "src": "/[34]/?", "dest": "/barre.html" },
     { "src": "/(the-drop-room|thedroproom)/?", "dest": "/the-drop-room.html" },
     { "src": "/women/([^/]+)", "dest": "/women.html" },
     { "src": "/reviews/([^/]+)", "dest": "/reviews.html" },
