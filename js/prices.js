@@ -34,8 +34,13 @@
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
     if (tz === 'Europe/Warsaw') return 'PLN';
     if (/^Europe\/(London|Belfast|Guernsey|Isle_of_Man|Jersey)$/.test(tz)) return 'GBP';
-    if (/^(America|US|Canada)\//.test(tz) || tz === 'Pacific/Honolulu') return 'USD';
     if (/^Asia\/(Shanghai|Chongqing|Chungking|Harbin|Urumqi)$/.test(tz) || tz === 'PRC') return 'CNY';
+    // Euro (or CFP franc, tied to it) outside Europe: French overseas, Cyprus
+    if (/^America\/(Martinique|Guadeloupe|Cayenne|St_Barthelemy|Marigot|Miquelon)$/.test(tz)) return 'EUR';
+    if (/^Pacific\/(Noumea|Tahiti|Marquesas|Gambier|Wallis)$/.test(tz)) return 'EUR';
+    if (/^Asia\/(Nicosia|Famagusta|Istanbul)$/.test(tz)) return 'EUR';
+    // Americas, Asia, Middle East, Oceania: dollar (user 2026-12-29). Europe and Africa: euro (DEFAULT)
+    if (/^(America|US|Canada|Asia|Australia|Pacific)\//.test(tz) || tz === 'Indian/Maldives') return 'USD';
     return DEFAULT;
   }
 
