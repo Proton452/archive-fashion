@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lovio</title>
+  <script>/* Test of the phones' bottom bar (user, 2026-12-29): /1 grey (the site's), /2 black, /4 grey track + white button.
+     The choice is kept in this tab only (js/tabbar.js reads it), then the home page opens. Remove once chosen */
+    try { sessionStorage.setItem('barre-test', (location.pathname.match(/[124]/) || ['1'])[0]); } catch (e) {}
+    location.replace('/');
+  </script>
+</head>
+<body></body>
+</html>

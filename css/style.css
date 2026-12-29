@@ -7596,3 +7596,13 @@ html.vt-on .card-style img { transition: none; }
   [dir="rtl"] .tabbar__thumb { left: auto; right: 0; }
   .tabbar__icon.is-active, .help-open .tabbar__help .tabbar__icon, .profile-open .tabbar__profile .profile-btn__trigger { background: #EBEBEB; }
 }
+
+/* Test /1 /2 /4 (barre.html, 2026-12-29), only in the tab that opened these links. To be removed once the user has chosen */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .barre-2 .tabbar__thumb { background: var(--text); }
+  .barre-2 .tabbar__opt.is-active { color: #fff; }
+  .barre-2 .tabbar__icon.is-active { background: var(--text); color: #fff; }
+  .barre-4 .tabbar__seg { background: #EBEBEB; padding: 3px; }
+  .barre-4 .tabbar__thumb { top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
+  .barre-4[dir="rtl"] .tabbar__thumb { left: auto; right: 3px; }
+}
