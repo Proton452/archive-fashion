@@ -25,12 +25,20 @@
   const override = p => window.STYLE_ORDER && window.STYLE_ORDER[p.imageId];
   const firstStyles = p => (override(p) || p.firstStyles || [0, 1, 2, 3]).slice(0, Math.min(SHOWN, p.styles));
 
+  // Thumbnails already loaded on this page: address asked for -> address that worked. When the grid is redrawn (each
+  // letter typed in the search bar, tab, sort...) they show at once, no grey square nor fade (user 2026-12-29)
+  const loaded = new Map();
+
   function html(p) {
     if (!p.styles || !p.imageId) return '';
     const nums = firstStyles(p);
-    const thumbs = nums.map((n, i) =>
-      `<span class="card-style" role="button" tabindex="0" data-style="${i}"${override(p) ? ` data-open="${n}"` : ''} aria-label="${esc(t('Style'))} ${i + 1}">` +
-      `<img alt="" decoding="async" data-noretry data-src="${bunny(p.imageId, n)}?width=102" data-full="${bunny(p.imageId, n)}?width=600" data-fallback="${source(p.imageId, n)}"></span>`).join('');
+    const thumbs = nums.map((n, i) => {
+      const src = `${bunny(p.imageId, n)}?width=102`, known = loaded.get(src);
+      return `<span class="card-style${known ? ' is-loaded is-done' : ''}" role="button" tabindex="0" data-style="${i}"${override(p) ? ` data-open="${n}"` : ''} aria-label="${esc(t('Style'))} ${i + 1}">` +
+        (known
+          ? `<img alt="" decoding="sync" data-noretry src="${esc(known.src)}" data-full="${esc(known.full)}"></span>`
+          : `<img alt="" decoding="async" data-noretry data-src="${src}" data-full="${bunny(p.imageId, n)}?width=600" data-fallback="${source(p.imageId, n)}"></span>`);
+    }).join('');
     // "+N" counts what isn't shown: one more on phones (3 thumbnails)
     const more = (shown, cls) => p.styles > shown
       ? `<span class="card-styles__more ${cls}" role="button" tabindex="0" data-style="${shown}" aria-label="${esc(t('See the styles'))}">+${p.styles - shown}</span>`
@@ -53,6 +61,7 @@
     const done = ok => {
       img.onload = img.onerror = null;
       active--;
+      if (ok) loaded.set(img.dataset.src, { src: img.src, full: img.dataset.full });
       img.parentElement.classList.toggle('is-loaded', ok);
       img.parentElement.classList.add('is-done');   // loaded or refused: the Men <-> Women fade stops waiting for it
       pump();
