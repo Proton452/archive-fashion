@@ -586,6 +586,21 @@ function searchScorer(query) {
 }
 
 // ─── Load Products ───────────────────────────────
+// First 1 or 2 letters typed (« p », « pr » for Prada): searchScorer only knows whole words that short, so the page said
+// « No results » until the 3rd letter. Used ONLY when the search finds nothing: items with a word starting with these
+// letters, brands first (user 2026-12-29)
+function startingWith(query, items) {
+  const q = normalizeBrand(query);
+  if (!q || q.length > 2) return [];
+  const has = str => (' ' + normalizeBrand(str)).includes(' ' + q);
+  const brands = [], names = [];
+  items.forEach(p => {
+    if (has(p.brand)) brands.push(p);
+    else if (has((p.name || '') + ' ' + (window.localName ? localName(p.name || '', p.brand, p.article) : ''))) names.push(p);
+  });
+  return [...brands, ...names];
+}
+
 async function loadProducts() {
   document.getElementById('footballNotice').classList.toggle('is-visible', currentCategoryTab === 'football');
   loading.style.display = 'block';
@@ -826,6 +841,7 @@ function applyFilters() {
   if (searchQuery) {
     const score = searchScorer(searchQuery);
     const scores = new Map();
+    const all = filtered;
     filtered = filtered.filter(p => {
       const s = score(p);
       if (s) scores.set(p, s);
@@ -833,6 +849,7 @@ function applyFilters() {
     });
     // Best matches first; equal scores keep the catalog's order (stable sort)
     filtered.sort((a, b) => scores.get(b) - scores.get(a));
+    if (!filtered.length) filtered = startingWith(searchQuery, all);
   }
 
   // 4. Sort by price
