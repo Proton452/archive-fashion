@@ -7535,3 +7535,20 @@ html.nav-in:not(.from-switch)::view-transition-new(root) { animation: vt-page-in
    each photo faded in on its own right after the page's cross-fade, a second blink (user video 2026-12-28) */
 html.vt-on .product-card .product-card__image > img,
 html.vt-on .card-style img { transition: none; }
+/* Computers: Men and Women first (user 2026-12-29: « le plus important »). Two catalogues in black, bigger, same look
+   for both; a fine line; then Reviews, How to order, FAQ smaller and grey. The page you're on keeps its underline.
+   nth-of-type, not the address: a creator code changes the links (js/partner.js) */
+@media (min-width: 1024px), (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .nav__link, .nav__link.is-active-page { font-size: 14px; }
+  .nav__link:nth-of-type(-n+2), .nav__link.is-active-page:nth-of-type(-n+2) { font-size: 16px; font-weight: 600; color: var(--text); }
+  .nav__link:nth-of-type(2) { margin-inline-end: 17px; }
+  .nav__link:nth-of-type(2)::before { content: ''; position: absolute; inset-inline-end: -9px; top: 50%; width: 1px; height: 18px; margin-top: -9px; background: rgba(29, 29, 29, 0.16); }
+}
+@media (min-width: 1024px) and (max-width: 1279px), (min-width: 840px) and (max-width: 1279px) and (hover: hover) and (pointer: fine) {
+  .nav__link, .nav__link.is-active-page { font-size: 13.5px; }
+  .nav__link:nth-of-type(-n+2), .nav__link.is-active-page:nth-of-type(-n+2) { font-size: 15px; }
+}
+@media (max-width: 919px) and (min-width: 840px) and (hover: hover) and (pointer: fine) {
+  .nav__link, .nav__link.is-active-page { font-size: 13px; }
+  .nav__link:nth-of-type(-n+2), .nav__link.is-active-page:nth-of-type(-n+2) { font-size: 14px; }
+}

@@ -76,7 +76,7 @@ window.I18N_DICT = {
  "Women": "Mujer",
  "Reviews": "Opiniones",
  "How to order": "Cómo pedir",
- "FAQ": "Preguntas frecuentes",
+ "FAQ": "FAQ",
  "Sign up & save on shipping →": "Regístrate y ahorra en el envío →",
  "Open menu": "Abrir el menú",
  "Football jerseys &": "Camisetas de fútbol y",
