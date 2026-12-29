@@ -73,5 +73,19 @@ const Positions = (() => {
     return out;
   }
 
-  return { load, apply };
+  // Two items that trade places, asked by the user (2026-12-29: Prada America's Cup <-> Prada Quilted Jacket). Done on the
+  // finished order, so nothing else moves. An item placed by hand in the sheet keeps the sheet's place (no trade)
+  const SWAPS = [['7808934986', '7839578263']];
+  function swap(items, pins) {
+    const pinned = new Set(pins.map(([, id]) => String(id)));
+    const out = items.slice();
+    for (const [a, b] of SWAPS) {
+      if (pinned.has(a) || pinned.has(b)) continue;
+      const i = out.findIndex(p => String(p.id) === a), j = out.findIndex(p => String(p.id) === b);
+      if (i >= 0 && j >= 0) [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  }
+
+  return { load, apply, swap };
 })();
