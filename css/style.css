@@ -2716,7 +2716,6 @@ a.reviews__tp-inline {
 }
 
 /* (The pulse of the button when its message appears was removed: it looked like blinking, user 2026-12-29) */
-}
 
 /* Back-to-top sits above the chat bubble */
 .back-to-top { bottom: calc(1.5rem + 56px + 12px); right: calc(1.5rem + 7px); }
