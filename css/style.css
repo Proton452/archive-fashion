@@ -7642,3 +7642,7 @@ html.vt-on .card-style img { transition: none; }
   .collection__grid > .steps-card .btn-two__sub { font-size: 8px; }
   .btn[href*="invite_code"]:not(.steps-card__cta) { font-size: 11px; }
 }
+
+/* Phones: the chat button stays while the Profile menu is open (user, 2026-12-29): beside the bar, the menu no longer
+   covers it, and it left a hole. Only its message still steps aside, it would lie on the menu */
+@media (min-width: 341px) and (max-width: 599px) { .profile-open .chat-bubble { opacity: 1; pointer-events: auto; } }
