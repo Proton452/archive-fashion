@@ -113,7 +113,7 @@
       if (!drag) { pid = null; return; }
       const moved = (p - cur) * (cur ? -1 : 1);   // share of the way to the other side
       const speed = (e.clientX - trail[0][1]) / Math.max(1, e.timeStamp - trail[0][0]) / span() * (cur ? -1 : 1) * Math.abs(span());   // px per ms towards the other side
-      const to = speed > 0.3 && moved > 0.15 ? 1 - cur : moved > 0.5 && speed > -0.3 ? 1 - cur : cur;   // a flick back cancels
+      const to = speed > 0.45 && moved > 0.3 ? 1 - cur : moved > 0.5 && speed > -0.3 ? 1 - cur : cur;   // a flick back cancels; a flick needs a third of the way (15 % changed page too easily, user)
       drop();
       void thumb.offsetWidth;
       seg.classList.toggle('is-second', to === 1);
