@@ -7593,3 +7593,10 @@ html.vt-on .card-style img { transition: none; }
 @media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
   .tabbar__icon.is-active, .help-open .tabbar__help .tabbar__icon, .profile-open .tabbar__profile .profile-btn__trigger { background: #EBEBEB; }
 }
+
+/* Phones: chat button, its « Need help ordering? » message and the ↑ button move together with the bottom bar, same
+   time and same curve (user, 2026-12-29: the message lagged behind; the button had lost its slide and jumped) */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  .chat-bubble, .chat-teaser, .back-to-top { transition: bottom 0.45s var(--ease-slide), opacity 0.25s ease, transform 0.25s ease; }
+}
+@media (prefers-reduced-motion: reduce) { .chat-bubble, .chat-teaser, .back-to-top { transition: none; } }
