@@ -7533,4 +7533,5 @@ html.nav-in:not(.from-switch)::view-transition-new(root) { animation: vt-page-in
 .home-faq__points li::before { background: rgba(29, 29, 29, 0.45); }
 /* During a page change (html.vt-on) the item photos show as soon as loaded, without their own 0.2 s fade: in Safari
    each photo faded in on its own right after the page's cross-fade, a second blink (user video 2026-12-28) */
-html.vt-on .product-card .product-card__image > img { transition: none; }
+html.vt-on .product-card .product-card__image > img,
+html.vt-on .card-style img { transition: none; }

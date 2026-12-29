@@ -43,26 +43,28 @@
   let active = 0;
 
   function pump() {
-    while (active < MAX_AT_ONCE && queue.length) {
-      const img = queue.shift();
-      if (!img.isConnected) continue;   // the grid was redrawn (filter, tab...)
-      if (narrow.matches && img.parentElement.dataset.style === '3') continue;  // hidden 4th thumbnail on phones (css ≤ 480 px). Was img.offsetParent: it made the browser lay out the whole page (1,000+ cards after a long scroll) for every thumbnail, a big part of the jerky scrolling (2026-12-15)
-      active++;
-      const done = ok => {
-        img.onload = img.onerror = null;
-        active--;
-        img.parentElement.classList.toggle('is-loaded', ok);
-        pump();
-      };
-      img.onload = () => { if (img.decode) img.decode().catch(() => {}); done(true); };
-      img.onerror = () => {
-        if (!img.dataset.fallback) return done(false);
-        img.dataset.full = img.dataset.fallback;   // not on Bunny yet: the partner's photo, once
-        delete img.dataset.fallback;
-        img.src = img.dataset.full;
-      };
-      img.src = img.dataset.src;
-    }
+    while (active < MAX_AT_ONCE && queue.length) load(queue.shift());
+  }
+
+  function load(img) {
+    if (!img.isConnected) return;   // the grid was redrawn (filter, tab...)
+    if (narrow.matches && img.parentElement.dataset.style === '3') return;  // hidden 4th thumbnail on phones (css ≤ 480 px). Was img.offsetParent: it made the browser lay out the whole page (1,000+ cards after a long scroll) for every thumbnail, a big part of the jerky scrolling (2026-12-15)
+    active++;
+    const done = ok => {
+      img.onload = img.onerror = null;
+      active--;
+      img.parentElement.classList.toggle('is-loaded', ok);
+      img.parentElement.classList.add('is-done');   // loaded or refused: the Men <-> Women fade stops waiting for it
+      pump();
+    };
+    img.onload = () => { if (img.decode) img.decode().catch(() => {}); done(true); };
+    img.onerror = () => {
+      if (!img.dataset.fallback) return done(false);
+      img.dataset.full = img.dataset.fallback;   // not on Bunny yet: the partner's photo, once
+      delete img.dataset.fallback;
+      img.src = img.dataset.full;
+    };
+    img.src = img.dataset.src;
   }
 
   const seen = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -74,7 +76,11 @@
       card.querySelectorAll('.card-style img[data-src]:not([src])').forEach(img => queue.push(img));
       pump();
     };
-    if (!main || main.complete) start();
+    // Men <-> Women (html.vt-on): thumbnails on screen load at once, with the big photos: the page change waits for
+    // them (index.html / women.html). After it, they filled in one by one: a second blink (user 2026-12-29)
+    if (document.documentElement.classList.contains('vt-on') && entry.boundingClientRect.top < innerHeight && entry.boundingClientRect.bottom > 0) {
+      card.querySelectorAll('.card-style img[data-src]:not([src])').forEach(load);
+    } else if (!main || main.complete) start();
     else {
       main.addEventListener('load', start, { once: true });
       main.addEventListener('error', start, { once: true });

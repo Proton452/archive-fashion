@@ -109,7 +109,7 @@
   <link rel="preconnect" href="https://photostore.b-cdn.net">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="/assets/lovio-mark-132.png" as="image" fetchpriority="high">   <!-- logo heart ready before the page shows (it was missing for ~0.1 s on Men <-> Women) -->
-  <link rel="stylesheet" href="css/style.css?v=234">
+  <link rel="stylesheet" href="css/style.css?v=235">
   <script>/* Arrived with the Men / Women switch: keep the switch still and only fade the hero in (js/gender-switch.js sets the flag) */
     try { if (sessionStorage.getItem('gender-switch')) { sessionStorage.removeItem('gender-switch'); document.documentElement.classList.add('from-switch'); } } catch (e) {}
     /* from another page of the site (Reviews, FAQ…): same smooth arrival as Men <-> Women */
@@ -133,7 +133,7 @@
       addEventListener('pagereveal', function (e) {
         var vt = e.viewTransition; if (!vt) return;
         vt.ready.then(function () {
-          var O = '::view-transition-old(root)', N = '::view-transition-new(root)', done = false;
+          var O = '::view-transition-old(root)', N = '::view-transition-new(root)', done = false, tBig = 0;
           var hold = [de.animate({ opacity: [1, 1] }, { duration: 5000, pseudoElement: O }), de.animate({ opacity: [0, 0] }, { duration: 5000, pseudoElement: N })];
           function go() {
             if (done) return; done = true;
@@ -148,6 +148,15 @@
             if (sh && sh.querySelector('.shelf--wait')) return null;
             var imgs = document.querySelectorAll('#shelves .product-card__image > img, #productsGrid > .product-card .product-card__image > img'), h = innerHeight, seen = [];
             for (var i = 0; i < imgs.length; i++) { var r = imgs[i].getBoundingClientRect(), tk = imgs[i].closest('.shelf__track'), c = tk ? tk.getBoundingClientRect() : { left: 0, right: innerWidth }; if (r.top < h && r.bottom > 0 && r.width && r.left < Math.min(c.right, innerWidth) - 1 && r.right > Math.max(c.left, 0) + 1) { if (!imgs[i].complete || imgs[i].classList.contains('is-wait')) return null; seen.push(imgs[i]); } }
+            /* the small model photos under them too, 0.7 s more at most (js/card-styles.js) */
+            tBig = tBig || performance.now();
+            var th = document.querySelectorAll('.card-style');
+            for (var j = 0; j < th.length; j++) {
+              var q = th[j].getBoundingClientRect(), tr = th[j].closest('.shelf__track'), b = tr ? tr.getBoundingClientRect() : { left: 0, right: innerWidth };
+              if (!q.width || q.top >= h || q.bottom <= 0 || q.left >= Math.min(b.right, innerWidth) || q.right <= Math.max(b.left, 0)) continue;
+              if (th[j].classList.contains('is-loaded')) seen.push(th[j].firstElementChild);
+              else if (!th[j].classList.contains('is-done') && performance.now() - tBig < 700) return null;
+            }
             return seen;
           }
           setTimeout(go, 2000);
@@ -550,7 +559,7 @@
   <script>window.FAQ_IN_PROFILE = true; window.STEPS_LOVEGOBUY = true; window.LOAD_MORE = true; window.LOAD_MORE_PHONE = 24; window.GRID_CYCLE = [['7842604146', '7806016325', '7805976721']];   /* Arc'teryx jacket → Ralph Lauren tracksuit's place (24th) → Comme des Garçons Play's (14th) → Arc'teryx's (25th) (user 2026-12-28) */ window.LOAD_MORE_DESK = 40; window.LOAD_MORE_PEEK = true; window.NAV_HIDE_ALL = true; window.BUY_EXT_ICON = true; window.QC_GRID = true; window.SHELF_NO_NUDGE = true;
     window.SEARCH_HINT = { men: ['Stone Island', 'Chanel Runner', 'Moncler', 'Ralph Lauren', 'Acne Studios', 'Canada Goose', 'Prada Cup', 'Dior B22', 'Margiela'], dots: true };   /* Jordan 4 out (user 2026-12-28) */ window.NAMES_PLUS = true; window.SHELF_HEAD = ['7806049003', '7809042066', '7839574267', '7808983116', '7924649761', '7805909525', '7872627482', '7833908685', '7833947785', '7843994144', '7836881034', '7917732546', '7833922289', '7836865240', '7846154765'];  /* Best sellers row: Goyard crossbody 4th (a bag between the beanies and jackets), LV beanie 5th, On 6th (already in the catalogue's 2nd row) */</script>
   <script>window.STYLE_ORDER = { "7801742564": [3, 1, 2, 0] };   /* Chanel Hat: 4th style first, the red one 4th (user, 2026-12-27) */</script>
-  <script src="js/card-styles.js"></script>
+  <script src="js/card-styles.js?v=2"></script>
   <script src="js/names.js?v=77"></script>
   <script src="js/football.js"></script>
   <script src="js/main.js?v=85"></script>
