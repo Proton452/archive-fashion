@@ -70,6 +70,75 @@
     seg.append(a);
   });
 
+  // Men / Women: the white pill also follows the finger, like the old switch at the top of the page (user, 2026-12-29).
+  // Past half way, or with a quick flick, the other catalog opens; otherwise the pill slides back. A tap stays a tap,
+  // up / down still scrolls the page (touch-action: pan-y, css)
+  if (onCatalog) {
+    const thumb = seg.querySelector('.tabbar__thumb');
+    const opts = [...seg.querySelectorAll('.tabbar__opt')];
+    const cur = page === 'women' ? 1 : 0;
+    const span = () => opts[1].offsetLeft - opts[0].offsetLeft;   // negative in Arabic (Men on the right)
+    const mark = i => opts.forEach((o, k) => o.classList.toggle('is-active', k === i));
+    const soft = v => 0.025 * (1 - Math.exp(-v / 0.025));   // past an end it gives a little (2 px), inside the grey track
+    let pid = null, x0 = 0, y0 = 0, trail = [], p = cur, drag = false, block = false, leaving = false;
+    const drop = () => { pid = null; drag = false; seg.classList.remove('is-dragging'); thumb.style.translate = ''; };
+    seg.addEventListener('pointerdown', e => {
+      if (pid !== null || leaving || (e.pointerType === 'mouse' && e.button)) return;
+      pid = e.pointerId; x0 = e.clientX; y0 = e.clientY; trail = [[e.timeStamp, e.clientX]]; p = cur; drag = block = false;
+    });
+    seg.addEventListener('pointermove', e => {
+      if (e.pointerId !== pid) return;
+      const dx = e.clientX - x0, dy = e.clientY - y0;
+      if (!drag) {
+        if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
+        drag = block = true;
+        try { seg.setPointerCapture(pid); } catch (err) {}
+        seg.classList.add('is-dragging');
+        const other = opts[1 - cur];   // load the other page now (same as a touch on its button)
+        if (!other.dataset.pre) {
+          other.dataset.pre = '1';
+          const l = document.createElement('link');
+          l.rel = 'prefetch'; l.href = other.getAttribute('href');
+          document.head.appendChild(l);
+        }
+      }
+      p = cur + dx / span();
+      trail.push([e.timeStamp, e.clientX]);
+      while (trail.length > 2 && e.timeStamp - trail[0][0] > 100) trail.shift();   // the last 0.1 s: the finger's speed
+      thumb.style.translate = (p > 1 ? 1 + soft(p - 1) : p < 0 ? -soft(-p) : p) * span() + 'px 0';
+      mark(p > 0.5 ? 1 : 0);
+    });
+    seg.addEventListener('pointerup', e => {
+      if (e.pointerId !== pid) return;
+      if (!drag) { pid = null; return; }
+      const moved = (p - cur) * (cur ? -1 : 1);   // share of the way to the other side
+      const speed = (e.clientX - trail[0][1]) / Math.max(1, e.timeStamp - trail[0][0]) / span() * (cur ? -1 : 1) * Math.abs(span());   // px per ms towards the other side
+      const to = speed > 0.3 && moved > 0.15 ? 1 - cur : moved > 0.5 && speed > -0.3 ? 1 - cur : cur;   // a flick back cancels
+      drop();
+      void thumb.offsetWidth;
+      seg.classList.toggle('is-second', to === 1);
+      mark(to);
+      if (to === cur) return;
+      leaving = true;
+      if (typeof gaEvent === 'function') gaEvent('click_gender_switch', { to: to ? 'women' : 'men', from: 'swipe' });
+      try { sessionStorage.setItem('gender-switch', '1'); } catch (err) {}
+      setTimeout(() => { location.href = opts[to].getAttribute('href'); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220);
+    });
+    seg.addEventListener('pointercancel', e => {
+      if (e.pointerId !== pid) return;
+      if (drag) mark(cur);
+      drop();
+    });
+    // a click right after a slide isn't a tap
+    seg.addEventListener('click', e => { if (block) { block = false; e.preventDefault(); e.stopPropagation(); } }, true);
+    // back button (page restored from memory): the pill shows this page again
+    window.addEventListener('pageshow', e => {
+      if (!e.persisted) return;
+      leaving = false; drop();
+      seg.classList.toggle('is-second', cur === 1); mark(cur);
+    });
+  }
+
   const icon = (cls, label, html) => {
     const el = document.createElement(cls === 'link' ? 'a' : 'button');
     el.className = 'tabbar__icon';

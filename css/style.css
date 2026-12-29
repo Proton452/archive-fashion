@@ -7646,3 +7646,8 @@ html.vt-on .card-style img { transition: none; }
 /* Phones: the chat button stays while the Profile menu is open (user, 2026-12-29): beside the bar, the menu no longer
    covers it, and it left a hole. Only its message still steps aside, it would lie on the menu */
 @media (min-width: 341px) and (max-width: 599px) { .profile-open .chat-bubble { opacity: 1; pointer-events: auto; } }
+
+/* Bottom bar, Men / Women: the white pill follows the finger (js/tabbar.js); up / down still scrolls the page */
+.tabbar__seg { touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.tabbar__opt { touch-action: pan-y; }
+.tabbar__seg.is-dragging .tabbar__thumb { transition: none; }
