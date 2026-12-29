@@ -855,6 +855,26 @@
     placeTeaser();
     requestAnimationFrame(() => teaser && teaser.classList.add('is-visible'));
     track('chat_teaser_show', { trigger });
+    bringBarBack();
+  }
+
+  // Phones, chat button beside the bottom bar (html.chat-side, test /3): the message hides with the bar while scrolling
+  // down, someone who only goes down would never see it (user, 2026-12-29). Once per visit, as soon as the visitor
+  // stops scrolling, the bar comes back with the button and the message; going on down hides them again
+  const BAR_BACK_KEY = 'lgf-chat-teaser-bar';
+  function bringBarBack() {
+    const root = document.documentElement;
+    if (!root.classList.contains('chat-side') || !window.matchMedia('(max-width: 599px)').matches || flag(sessionStorage, BAR_BACK_KEY)) return;
+    let still = 0;
+    const wait = () => { clearTimeout(still); still = setTimeout(show, 700); };
+    const show = () => {
+      window.removeEventListener('scroll', wait);
+      if (!teaser || state.open) return;
+      flag(sessionStorage, BAR_BACK_KEY, true);
+      root.classList.remove('nav-hidden', 'bar-hidden');   // js/scroll-nav.js hides them again on the way down
+    };
+    window.addEventListener('scroll', wait, { passive: true });
+    wait();
   }
 
   document.addEventListener('localechange', () => {
