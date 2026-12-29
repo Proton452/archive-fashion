@@ -17,6 +17,9 @@ const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tq
 const BEST_URL  = `${SHEET_URL}&sheet=${encodeURIComponent('Best sellers')}`;
 const POSITIONS_URL = `${SHEET_URL}&sheet=Positions`;
 const TRI_URL = `${SHEET_URL}&sheet=Tri`;
+// Lovegobuy's price rise (user, 2026-12-29): the jerseys written 3€ in the Sheet cost 4€. Applied here, the Sheet can't be
+// written from the code; to be removed if the Sheet's prices are corrected and a real 3€ jersey is added
+const SHEET_PRICE_UP = { '3€': '4€' };
 const CACHE_MS  = 5 * 60 * 1000;
 const BEST_CACHE_MS = 30 * 1000;   // same as /api/best-sellers
 
@@ -106,6 +109,7 @@ async function loadSheet({ gender, url }) {
     const name = cell(idx.name);
     if (!name || !link) return null;
     const detoured = cell(idx.detoured);
+    const price = SHEET_PRICE_UP[cell(idx.price).replace(/\s/g, '')] || cell(idx.price);
     const sourceImage = (detoured && detoured.toUpperCase() !== 'SKIP' ? detoured : cell(idx.image))
       .replace('://archivefashion.b-cdn.net/', '://photostore.b-cdn.net/')   // old Bunny address pasted in the Sheet (2026-12-15)
       .replace('://photostore.b-cdn.net/archive-fashion/', '://photostore.b-cdn.net/maillots/');   // the Sheet's jersey photos, copied to a neutral folder (same files)
@@ -115,8 +119,8 @@ async function loadSheet({ gender, url }) {
       name:     formatName(name),
       brand:    cell(idx.brand),
       type:     cell(idx.article).toLowerCase(),
-      price:    cell(idx.price),
-      cny:      Prices.parseToCny(cell(idx.price)),
+      price,
+      cny:      Prices.parseToCny(price),
       image:    optimizeImage(sourceImage),
       sourceImage,
       link,
