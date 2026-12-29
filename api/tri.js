@@ -11,7 +11,7 @@
 const crypto = require('crypto');
 const { loadTri } = require('./_lib/catalog');
 
-const KEY_HASH = '32c8f3d885a945c0a97693b26eb4055b8a130da51979915f68532fc34d74954a';
+const KEY_HASH = 'db5ce08061b333e0b304eea14d6cbfe039dbd0d1283b0cd03d4c74e4d1234731';
 const goodKey = k => typeof k === 'string' && k.length < 200 &&
   crypto.timingSafeEqual(crypto.createHash('sha256').update(k).digest(), Buffer.from(KEY_HASH, 'hex'));
 const cell = v => String(v || '').replace(/^[=+\-@]/, "'$&").slice(0, 120);   // never a formula in the Sheet
