@@ -7625,3 +7625,8 @@ html.vt-on .card-style img { transition: none; }
   :root .chat-teaser::after { content: ''; position: absolute; right: calc(var(--bub) / 2 - 6px); bottom: -6px; width: 12px; height: 12px; rotate: 45deg; background: #fff; border: solid #E5E5E5; border-width: 0 1px 1px 0; border-bottom-right-radius: 3px; }
 }
 @media (min-width: 341px) and (max-width: 384px) { :root { --bub: 46px; } }
+
+/* Profile menu: the grey texts (« 500 € in shipping coupons », language, currency) were too light to read well (user,
+   2026-12-29: contrast 2.6, 4.5 is the usual minimum). The small arrows are only decoration: a bit lighter */
+:is(.tabbar .profile-menu, .profile-menu--floating) :is(.profile-menu__value, .profile-menu__text small) { color: rgba(29, 29, 29, 0.66); }
+:is(.tabbar .profile-menu, .profile-menu--floating) .profile-menu__row > svg:last-child { color: rgba(29, 29, 29, 0.55); }
