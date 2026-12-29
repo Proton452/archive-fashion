@@ -198,7 +198,7 @@ let lastTrackedSearch = '';
 
 searchInput.addEventListener('input', e => {
   searchQuery = e.target.value.toLowerCase().trim();
-  applyFilters();
+  applyFilters(true);
 
   // Track what people search for once they stop typing (GA4 "search" event)
   clearTimeout(searchTrackTimer);
@@ -820,7 +820,10 @@ function filterFootball(products) {
 }
 
 // ─── Apply All Filters ───────────────────────────
-function applyFilters() {
+// typing: called by a letter typed in the search. Same items in the same order as on screen (« stone isl » -> « stone
+// isla ») = the cards stay as they are instead of being made again (user, 2026-12-29)
+let shownQuery = '';
+function applyFilters(typing = false) {
   let filtered = allProducts;
 
   // 1. Category tab filter
@@ -872,6 +875,13 @@ function applyFilters() {
   // Decide before re-rendering: emptying the grid briefly shortens the page and resets the scroll
   const prevY = window.scrollY;
   const stickAt = shopBarStickPoint();
+  const same = typing && shownQuery && searchQuery && filtered.length > 0 && displayedCount > 0
+    && filtered.length === visibleProducts.length && filtered.every((p, i) => p === visibleProducts[i]);
+  shownQuery = searchQuery;
+  if (same) {
+    if (stickAt !== null && prevY > stickAt) window.scrollTo({ top: stickAt, behavior: 'instant' });
+    return;
+  }
   renderProducts(filtered);
   // shelves.js comes after this script: if the catalogue is ready before it has loaded (hard refresh in Safari, user
   // 2026-12-28: Best sellers stayed grey), the call is kept and shelves.js makes it when it arrives
