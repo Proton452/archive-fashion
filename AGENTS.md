@@ -396,3 +396,5 @@ Le sheet doit être partagé en « Lecture pour tous avec le lien ».
 **Traductions + maillots (2026-12-29)** : les 45 phrases encore affichées en anglais en es / de / it / nl / ar sont traduites (les 19 autres clés manquantes ne sont plus utilisées sur le site). Bouton rouge plus long en de / nl : recherche de la nav réduite de 15 px pour ne pas toucher le logo. Maillots écrits 3€ dans le Sheet affichés 4€ (`SHEET_PRICE_UP` dans `api/_lib/catalog.js`) : à retirer si le Sheet est corrigé.
 
 **Recherche immobile (2026-12-29)** : une lettre tapée qui donne exactement les mêmes articles dans le même ordre ne refait plus la grille (`applyFilters(true)` + `shownQuery` dans main.js et women.js). Seulement pour la frappe : onglets, filtres, tri et recherche vidée refont tout comme avant.
+
+**Homme | Femme sur téléphone (2026-12-29)** : juste milieu demandé par l’utilisateur (ni noir ni gras) : bouton blanc gardé, fond #EBEBEB, l’autre mot à 0,8 au lieu de 0,6 ; même graisse pour les deux.

@@ -7555,3 +7555,11 @@ html.vt-on .card-style img { transition: none; }
   .nav__link, .nav__link.is-active-page { font-size: 13px; }
   .nav__link:nth-of-type(-n+2), .nav__link.is-active-page:nth-of-type(-n+2) { font-size: 14px; }
 }
+
+/* Men | Women at the bottom on phones (user, 2026-12-29: more visible, but neither black nor bolder): the other
+   catalogue is nearly black instead of grey (it looked switched off), and the track a little darker so the white
+   button stands out. Same weight for both, or the word grows on a tap */
+.tabbar__seg { background: #EBEBEB; }
+.tabbar__thumb { box-shadow: 0 0 0 1px rgba(29, 29, 29, 0.07), 0 1px 3px rgba(0, 0, 0, 0.12); }
+.tabbar__opt { color: rgba(29, 29, 29, 0.8); }
+.tabbar__opt.is-active { color: var(--text); }
