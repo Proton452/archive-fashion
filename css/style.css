@@ -6114,7 +6114,7 @@ html.t-nothumbs .card-styles { display: none !important; }
   /* ~2.4 cards on screen (user, 2026-12-18): the 3rd one shows it swipes; 2 style thumbnails (+N counted by js/shelves.js) */
   .shelf__track > .product-card { flex-basis: calc((100% + var(--pad-x, 16px) - 2 * var(--grid-gap, 12px)) / 2.4); }
   .shelf__track .card-style[data-style="2"], .shelf__track .card-styles__more--phone { display: none; }
-  .shelf__track .card-styles__more--shelf { display: inline; font-size: 0.68rem; }
+  .shelf__track .card-styles__more--shelf { display: inline-flex; font-size: 0.66rem; }   /* flex: « +6 » was stuck to the top of its square (user); size as in the catalogue */
 }
 
 /* Rows: show that they swipe (user, 2026-12-18: « on sait pas qu'on peut scroll »). Computer: round arrows on the sides,
