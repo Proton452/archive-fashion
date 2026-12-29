@@ -116,7 +116,8 @@
     if (document.documentElement.classList.contains('nav-in')) document.documentElement.classList.add('from-switch');
   </script>
   <script>/* Men <-> Women: one cross-fade from the old catalogue straight to the new one (no grey loading page between).
-     The old page's picture stays on top until the new first cards and their photos are ready (max 0.9 s; « is-wait » = photos held back on purpose), then fades */
+     The old page's picture stays on top until the new first cards and their photos are loaded AND decoded (max 2 s; it was 0.9 s: on a slower connection the page faded to grey cards, then the
+     photos came in with their own fade: two blinks, user 2026-12-29; « is-wait » = photo not loaded yet), then fades */
     (function () {
       var de = document.documentElement;
       /* the whole top (black banner, logo, links, search, profile, sign-up button) stays still: one named block during
@@ -132,7 +133,7 @@
       addEventListener('pagereveal', function (e) {
         var vt = e.viewTransition; if (!vt) return;
         vt.ready.then(function () {
-          var O = '::view-transition-old(root)', N = '::view-transition-new(root)', t0 = performance.now(), done = false;
+          var O = '::view-transition-old(root)', N = '::view-transition-new(root)', done = false;
           var hold = [de.animate({ opacity: [1, 1] }, { duration: 5000, pseudoElement: O }), de.animate({ opacity: [0, 0] }, { duration: 5000, pseudoElement: N })];
           function go() {
             if (done) return; done = true;
@@ -143,13 +144,19 @@
           }
           function ready() {
             var grid = document.getElementById('productsGrid'), sh = document.getElementById('shelves');
-            if (!grid || !grid.querySelector('.product-card')) return false;
-            if (sh && sh.querySelector('.shelf--wait')) return false;
-            var imgs = document.querySelectorAll('#shelves .product-card__image > img, #productsGrid > .product-card .product-card__image > img'), h = innerHeight;
-            for (var i = 0; i < imgs.length; i++) { var r = imgs[i].getBoundingClientRect(), tk = imgs[i].closest('.shelf__track'), c = tk ? tk.getBoundingClientRect() : { left: 0, right: innerWidth }; if (r.top < h && r.bottom > 0 && r.width && r.left < Math.min(c.right, innerWidth) - 1 && r.right > Math.max(c.left, 0) + 1 && (!imgs[i].complete || imgs[i].classList.contains('is-wait'))) return false; }
-            return true;
+            if (!grid || !grid.querySelector('.product-card')) return null;
+            if (sh && sh.querySelector('.shelf--wait')) return null;
+            var imgs = document.querySelectorAll('#shelves .product-card__image > img, #productsGrid > .product-card .product-card__image > img'), h = innerHeight, seen = [];
+            for (var i = 0; i < imgs.length; i++) { var r = imgs[i].getBoundingClientRect(), tk = imgs[i].closest('.shelf__track'), c = tk ? tk.getBoundingClientRect() : { left: 0, right: innerWidth }; if (r.top < h && r.bottom > 0 && r.width && r.left < Math.min(c.right, innerWidth) - 1 && r.right > Math.max(c.left, 0) + 1) { if (!imgs[i].complete || imgs[i].classList.contains('is-wait')) return null; seen.push(imgs[i]); } }
+            return seen;
           }
-          (function tick() { if (done) return; if (ready() || performance.now() - t0 > 900) go(); else requestAnimationFrame(tick); })();
+          setTimeout(go, 2000);
+          (function tick() {
+            if (done) return;
+            var seen = ready();
+            if (!seen) return requestAnimationFrame(tick);
+            Promise.all(seen.map(function (i) { return i.decode ? i.decode().catch(function () {}) : 0; })).then(go);
+          })();
         }).catch(function () {});
       });
     })();
