@@ -65,7 +65,7 @@
       media = '<button type="button" class="review-card__photo review-card__photo--zoom" data-src="' + esc(r.media.src) + '" aria-label="' + esc(t('Enlarge photo')) + '">' +
         '<img src="' + esc(r.media.src) + '" alt="' + esc(r.media.alt || '') + '" loading="lazy"></button>';
     }
-    return '<div class="review-card' + (media ? '' : ' review-card--text') + '">' + media +
+    return '<div class="review-card' + (media ? '' : ' review-card--text') + (r.not3 ? ' review-card--not3' : '') + '">' + media +
       '<div class="review-card__stars">' + stars(r.rating) + '</div>' +
       '<p class="review-card__text">' + esc(t(r.text)) + '</p>' + (media ? '' : '<button type="button" class="review-card__more" hidden>' + esc(t('Read more')) + '</button>') + author(r) + '</div>';
   }

@@ -248,6 +248,15 @@
    "strip": false
   },
   {
+   "name": "Yacine H.",
+   "country": "France",
+   "rating": 5,
+   "text": "\"I order very often because the quality and the prices are top. I strongly recommend it, and the package tracking is very good too\"",
+   "type": "text",
+   "strip": true,
+   "not3": true
+  },
+  {
    "name": "Paul R.",
    "country": "France",
    "rating": 4,
