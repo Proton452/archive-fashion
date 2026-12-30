@@ -254,7 +254,7 @@
       w.classList.remove('is-playing');
     });
     wrapper.querySelector('iframe').src = 'https://www.youtube.com/embed/' + encodeURIComponent(wrapper.dataset.ytid) +
-      '?controls=0&rel=0&modestbranding=1&autoplay=1&playsinline=1&mute=1';
+      '?controls=0&rel=0&modestbranding=1&autoplay=1&playsinline=1&mute=1&disablekb=1';
     wrapper.classList.add('is-playing');
   });
 
