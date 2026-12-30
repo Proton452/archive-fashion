@@ -7739,10 +7739,12 @@ html.vt-on .card-style img { transition: none; }
   }
 }
 
-/* Every screen: once the black trust strip has slid out (.nav-compact), it's hidden for real. It sat right against the top edge
-   (-34 to 0) and Safari, on Mac and iPhone, coloured its own top with it (user 2026-12-30, seen on /reviews) */
-.topbar { transition: opacity 0.28s ease, visibility 0s; }
-.nav-compact .topbar { visibility: hidden; transition: opacity 0.28s ease, visibility 0s linear 0.38s; }
+/* Every screen: once the black trust strip has slid out (.nav-compact), it jumps 60 px further up. It sat right against the top
+   edge (-34 to 0) and Safari, on Mac and iPhone, coloured its own top with it (user 2026-12-30, seen on /reviews). Never hide it
+   with visibility: on the way back Safari (Mac) painted the black only behind the text, white on both sides (user's screenshot).
+   Its own layer + always visible = always fully painted */
+.topbar { visibility: visible; will-change: transform; transform: translateY(0); transition: opacity 0.28s ease, transform 0s; }
+.nav-compact .topbar { transform: translateY(-60px); transition: opacity 0.28s ease, transform 0s linear 0.38s; }
 
 /* Review photo enlarged: same look as the photos window of Men / Women (.photos-sheet): 12 px corners, light veil, same shadow,
    36 px cross in the photo's corner instead of the screen's (user 2026-12-30) */
