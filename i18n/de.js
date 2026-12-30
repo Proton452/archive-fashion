@@ -52,6 +52,8 @@ window.I18N_DICT = {
  "Saudi Arabia": "Saudi-Arabien",
  "\"Excellent experience and good communication. I received quality control photos to check my items. I will recommend it without hesitation.\"": "„Hervorragende Erfahrung und gute Kommunikation. Ich habe Qualitätskontrollfotos bekommen, um meine Artikel zu prüfen. Ich werde es ohne Zögern weiterempfehlen“",
  "Japan": "Japan",
+ "\"Reliable and easy to use service. Ordering is simple, the tracking is very detailed and the packaging is neat. I recommend it without hesitation!\"": "„Seriöser und einfach zu nutzender Service. Die Bestellung ist einfach, die Sendungsverfolgung sehr detailliert und die Verpackung sorgfältig. Ich empfehle es ohne Zögern!“",
+ "South Korea": "Südkorea",
  "\"Great experience, quick delivery and high quality items\"": "„Tolle Erfahrung, schnelle Lieferung und hochwertige Artikel“",
  "\"Item just as described, shipping came super fast and in a box! Really happy.\"": "„Artikel genau wie beschrieben, die Lieferung kam superschnell und in einem Karton! Wirklich zufrieden.“",
  "\"Very fast shipping and all the stuff was in great shape\"": "„Sehr schneller Versand und alles war in top Zustand“",

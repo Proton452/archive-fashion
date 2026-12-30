@@ -289,13 +289,13 @@
    "_original": "Given by the user in French (2026-12-30): Excellente expérience et bonne communication. J'ai reçu des photos de contrôle de qualité pour vérifier mes articles. Je recommanderai sans hésiter."
   },
   {
-   "todo": true,
-   "name": "",
-   "country": "",
-   "rating": 0,
-   "text": "",
+   "name": "Seoyeon L.",
+   "country": "South Korea",
+   "rating": 5,
+   "text": "\"Reliable and easy to use service. Ordering is simple, the tracking is very detailed and the packaging is neat. I recommend it without hesitation!\"",
    "type": "text",
-   "strip": false
+   "strip": true,
+   "_original": "Given by the user in French (2026-12-30): Service sérieux et facile à utiliser. La commande est simple, le suivi est bien détaillé et l'emballage est soigné. Je recommande sans hésitation !"
   },
   {
    "todo": true,
