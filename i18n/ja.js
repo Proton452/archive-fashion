@@ -48,6 +48,8 @@ window.I18N_DICT = {
  "Show less": "閉じる",
  "\"There are many types of items and the customer support is the best, they always help me when I have a problem. I recommended it to all my friends and they all liked it, thank you\"": "「アイテムの種類が多くて、カスタマーサポートも最高です。困ったときはいつも助けてくれます。友達みんなにすすめたら、全員気に入ってくれました。ありがとう」",
  "Saudi Arabia": "サウジアラビア",
+ "\"Excellent experience and good communication. I received quality control photos to check my items. I will recommend it without hesitation.\"": "「とても良い体験で、やり取りもスムーズでした。商品を確認するための検品写真も届きました。迷わずおすすめします」",
+ "Japan": "日本",
  "\"Great experience, quick delivery and high quality items\"": "「最高の体験でした。配送が早く、アイテムの品質も高いです」",
  "\"Item just as described, shipping came super fast and in a box! Really happy.\"": "「説明どおりのアイテムで、配送もすごく早く、箱に入って届きました！本当に満足です」",
  "\"Very fast shipping and all the stuff was in great shape\"": "「配送がとても早く、全部きれいな状態で届きました」",

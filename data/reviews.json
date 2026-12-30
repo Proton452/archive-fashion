@@ -288,13 +288,13 @@
    "strip": true
   },
   {
-   "todo": true,
-   "name": "",
-   "country": "",
-   "rating": 0,
-   "text": "",
+   "name": "Emi K.",
+   "country": "Japan",
+   "rating": 5,
+   "text": "\"Excellent experience and good communication. I received quality control photos to check my items. I will recommend it without hesitation.\"",
    "type": "text",
-   "strip": false
+   "strip": true,
+   "_original": "Trustpilot, given by the user in French (2026-12-30): Excellente expérience et bonne communication. J'ai reçu des photos de contrôle de qualité pour vérifier mes articles. Je recommanderai sans hésiter."
   },
   {
    "todo": true,

@@ -49,6 +49,8 @@ window.I18N_DICT = {
  "Show less": "Mostrar menos",
  "\"There are many types of items and the customer support is the best, they always help me when I have a problem. I recommended it to all my friends and they all liked it, thank you\"": "«Hay muchos tipos de artículos y la atención al cliente es la mejor, siempre me ayudan cuando tengo un problema. Se lo recomendé a todos mis amigos y a todos les gustó, gracias»",
  "Saudi Arabia": "Arabia Saudí",
+ "\"Excellent experience and good communication. I received quality control photos to check my items. I will recommend it without hesitation.\"": "«Excelente experiencia y buena comunicación. Recibí fotos de control de calidad para comprobar mis artículos. Lo recomendaré sin dudarlo»",
+ "Japan": "Japón",
  "\"Great experience, quick delivery and high quality items\"": "«Gran experiencia, entrega rápida y artículos de gran calidad»",
  "\"Item just as described, shipping came super fast and in a box! Really happy.\"": "«¡Artículo tal como se describía, el envío llegó superrápido y en una caja! Muy contenta.»",
  "\"Very fast shipping and all the stuff was in great shape\"": "«Envío muy rápido y todo llegó en perfecto estado»",

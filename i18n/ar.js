@@ -53,6 +53,8 @@ window.I18N_DICT = {
  "Show less": "عرض أقل",
  "\"There are many types of items and the customer support is the best, they always help me when I have a problem. I recommended it to all my friends and they all liked it, thank you\"": "«هناك أنواع كثيرة من المنتجات وخدمة العملاء هي الأفضل، يساعدونني دائمًا عندما تواجهني مشكلة. نصحت به كل أصدقائي وأعجبهم جميعًا، شكرًا»",
  "Saudi Arabia": "السعودية",
+ "\"Excellent experience and good communication. I received quality control photos to check my items. I will recommend it without hesitation.\"": "«تجربة ممتازة وتواصل جيد. استلمت صور فحص الجودة للتحقق من منتجاتي. سأنصح به دون تردد»",
+ "Japan": "اليابان",
  "\"Great experience, quick delivery and high quality items\"": "«تجربة رائعة وتوصيل سريع ومنتجات عالية الجودة»",
  "\"Item just as described, shipping came super fast and in a box! Really happy.\"": "«المنتج تمامًا كما هو موصوف، ووصل الشحن بسرعة كبيرة وفي علبة! سعيدة جدًا.»",
  "\"Very fast shipping and all the stuff was in great shape\"": "«شحن سريع جدًا وكل شيء وصل بحالة ممتازة»",

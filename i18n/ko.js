@@ -48,6 +48,8 @@ window.I18N_DICT = {
  "Show less": "접기",
  "\"There are many types of items and the customer support is the best, they always help me when I have a problem. I recommended it to all my friends and they all liked it, thank you\"": "“상품 종류가 정말 많고 고객 지원이 최고예요. 문제가 생기면 항상 도와줘요. 친구들에게 다 추천했는데 모두 마음에 들어 했어요. 고마워요”",
  "Saudi Arabia": "사우디아라비아",
+ "\"Excellent experience and good communication. I received quality control photos to check my items. I will recommend it without hesitation.\"": "“아주 좋은 경험이었고 소통도 잘됐어요. 상품을 확인할 수 있도록 검수 사진을 받았어요. 망설임 없이 추천할게요”",
+ "Japan": "일본",
  "\"Great experience, quick delivery and high quality items\"": "“최고의 경험이었어요. 배송이 빠르고 상품 품질도 좋아요”",
  "\"Item just as described, shipping came super fast and in a box! Really happy.\"": "“설명 그대로의 상품이고, 배송도 엄청 빠르게 박스에 담겨 왔어요! 정말 만족해요.”",
  "\"Very fast shipping and all the stuff was in great shape\"": "“배송이 정말 빠르고 모든 물건이 상태가 좋았어요”",
