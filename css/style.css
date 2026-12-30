@@ -7723,3 +7723,13 @@ html.vt-on .card-style img { transition: none; }
 .faq__list { border: 1px solid rgba(0, 0, 0, 0.1); box-shadow: none; }   /* a real border: an opened question would cover an inner line */
 .home-faq .faq__list { border: 0; }
 .collab__card { border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1); }
+
+/* Phones, pages without the tabs bar (Reviews, Guide, FAQ, Collab, Privacy): scrolled down, the nav stopped right at the top
+   edge and iPhone Safari painted the clock's area with its black strip (user 2026-12-30). It now goes as far as on Men / Women
+   and is hidden once gone, so the page shows through */
+@media (max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse) {
+  html.nav-hidden body:not(:has(.shop-bar)) .nav {
+    transform: translateY(calc(-1 * (var(--nav-h) + var(--nav-top) + 100px))); visibility: hidden;
+    transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.38s;
+  }
+}
