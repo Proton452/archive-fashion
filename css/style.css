@@ -7791,3 +7791,5 @@ html.vt-on .card-style img { transition: none; }
 }
 .reviews__more:not([hidden]) + .reviews__cta { margin-top: 1.5rem; }
 @media (max-width: 768px) { .reviews-page .reviews__more--photos:not([hidden]) + .reviews__cta--mid { margin: 20px 0 36px; } }
+.reviews__how--main { background: var(--text); box-shadow: none; color: #fff; }
+@media (hover: hover) { .reviews__how--main:hover { background: #000; color: #fff; } }

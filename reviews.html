@@ -49,7 +49,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="/assets/lovio-mark-132.png" as="image" fetchpriority="high">   <!-- logo heart ready before the page shows (it was missing for ~0.1 s on Men <-> Women) -->
-  <link rel="stylesheet" href="css/style.css?v=280">
+  <link rel="stylesheet" href="css/style.css?v=281">
   <script src="js/prices.js?v=4"></script>
   <script>window.I18N_V = 137;   /* bump with every change to i18n/*.js, or Safari keeps the old translations */</script>
   <script>window.FAQ_IN_PROFILE = true; window.NAV_HIDE_ALL = true; window.NAMES_PLUS = true;   /* new design (v1 Grok, 2026-12-28): FAQ in the profile menu */</script>
@@ -118,11 +118,10 @@
         <div class="reviews__wall is-short" id="reviewsWall"></div>
         <button type="button" class="load-more__btn reviews__more reviews__more--photos" data-more="reviewsWall" hidden>See more reviews</button>
 
-        <!-- Right after the photos and videos: the sign-up, then the way back to the catalogue (user 2026-12-30) -->
+        <!-- Right after the photos and videos: the sign-up, alone. Each button once on the page: catalogue and guide are at the end (user 2026-12-30) -->
         <div class="reviews__cta reviews__cta--mid" data-place="middle">
           <div class="reviews__cta-buttons">
             <a href="https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED" target="_blank" rel="noopener noreferrer" class="btn btn--primary home-cta__btn"><span>Get 500€ in shipping coupons</span></a>
-            <a href="/" class="btn reviews__how">Show all items</a>
           </div>
         </div>
 
@@ -134,7 +133,7 @@
         <div class="reviews__cta" data-place="end">
           <p class="reviews__cta-text">Ready to join them?</p>
           <div class="reviews__cta-buttons">
-            <a href="https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED" target="_blank" rel="noopener noreferrer" class="btn btn--primary home-cta__btn"><span>Get 500€ in shipping coupons</span></a>
+            <a href="/" class="btn reviews__how reviews__how--main">Show all items</a>
             <a href="/how-to-order" class="btn reviews__how">See how to order</a>
           </div>
         </div>
@@ -173,6 +172,6 @@
   <script src="js/clicks.js" defer></script>
   <script src="js/go.js" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script src="js/reviews.js?v=88" defer></script>
+  <script src="js/reviews.js?v=89" defer></script>
 </body>
 </html>

@@ -151,7 +151,7 @@
   // Which button of the page is used, middle or end (Google Analytics)
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('.reviews__cta a');
-    if (a && typeof gtag === 'function') gtag('event', 'reviews_cta', { place: a.closest('.reviews__cta').dataset.place || '', target: /lovegobuy/.test(a.href) ? 'signup' : a.classList.contains('reviews__how') && a.closest('.reviews__cta--mid') ? 'catalogue' : 'how_to_order' });
+    if (a && typeof gtag === 'function') gtag('event', 'reviews_cta', { place: a.closest('.reviews__cta').dataset.place || '', target: /lovegobuy/.test(a.href) ? 'signup' : /how-to-order/.test(a.href) ? 'how_to_order' : 'catalogue' });
   });
 
   // Phones: the photo / video cards slide sideways; « 3 / 20 » under them (20 dots before, user 2026-12-30). Hidden on
