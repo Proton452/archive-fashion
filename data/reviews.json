@@ -248,14 +248,6 @@
    "strip": false
   },
   {
-   "name": "Yacine H.",
-   "country": "France",
-   "rating": 5,
-   "text": "\"I order very often because the quality and the prices are top. I strongly recommend it, and the package tracking is very good too\"",
-   "type": "text",
-   "strip": true
-  },
-  {
    "name": "Paul R.",
    "country": "France",
    "rating": 4,
@@ -294,7 +286,7 @@
    "text": "\"Excellent experience and good communication. I received quality control photos to check my items. I will recommend it without hesitation.\"",
    "type": "text",
    "strip": true,
-   "_original": "Trustpilot, given by the user in French (2026-12-30): Excellente expérience et bonne communication. J'ai reçu des photos de contrôle de qualité pour vérifier mes articles. Je recommanderai sans hésiter."
+   "_original": "Given by the user in French (2026-12-30): Excellente expérience et bonne communication. J'ai reçu des photos de contrôle de qualité pour vérifier mes articles. Je recommanderai sans hésiter."
   },
   {
    "todo": true,
