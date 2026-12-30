@@ -109,9 +109,9 @@
   <link rel="preconnect" href="https://photostore.b-cdn.net">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="/assets/lovio-mark-132.png" as="image" fetchpriority="high">   <!-- logo heart ready before the page shows (it was missing for ~0.1 s on Men <-> Women) -->
-  <link rel="stylesheet" href="css/style.css?v=260">
+  <link rel="stylesheet" href="css/style.css?v=261">
   <script>/* Arrived with the Men / Women switch: keep the switch still and only fade the hero in (js/gender-switch.js sets the flag) */
-    try { if (sessionStorage.getItem('gender-switch')) { sessionStorage.removeItem('gender-switch'); document.documentElement.classList.add('from-switch'); } } catch (e) {}
+    try { if (sessionStorage.getItem('gender-switch')) { sessionStorage.removeItem('gender-switch'); document.documentElement.classList.add('from-switch'); if (sessionStorage.getItem('test-fondu')) document.documentElement.classList.add('vt-live-in'); /* test /3, css end */ } } catch (e) {}
     /* from another page of the site (Reviews, FAQ…): same smooth arrival as Men <-> Women */
     if (document.documentElement.classList.contains('nav-in')) document.documentElement.classList.add('from-switch');
   </script>
@@ -133,7 +133,8 @@
       addEventListener('pagereveal', function (e) {
         var vt = e.viewTransition; if (!vt) return;
         vt.ready.then(function () {
-          var O = '::view-transition-old(root)', N = '::view-transition-new(root)', done = false, tBig = 0;
+          var live = de.classList.contains('vt-live-in'), O = '::view-transition-old(root)', N = '::view-transition-new(root)', done = false, tBig = 0;
+          if (live) vt.finished.then(function () { de.classList.remove('vt-live-in'); }, function () { de.classList.remove('vt-live-in'); });
           var hold = [de.animate({ opacity: [1, 1] }, { duration: 5000, pseudoElement: O }), de.animate({ opacity: [0, 0] }, { duration: 5000, pseudoElement: N })];
           function go() {
             if (done) return; done = true;
@@ -571,7 +572,7 @@
   <script>window.STEPS_PLURAL = true;</script>
   <script src="/js/steps-card.js?v=3"></script>
   <script src="js/search-hint.js?v=3" defer></script>
-  <script src="js/scroll-nav.js?v=81" defer></script>
+  <script src="js/scroll-nav.js?v=82" defer></script>
   <script src="js/gender-switch.js" defer></script>
   <script src="js/photos.js?v=79"></script>
   <script src="js/chat.js?v=4" defer></script>

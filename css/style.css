@@ -7658,3 +7658,10 @@ html.vt-on .card-style img { transition: none; }
 .tabbar__seg.is-landing .tabbar__opt { transition: color 0.2s, translate 0.3s cubic-bezier(0.3, 1.25, 0.5, 1); }
 .tabbar__seg.is-landing .tabbar__thumb { transition: translate 0.3s cubic-bezier(0.3, 1.25, 0.5, 1), scale 0.4s cubic-bezier(0.34, 1.7, 0.6, 1); }
 @media (prefers-reduced-motion: reduce) { .tabbar__seg:is(.is-dragging, .is-landing) .tabbar__thumb { transition: none; } }
+
+/* Test /3 (fondu.html), Men <-> Women on iPhone (user's video 2026-12-30: the area behind the time and the one behind
+   Safari's address bar turned white for ~0.7 s). During a page change Safari shows pictures of both pages, and they
+   don't cover those two areas. Here only the old page (html.vt-live, js/scroll-nav.js) is a picture; the new one
+   (html.vt-live-in) is shown for real under it, so its black banner and products fill them. The picture then fades */
+html.vt-live body, html.vt-live body *, html.vt-live-in, html.vt-live-in * { view-transition-name: none !important; }
+html.vt-live-in::view-transition-old(root) { animation: none; opacity: 1; mix-blend-mode: normal; }

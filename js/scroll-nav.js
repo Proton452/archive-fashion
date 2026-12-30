@@ -288,6 +288,11 @@
   window.addEventListener('pageswap', () => {
     let sw = false;
     try { sw = !!sessionStorage.getItem('gender-switch'); } catch (e) {}
+    // Test /3: only a picture of the old page, over the new page shown for real (css html.vt-live)
+    let live = false;
+    try { live = sw && !!sessionStorage.getItem('test-fondu'); } catch (e) {}
+    document.documentElement.classList.remove('vt-live-in');
+    document.documentElement.classList.toggle('vt-live', live);
     const hero = document.querySelector('.hero');
     const top = hero && hero.getBoundingClientRect().bottom > 0;
     document.documentElement.classList.toggle('vt-keep', sw && !!top);
@@ -296,6 +301,8 @@
     const nr = nav && nav.getBoundingClientRect();
     document.documentElement.classList.toggle('vt-nav', !!nr && nr.bottom > 0 && !document.documentElement.classList.contains('nav-hidden'));
   });
+
+  window.addEventListener('pageshow', e => { if (e.persisted) document.documentElement.classList.remove('vt-live'); });
 
   measureBar();
   markStuck();
