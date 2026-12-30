@@ -68,7 +68,7 @@
 
     // Phones hide everything; larger screens only the shop bar (and only where there is one)
     // window.NAV_HIDE_ALL (set by /mockup1): computers hide the nav too, like phones
-    const all = phone.matches || (window.NAV_HIDE_ALL && shopBar);
+    const all = phone.matches || window.NAV_HIDE_ALL;   // Reviews, Guide, FAQ… too since 2026-12-30: the nav stayed there and Safari's top went black (user)
     const hideClass  = all ? 'nav-hidden' : 'bar-hidden';
     const otherClass = all ? 'bar-hidden' : 'nav-hidden';
     setClass(root, otherClass, false);

@@ -7737,3 +7737,8 @@ html.vt-on .card-style img { transition: none; }
     transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.38s;
   }
 }
+
+/* Every screen: once the black trust strip has slid out (.nav-compact), it's hidden for real. It sat right against the top edge
+   (-34 to 0) and Safari, on Mac and iPhone, coloured its own top with it (user 2026-12-30, seen on /reviews) */
+.topbar { transition: opacity 0.28s ease, visibility 0s; }
+.nav-compact .topbar { visibility: hidden; transition: opacity 0.28s ease, visibility 0s linear 0.38s; }
