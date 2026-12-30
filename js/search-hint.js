@@ -161,6 +161,12 @@
   input.addEventListener('blur', update);
   input.addEventListener('input', update);
   document.addEventListener('localechange', update);
-  let rz;
-  window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(update, 200); }, { passive: true });
+  // Phones: only when the width changes. Safari's address bar and a page change also send « resize »: the word being
+  // typed started again from « Search… » (user 2026-12-30)
+  let rz, w0 = innerWidth;
+  window.addEventListener('resize', () => {
+    if (phone.matches && innerWidth === w0) return;
+    w0 = innerWidth;
+    clearTimeout(rz); rz = setTimeout(update, 200);
+  }, { passive: true });
 })();

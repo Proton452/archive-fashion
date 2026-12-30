@@ -64,7 +64,7 @@
         seg.classList.toggle('is-second', key === 'women');
       }
       seg.querySelectorAll('.tabbar__opt').forEach(o => o.classList.toggle('is-active', o === a));
-      const wait = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220;   // the pill's slide (0.24 s, css) nearly done (was 0.3 s: felt slow, user 2026-12-28)
+      const wait = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : window.oldView ? 140 : 220;   // the pill's slide (0.24 s, css) nearly done (was 0.3 s: felt slow, user 2026-12-28)
       setTimeout(() => { location.href = a.getAttribute('href'); }, wait);   // read now: partner.js may have added the creator code (/women/<code>)
     });
     seg.append(a);
@@ -132,7 +132,7 @@
       leaving = true;
       if (typeof gaEvent === 'function') gaEvent('click_gender_switch', { to: to ? 'women' : 'men', from: 'swipe' });
       try { sessionStorage.setItem('gender-switch', '1'); } catch (err) {}
-      setTimeout(() => { location.href = opts[to].getAttribute('href'); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300);   // the bounce is seen before the page changes
+      setTimeout(() => { location.href = opts[to].getAttribute('href'); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : window.oldView ? 220 : 300);   // the bounce is seen before the page changes
     });
     seg.addEventListener('pointercancel', e => {
       if (e.pointerId !== pid) return;

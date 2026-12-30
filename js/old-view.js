@@ -13,6 +13,48 @@
   document.head.append(st);
   try { saved = JSON.parse(sessionStorage.getItem(KEY)); sessionStorage.removeItem(KEY); } catch (e) {}
   if (!de.classList.contains('from-switch')) saved = null;
+  // Speed: the first photos of each catalogue are remembered, so the next change asks for them at once (as soon as the
+  // finger touches the other button, then again in the new page's <head>), with the list of products
+  const HERE = /^\/women/.test(location.pathname) ? 'women' : 'men', OTHER = HERE === 'men' ? 'women' : 'men';
+  const warm = which => { try { window['__warm_' + which] = JSON.parse(sessionStorage.getItem('first-' + which) || '[]').map(src => { const i = new Image(); i.src = src; return i; }); } catch (e) {} };
+  if (saved) {
+    const l = document.createElement('link');
+    l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = '/data/' + HERE + '.json';
+    document.head.append(l);
+    warm(HERE);
+  }
+  document.addEventListener('pointerdown', e => {
+    if (window['__warm_' + OTHER] || !e.target.closest || !e.target.closest('.tabbar__seg')) return;
+    warm(OTHER); pack();
+  }, { passive: true });
+  function remember() {   // at the top of the page, once its first photos are there
+    if (scrollY > 5) return;
+    const l = ready();
+    if (l && l.length) try { sessionStorage.setItem('first-' + HERE, JSON.stringify(l.map(i => i.currentSrc || i.src))); } catch (e) {}
+  }
+  addEventListener('load', () => setTimeout(remember, 1500));
+
+  // The photos on screen, kept ready as text (data: addresses) for the next page: asked again there, even from the
+  // browser's cache, they took ~0.5 s (measured in Safari's engine): slow, or cards without photos for one frame
+  const data = new Map();
+  function pack() {
+    const list = [...document.body.querySelectorAll('#shelves img, #productsGrid img')].filter(i => { const q = i.getBoundingClientRect(); return i.complete && i.naturalWidth && q.width && q.bottom > 0 && q.top < innerHeight + EXTRA && q.left < innerWidth && q.right > 0; });
+    const urls = new Set(list.map(i => i.currentSrc || i.src));
+    for (const u of data.keys()) if (!urls.has(u)) data.delete(u);
+    urls.forEach(u => {
+      if (data.has(u) || !/^https?:/.test(u)) return;
+      data.set(u, '');
+      fetch(u, { cache: 'force-cache' }).then(q => q.ok ? q.blob() : Promise.reject()).then(b => new Promise((ok, no) => {
+        if (b.size > 150000) return no();
+        const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = no; f.readAsDataURL(b);
+      })).then(d => { if (data.has(u)) data.set(u, d); }).catch(() => data.delete(u));
+    });
+  }
+  let pk = 0;
+  const packSoon = () => { clearTimeout(pk); pk = setTimeout(pack, 350); };
+  addEventListener('scroll', packSoon, { passive: true });
+  addEventListener('load', () => setTimeout(pack, 1200));
+
   // ─── Page left: only what is on screen (whole rows), and where its first piece is ───
   addEventListener('pagehide', () => {
     try {
@@ -53,7 +95,8 @@
       }
       box.querySelectorAll('script').forEach(e => e.remove());
       box.querySelectorAll('img').forEach(i => { i.loading = 'eager'; i.decoding = 'sync'; });
-      const imgs = [...sec.querySelectorAll('img')].filter(i => { const q = i.getBoundingClientRect(); return i.complete && q.width && seen(q) && q.left < innerWidth && q.right > 0; }).map(i => i.currentSrc || i.src);
+      const imgs = [...sec.querySelectorAll('img')].filter(i => { const q = i.getBoundingClientRect(); return i.complete && q.width && seen(q) && q.left < innerWidth && q.right > 0; }).map(i => i.currentSrc || i.src).map(u => data.get(u) || u);
+      box.querySelectorAll('.collection img').forEach(i => { const d = data.get(i.currentSrc || i.src); if (d) { i.removeAttribute('srcset'); i.src = d; } });
       const b = getComputedStyle(document.body);
       sessionStorage.setItem(KEY, JSON.stringify({ imgs, html: box.innerHTML, top, lh: b.lineHeight, ls: b.letterSpacing }));
     } catch (e) {}
@@ -71,8 +114,8 @@
       if (!i.complete || i.classList.contains('is-wait')) return null;
       list.push(i);
     }
-    ready.big = ready.big || performance.now();   // then the small model photos, 0.7 s more at most
-    if (performance.now() - ready.big < 700) {
+    ready.big = ready.big || performance.now();   // then the small model photos, 0.4 s more at most
+    if (performance.now() - ready.big < 400) {
       for (const t of document.body.querySelectorAll('#shelves .card-style, #productsGrid .card-style')) {
         if (!shown(t)) continue;
         if (t.classList.contains('is-loaded')) list.push(t.firstElementChild);
@@ -86,12 +129,12 @@
     if (over) return; over = true;
     const end = () => { view.remove(); if (chat) chat.remove(); de.classList.remove('vt-on'); };
     if (!view.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return end();
-    const a = view.animate({ opacity: [1, 0] }, { duration: 220, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' });
+    const a = view.animate({ opacity: [1, 0] }, { duration: 160, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' });
     a.onfinish = a.oncancel = end;
   }
   // The old page is put back at once, hidden with the whole page (display: none) until its photos, in the browser's cache,
   // are loaded: with nothing to paint, Safari keeps the page left on screen. Painting sooner showed a page without its
-  // cards, then without their photos, for ~0.06 s (filmed). 0.4 s at most
+  // cards, then without their photos, for ~0.06 s (filmed). 0.45 s at most, big photos only (0.2 s: they were missing for one frame, 3 films out of 6)
   let held = false;
   if (saved) {
     held = true;
@@ -108,7 +151,7 @@
     // always after <body>: the page's scripts must find its own parts first
     new MutationObserver((l, m) => { if (document.body) { m.disconnect(); de.append(view); } }).observe(de, { childList: true });
     const vis = new Set(saved.imgs);
-    const wait = [...view.querySelectorAll('.collection img')].filter(i => vis.has(i.src) && !i.complete);
+    const wait = [...view.querySelectorAll('.collection img')].filter(i => vis.has(i.src) && !i.complete && !i.closest('.card-style'));
     const go = () => {
       if (!held) return; held = false;
       de.style.display = '';
@@ -119,7 +162,7 @@
       dispatchEvent(new Event('resize'));   // what was measured meanwhile (tabs, bars) is measured again
     };
     Promise.all(wait.map(i => new Promise(r => { i.onload = i.onerror = r; }))).then(go);
-    setTimeout(go, 400);
+    setTimeout(go, 450);
   }
   let shown = false;
   function start() {   // the page's own bars and grid are there
@@ -134,5 +177,5 @@
       Promise.all(list.map(i => i.decode ? i.decode().catch(() => {}) : 0)).then(finish);
     })();
   }
-  window.oldView = { show() { shown = true; if (saved && !held) start(); } };
+  window.oldView = { fast: true, show() { shown = true; if (saved && !held) start(); } };
 })();
