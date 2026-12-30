@@ -57,6 +57,7 @@ window.I18N_DICT = {
  "Japan": "اليابان",
  "\"Reliable and easy to use service. Ordering is simple, the tracking is very detailed and the packaging is neat. I recommend it without hesitation!\"": "«خدمة جدية وسهلة الاستخدام. الطلب بسيط، والتتبع مفصل جيدًا، والتغليف متقن. أنصح به دون تردد!»",
  "South Korea": "كوريا الجنوبية",
+ "\"It was my first order and the quality of the sets is incredible, the delivery is fast, I recommend it.\"": "«كانت هذه أول طلبية لي وجودة الأطقم مذهلة، والتوصيل سريع، أنصح به.»",
  "\"Parcel received in perfect condition and fast delivery. I will order again, I recommend it.\"": "«وصل الطرد بحالة ممتازة والتوصيل سريع. سأطلب مرة أخرى، أنصح به.»",
  "\"Fast delivery and flawless quality, everything is perfect. There is so much choice and variety of clothes, it's crazy.\"": "«توصيل سريع وجودة لا تشوبها شائبة، كل شيء مثالي. هناك خيارات وتنوع كبير في الملابس بشكل لا يصدق.»",
  "\"I ordered these 2 Canada Goose jackets for my boyfriend. The quality is really good, but the delivery was a bit expensive because I only got 2 items. Next time I'll get more to pay less.\"": "«طلبت هاتين السترتين من Canada Goose لصديقي. الجودة جيدة جدًا، لكن الشحن كان مكلفًا قليلًا لأنني أخذت قطعتين فقط. في المرة القادمة سآخذ قطعًا أكثر لأدفع أقل.»",

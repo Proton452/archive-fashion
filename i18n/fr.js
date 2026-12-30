@@ -52,6 +52,7 @@ window.I18N_DICT = {
  "Japan": "Japon",
  "\"Reliable and easy to use service. Ordering is simple, the tracking is very detailed and the packaging is neat. I recommend it without hesitation!\"": "« Service sérieux et facile à utiliser. La commande est simple, le suivi est bien détaillé et l'emballage est soigné. Je recommande sans hésitation ! »",
  "South Korea": "Corée du Sud",
+ "\"It was my first order and the quality of the sets is incredible, the delivery is fast, I recommend it.\"": "« C'était ma première commande et la qualité des ensembles est incroyable, la livraison est rapide, je recommande. »",
  "\"Parcel received in perfect condition and fast delivery. I will order again, I recommend it.\"": "« Colis reçu en parfait état et livraison rapide. Je vais recommander, je conseille. »",
  "\"Fast delivery and flawless quality, everything is perfect. There is so much choice and variety of clothes, it's crazy.\"": "« Livraison rapide et qualité impeccable, tout est parfait. Il y a tellement de choix et de variété de vêtements que c'est fou. »",
  "\"I ordered these 2 Canada Goose jackets for my boyfriend. The quality is really good, but the delivery was a bit expensive because I only got 2 items. Next time I'll get more to pay less.\"": "« J'ai commandé ces 2 vestes Canada Goose pour mon copain, la qualité est vraiment bien, mais la livraison était un peu chère car je n'ai pris que 2 articles. La prochaine fois, j'en prendrai d'autres pour payer moins cher. »",
