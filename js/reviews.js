@@ -276,7 +276,7 @@
       box.hidden = true;
       box.setAttribute('role', 'dialog');
       box.setAttribute('aria-modal', 'true');
-      box.innerHTML = '<button type="button" class="review-lightbox__close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img class="review-lightbox__img" alt="">';
+      box.innerHTML = '<div class="review-lightbox__frame"><img class="review-lightbox__img" alt=""><button type="button" class="review-lightbox__close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
       document.body.append(box);
       box.addEventListener('click', e => { if (!e.target.closest('.review-lightbox__img')) closePhoto(); });
       box.addEventListener('wheel', e => e.preventDefault(), { passive: false });

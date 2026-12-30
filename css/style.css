@@ -7743,3 +7743,12 @@ html.vt-on .card-style img { transition: none; }
    (-34 to 0) and Safari, on Mac and iPhone, coloured its own top with it (user 2026-12-30, seen on /reviews) */
 .topbar { transition: opacity 0.28s ease, visibility 0s; }
 .nav-compact .topbar { visibility: hidden; transition: opacity 0.28s ease, visibility 0s linear 0.38s; }
+
+/* Review photo enlarged: same look as the photos window of Men / Women (.photos-sheet): 12 px corners, light veil, same shadow,
+   36 px cross in the photo's corner instead of the screen's (user 2026-12-30) */
+.review-lightbox { background: rgba(13, 13, 13, 0.35); }
+.review-lightbox__frame { position: relative; display: flex; max-width: 100%; max-height: 100%; }
+.review-lightbox__img { max-width: 92vw; max-height: 92vh; max-height: 92dvh; border-radius: 12px; box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.3); }
+.review-lightbox__close { top: 12px; right: 12px; width: 36px; height: 36px; background: #fff; color: rgba(29, 29, 29, 0.6); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
+.review-lightbox__close svg { width: 18px; height: 18px; }
+[dir="rtl"] .review-lightbox__close { right: auto; left: 12px; }
