@@ -50,6 +50,76 @@
    "strip": true
   },
   {
+   "name": "Diego G.",
+   "country": "",
+   "rating": 5,
+   "text": "\"Parcel received in perfect condition and fast delivery. I will order again, I recommend it.\"",
+   "type": "photo",
+   "media": {
+    "src": "assets/reviews/photo-10.webp",
+    "alt": ""
+   },
+   "photo_file": "avis 6m.png",
+   "strip": true,
+   "_original": "Given by the user in French (2026-12-30): Colis reçu en parfait état et livraison rapide. Je vais recommander, je conseille."
+  },
+  {
+   "name": "Rafael F.",
+   "country": "Portugal",
+   "rating": 5,
+   "text": "\"Fast delivery and flawless quality, everything is perfect. There is so much choice and variety of clothes, it's crazy.\"",
+   "type": "photo",
+   "media": {
+    "src": "assets/reviews/photo-9.webp",
+    "alt": ""
+   },
+   "photo_file": "avis 4m.jpg",
+   "strip": true,
+   "_original": "Given by the user in French (2026-12-30): Livraison rapide et qualité impeccable, tout est parfait. Il y a tellement de choix et de variété de vêtements que c'est fou."
+  },
+  {
+   "name": "Olivia",
+   "country": "United Kingdom",
+   "rating": 4,
+   "text": "\"I ordered these 2 Canada Goose jackets for my boyfriend. The quality is really good, but the delivery was a bit expensive because I only got 2 items. Next time I'll get more to pay less.\"",
+   "type": "photo",
+   "media": {
+    "src": "assets/reviews/photo-13.webp",
+    "alt": ""
+   },
+   "photo_file": "avis 21m fille.jpeg",
+   "strip": true,
+   "_original": "Given by the user in French (2026-12-30): J ai commandé ces 2 vestes Canada Goose pour mon copain, la qualité est vraiment bien, mais la livraison etait un peu cher car j ai prit que 2 articles, la prochaine fois j en prendrais d autres pour payer moins cher"
+  },
+  {
+   "name": "Noé B.",
+   "country": "France",
+   "rating": 5,
+   "text": "\"It was my first order and I was worried about the quality, but in the end the Brazil jacket is waterproof and good quality. I recommend it.\"",
+   "type": "photo",
+   "media": {
+    "src": "assets/reviews/photo-11.webp",
+    "alt": ""
+   },
+   "photo_file": "avis 7m.png",
+   "strip": true,
+   "_original": "Given by the user in French (2026-12-30): C etait ma premiere commande, j avais peur de la qualité, mais au final la veste du bresil est impermeable et de bonne qualité, je recommande."
+  },
+  {
+   "name": "Marco L.",
+   "country": "Italy",
+   "rating": 4,
+   "text": "\"Honestly the items are good quality, but the parcel took longer to arrive than expected.\"",
+   "type": "photo",
+   "media": {
+    "src": "assets/reviews/photo-12.webp",
+    "alt": ""
+   },
+   "photo_file": "avis 16m.png",
+   "strip": true,
+   "_original": "Given by the user in French (2026-12-30): Franchement les articles sont de bonne qualité, mais le colis a mit plus de temps a arrivé que prevu."
+  },
+  {
    "name": "Lucas M.",
    "country": "France",
    "rating": 5,
