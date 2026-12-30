@@ -286,6 +286,15 @@
    "strip": true
   },
   {
+   "name": "Emi K.",
+   "country": "Japan",
+   "rating": 5,
+   "text": "\"Excellent experience and good communication. I received quality control photos to check my items. I will recommend it without hesitation.\"",
+   "type": "text",
+   "strip": true,
+   "_original": "Given by the user in French (2026-12-30): Excellente expérience et bonne communication. J'ai reçu des photos de contrôle de qualité pour vérifier mes articles. Je recommanderai sans hésiter."
+  },
+  {
    "name": "Hugo L.",
    "country": "France",
    "rating": 5,
@@ -302,12 +311,29 @@
    "strip": true
   },
   {
+   "name": "Emad S.",
+   "country": "Saudi Arabia",
+   "rating": 5,
+   "text": "\"There are many types of items and the customer support is the best, they always help me when I have a problem. I recommended it to all my friends and they all liked it, thank you\"",
+   "type": "text",
+   "strip": true
+  },
+  {
    "name": "Pawel W.",
    "country": "Poland",
    "rating": 5,
    "text": "\"I recommend it, all the items are of very good quality and at a low price\"",
    "type": "text",
    "strip": true
+  },
+  {
+   "name": "Seoyeon L.",
+   "country": "South Korea",
+   "rating": 5,
+   "text": "\"Reliable and easy to use service. Ordering is simple, the tracking is very detailed and the packaging is neat. I recommend it without hesitation!\"",
+   "type": "text",
+   "strip": true,
+   "_original": "Given by the user in French (2026-12-30): Service sérieux et facile à utiliser. La commande est simple, le suivi est bien détaillé et l'emballage est soigné. Je recommande sans hésitation !"
   },
   {
    "name": "Lyna A.",
@@ -349,32 +375,6 @@
    "text": "\"It took a while to arrive but it was so worth it, I look like a pro hooper now\"",
    "type": "text",
    "strip": true
-  },
-  {
-   "name": "Emad S.",
-   "country": "Saudi Arabia",
-   "rating": 5,
-   "text": "\"There are many types of items and the customer support is the best, they always help me when I have a problem. I recommended it to all my friends and they all liked it, thank you\"",
-   "type": "text",
-   "strip": true
-  },
-  {
-   "name": "Emi K.",
-   "country": "Japan",
-   "rating": 5,
-   "text": "\"Excellent experience and good communication. I received quality control photos to check my items. I will recommend it without hesitation.\"",
-   "type": "text",
-   "strip": true,
-   "_original": "Given by the user in French (2026-12-30): Excellente expérience et bonne communication. J'ai reçu des photos de contrôle de qualité pour vérifier mes articles. Je recommanderai sans hésiter."
-  },
-  {
-   "name": "Seoyeon L.",
-   "country": "South Korea",
-   "rating": 5,
-   "text": "\"Reliable and easy to use service. Ordering is simple, the tracking is very detailed and the packaging is neat. I recommend it without hesitation!\"",
-   "type": "text",
-   "strip": true,
-   "_original": "Given by the user in French (2026-12-30): Service sérieux et facile à utiliser. La commande est simple, le suivi est bien détaillé et l'emballage est soigné. Je recommande sans hésitation !"
   },
   {
    "todo": true,
