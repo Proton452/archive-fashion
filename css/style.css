@@ -7690,3 +7690,13 @@ html.vt-on .card-style img { transition: none; }
   .reviews-page .page-hero { padding-top: calc(var(--nav-h) + 1.5rem); }
   .reviews-page .page-hero + .reviews { padding-top: 1.25rem; }
 }
+
+/* Reviews page (user 2026-12-30): the card's thin line stays off the photos / videos (looked like a black edge), and the
+   dark first row of two video covers is pushed out of the frame. End of page like Men / Women: red button without arrow,
+   second choice as an underlined link */
+.review-card__photo { position: relative; z-index: 2; }
+.review-card__photo--yt { background-position: center -2px; }
+.reviews-page .reviews__cta-buttons { flex-direction: column; gap: 14px; }
+.reviews-page .reviews__cta-buttons .home-cta__how { text-decoration: underline; }
+/* Playing: at 178 % a 9:16 video was exactly as wide as the square, YouTube's black sides showed as a hairline on the left */
+.review-card__photo--yt iframe { width: 184%; height: 184%; }
