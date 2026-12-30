@@ -308,6 +308,7 @@ window.I18N_DICT = {
  "Interested in working with us? Get paid to create": "<strong>저희와 함께 일해 볼래요?</strong> 콘텐츠를 만들고 보상을 받으세요",
  "30,000+ orders": "주문 30,000건 이상",
  "Tip: for each order, create a new account to get the bonuses again": "팁: 주문할 때마다 새 계정을 만들면 혜택을 다시 받을 수 있어요",
+ "Tip: group several items in one parcel, shipping costs less per item": "팁: 여러 상품을 한 상자로 묶으면 상품당 배송비가 더 저렴해요",
  "Get our exclusive promos and shipping coupons by email": "단독 프로모션과 배송 쿠폰을 메일로 받아 보세요",
  "No spam, unsubscribe in 1 click": "스팸 없음, 클릭 한 번으로 수신 거부",
  "Subscription confirmed": "구독이 완료됐어요",

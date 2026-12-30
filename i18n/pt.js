@@ -128,6 +128,7 @@ window.I18N_DICT = {
  "Interested in working with us? Get paid to create": "<strong>Queres colaborar connosco?</strong> Cria conteúdo e nós pagamos-te",
  "30,000+ orders": "+30 000 encomendas",
  "Tip: for each order, create a new account to get the bonuses again": "Dica: em cada encomenda, cria uma nova conta para voltares a receber os bónus",
+ "Tip: group several items in one parcel, shipping costs less per item": "Dica: junta vários artigos na mesma encomenda, o envio fica mais barato",
  "Get our exclusive promos and shipping coupons by email": "Recebe as nossas ofertas exclusivas e cupões de envio por e-mail",
  "No spam, unsubscribe in 1 click": "Sem spam, cancela em 1 clique",
  "Subscription confirmed": "Inscrição confirmada",

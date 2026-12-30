@@ -33,6 +33,8 @@
   }
 
   function applyRewrites(slug, inviteCode) {
+    // « Recreate an account » tips: only for visitors who came through a creator's link (user 2026-12-30; css .has-creator)
+    document.documentElement.classList.toggle('has-creator', !!(slug && inviteCode));
     var c = slug ? '/' + slug : '';
     var map = {
       '/': c || '/',

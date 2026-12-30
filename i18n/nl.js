@@ -108,6 +108,7 @@ window.I18N_DICT = {
  "Interested in working with us? Get paid to create": "<strong>Wil je met ons samenwerken?</strong> Maak content, wij betalen je",
  "30,000+ orders": "30.000+ bestellingen",
  "Tip: for each order, create a new account to get the bonuses again": "Tip: maak voor elke bestelling een nieuw account aan om de bonussen opnieuw te krijgen",
+ "Tip: group several items in one parcel, shipping costs less per item": "Tip: bundel meerdere artikelen in één pakket, dan is de verzending goedkoper per artikel",
  "Get our exclusive promos and shipping coupons by email": "Ontvang onze exclusieve aanbiedingen en verzendcoupons per e-mail",
  "No spam, unsubscribe in 1 click": "Geen spam, uitschrijven met 1 klik",
  "Subscription confirmed": "Inschrijving bevestigd",
