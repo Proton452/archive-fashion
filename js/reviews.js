@@ -50,7 +50,15 @@
     'Saudi Arabia': F('<rect width="20" height="20" fill="#006C35"/><text x="10" y="10.4" fill="#fff" font-size="3.9" text-anchor="middle" font-family="Geeza Pro, Noto Naskh Arabic, Traditional Arabic, Arial, sans-serif" direction="rtl">لا إله إلا الله</text><path d="M5.2 13.4h8.6" stroke="#fff" stroke-width=".9" stroke-linecap="round"/><path d="M13.8 12.5v1.8" stroke="#fff" stroke-width=".8" stroke-linecap="round"/>'),
   };
   // Flag alone (everyone knows them, user); the country's name is kept for screen readers and on hover
-  const flagOf = c => FLAG_SVG[c] ? '<span class="cflag-wrap" role="img" aria-label="' + esc(t(c)) + '" title="' + esc(t(c)) + '">' + FLAG_SVG[c] + '</span>' : (c ? esc(t(c)) : '');
+  // Mac / iPhone / iPad: Apple's own flags, as emoji text drawn by the device (no Apple image copied). Everywhere else the
+  // drawings above (user 2026-12-30). A new country needs its line here too, else its drawing shows on Apple as well
+  const APPLE = /Mac|iPhone|iPad|iPod/.test((navigator.platform || '') + ' ' + navigator.userAgent);   // an iPad says « Mac »
+  const ISO = { France: 'FR', Italy: 'IT', Belgium: 'BE', Netherlands: 'NL', Germany: 'DE', Spain: 'ES', Poland: 'PL', 'United States': 'US',
+    'United Kingdom': 'GB', Japan: 'JP', 'South Korea': 'KR', Portugal: 'PT', 'Saudi Arabia': 'SA' };
+  const drawn = c => APPLE && ISO[c]
+    ? '<span class="cflag-emoji" aria-hidden="true">' + [...ISO[c]].map(l => String.fromCodePoint(0x1F1A5 + l.charCodeAt(0))).join('') + '</span>'
+    : FLAG_SVG[c];
+  const flagOf = c => FLAG_SVG[c] ? '<span class="cflag-wrap" role="img" aria-label="' + esc(t(c)) + '" title="' + esc(t(c)) + '">' + drawn(c) + '</span>' : (c ? esc(t(c)) : '');
   const country = r => (r.country ? ' ' + flagOf(r.country) : '');
   window.ReviewKit = { flagOf };   // used by the end of /mockup1 (js/home-end.js)
   if (!wall && !strip) return;

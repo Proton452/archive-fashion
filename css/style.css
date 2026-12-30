@@ -5447,6 +5447,8 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 .rstrip__country .cflag { vertical-align: 0; }
 .cflag-wrap { display: inline-flex; vertical-align: -2px; }
 .cflag-wrap .cflag { margin: 0; width: 15px; height: 15px; vertical-align: 0; }
+/* Apple devices: their own flag emoji (js/reviews.js), same 15 px height so the line doesn't move */
+.cflag-wrap .cflag-emoji.cflag-emoji { display: block; height: 15px; font: 400 16px/15px "Apple Color Emoji", sans-serif; letter-spacing: 0; white-space: nowrap; }
 
 /* Review cards redone like the product cards (user found them ugly): no hover effect at all (no red
    outline, no lift), the photo / video runs to the card's edges, text a bit bigger and darker, the
