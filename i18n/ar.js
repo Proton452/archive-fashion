@@ -113,7 +113,6 @@ window.I18N_DICT = {
  "Interested in working with us? Get paid to create": "<strong>هل ترغب في التعاون معنا؟</strong> أنشئ محتوى وسندفع لك",
  "30,000+ orders": "أكثر من 30,000 طلب",
  "Tip: for each order, create a new account to get the bonuses again": "نصيحة: أنشئ حسابًا جديدًا مع كل طلب لتحصل على المكافآت من جديد",
- "Tip: group several items in one parcel, shipping costs less per item": "نصيحة: اجمع عدة منتجات في طرد واحد، فتصبح تكلفة الشحن أقل لكل منتج",
  "Get our exclusive promos and shipping coupons by email": "احصل على عروضنا الحصرية وقسائم الشحن عبر البريد الإلكتروني",
  "No spam, unsubscribe in 1 click": "بدون رسائل مزعجة، ويمكنك إلغاء الاشتراك بنقرة واحدة",
  "Subscription confirmed": "تم تأكيد الاشتراك",

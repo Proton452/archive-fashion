@@ -308,7 +308,6 @@ window.I18N_DICT = {
  "Interested in working with us? Get paid to create": "<strong>一緒にお仕事しませんか？</strong>コンテンツを作って報酬を受け取ろう",
  "30,000+ orders": "30,000件以上の注文",
  "Tip: for each order, create a new account to get the bonuses again": "ヒント：注文のたびに新しいアカウントを作ると、特典をもう一度受け取れます",
- "Tip: group several items in one parcel, shipping costs less per item": "ヒント：複数の商品を1つの荷物にまとめると、1点あたりの送料が安くなります",
  "Get our exclusive promos and shipping coupons by email": "限定セールと送料クーポンをメールでお届け",
  "No spam, unsubscribe in 1 click": "スパムなし、ワンクリックで配信停止",
  "Subscription confirmed": "登録が完了しました",

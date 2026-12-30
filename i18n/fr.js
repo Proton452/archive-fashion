@@ -310,7 +310,6 @@ window.I18N_DICT = {
  "When you sign up: €500 in shipping coupons, −30% on shipping and 1 free item": "À l'inscription : 500 € en coupons de livraison, −30 % sur l'envoi et 1 article offert",
  "When you sign up via our exclusive link: €500 in shipping coupons, −30% on shipping and 1 free item": "À l'inscription via notre lien exclusif : 500 € en coupons de livraison, −30 % sur l'envoi et 1 article offert",
  "Tip: for each order, create a new account to get the bonuses again": "Astuce : à chaque commande, recrée un compte pour récupérer les bonus",
- "Tip: group several items in one parcel, shipping costs less per item": "Astuce : regroupe plusieurs articles dans un même colis, la livraison revient moins cher",
  "Get our exclusive promos and shipping coupons by email": "Reçois nos offres exclusives et coupons de livraison par mail",
  "No spam, unsubscribe in 1 click": "Pas de spam, désinscription en 1 clic",
  "Subscription confirmed": "Inscription confirmée",
