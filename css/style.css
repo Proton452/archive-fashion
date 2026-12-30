@@ -7666,3 +7666,6 @@ html.vt-on .card-style img { transition: none; }
 .old-view *, .old-view *::before, .old-view *::after { animation: none !important; transition: none !important; }
 .old-view .product-card, .old-view .steps-card { opacity: 1; transform: none; }
 .old-view-on .nav { z-index: 470; }
+
+/* Reviews, photo opened big: always the whole photo (a wide one was cut on both sides on phones: Sofia C.'s, 2026-12-30) */
+.review-lightbox__img { width: auto; height: auto; object-fit: contain; }
