@@ -7659,7 +7659,7 @@ html.vt-on .card-style img { transition: none; }
 .tabbar__seg.is-landing .tabbar__thumb { transition: translate 0.3s cubic-bezier(0.3, 1.25, 0.5, 1), scale 0.4s cubic-bezier(0.34, 1.7, 0.6, 1); }
 @media (prefers-reduced-motion: reduce) { .tabbar__seg:is(.is-dragging, .is-landing) .tabbar__thumb { transition: none; } }
 
-/* Test /3 (fondu.html), Men <-> Women on iPhone (user's video 2026-12-30: the area behind the time and the one behind
+/* Phones, Men <-> Women from the bottom bar (user's video 2026-12-30: the area behind the time and the one behind
    Safari's address bar turned white for ~0.7 s). Safari's own page change shows pictures that don't cover those two
    areas. Here the new page itself draws the old cards again (js/old-view.js), waits for its own, then fades them out */
 .old-view { position: absolute; top: 0; left: 0; right: 0; z-index: 460; overflow: hidden; background: #fff; color: var(--text); font-family: var(--sans); font-weight: 400; font-size: 15px; pointer-events: none; }

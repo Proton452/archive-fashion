@@ -1,19 +1,22 @@
-/* Men <-> Women on phones without Safari's page-change pictures (test /3, 2026-12-30): they left two white blocks, behind
-   the time and behind the address bar. The page left keeps the HTML of the cards on screen; the new page draws them at the
-   same place before its first paint, waits for its own first cards and photos (2 s at most), then fades them out.
+/* Men <-> Women on phones without Safari's page-change pictures (user, 2026-12-30): they left two white blocks, behind
+   the time and behind the address bar. The page left hands over the HTML and photos of what is on screen; the new page
+   draws it at the same place before its first paint, waits for its own first cards and photos (2 s at most), then fades
+   it out. Only from the bottom bar (js/tabbar.js calls leave()); other page changes keep the View Transition.
    Loaded in the <head> of index.html / women.html; show() is called right after #productsGrid. */
 (function () {
-  const __T = n => { (window.__t = window.__t || []).push(n + ' ' + Math.round(performance.now())); };
   const KEY = 'old-view', EXTRA = 200;   // px drawn under the screen: Safari shows them behind its address bar
-  let on = false, saved = null;
-  try { on = !!sessionStorage.getItem('test-fondu'); } catch (e) {}
-  if (!on || !matchMedia('(max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse)').matches) return;
+  let saved = null, leaving = false;
+  if (!matchMedia('(max-width: 839px), (max-width: 1023px) and (hover: none), (max-width: 1023px) and (pointer: coarse)').matches) return;
   const de = document.documentElement;
   const st = document.createElement('style');
   st.textContent = '@view-transition { navigation: none; }';
-  document.head.append(st);
   try { saved = JSON.parse(sessionStorage.getItem(KEY)); sessionStorage.removeItem(KEY); } catch (e) {}
   if (!de.classList.contains('from-switch')) saved = null;
+  if (saved) {   // for this arrival only: Women -> Guide keeps its fade
+    document.head.append(st);
+    addEventListener('load', () => { if (!leaving) st.remove(); });
+  }
+  addEventListener('pageshow', e => { if (e.persisted) { leaving = false; st.remove(); } });
   // Speed: the first photos of each catalogue are remembered, so the next change asks for them at once (as soon as the
   // finger touches the other button, then again in the new page's <head>), with the list of products
   const HERE = /^\/women/.test(location.pathname) ? 'women' : 'men', OTHER = HERE === 'men' ? 'women' : 'men';
@@ -58,7 +61,7 @@
   // ─── Page left: only what is on screen (whole rows), and where its first piece is ───
   addEventListener('pagehide', () => {
     try {
-      if (!sessionStorage.getItem('gender-switch')) return;
+      if (!leaving) return;
       const sec = document.querySelector('.collection'), grid = document.getElementById('productsGrid'), shelves = document.getElementById('shelves');
       if (!sec || !grid || !grid.querySelector('.product-card')) return;
       const low = innerHeight + EXTRA, box = document.createElement('div');
@@ -114,7 +117,6 @@
       if (!i.complete || i.classList.contains('is-wait')) return null;
       list.push(i);
     }
-    if (!ready.big) __T('grandes photos');
     ready.big = ready.big || performance.now();   // then the small model photos, 0.4 s more at most
     if (performance.now() - ready.big < 400) {
       for (const t of document.body.querySelectorAll('#shelves .card-style, #productsGrid .card-style')) {
@@ -127,8 +129,8 @@
   }
   let over = false;
   function finish() {
-    if (over) return; over = true; __T('fondu');
-    const end = () => { __T('fini'); de.classList.remove('old-view-on'); view.remove(); if (chat) chat.remove(); de.classList.remove('vt-on'); };
+    if (over) return; over = true;
+    const end = () => { de.classList.remove('old-view-on'); view.remove(); if (chat) chat.remove(); de.classList.remove('vt-on'); };
     if (!view.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return end();
     const a = view.animate({ opacity: [1, 0] }, { duration: 130, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' });
     a.onfinish = a.oncancel = end;
@@ -155,7 +157,7 @@
     const vis = new Set(saved.imgs);
     const wait = [...view.querySelectorAll('.collection img')].filter(i => vis.has(i.src) && !i.complete && !i.closest('.card-style'));
     const go = () => {
-      if (!held) return; held = false; __T('photos anciennes');
+      if (!held) return; held = false;
       de.style.display = '';
       view.querySelectorAll('.shelf__track').forEach(t => { t.scrollLeft = +t.dataset.left; });
       const sec = view.firstElementChild, first = sec.querySelector('.shelves') || sec.querySelector('.collection__grid > *');
@@ -172,7 +174,6 @@
     // two blinks, user 2026-12-30). Only the top bar is the real one: Safari takes the colour behind the time from it
     view.querySelectorAll('.nav[data-bar]').forEach(e => e.remove());
     de.classList.add('old-view-on');
-    __T('barres');
     addEventListener('pagereveal', () => de.classList.add('vt-on'));   // js/card-styles.js: small photos on screen load at once
     de.classList.add('vt-on');
     setTimeout(finish, 2000);
@@ -183,5 +184,5 @@
       Promise.all(list.map(i => i.decode ? i.decode().catch(() => {}) : 0)).then(finish);
     })();
   }
-  window.oldView = { fast: true, show() { shown = true; if (saved && !held) start(); } };
+  window.oldView = { leave() { leaving = true; document.head.append(st); }, show() { shown = true; if (saved && !held) start(); } };
 })();
