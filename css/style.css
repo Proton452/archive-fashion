@@ -7754,3 +7754,6 @@ html.vt-on .card-style img { transition: none; }
 .review-lightbox__close { top: 12px; right: 12px; width: 36px; height: 36px; background: #fff; color: rgba(29, 29, 29, 0.6); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
 .review-lightbox__close svg { width: 18px; height: 18px; }
 [dir="rtl"] .review-lightbox__close { right: auto; left: 12px; }
+
+/* /reviews, Lucas H.: the clothes sat low in the square with the window above (user 2026-12-30); 85 % = clothes centred */
+.review-card__photo img[src*="/avis-10.webp"] { object-position: 50% 85%; }
