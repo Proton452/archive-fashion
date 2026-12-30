@@ -7671,3 +7671,22 @@ html.vt-on .card-style img { transition: none; }
 
 /* Reviews, photo opened big: always the whole photo (a wide one was cut on both sides on phones: Sofia C.'s, 2026-12-30) */
 .review-lightbox__img { width: auto; height: auto; object-fit: contain; }
+
+/* Reviews page in the style of Men / Women (user 2026-12-30): cards like .home-review (12 px corners, thin line drawn
+   over the photo too, no shadow, black text), smaller title and less space around it. Guide / FAQ not touched */
+.review-card { position: relative; border-radius: 12px; background: #fff; box-shadow: none; }
+.review-card::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1); pointer-events: none; }
+.review-card__stars { font-size: 14px; letter-spacing: 3px; }
+.review-card__text { color: var(--text); }
+.review-card__author strong { font-weight: 600; }
+.reviews__wall, .reviews__texts { gap: 16px; }
+.reviews__texts { margin-top: 16px; }
+.reviews-page .page-hero { padding-top: calc(var(--nav-h) + 2.25rem); padding-bottom: 0; }
+.reviews-page .page-hero__title { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.1; margin-bottom: 0.6rem; }
+.reviews-page .page-hero + .reviews { padding-top: 2rem; }
+@media (max-width: 768px) {
+  .reviews__wall, .reviews__texts { gap: 12px; }
+  .reviews__texts { margin-top: 12px; }
+  .reviews-page .page-hero { padding-top: calc(var(--nav-h) + 1.5rem); }
+  .reviews-page .page-hero + .reviews { padding-top: 1.25rem; }
+}

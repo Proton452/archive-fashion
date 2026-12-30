@@ -21,6 +21,7 @@
   const SKELETON_WALL = 4;    // text skeletons on /reviews until real text reviews are pasted
   const STRIP_TOTAL = 12;     // cards in the How to order band (real ones first, skeletons after)
 
+  const said = r => t(r.text).replace(/^« /, '«\u00a0').replace(/ »$/, '\u00a0»');   // never a lone « » » on the last line (as in home-end.js)
   const isReal = r => r && !r.todo && r.name && r.text;
   const stars = n => {
     n = Math.max(0, Math.min(5, n | 0));
@@ -68,7 +69,7 @@
     }
     return '<div class="review-card' + (media ? '' : ' review-card--text') + (r.not3 ? ' review-card--not3' : '') + '">' + media +
       '<div class="review-card__stars">' + stars(r.rating) + '</div>' +
-      '<p class="review-card__text">' + esc(t(r.text)) + '</p>' + (media ? '' : '<button type="button" class="review-card__more" hidden>' + esc(t('Read more')) + '</button>') + author(r) + '</div>';
+      '<p class="review-card__text">' + esc(said(r)) + '</p>' + (media ? '' : '<button type="button" class="review-card__more" hidden>' + esc(t('Read more')) + '</button>') + author(r) + '</div>';
   }
   const wallSkeleton = () => '<div class="review-card review-card--text review-card--skeleton" aria-hidden="true">' +
     '<div class="review-card__stars">★★★★★</div><p class="review-card__text">…</p>' +
@@ -77,7 +78,7 @@
   function stripCard(r) {
     if (!r) return '<figure class="rstrip__card rstrip__card--skeleton" aria-hidden="true"><div class="rstrip__stars">★★★★★</div><p class="rstrip__text">…</p><figcaption><strong>…</strong></figcaption></figure>';
     return '<figure class="rstrip__card"><div class="rstrip__stars">' + stars(r.rating) + '</div>' +
-      '<p class="rstrip__text">' + esc(t(r.text)) + '</p><figcaption><strong>' + esc(r.name) + '</strong>' +
+      '<p class="rstrip__text">' + esc(said(r)) + '</p><figcaption><strong>' + esc(r.name) + '</strong>' +
       (r.country ? '<span class="rstrip__country">' + flagOf(r.country) + '</span>' : '') + '</figcaption></figure>';   // no dot before the country: bold black name, grey country already tell them apart (user)
   }
 
