@@ -79,6 +79,7 @@ window.I18N_DICT = {
  "Poland": "Polónia",
  "Enlarge photo": "Ampliar a foto",
  "See all reviews": "Ver todas as avaliações",
+ "See more reviews": "Ver mais avaliações",
  "Video tutorial coming soon": "Tutorial em vídeo em breve",
  "Customer reviews": "Avaliações de clientes",
  "Lovio | Trending finds for less": "Lovio | Tendências a preços baixos",

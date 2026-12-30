@@ -83,6 +83,7 @@ window.I18N_DICT = {
  "Poland": "بولندا",
  "Enlarge photo": "تكبير الصورة",
  "See all reviews": "عرض كل التقييمات",
+ "See more reviews": "عرض المزيد من التقييمات",
  "Video tutorial coming soon": "فيديو تعليمي قريبًا",
  "Customer reviews": "آراء العملاء",
  "Lovio | Trending finds for less": "Lovio | أحدث الصيحات بأسعار أقل",

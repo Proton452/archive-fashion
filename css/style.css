@@ -5564,12 +5564,8 @@ html.chat-open .tabbar { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .chat-event { animation: none; } }
 /* Reviews page, phones: dots under the sliding photo / video cards (how many, which one), and the
    cards closer to the Trustpilot line (a 104 px gap before) (user) */
-.reviews__dots { display: none; }
 @media (max-width: 768px) {
   .page-hero + .reviews { padding-top: 0; }
-  .reviews__dots { display: flex; justify-content: center; gap: 7px; margin: 14px 0 6px; }
-  .reviews__dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(29, 29, 29, 0.2); transition: background 0.25s, transform 0.25s; cursor: pointer; }
-  .reviews__dot.is-on { background: var(--text); transform: scale(1.15); }
 }
 
 /* ─── /collab: request form (js/collab.js → api/collab.js → Google Sheet) ─── */
@@ -7764,3 +7760,34 @@ html.vt-on .card-style img { transition: none; }
 .rstrip__row::before, .rstrip__row::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 7%; z-index: 1; pointer-events: none; background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0)); }
 .rstrip__row::after { left: auto; right: 0; background: linear-gradient(to left, #fff, rgba(255, 255, 255, 0)); }
 @media (prefers-reduced-motion: reduce) { .rstrip__row::before, .rstrip__row::after { display: none; } }
+
+/* Reviews page, shorter (user 2026-12-30): computers show 12 photo cards (3 or 4 full rows; 8 when 2 per row) and 8 text reviews
+   (9 when 3 per row), phones all the photos (they slide) and 4 texts; « See more reviews » shows the rest (js/reviews.js).
+   Photos and texts now have the same number of columns at every width (photos went to 2 from 1200 px) */
+@media (min-width: 860.02px) { .reviews__wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 860.02px) and (max-width: 1100px) { .reviews__wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 768.02px) { .reviews__wall.is-short .review-card:nth-child(n+13) { display: none; } }
+@media (min-width: 768.02px) and (max-width: 860px) { .reviews__wall.is-short .review-card:nth-child(n+9) { display: none; } }
+.reviews__texts.is-short .review-card:nth-child(n+10) { display: none; }
+@media (max-width: 860px), (min-width: 1100.02px) { .reviews__texts.is-short .review-card:nth-child(n+9) { display: none; } }
+@media (max-width: 560px) { .reviews__texts.is-short .review-card:nth-child(n+5) { display: none; } }
+.review-card:focus { outline: none; }   /* only focused by the script after « See more reviews » */
+/* a plain underlined link: a third solid button next to the red one was too much */
+.reviews__more { display: block; margin: 16px auto 0; padding: 0 12px; height: 44px; background: none; box-shadow: none; color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+@media (hover: hover) { .reviews__more:hover { background: none; color: var(--text); text-decoration-thickness: 2px; } }
+.reviews__more[hidden] { display: none; }
+.reviews-page .reviews__cta--mid { margin: 40px 0 44px; }
+.reviews-page .reviews__more--photos:not([hidden]) + .reviews__cta--mid { margin-top: 16px; }
+.reviews__texts { margin-top: 0; }
+.reviews__count { display: none; }
+@media (max-width: 768px) {
+  .reviews__more--photos { display: none; }
+  .reviews__count { display: block; margin: 12px 0 0; text-align: center; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; color: rgba(29, 29, 29, 0.6); }
+  .reviews-page .reviews__more--photos + .reviews__cta--mid { margin: 20px 0 36px; }
+  .reviews__more { margin-top: 10px; }
+  /* the name right under the text, like the reviews of Men / Women */
+  .reviews__wall .review-card__text { flex: 0 0 auto; }
+  .reviews__wall .review-card__author { margin-top: 0; }
+}
+.reviews__more:not([hidden]) + .reviews__cta { margin-top: 1.5rem; }
+@media (max-width: 768px) { .reviews-page .reviews__more--photos:not([hidden]) + .reviews__cta--mid { margin: 20px 0 36px; } }

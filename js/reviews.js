@@ -99,14 +99,11 @@
       const cell = html => html;   // plain grid now (cards in rows)
       const textHtml = texts.map(r => (textsBox ? cell(wallCard(r)) : wallCard(r))).join('') + Array.from({ length: texts.length ? 0 : empty }, () => (textsBox ? cell(wallSkeleton()) : wallSkeleton())).join('');
       wall.innerHTML = media.map(wallCard).join('') + (textsBox ? '' : textHtml);
-      wallDots(media.length);
+      wallCount(media.length);
+      document.querySelectorAll('.reviews__more').forEach(b => { b.hidden = !document.getElementById(b.dataset.more).classList.contains('is-short'); });
       if (textsBox) {
         textsBox.innerHTML = textHtml;
-        // "Read more" only on the reviews cut at 5 lines; a click opens / closes the full text
-        requestAnimationFrame(() => textsBox.querySelectorAll('.review-card').forEach(c => {
-          const p = c.querySelector('.review-card__text'), btn = c.querySelector('.review-card__more');
-          if (p && btn) btn.hidden = p.scrollHeight <= p.clientHeight + 2;
-        }));
+        requestAnimationFrame(fitTexts);
       }
     }
     if (strip) {
@@ -130,32 +127,55 @@
     }
   }
 
-  // Phones: the photo / video cards slide sideways; dots under them show how many there are and which
-  // one is in view (user). A tap on a dot goes to that card. Hidden on computers (grid, css)
-  let dotsBox = null;
-  function wallDots(n) {
-    if (!dotsBox) {
-      dotsBox = document.createElement('div');
-      dotsBox.className = 'reviews__dots';
-      dotsBox.setAttribute('aria-hidden', 'true');   // the cards themselves can be scrolled / tabbed
-      wall.after(dotsBox);
-      let tick = 0;
-      wall.addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; markDot(); }); }, { passive: true });
-      dotsBox.addEventListener('click', e => {
-        const i = [...dotsBox.children].indexOf(e.target.closest('.reviews__dot'));
-        const card = wall.children[i];
-        if (card) card.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });   // also right to left (Arabic)
-      });
-    }
-    dotsBox.innerHTML = n > 1 ? '<span class="reviews__dot"></span>'.repeat(n) : '';
-    markDot();
+  // "Read more" only on the reviews cut at 5 lines; a click opens / closes the full text
+  function fitTexts() {
+    textsBox.querySelectorAll('.review-card:not(.is-expanded)').forEach(c => {
+      const p = c.querySelector('.review-card__text'), btn = c.querySelector('.review-card__more');
+      if (p && btn) btn.hidden = p.scrollHeight <= p.clientHeight + 2;
+    });
   }
-  function markDot() {
-    if (!dotsBox || !dotsBox.children.length) return;
+
+  // « See more reviews »: only part of the cards shows at first (.is-short, how many per screen size: end of css/style.css);
+  // the button shows them all and goes away (user 2026-12-30)
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.reviews__more');
+    if (!b) return;
+    const list = document.getElementById(b.dataset.more);
+    const first = [...list.children].find(c => !c.offsetWidth);
+    list.classList.remove('is-short');
+    b.hidden = true;
+    if (textsBox) fitTexts();
+    if (first) { first.tabIndex = -1; first.focus({ preventScroll: true }); }   // keyboard / screen reader go on from there
+    if (typeof gtag === 'function') gtag('event', 'reviews_more', { list: b.dataset.more === 'reviewsWall' ? 'photos' : 'texts' });
+  });
+  // Which button of the page is used, middle or end (Google Analytics)
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('.reviews__cta a');
+    if (a && typeof gtag === 'function') gtag('event', 'reviews_cta', { place: a.closest('.reviews__cta').dataset.place || '', target: /lovegobuy/.test(a.href) ? 'signup' : a.classList.contains('reviews__how') && a.closest('.reviews__cta--mid') ? 'catalogue' : 'how_to_order' });
+  });
+
+  // Phones: the photo / video cards slide sideways; « 3 / 20 » under them (20 dots before, user 2026-12-30). Hidden on
+  // computers (grid, css)
+  let countBox = null, countN = 0;
+  function wallCount(n) {
+    countN = n;
+    if (!countBox) {
+      countBox = document.createElement('div');
+      countBox.className = 'reviews__count';
+      countBox.setAttribute('aria-hidden', 'true');   // the cards themselves can be scrolled / tabbed
+      countBox.dir = 'ltr';
+      wall.after(countBox);
+      let tick = 0;
+      wall.addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; markCount(); }); }, { passive: true });
+    }
+    markCount();
+  }
+  function markCount() {
     const mid = wall.getBoundingClientRect().left + wall.clientWidth / 2;
     let best = 0, bestD = Infinity;
     [...wall.children].forEach((c, i) => { const r = c.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - mid); if (d < bestD) { bestD = d; best = i; } });
-    [...dotsBox.children].forEach((d, i) => d.classList.toggle('is-on', i === best));
+    const text = countN > 1 ? (best + 1) + ' / ' + countN : '';
+    if (countBox.textContent !== text) countBox.textContent = text;
   }
 
   // ─── Band motion ───
