@@ -341,7 +341,9 @@ function barResized() {
 
 // ─── Load the catalog JSON → product objects ─────
 async function fetchCatalog(url) {
-  const r = await fetch(url);
+  // Men <-> Women: the list was asked for in the <head> already (js/old-view.js)
+  const early = url === CATALOG_URL && window.oldViewList; window.oldViewList = null;
+  const r = (early && await early.catch(() => null)) || await fetch(url);
   if (!r.ok) throw new Error(`Catalog HTTP ${r.status}`);
   const data = await r.json();
   const items = data.items.map(([name, brand, article, priceCny, itemId, imageId, qcCount, stylesCount, firstStyles]) => ({

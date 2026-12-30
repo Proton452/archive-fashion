@@ -3,6 +3,7 @@
    same place before its first paint, waits for its own first cards and photos (2 s at most), then fades them out.
    Loaded in the <head> of index.html / women.html; show() is called right after #productsGrid. */
 (function () {
+  const __T = n => { (window.__t = window.__t || []).push(n + ' ' + Math.round(performance.now())); };
   const KEY = 'old-view', EXTRA = 200;   // px drawn under the screen: Safari shows them behind its address bar
   let on = false, saved = null;
   try { on = !!sessionStorage.getItem('test-fondu'); } catch (e) {}
@@ -16,11 +17,9 @@
   // Speed: the first photos of each catalogue are remembered, so the next change asks for them at once (as soon as the
   // finger touches the other button, then again in the new page's <head>), with the list of products
   const HERE = /^\/women/.test(location.pathname) ? 'women' : 'men', OTHER = HERE === 'men' ? 'women' : 'men';
-  const warm = which => { try { window['__warm_' + which] = JSON.parse(sessionStorage.getItem('first-' + which) || '[]').map(src => { const i = new Image(); i.src = src; return i; }); } catch (e) {} };
+  const warm = which => { try { window['__warm_' + which] = JSON.parse(localStorage.getItem('first-' + which) || '[]').map(src => { const i = new Image(); i.src = src; return i; }); } catch (e) {} };
   if (saved) {
-    const l = document.createElement('link');
-    l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = '/data/' + HERE + '.json';
-    document.head.append(l);
+    window.oldViewList = fetch('/data/' + HERE + '.json', { cache: 'force-cache' });   // checked by the page left, a moment ago
     warm(HERE);
   }
   document.addEventListener('pointerdown', e => {
@@ -30,7 +29,7 @@
   function remember() {   // at the top of the page, once its first photos are there
     if (scrollY > 5) return;
     const l = ready();
-    if (l && l.length) try { sessionStorage.setItem('first-' + HERE, JSON.stringify(l.map(i => i.currentSrc || i.src))); } catch (e) {}
+    if (l && l.length) try { localStorage.setItem('first-' + HERE, JSON.stringify(l.map(i => i.currentSrc || i.src))); } catch (e) {}
   }
   addEventListener('load', () => setTimeout(remember, 1500));
 
@@ -54,6 +53,7 @@
   const packSoon = () => { clearTimeout(pk); pk = setTimeout(pack, 350); };
   addEventListener('scroll', packSoon, { passive: true });
   addEventListener('load', () => setTimeout(pack, 1200));
+  addEventListener('load', () => setTimeout(() => { fetch('/data/' + OTHER + '.json').then(q => q.text()).catch(() => {}); }, 1500));   // the other catalogue's list, ready in the cache
 
   // ─── Page left: only what is on screen (whole rows), and where its first piece is ───
   addEventListener('pagehide', () => {
@@ -114,6 +114,7 @@
       if (!i.complete || i.classList.contains('is-wait')) return null;
       list.push(i);
     }
+    if (!ready.big) __T('grandes photos');
     ready.big = ready.big || performance.now();   // then the small model photos, 0.4 s more at most
     if (performance.now() - ready.big < 400) {
       for (const t of document.body.querySelectorAll('#shelves .card-style, #productsGrid .card-style')) {
@@ -126,10 +127,10 @@
   }
   let over = false;
   function finish() {
-    if (over) return; over = true;
-    const end = () => { view.remove(); if (chat) chat.remove(); de.classList.remove('vt-on'); };
+    if (over) return; over = true; __T('fondu');
+    const end = () => { __T('fini'); de.classList.remove('old-view-on'); view.remove(); if (chat) chat.remove(); de.classList.remove('vt-on'); };
     if (!view.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return end();
-    const a = view.animate({ opacity: [1, 0] }, { duration: 160, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' });
+    const a = view.animate({ opacity: [1, 0] }, { duration: 130, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' });
     a.onfinish = a.oncancel = end;
   }
   // The old page is put back at once, hidden with the whole page (display: none) until its photos, in the browser's cache,
@@ -139,6 +140,7 @@
   if (saved) {
     held = true;
     de.style.display = 'none';
+    de.classList.add('has-tabbar');   // js/tabbar.js sets it a moment later: the chat button would move
     view = document.createElement('div');
     view.className = 'old-view';
     view.setAttribute('aria-hidden', 'true');
@@ -153,7 +155,7 @@
     const vis = new Set(saved.imgs);
     const wait = [...view.querySelectorAll('.collection img')].filter(i => vis.has(i.src) && !i.complete && !i.closest('.card-style'));
     const go = () => {
-      if (!held) return; held = false;
+      if (!held) return; held = false; __T('photos anciennes');
       de.style.display = '';
       view.querySelectorAll('.shelf__track').forEach(t => { t.scrollLeft = +t.dataset.left; });
       const sec = view.firstElementChild, first = sec.querySelector('.shelves') || sec.querySelector('.collection__grid > *');
@@ -166,7 +168,11 @@
   }
   let shown = false;
   function start() {   // the page's own bars and grid are there
-    view.querySelectorAll('[data-bar]:not(.chat-bubble)').forEach(e => e.remove());
+    // The old bars stay over the new ones until the end (else « Rechercher… » and the bottom bar were seen being built,
+    // two blinks, user 2026-12-30). Only the top bar is the real one: Safari takes the colour behind the time from it
+    view.querySelectorAll('.nav[data-bar]').forEach(e => e.remove());
+    de.classList.add('old-view-on');
+    __T('barres');
     addEventListener('pagereveal', () => de.classList.add('vt-on'));   // js/card-styles.js: small photos on screen load at once
     de.classList.add('vt-on');
     setTimeout(finish, 2000);

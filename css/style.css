@@ -7662,6 +7662,7 @@ html.vt-on .card-style img { transition: none; }
 /* Test /3 (fondu.html), Men <-> Women on iPhone (user's video 2026-12-30: the area behind the time and the one behind
    Safari's address bar turned white for ~0.7 s). Safari's own page change shows pictures that don't cover those two
    areas. Here the new page itself draws the old cards again (js/old-view.js), waits for its own, then fades them out */
-.old-view { position: absolute; top: 0; left: 0; right: 0; z-index: 150; overflow: hidden; background: #fff; color: var(--text); font-family: var(--sans); font-weight: 400; font-size: 15px; pointer-events: none; }
+.old-view { position: absolute; top: 0; left: 0; right: 0; z-index: 460; overflow: hidden; background: #fff; color: var(--text); font-family: var(--sans); font-weight: 400; font-size: 15px; pointer-events: none; }
 .old-view *, .old-view *::before, .old-view *::after { animation: none !important; transition: none !important; }
 .old-view .product-card, .old-view .steps-card { opacity: 1; transform: none; }
+.old-view-on .nav { z-index: 470; }

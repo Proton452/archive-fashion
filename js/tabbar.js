@@ -64,7 +64,7 @@
         seg.classList.toggle('is-second', key === 'women');
       }
       seg.querySelectorAll('.tabbar__opt').forEach(o => o.classList.toggle('is-active', o === a));
-      const wait = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : window.oldView ? 140 : 220;   // the pill's slide (0.24 s, css) nearly done (was 0.3 s: felt slow, user 2026-12-28)
+      const wait = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : window.oldView ? 110 : 220;   // the pill's slide (0.24 s, css) nearly done (was 0.3 s: felt slow, user 2026-12-28)
       setTimeout(() => { location.href = a.getAttribute('href'); }, wait);   // read now: partner.js may have added the creator code (/women/<code>)
     });
     seg.append(a);
