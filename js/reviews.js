@@ -225,19 +225,29 @@
     rowsState.forEach(s => { if (s.anim) v ? s.anim.play() : s.anim.pause(); });
   }
   if (strip) {
+    // The band only stops for someone who wants to read it; every other braking looked like a stutter (user 2026-12-30)
     const hold = on => () => setHeld(on);
-    strip.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setHeld(true); });
+    let scrolledAt = 0, rest = 0;
+    addEventListener('scroll', () => { scrolledAt = performance.now(); clearTimeout(rest); }, { passive: true });
+    // Mouse: stops when the mouse itself moves over it, not when the page scrolls under a still mouse
+    strip.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !held && performance.now() - scrolledAt > 150) setHeld(true); });
     strip.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') setHeld(false); });
-    // Touch: a finger resting on the band stops it (to read); a finger scrolling the page over it
-    // doesn't (the band kept braking and restarting while the page was scrolled, user)
+    // Touch: stops once a finger has rested 0.2 s on it; a finger that swipes the page never slows it (it braked to half
+    // speed, then sped up again, at every swipe)
     let tx0 = 0, ty0 = 0;
-    strip.addEventListener('touchstart', e => { setHeld(true); tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY; }, { passive: true });
-    strip.addEventListener('touchmove', e => { const t0 = e.touches[0]; if (held && Math.hypot(t0.clientX - tx0, t0.clientY - ty0) > 8) setHeld(false); }, { passive: true });
-    strip.addEventListener('touchend', hold(false), { passive: true });
-    strip.addEventListener('touchcancel', hold(false), { passive: true });
+    const release = () => { clearTimeout(rest); if (held) setHeld(false); };
+    strip.addEventListener('touchstart', e => {
+      tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY;
+      clearTimeout(rest);
+      rest = setTimeout(() => setHeld(true), 200);
+    }, { passive: true });
+    strip.addEventListener('touchmove', e => { const t0 = e.touches[0]; if (Math.hypot(t0.clientX - tx0, t0.clientY - ty0) > 8) release(); }, { passive: true });
+    strip.addEventListener('touchend', release, { passive: true });
+    strip.addEventListener('touchcancel', release, { passive: true });
     strip.addEventListener('focusin', hold(true));
     strip.addEventListener('focusout', hold(false));
-    if ('IntersectionObserver' in window) new IntersectionObserver(es => setVisible(es[0].isIntersecting)).observe(strip);
+    // Moving again well before it's back on screen (300 px), so the start is never seen
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => setVisible(es[es.length - 1].isIntersecting), { rootMargin: '300px 0px' }).observe(strip);
   }
 
   fetch('/data/reviews.json')

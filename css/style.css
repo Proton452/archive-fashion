@@ -7757,3 +7757,10 @@ html.vt-on .card-style img { transition: none; }
 
 /* /reviews, Lucas H.: the clothes sat low in the square with the window above (user 2026-12-30); 85 % = clothes centred */
 .review-card__photo img[src*="/avis-10.webp"] { object-position: 50% 85%; }
+
+/* How to order, reviews band: the faded edges are two white gradients laid over it, no longer a mask (with a mask the browser
+   works the whole moving row out again at every frame: stutters, user 2026-12-30). The page there is plain white */
+.rstrip__row { position: relative; -webkit-mask-image: none; mask-image: none; contain: layout paint; }
+.rstrip__row::before, .rstrip__row::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 7%; z-index: 1; pointer-events: none; background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0)); }
+.rstrip__row::after { left: auto; right: 0; background: linear-gradient(to left, #fff, rgba(255, 255, 255, 0)); }
+@media (prefers-reduced-motion: reduce) { .rstrip__row::before, .rstrip__row::after { display: none; } }
