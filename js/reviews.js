@@ -105,6 +105,7 @@
         textsBox.innerHTML = textHtml;
         requestAnimationFrame(fitTexts);
       }
+      markPeek();
     }
     if (strip) {
       // Text reviews first (short, about ordering worries); photo / video reviews only fill the band
@@ -135,14 +136,21 @@
     });
   }
 
+  // The cut row under « See more reviews » (css/style.css): its cards can't be clicked or focused while they peek
+  function markPeek() {
+    document.querySelectorAll('#reviewsWall > .review-card, #reviewsTexts > .review-card').forEach(c => { c.inert = getComputedStyle(c).pointerEvents === 'none'; });
+  }
+  window.addEventListener('resize', () => requestAnimationFrame(markPeek));
+
   // « See more reviews »: only part of the cards shows at first (.is-short, how many per screen size: end of css/style.css);
   // the button shows them all and goes away (user 2026-12-30)
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('.reviews__more');
     if (!b) return;
     const list = document.getElementById(b.dataset.more);
-    const first = [...list.children].find(c => !c.offsetWidth);
+    const first = [...list.children].find(c => c.inert || !c.offsetWidth);
     list.classList.remove('is-short');
+    markPeek();
     b.hidden = true;
     if (textsBox) fitTexts();
     if (first) { first.tabIndex = -1; first.focus({ preventScroll: true }); }   // keyboard / screen reader go on from there
