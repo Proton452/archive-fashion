@@ -7840,3 +7840,4 @@ html.vt-on .card-style img { transition: none; }
 #faq .faq__list .home-faq__points { max-width: none; padding: 0 1.5rem 1.25rem; }
 #faq .faq-item__a .home-faq__points + .size-table-wrap { margin-top: 0; }
 @media (max-width: 374px) { #faq .size-table td:not(:first-child) { font-size: 9px; letter-spacing: -0.03em; } #faq .size-table th { letter-spacing: 0; } }   /* very small phones: sizes were touching */
+#faq .faq-item__a p { font-size: 14.5px; line-height: 1.55; color: rgba(29, 29, 29, 0.82); }   /* « What is Lovio / Lovegobuy? » stay in sentences: same text as the points */
