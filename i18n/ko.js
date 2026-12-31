@@ -15,7 +15,7 @@ window.I18N_DICT = {
  "Click the item, then choose your size, colour and quantity.": "상품을 클릭한 뒤 사이즈, 색상, 수량을 고르세요.",
  "For now, you only pay for the item. It goes to the Lovegobuy warehouse. For a customised football jersey (name, number), allow 1 to 2 weeks instead.": "지금은 상품 가격만 결제해요. 상품은 Lovegobuy 창고로 가요. 이름이나 번호를 넣은 축구 유니폼은 총 1~2주가 걸려요.",
  "Lovegobuy takes real photos of it at the warehouse. If you don't like it, you can get a refund before paying for shipping.": "창고에서 Lovegobuy가 실물 사진을 찍어요. 마음에 들지 않으면 배송비를 내기 전에 환불받을 수 있어요.",
- "Choose your shipping line, preferably DHL or a Lovegobuy line. When you pay, always tick the \"Rehearsal\" option (trial parcel, 15 CNY, about 2€): Lovegobuy reweighs your parcel and the price drops. Then apply your coupons.": "배송 노선을 고르세요. DHL 또는 Lovegobuy 노선을 추천해요. <strong>결제할 때 항상 ‘Rehearsal(테스트 포장)’ 옵션을 체크</strong>하세요(15 CNY, 약 2€). Lovegobuy가 소포 무게를 다시 재서 배송비가 내려가요. 그다음 쿠폰을 적용하세요.",
+ "Choose your shipping line, preferably DHL or a Lovegobuy line. When you pay, always tick the \"Rehearsal\" option (trial parcel, 15 CNY, about 2€): Lovegobuy reweighs your parcel and the price drops. Then apply your coupons.": "배송 노선을 고르세요. DHL 또는 Lovegobuy 노선을 추천해요. 결제할 때 항상 <strong>‘Rehearsal(테스트 포장)’</strong> 옵션을 체크하세요(15 CNY, 약 2€). Lovegobuy가 소포 무게를 다시 재서 배송비가 내려가요. 그다음 쿠폰을 적용하세요.",
  "Paste your tracking number to follow your parcel with 17track.": "운송장 번호를 붙여 넣으면 <a href=\"https://www.17track.net/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"tl-step__link\">17track</a>으로 소포를 추적할 수 있어요.",
  "They've already ordered": "먼저 주문한 분들의 후기",
  "Check the photos of your item": "상품 사진 확인하기",
