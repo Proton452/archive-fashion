@@ -17,6 +17,15 @@
     document.querySelector('.collab-strip'), document.querySelector('footer.footer')].filter(Boolean);
   const top = el => el.getBoundingClientRect().top;
   const slide = (el, dy) => { if (Math.abs(dy) > 0.5) el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], OPT); };
+  // Buttons inside an answer: the unrolling edge cut them in two for a moment (user 2026-12-31), so each row of
+  // buttons waits until the edge has gone past it, then fades in whole
+  const BTNS = '.faq-item__cta, .faq__help-btns';
+  const bez = (a, b, u) => 3 * a * u * (1 - u) * (1 - u) + 3 * b * u * u * (1 - u) + u * u * u;
+  const timeAt = done => {   // when the easing above has covered this part of the way (0 to 1), in ms
+    let lo = 0, hi = 1;
+    for (let k = 0; k < 20; k++) { const mid = (lo + hi) / 2; if (bez(0, 1, mid) < done) lo = mid; else hi = mid; }
+    return bez(0.4, 0.2, lo) * OPT.duration;
+  };
   let before = null;
   faq.addEventListener('click', e => {
     if (!e.target.closest('.faq-item__q') || reduce.matches) return;
@@ -24,7 +33,7 @@
     const at = new Map([...outside, ...items].map(el => [el, top(el)]));
     const clip = list.getAnimations().length ? frame.getBoundingClientRect().bottom : list.getBoundingClientRect().bottom;
     before = { at, bottom: clip, list: top(list), open: new Set(items.filter(i => i.classList.contains('is-open'))) };
-    [list, frame, ...items, ...outside, ...items.map(i => i.querySelector('.faq-item__a'))].forEach(el => el.getAnimations().forEach(a => a.cancel()));
+    [list, frame, ...items, ...outside, ...items.map(i => i.querySelector('.faq-item__a')), ...list.querySelectorAll(BTNS)].forEach(el => el.getAnimations().forEach(a => a.cancel()));
   }, true);
   faq.addEventListener('click', e => {
     if (!e.target.closest('.faq-item__q') || !before) return;
@@ -40,7 +49,10 @@
       { transform: 'none', clipPath: 'inset(0 0 0px 0 round 12px)' }], OPT);
     items.forEach(i => {
       if (!i.classList.contains('is-open') || b.open.has(i)) return;
-      i.querySelector('.faq-item__a').animate([{ clipPath: 'inset(0 0 100% 0)', opacity: 0 }, { clipPath: 'inset(0 0 0 0)', opacity: 1 }], OPT);
+      const a = i.querySelector('.faq-item__a'), box = a.getBoundingClientRect();
+      const rows = [...a.querySelectorAll(BTNS)].map(r => [r, (r.lastElementChild.getBoundingClientRect().bottom - box.top) / box.height]);
+      a.animate([{ clipPath: 'inset(0 0 100% 0)', opacity: 0 }, { clipPath: 'inset(0 0 0 0)', opacity: 1 }], OPT);
+      rows.forEach(([r, end]) => r.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140, delay: timeAt(Math.min(end, 1)), easing: 'ease-out', fill: 'backwards' }));
     });
   });
 })();
