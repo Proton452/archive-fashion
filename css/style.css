@@ -5585,7 +5585,7 @@ select.collab__input { padding-right: 38px; cursor: pointer;
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='%23736A69' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center; }
 select.collab__input:invalid { color: var(--text-muted); }
 [dir="rtl"] select.collab__input { padding-right: 14px; padding-left: 38px; background-position: left 14px center; }
-.collab__textarea { height: auto; min-height: 110px; padding: 12px 14px; line-height: 1.5; resize: vertical; }
+.collab__textarea { height: auto; min-height: 110px; padding: 12px 14px; line-height: 1.5; resize: none; field-sizing: content; }   /* grows with the text (js/collab.js where field-sizing is missing) */
 .collab__input::placeholder { color: rgba(109, 109, 109, 0.7); }
 .collab__input:focus { border-color: rgba(29, 29, 29, 0.45); box-shadow: 0 0 0 3px rgba(29, 29, 29, 0.08); }
 .collab__input.is-invalid { border-color: #D93B36; box-shadow: 0 0 0 3px rgba(217, 59, 54, 0.12); }
@@ -5663,7 +5663,7 @@ select.collab__input:invalid { color: var(--text-muted); }
 }
 
 /* ─── /collab in 2 steps (2026-12-04, user), laid out after the BeatLink form (light version, user:
-   the chips looked "pas pro"): one question per block with a thin line between, big questions + grey
+   the chips looked "pas pro"): one question per block (space between them, no lines since 2026-12-31), big questions + grey
    help line, real checkboxes / radio buttons in a list, buttons + progress at the bottom ─── */
 .collab__sub { text-wrap: balance; }
 .collab__card { max-width: 620px; padding: clamp(1.5rem, 5vw, 2.5rem); }
@@ -5671,9 +5671,8 @@ select.collab__input:invalid { color: var(--text-muted); }
 .collab__step[hidden] { display: none; }
 .collab__step-head { display: flex; flex-direction: column; gap: 4px; padding: 0; margin: 0 0 4px; }
 .collab__step-title { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
-.collab__q { display: flex; flex-direction: column; gap: 4px; padding: 22px 0; min-width: 0; }
+.collab__q { display: flex; flex-direction: column; gap: 4px; padding: 18px 0; min-width: 0; }
 .collab__q[hidden] { display: none; }   /* links block: only once a platform is ticked */
-.collab__q ~ .collab__q { border-top: 1px solid rgba(29, 29, 29, 0.08); }   /* ~ not +: the hidden bot field sits between two questions */
 .collab__q .collab__label { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
 .collab__q .collab__label em { font-weight: 400; }
 .collab__hint { font-size: 14px; line-height: 1.45; color: var(--text-muted); }
@@ -5682,7 +5681,7 @@ select.collab__input:invalid { color: var(--text-muted); }
 .collab__link[hidden] { display: none; }
 .collab__link-name { flex: none; width: 84px; font-size: 15px; color: var(--text); }
 .collab__q .collab__link .collab__input { margin-top: 0; flex: 1; }
-.collab__options { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; border-radius: 12px; }
+.collab__options { display: flex; flex-direction: column; gap: 2px; margin: 8px 0 -8px; border-radius: 12px; }   /* -8px: the rows are taller than their text, same space as after a field */
 .collab__options--2col { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
 .collab__options.is-invalid { outline: 2px solid rgba(217, 59, 54, 0.45); outline-offset: 6px; }
 .collab__opt { display: flex; align-items: center; gap: 12px; min-height: 42px; font-size: 15.5px; color: var(--text); cursor: pointer; }
@@ -5729,6 +5728,12 @@ h1.collab__done-title { font-size: 1.5rem; letter-spacing: -0.02em; }
 .btn.collab__dark { background: var(--text); color: #fff; border-color: var(--text); box-shadow: 0 1px 2px rgba(29, 29, 29, 0.12); }
 @media (hover: hover) { .btn.collab__dark:hover { background: #323232; border-color: #323232; color: #fff; box-shadow: 0 1px 2px rgba(29, 29, 29, 0.12); transform: none; } }
 .btn.collab__dark:active { background: #323232; }
+/* No Safari key icon in the username field (it is not a login; also why the field is not named "username") */
+.collab__input[name="creator"]::-webkit-credentials-auto-fill-button { display: none !important; visibility: hidden; pointer-events: none; width: 0; margin: 0; }
+/* Back: flat light grey, no floating shadow (user, 2026-12-31) */
+.btn.collab__back { background: rgba(29, 29, 29, 0.06); border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (hover: hover) { .btn.collab__back:hover { background: rgba(29, 29, 29, 0.1); border-color: transparent; box-shadow: none; transform: none; } }
+.btn.collab__back:active { background: rgba(29, 29, 29, 0.14); }
 /* Collab fields while typing: no dark ring around them (user: "un cercle noir", moche); the border only
    gets a little darker so you still see where you type */
 .collab__input:focus { border-color: rgba(29, 29, 29, 0.28); box-shadow: none; }

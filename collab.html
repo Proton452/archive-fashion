@@ -49,9 +49,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="/assets/lovio-mark-132.png" as="image" fetchpriority="high">   <!-- logo heart ready before the page shows (it was missing for ~0.1 s on Men <-> Women) -->
-  <link rel="stylesheet" href="css/style.css?v=297">
+  <link rel="stylesheet" href="css/style.css?v=298">
   <script src="js/prices.js?v=5"></script>
-  <script>window.I18N_V = 170;   /* bump with every change to i18n/*.js, or Safari keeps the old translations */</script>
+  <script>window.I18N_V = 171;   /* bump with every change to i18n/*.js, or Safari keeps the old translations */</script>
   <script>window.FAQ_IN_PROFILE = true; window.NAV_HIDE_ALL = true; window.NAMES_PLUS = true;   /* new design (v1 Grok, 2026-12-28): FAQ in the profile menu */</script>
   <script src="js/i18n.js?v=90"></script>
   <script src="/js/analytics.js" async></script>
@@ -107,7 +107,7 @@
   <main>
 
     <div class="page-hero">
-      <h1 class="page-hero__title">Collaborate with Lovio</h1>
+      <h1 class="page-hero__title">Collaborate with us</h1>
       <p class="page-hero__sub collab__sub">Get paid to create, apply in 1 minute</p>
     </div>
 
@@ -122,7 +122,7 @@
           <legend class="collab__step-head"><span class="collab__step-title">Your content</span></legend>
           <label class="collab__q">
             <span class="collab__label">Your username</span>
-            <input class="collab__input" name="username" type="text" maxlength="60" autocomplete="nickname" autocapitalize="off" spellcheck="false" required>
+            <input class="collab__input" name="creator" type="text" maxlength="60" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore autocapitalize="off" spellcheck="false" required>
           </label>
           <div class="collab__q" role="group" aria-labelledby="collabPlatformsLabel">
             <span class="collab__label" id="collabPlatformsLabel">Where will you post?</span>
@@ -175,7 +175,6 @@
           <legend class="collab__step-head"><span class="collab__step-title">How to reach you</span></legend>
           <label class="collab__q">
             <span class="collab__label">Email</span>
-            <span class="collab__hint">So we can reply to your request</span>
             <input class="collab__input" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required>
           </label>
           <label class="collab__q">
@@ -229,7 +228,7 @@
   <script src="js/partner.js?v=2"></script>
   <script src="js/nav.js"></script>
   <script src="js/scroll-nav.js?v=84" defer></script>
-  <script src="js/collab.js" defer></script>
+  <script src="js/collab.js?v=2" defer></script>
   <script src="js/chat.js?v=4" defer></script>
   <script src="js/clicks.js" defer></script>
   <script src="js/go.js" defer></script>

@@ -58,7 +58,7 @@
 
   function checkStep(i) {
     if (i === 0) {
-      if (!f.username.value.trim()) { showError(t('Please fill in all the fields.'), f.username); return false; }
+      if (!f.creator.value.trim()) { showError(t('Please fill in all the fields.'), f.creator); return false; }
       if (!checked('platforms').length) {
         const g = document.getElementById('collabPlatforms');
         g.classList.add('is-invalid');
@@ -102,6 +102,17 @@
     if (e.key === 'Enter' && current === 0 && e.target.tagName === 'INPUT') { e.preventDefault(); if (checkStep(0)) go(1); }
   });
 
+  // The message box grows with the text (browsers without CSS field-sizing)
+  const msg = f.message;
+  if (!(window.CSS && CSS.supports('field-sizing', 'content'))) {
+    msg.addEventListener('input', () => {
+      const y = scrollY;
+      msg.style.height = 'auto';
+      msg.style.height = msg.scrollHeight + msg.offsetHeight - msg.clientHeight + 'px';
+      if (scrollY !== y) scrollTo({ top: y, behavior: 'instant' });
+    });
+  }
+
   const btn = form.querySelector('button[type=submit]');
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -122,7 +133,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          username: f.username.value, platforms: checked('platforms'),
+          username: f.creator.value, platforms: checked('platforms'),
           links: Object.fromEntries(checked('platforms').map(p => [p, f['link_' + p].value])), views: checked('views')[0],
           email: f.email.value, country: countryName(f.country.value, 'en'),
           message: f.message.value, website: f.website.value, consent: f.consent.checked,
