@@ -7826,3 +7826,12 @@ html.vt-on .card-style img { transition: none; }
 .reviews-page .reviews__cta--mid { padding: 28px 24px 30px; border: 1px solid #EBEBEB; border-radius: 16px; background: #F7F7F7; }
 @media (max-width: 768px) { .reviews-page .reviews__cta--mid { padding: 22px 20px 24px; } }
 .reviews__cta--mid .reviews__cta-sub { margin: -2px 0 0; font-size: 14.5px; line-height: 1.5; color: rgba(29, 29, 29, 0.65); text-wrap: balance; }   /* same grey line as .home-cta__sub, under the button: « Plus… » follows its 500€ (user 2026-12-31) */
+
+/* /faq opens like the FAQ at the end of Men / Women (js/faq-page.js, user 2026-12-31): no height transition; the frame's lines are a
+   layer above the questions, taller than the list and cut by its clip-path, so its bottom can slide without a new layout */
+#faq .faq__list.has-frame .faq-item__a, #faq .faq__list.has-frame .faq-item.is-open .faq-item__a { transition: none; opacity: 1; }
+#faq .faq__list.has-frame .faq-item.is-open .faq-item__a { max-height: none; }
+#faq .faq__list.has-frame { position: relative; overflow: visible; padding: 1px; border: 0; clip-path: inset(0 0 0 0 round 12px); }
+#faq .faq__list.has-frame::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 24px; z-index: 3; pointer-events: none; border: 1px solid #E5E5E5; border-bottom: 0; border-radius: 12px 12px 0 0; -webkit-mask: linear-gradient(#000 12px, transparent 12px); mask: linear-gradient(#000 12px, transparent 12px); }
+#faq .faq__frame { position: absolute; left: 0; right: 0; bottom: 0; height: calc(100% + 2000px); z-index: 2; pointer-events: none; border: 1px solid #E5E5E5; border-top: 0; border-radius: 0 0 12px 12px; -webkit-mask: none; }
+#faq .faq__list.has-frame .faq-item { position: relative; background: #fff; }

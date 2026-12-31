@@ -354,6 +354,7 @@ window.I18N_DICT = {
  "\"The QC photos before shipping are a nice touch, gives you confidence before it even arrives. PSG kit is exactly what I wanted. Can't complain for the price honestly.\"": "« Les photos QC avant l'envoi, c'est un vrai plus, ça rassure avant même de recevoir le colis. Le maillot du PSG est exactement ce que je voulais. Franchement, rien à redire pour le prix. »",
  "\"8 jerseys, everything arrived perfect. The Discord community is actually helpful if you have questions. No issues with customs, smooth from start to finish.\"": "« 8 maillots, tout est arrivé nickel. La communauté Discord est vraiment utile si tu as des questions. Aucun souci avec la douane, tout s'est bien passé du début à la fin. »",
  "Plus 1 free item and −30% on shipping": "Avec en plus 1 article offert et −30 % sur l'envoi",
+ "Join the Discord": "Rejoindre le Discord",
  "Ready to join them?": "Prêt à les rejoindre ?",
  "See how it works": "Voir comment ça marche",
  "Close": "Fermer",
