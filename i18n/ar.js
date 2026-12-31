@@ -469,7 +469,7 @@ window.I18N_DICT = {
  "Please tick the box to send your request.": "ضع علامة في المربع لإرسال طلبك.",
  "Request sent | Lovio": "تم إرسال الطلب | Lovio",
  "Interested in working with us? Get paid to create.": "<strong>هل تريد العمل معنا؟</strong> احصل على أجر مقابل صناعة المحتوى.",
- "Lovio (loviofind.com) lists products available on Lovegobuy and links to them. We don't sell, make or ship any products. We only ask for your username and email if you send a collab request.": "يعرض Lovio (loviofind.com) منتجات متوفرة على Lovegobuy ويحيل إليها. نحن لا نبيع أي منتج ولا نصنعه ولا نشحنه. ولا نطلب اسم المستخدم وبريدك الإلكتروني إلا إذا أرسلت طلب تعاون.",
+ "Lovio (loviofind.com) lists products available on Lovegobuy and links to them. We don't sell, make or ship any products.": "يعرض Lovio (loviofind.com) منتجات متوفرة على Lovegobuy ويحيل إليها. نحن لا نبيع أي منتج ولا نصنعه ولا نشحنه.",
  "Collab requests: if you fill in the form on the Collab page, your username, email, platforms, profile link, average views, country and message are saved in a Google Sheet so we can reply to you.": "<strong>طلبات التعاون:</strong> إذا ملأت النموذج في صفحة Collab، يتم حفظ اسم المستخدم وبريدك الإلكتروني ومنصاتك ورابط حسابك ومتوسط مشاهداتك وبلدك ورسالتك في جدول Google Sheets حتى نتمكن من الرد عليك.",
  "Over the last 30 days": "خلال آخر 30 يومًا",
  "So we can reply to your request": "لكي نرد عليك بخصوص طلبك",

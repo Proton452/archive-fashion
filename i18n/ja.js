@@ -463,7 +463,7 @@ window.I18N_DICT = {
  "Please tick the box to send your request.": "申し込みを送信するにはチェックを入れてください。",
  "Request sent | Lovio": "送信しました | Lovio",
  "Interested in working with us? Get paid to create.": "<strong>一緒にお仕事しませんか？</strong>コンテンツを作って報酬を受け取ろう。",
- "Lovio (loviofind.com) lists products available on Lovegobuy and links to them. We don't sell, make or ship any products. We only ask for your username and email if you send a collab request.": "Lovio（loviofind.com）は Lovegobuy で購入できる商品を掲載し、リンクしています。商品の販売・製造・発送は行っていません。ユーザー名とメールアドレスをお聞きするのは、コラボに申し込む場合だけです。",
+ "Lovio (loviofind.com) lists products available on Lovegobuy and links to them. We don't sell, make or ship any products.": "Lovio（loviofind.com）は Lovegobuy で購入できる商品を掲載し、リンクしています。商品の販売・製造・発送は行っていません。",
  "Collab requests: if you fill in the form on the Collab page, your username, email, platforms, profile link, average views, country and message are saved in a Google Sheet so we can reply to you.": "<strong>コラボの申し込み：</strong>コラボページのフォームに入力すると、ユーザー名、メールアドレス、プラットフォーム、プロフィールのリンク、平均再生数、国、メッセージが、返信のために Google スプレッドシートに保存されます。",
  "Over the last 30 days": "直近30日間",
  "So we can reply to your request": "申し込みへの返信に使います",

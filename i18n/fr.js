@@ -466,7 +466,7 @@ window.I18N_DICT = {
  "Please tick the box to send your request.": "Coche la case pour envoyer ta demande.",
  "Request sent | Lovio": "Demande envoyée | Lovio",
  "Interested in working with us? Get paid to create.": "<strong>Envie de collaborer avec nous ?</strong> Crée du contenu, on te rémunère.",
- "Lovio (loviofind.com) lists products available on Lovegobuy and links to them. We don't sell, make or ship any products. We only ask for your username and email if you send a collab request.": "Lovio (loviofind.com) répertorie des produits disponibles sur Lovegobuy et renvoie vers eux. Nous ne vendons, ne fabriquons et n'expédions aucun produit. Nous demandons ton pseudo et ton e-mail seulement si tu envoies une demande de collab.",
+ "Lovio (loviofind.com) lists products available on Lovegobuy and links to them. We don't sell, make or ship any products.": "Lovio (loviofind.com) répertorie des produits disponibles sur Lovegobuy et renvoie vers eux. Nous ne vendons, ne fabriquons et n'expédions aucun produit.",
  "Collab requests: if you fill in the form on the Collab page, your username, email, platforms, profile link, average views, country and message are saved in a Google Sheet so we can reply to you.": "<strong>Demandes de collab :</strong> si tu remplis le formulaire de la page Collab, ton pseudo, ton e-mail, tes plateformes, le lien de ton profil, tes vues moyennes, ton pays et ton message sont enregistrés dans un Google Sheet pour qu'on puisse te répondre.",
  "Over the last 30 days": "Sur les 30 derniers jours",
  "So we can reply to your request": "Pour te répondre au sujet de ta demande",
