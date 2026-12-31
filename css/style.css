@@ -7854,8 +7854,8 @@ html.vt-on .card-style img { transition: none; }
 #faq .faq-item__a { position: relative; }
 #faq .faq__soft { position: absolute; left: 0; right: 0; bottom: -6px; height: 78px; pointer-events: none; background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 85%); }   /* soft edge while an answer with buttons opens (js/faq-page.js); 6px past the edge, or a thin line of the button shows under it */
 
-/* ─── /how-to-order (user 2026-12-31): 7 short steps, the video on the right follows the scroll; red button in the grey box right
-   after step 7, reviews last. Phones: video under the title, nothing there until it exists ─── */
+/* ─── /how-to-order (user 2026-12-31): 7 short steps, the video on the right follows the scroll; red button in the grey box under
+   the video (phones: after step 7), reviews last. Phones: video under the title, nothing there until it exists ─── */
 .guide-page .how-to-order { padding-top: 20px; padding-bottom: 0; }
 .guide-page .tl-step:last-child { padding-bottom: 0; }
 .guide-page .tl-step__desc strong { font-weight: 600; color: var(--text); }
@@ -7863,21 +7863,22 @@ html.vt-on .card-style img { transition: none; }
 .guide-page .track-box__form { max-width: 320px; }
 .guide-page .track-box__input { height: 38px; padding-block: 0; box-sizing: border-box; }
 .guide-page .track-box__form .track-box__btn { height: 38px; min-height: 0; padding: 0 16px; font-size: 13.5px; }
-.guide-end { max-width: calc(1320px + 2 * var(--pad-x)); margin: 64px auto 0; padding: 0 var(--pad-x); box-sizing: border-box; }
-.guide-cta { display: flex; flex-direction: column; align-items: center; padding: 34px 24px; border: 1px solid #EBEBEB; border-radius: 16px; background: #F7F7F7; text-align: center; }
+.guide-cta { display: flex; flex-direction: column; align-items: center; padding: 24px; border: 1px solid #EBEBEB; border-radius: 12px; background: #F7F7F7; text-align: center; }
+.guide-cta .guide-title { font-size: 21px; }
 .guide-title { margin: 0; font-size: clamp(22px, 2.4vw, 28px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: var(--text); text-wrap: balance; }
-.guide-cta .btn { margin: 18px 0 14px; justify-content: center; }
+.guide-cta .btn { margin: 14px 0 12px; justify-content: center; }
 .guide-cta__sub { margin: 0; font-size: 14.5px; line-height: 1.5; color: rgba(29, 29, 29, 0.65); text-wrap: balance; }
-.guide-cta__faq { margin-top: 8px; font-size: 14px; color: var(--text); text-decoration: underline; text-decoration-color: rgba(29, 29, 29, 0.3); text-underline-offset: 3px; }
+.guide-cta__faq { margin-top: 6px; font-size: 14px; color: var(--text); text-decoration: underline; text-decoration-color: rgba(29, 29, 29, 0.3); text-underline-offset: 3px; }
 .guide-page .reviews-strip { margin: 56px auto 48px; }
 .guide-page .reviews-strip__head { margin-bottom: 16px; }
 @media (max-width: 900px) {
-  .guide-page .order-aside { order: -1; }
-  .guide-page .order-aside:has(.video-placeholder) { display: none; }
+  .guide-page .order-aside { display: contents; }
+  .guide-page .how-to-order__video { order: -1; }
+  .guide-page .how-to-order__video:has(.video-placeholder) { display: none; }
+  .guide-cta { order: 1; }
   .guide-page .track-box__form { max-width: none; }
   .guide-page .track-box__input, .guide-page .track-box__form .track-box__btn { height: 42px; }
   .guide-page .track-box__input { font-size: 16px; }
-  .guide-end { margin-top: 44px; }
   .guide-cta { padding: 26px 18px; }
   .guide-page .reviews-strip { margin: 44px auto 36px; }
 }
@@ -7886,3 +7887,4 @@ html.vt-on .card-style img { transition: none; }
 .guide-page .reviews-strip__head { position: relative; max-width: calc(1320px + 2 * var(--pad-x)); margin-inline: auto; box-sizing: border-box; }
 @media (min-width: 768.02px) { .guide-page .reviews-strip__head .home-end__more { position: absolute; right: var(--pad-x); bottom: 4px; } [dir="rtl"] .guide-page .reviews-strip__head .home-end__more { right: auto; left: var(--pad-x); } }
 @media (max-width: 768px) { .guide-page .reviews-strip__head { flex-direction: column; gap: 6px; } }
+@media (min-width: 900.02px) and (max-height: 739px) { .guide-page .order-aside { position: static; } }   /* video + box taller than the window: no sticky, the button would be cut */
