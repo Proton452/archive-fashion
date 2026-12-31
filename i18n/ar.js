@@ -498,7 +498,7 @@ window.I18N_DICT = {
  "For an order in progress, contact Lovegobuy support instead: we don't have access to your order": "بخصوص طلب قيد التنفيذ، تواصل بالأحرى مع دعم Lovegobuy: لا يمكننا الوصول إلى طلبك",
  "Emails you send us: if you write to contact@loviofind.com, we keep your address and your message so we can reply to you.": "<strong>الرسائل التي ترسلها إلينا:</strong> إذا راسلتنا على <a class=\"mail-link\" href=\"mailto:contact@loviofind.com\">contact@loviofind.com</a>، نحتفظ بعنوانك ورسالتك حتى نتمكن من الرد عليك.",
  "Emails you send us: up to 12 months after our last exchange, then deleted.": "<strong>الرسائل التي ترسلها إلينا:</strong> حتى 12 شهرًا بعد آخر تواصل بيننا، ثم تُحذف.",
- "Newsletter: if you sign up with your email, it is saved with our email service (systeme.io) to send you our promos and shipping coupons. You can unsubscribe at any time with the link in each email.": "<strong>النشرة البريدية:</strong> إذا اشتركت ببريدك الإلكتروني، يُحفظ لدى خدمة البريد لدينا (systeme.io) لنرسل لك عروضنا وقسائم الشحن. يمكنك إلغاء الاشتراك في أي وقت عبر الرابط الموجود في كل رسالة.",
- "systeme.io: newsletter": "<strong>systeme.io</strong>: النشرة البريدية",
+ "Newsletter: if you sign up with your email, it is saved with our email service (Systeme.io) to send you our promos and shipping coupons. You can unsubscribe at any time with the link in each email.": "<strong>النشرة البريدية:</strong> إذا اشتركت ببريدك الإلكتروني، يُحفظ لدى خدمة البريد لدينا (Systeme.io) لنرسل لك عروضنا وقسائم الشحن. يمكنك إلغاء الاشتراك في أي وقت عبر الرابط الموجود في كل رسالة.",
+ "Systeme.io: newsletter": "<strong>Systeme.io</strong>: النشرة البريدية",
  "Sending…": "جارٍ الإرسال…",
 };

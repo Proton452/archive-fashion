@@ -493,7 +493,7 @@ window.I18N_DICT = {
  "For an order in progress, contact Lovegobuy support instead: we don't have access to your order": "Voor een lopende bestelling kun je beter contact opnemen met de support van Lovegobuy: wij hebben geen toegang tot je bestelling",
  "Emails you send us: if you write to contact@loviofind.com, we keep your address and your message so we can reply to you.": "<strong>E-mails die je ons stuurt:</strong> als je naar <a class=\"mail-link\" href=\"mailto:contact@loviofind.com\">contact@loviofind.com</a> schrijft, bewaren we je adres en je bericht zodat we je kunnen antwoorden.",
  "Emails you send us: up to 12 months after our last exchange, then deleted.": "<strong>E-mails die je ons stuurt:</strong> tot 12 maanden na ons laatste contact, daarna verwijderd.",
- "Newsletter: if you sign up with your email, it is saved with our email service (systeme.io) to send you our promos and shipping coupons. You can unsubscribe at any time with the link in each email.": "<strong>Nieuwsbrief:</strong> als je je aanmeldt met je e-mail, wordt die bij onze e-maildienst (systeme.io) opgeslagen om je onze aanbiedingen en verzendcoupons te sturen. Je kunt je altijd afmelden via de link in elke e-mail.",
- "systeme.io: newsletter": "<strong>systeme.io</strong>: nieuwsbrief",
+ "Newsletter: if you sign up with your email, it is saved with our email service (Systeme.io) to send you our promos and shipping coupons. You can unsubscribe at any time with the link in each email.": "<strong>Nieuwsbrief:</strong> als je je aanmeldt met je e-mail, wordt die bij onze e-maildienst (Systeme.io) opgeslagen om je onze aanbiedingen en verzendcoupons te sturen. Je kunt je altijd afmelden via de link in elke e-mail.",
+ "Systeme.io: newsletter": "<strong>Systeme.io</strong>: nieuwsbrief",
  "Sending…": "Bezig met verzenden…",
 };
