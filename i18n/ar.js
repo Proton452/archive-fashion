@@ -376,7 +376,7 @@ window.I18N_DICT = {
  "Lovegobuy uses a triangular commerce system: parcels go through strategic points to limit the customs risk": "يستخدم Lovegobuy نظام تجارة ثلاثية: تمر الطرود عبر نقاط استراتيجية لتقليل خطر الجمارك",
  "If your parcel is seized and you took the shipping insurance, you are reimbursed": "إذا حُجز طردك وكنت قد اخترت تأمين الشحن، يُعاد إليك المبلغ",
  "For any issue, contact Lovegobuy support on their website": "لأي مشكلة، تواصل مع دعم Lovegobuy على موقعهم",
- "When you receive it: film yourself opening the parcel. If there's a problem, send the video and photos to Lovegobuy support to request a refund": "عند الاستلام: صوّر فتح الطرد بالفيديو. إذا كانت هناك مشكلة، أرسل الفيديو والصور إلى دعم Lovegobuy لطلب استرداد المبلغ",
+ "When you receive it: film yourself opening the parcel. If an item has a problem, send the video and photos to Lovegobuy support to request a refund for that item": "عند الاستلام: صوّر فتح الطرد بالفيديو. إذا كانت هناك مشكلة في إحدى القطع، أرسل الفيديو والصور إلى دعم Lovegobuy لطلب استرداد ثمن تلك القطعة",
  "At the warehouse: check the real photos. If the item is wrong or damaged, you can send it back and get a refund": "في المستودع: تحقق من الصور الحقيقية. إذا كانت القطعة خاطئة أو تالفة، يمكنك إرجاعها واسترداد أموالك",
  "Ask the Lovio assistant at any time, with the chat button at the bottom of the page": "اسأل مساعد Lovio في أي وقت عبر زر الدردشة أسفل الصفحة",
  "Join our Discord: hundreds of members share their experience": "انضم إلى Discord الخاص بنا: مئات الأعضاء يشاركون تجاربهم",

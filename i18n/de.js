@@ -373,7 +373,7 @@ window.I18N_DICT = {
  "Lovegobuy uses a triangular commerce system: parcels go through strategic points to limit the customs risk": "Lovegobuy nutzt ein Dreieckshandelssystem: Pakete laufen über strategische Punkte, um das Zollrisiko zu verringern",
  "If your parcel is seized and you took the shipping insurance, you are reimbursed": "Wird dein Paket beschlagnahmt und du hast die Versandversicherung, bekommst du dein Geld zurück",
  "For any issue, contact Lovegobuy support on their website": "Bei Problemen wende dich an den Lovegobuy-Support auf deren Website",
- "When you receive it: film yourself opening the parcel. If there's a problem, send the video and photos to Lovegobuy support to request a refund": "Nach Erhalt: Filme das Öffnen des Pakets. Gibt es ein Problem, schick das Video und Fotos an den Lovegobuy-Support, um eine Erstattung zu verlangen",
+ "When you receive it: film yourself opening the parcel. If an item has a problem, send the video and photos to Lovegobuy support to request a refund for that item": "Nach Erhalt: Filme das Öffnen des Pakets. Hat ein Artikel ein Problem, schick das Video und Fotos an den Lovegobuy-Support, um die Erstattung dieses Artikels zu verlangen",
  "At the warehouse: check the real photos. If the item is wrong or damaged, you can send it back and get a refund": "Im Lager: Prüfe die echten Fotos. Ist der Artikel falsch oder beschädigt, kannst du ihn zurückgeben und bekommst dein Geld zurück",
  "Ask the Lovio assistant at any time, with the chat button at the bottom of the page": "Frag jederzeit den Lovio-Assistenten, über den Chat-Button unten auf der Seite",
  "Join our Discord: hundreds of members share their experience": "Komm auf unseren Discord: Hunderte Mitglieder teilen ihre Erfahrungen",

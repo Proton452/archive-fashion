@@ -370,7 +370,7 @@ window.I18N_DICT = {
  "Lovegobuy uses a triangular commerce system: parcels go through strategic points to limit the customs risk": "Lovegobuyは三国間貿易の仕組みを使い、荷物を戦略的な経由地を通して送ることで税関のリスクを抑えています",
  "If your parcel is seized and you took the shipping insurance, you are reimbursed": "荷物が差し押さえられても、配送保険に入っていれば返金されます",
  "For any issue, contact Lovegobuy support on their website": "問題があれば、Lovegobuyのサイトからサポートに連絡してください",
- "When you receive it: film yourself opening the parcel. If there's a problem, send the video and photos to Lovegobuy support to request a refund": "受け取り時：荷物を開ける様子を動画で撮影しましょう。問題があれば、動画と写真をLovegobuyのサポートに送って返金を依頼してください",
+ "When you receive it: film yourself opening the parcel. If an item has a problem, send the video and photos to Lovegobuy support to request a refund for that item": "受け取り時：荷物を開ける様子を動画で撮影しましょう。商品に問題があれば、動画と写真をLovegobuyのサポートに送って、その商品の返金を依頼してください",
  "At the warehouse: check the real photos. If the item is wrong or damaged, you can send it back and get a refund": "倉庫では：実物写真を確認しましょう。商品が違う、または破損している場合は、返送して返金を受けられます",
  "Ask the Lovio assistant at any time, with the chat button at the bottom of the page": "ページ下のチャットボタンから、いつでもLovioアシスタントに質問できます",
  "Join our Discord: hundreds of members share their experience": "Discordに参加しましょう。何百人ものメンバーが体験を共有しています",
