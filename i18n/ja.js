@@ -440,6 +440,7 @@ window.I18N_DICT = {
  "We do our best to keep prices, photos and links up to date, but they can change on Lovegobuy. Products, orders and deliveries are the responsibility of Lovegobuy and its sellers.": "価格・写真・リンクは常に最新の状態に保つよう努めていますが、Lovegobuy 側で変わることがあります。商品、注文、配送は Lovegobuy とその販売者の責任となります。",
  "9. Brands and intellectual property": "9. ブランドと知的財産",
  "Brand names belong to their owners and are only used to describe the products. Product photos belong to their respective owners. Lovio is not affiliated with any brand listed on the site.": "ブランド名はそれぞれの所有者に帰属し、商品の説明のためにのみ使用しています。商品写真はそれぞれの権利者に帰属します。Lovio はサイトに掲載されているどのブランドとも提携していません。",
+ "Lovio does not check whether products are authentic. Some may not be officially licensed: buying or importing them may be prohibited, and the parcel may be seized. Each buyer should check the rules before ordering.": "Lovioは商品が正規品かどうかを確認していません。正式なライセンスを受けていない商品が含まれる場合があり、その購入や輸入が禁止されていたり、荷物が差し押さえられたりすることがあります。購入者は注文前に各自で規則をご確認ください。",
  "10. Changes": "10. 変更",
  "We may update these terms at any time. Changes apply as soon as they are published on this page.": "本規約はいつでも変更されることがあります。変更はこのページに掲載された時点で適用されます。",
  "See the styles": "スタイルを見る",

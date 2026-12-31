@@ -446,6 +446,7 @@ window.I18N_DICT = {
  "We do our best to keep prices, photos and links up to date, but they can change on Lovegobuy. Products, orders and deliveries are the responsibility of Lovegobuy and its sellers.": "نبذل قصارى جهدنا لتحديث الأسعار والصور والروابط، لكنها قد تتغير على Lovegobuy. المنتجات والطلبات والتوصيل من مسؤولية Lovegobuy وبائعيها.",
  "9. Brands and intellectual property": "9. العلامات التجارية والملكية الفكرية",
  "Brand names belong to their owners and are only used to describe the products. Product photos belong to their respective owners. Lovio is not affiliated with any brand listed on the site.": "أسماء العلامات التجارية ملك لأصحابها وتُستخدم فقط لوصف المنتجات. صور المنتجات ملك لأصحابها. Lovio غير تابع لأي علامة تجارية معروضة على الموقع.",
+ "Lovio does not check whether products are authentic. Some may not be officially licensed: buying or importing them may be prohibited, and the parcel may be seized. Each buyer should check the rules before ordering.": "لا يتحقق Lovio من أصالة المنتجات. قد لا يكون بعضها حاصلاً على ترخيص رسمي: قد يكون شراؤها أو استيرادها محظورًا، وقد تتم مصادرة الطرد. على كل مشترٍ الاطلاع على القواعد قبل الطلب.",
  "10. Changes": "10. التغييرات",
  "We may update these terms at any time. Changes apply as soon as they are published on this page.": "يمكننا تحديث هذه الشروط في أي وقت. تسري التغييرات فور نشرها على هذه الصفحة.",
  "See the styles": "عرض الموديلات",
