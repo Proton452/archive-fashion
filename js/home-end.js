@@ -91,7 +91,7 @@
   const faq = document.querySelector('.home-faq');
   if (!faq) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const EASE = 'cubic-bezier(0.4, 0, 0.2, 1)', MS = 280;
+  const EASE = 'cubic-bezier(0.4, 0, 0.2, 1)', MS = 200;
   const movers = () => [...faq.querySelectorAll('.faq-item'), document.querySelector('.collab-strip'), document.querySelector('footer.footer')].filter(Boolean);
   let before = null, wasOpen = null;
   faq.addEventListener('click', e => {
