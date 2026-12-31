@@ -139,7 +139,7 @@
   }
 
   // Euro amounts inside a text, shown in the visitor's currency (user 2026-12-31): <li data-eur="10">Around 10€/kg…
-  // data-cny = the exact price in yuan when there is one (that text already gives the yuan, so it stays as is in CNY).
+  // data-cny = the exact price in yuan when there is one (that text already gives the yuan, so it stays as is in CNY; data-cny-show: it does not, show them).
   // The original text is kept: it must be back before the page is translated again
   const amountText = new Map();   // text node → its text with euros
   function undoAmounts() {
@@ -152,7 +152,7 @@
     if (!cur || cur === 'EUR') return;
     document.querySelectorAll('[data-eur]').forEach(el => {
       const eur = el.dataset.eur, cny = el.dataset.cny;
-      if (cny && cur === 'CNY') return;
+      if (cny && cur === 'CNY' && !el.hasAttribute('data-cny-show')) return;
       let amount = Prices.formatAbout(cny ? +cny : eur / Prices.RATES.EUR, cur);
       if (html.dir === 'rtl') amount = '\u2068' + amount + '\u2069';   // keeps « $11 » in order inside Arabic
       const find = new RegExp('€\\s?' + eur + '(?!\\d)|\\b' + eur + '\\s?€');
