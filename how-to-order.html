@@ -49,9 +49,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="/assets/lovio-mark-132.png" as="image" fetchpriority="high">   <!-- logo heart ready before the page shows (it was missing for ~0.1 s on Men <-> Women) -->
-  <link rel="stylesheet" href="css/style.css?v=298">
+  <link rel="stylesheet" href="css/style.css?v=299">
   <script src="js/prices.js?v=5"></script>
-  <script>window.I18N_V = 171;   /* bump with every change to i18n/*.js, or Safari keeps the old translations */</script>
+  <script>window.I18N_V = 172;   /* bump with every change to i18n/*.js, or Safari keeps the old translations */</script>
   <script>window.FAQ_IN_PROFILE = true; window.NAV_HIDE_ALL = true; window.NAMES_PLUS = true;   /* new design (v1 Grok, 2026-12-28): FAQ in the profile menu */</script>
   <script src="js/i18n.js?v=90"></script>
   <script src="/js/analytics.js" async></script>
@@ -104,20 +104,12 @@
     <a href="https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED" target="_blank" rel="noopener noreferrer" class="nav__mobile-cta"><span>Get 500€ in shipping coupons</span></a>
   </div>
 
-  <main>
+  <main class="guide-page">
 
     <div class="page-hero">
       <h1 class="page-hero__title">Your first order in 7&nbsp;simple steps</h1>
+      <p class="page-hero__sub"><a class="hero__tp-badge" href="https://www.trustpilot.com/review/lovegobuy.com" target="_blank" rel="noopener noreferrer" data-trustpilot><span class="hero__tp-stars">★★★★<span class="hero__tp-half">★</span></span><strong class="hero__tp-score">4.3</strong><span class="hero__tp-count">from 750+ reviews on Trustpilot</span></a></p>
     </div>
-
-    <!-- Real reviews moving slowly, text only (data/reviews.json, js/reviews.js) -->
-    <section class="reviews-strip" aria-label="Customer reviews">
-      <div class="reviews-strip__head">
-        <p class="page-hero__sub"><a class="hero__tp-badge" href="https://www.trustpilot.com/review/lovegobuy.com" target="_blank" rel="noopener noreferrer" data-trustpilot><span class="hero__tp-stars">★★★★<span class="hero__tp-half">★</span></span><strong class="hero__tp-score">4.3</strong><span class="hero__tp-count">from 750+ reviews on Trustpilot</span></a></p>
-        <a href="/reviews" class="reviews-strip__all"><span>See all reviews</span><svg class="btn-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-      <div class="rstrip" id="reviewsStrip"></div>
-    </section>
 
     <!-- STEPS -->
     <section class="how-to-order" id="how-to-order">
@@ -132,7 +124,7 @@
                 <h2 class="tl-step__title">Create your Lovegobuy account</h2>
                 <span class="tl-step__tag">2 min</span>
               </div>
-              <p class="tl-step__desc">Sign up for free via the button below to unlock 500€ in shipping coupons. Without this button, you won't get the bonus.</p>
+              <p class="tl-step__desc">Sign up for free with this button to unlock <strong>500€ in shipping coupons</strong>. The bonus only works with this button.</p>
               <a href="https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED" target="_blank" rel="noopener noreferrer" class="btn btn--primary tl-step__btn"><span>Create account</span></a>
             </div>
           </li>
@@ -141,7 +133,7 @@
             <span class="tl-step__num">2</span>
             <div class="tl-step__body">
               <h2 class="tl-step__title">Find your item on Lovio</h2>
-              <p class="tl-step__desc">Browse the catalog, search for a brand or filter by category until you find what you want.</p>
+              <p class="tl-step__desc">Search for a brand or browse the categories.</p>
             </div>
           </li>
 
@@ -149,7 +141,7 @@
             <span class="tl-step__num">3</span>
             <div class="tl-step__body">
               <h2 class="tl-step__title">Add it to your cart on Lovegobuy</h2>
-              <p class="tl-step__desc">Click the item and you'll land on its Lovegobuy page. Choose your size, colour and quantity, then add it to your cart.</p>
+              <p class="tl-step__desc">Click the item, then choose your size, colour and quantity.</p>
               <p class="tl-step__tip tl-step__tip--touch">Ordering from the app? Log in with <a href="https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED" target="_blank" rel="noopener noreferrer" class="tl-step__link">your account from step 1</a>, then paste the item link there.</p>
             </div>
           </li>
@@ -161,7 +153,7 @@
                 <h2 class="tl-step__title">Pay for your item</h2>
                 <span class="tl-step__tag">2–5 days</span>
               </div>
-              <p class="tl-step__desc">For now, you only pay for the item. The seller sends it to the Lovegobuy warehouse, usually in 2 to 5 days. Customisation (name, number, patch) adds 1 to 2 weeks.</p>
+              <p class="tl-step__desc">For now, you only pay for the item. It goes to the Lovegobuy warehouse. Customisation (name, number) adds 1 to 2 weeks.</p>
             </div>
           </li>
 
@@ -169,7 +161,7 @@
             <span class="tl-step__num">5</span>
             <div class="tl-step__body">
               <h2 class="tl-step__title">Check the photos of your item</h2>
-              <p class="tl-step__desc">At the warehouse, Lovegobuy takes real photos of your item. If you don't like it or there's a defect, you can get a refund before paying for shipping.</p>
+              <p class="tl-step__desc">Lovegobuy takes real photos of it at the warehouse. If you don't like it, you can get a refund before paying for shipping.</p>
             </div>
           </li>
           <li class="tl-step">
@@ -179,7 +171,7 @@
                 <h2 class="tl-step__title">Pay for shipping</h2>
                 <span class="tl-step__tag">~10 days</span>
               </div>
-              <p class="tl-step__desc">Choose your shipping line and <strong>always tick the "Rehearsal" option</strong> (trial parcel, about 2€): Lovegobuy reweighs your parcel and the price usually drops a lot. Then apply your coupons. Allow about 10 days depending on the line. You can add Lovegobuy's parcel insurance as an option.</p>
+              <p class="tl-step__desc"><strong>Always tick "Rehearsal"</strong> (trial parcel, about 2€): the price usually drops a lot. Then apply your coupons.</p>
             </div>
           </li>
 
@@ -187,7 +179,7 @@
             <span class="tl-step__num">7</span>
             <div class="tl-step__body">
               <h2 class="tl-step__title">Track your delivery</h2>
-              <p class="tl-step__desc">Paste your tracking number below to follow your package with <a href="https://www.17track.net/" target="_blank" rel="noopener noreferrer" class="tl-step__link">17track</a>, every step of the way to your door.</p>
+              <p class="tl-step__desc">Paste your tracking number to follow your parcel with <a href="https://www.17track.net/" target="_blank" rel="noopener noreferrer" class="tl-step__link">17track</a>.</p>
               <div class="track-box">
                 <form class="track-box__form" id="trackForm" novalidate>
                   <label class="visually-hidden" for="trackInput">Tracking number</label>
@@ -220,14 +212,28 @@
             </div>
           </div>
 
-          <div class="order-aside__ctas">
-            <a href="https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED" target="_blank" rel="noopener noreferrer" class="btn btn--primary"><span>Get 500€ in shipping coupons</span></a>
-            <a href="/faq" class="btn btn--ghost">Still have questions? Read the FAQ</a>
-          </div>
-
         </aside>
 
       </div>
+    </section>
+
+    <!-- One red button at the end of the guide, reviews last (user 2026-12-31) -->
+    <div class="guide-end">
+      <div class="guide-cta">
+        <h2 class="guide-title">Ready to place your first order?</h2>
+        <a href="https://www.lovegobuy.com/login/signup/?invite_code=500EUROSOFFERED" target="_blank" rel="noopener noreferrer" class="btn btn--primary home-cta__btn"><span>Get 500€ in shipping coupons</span></a>
+        <p class="guide-cta__sub">Plus 1 free item and −30% on shipping</p>
+        <a href="/faq" class="guide-cta__faq">Still have questions? Read the FAQ</a>
+      </div>
+    </div>
+
+    <!-- Real reviews moving slowly, text only (data/reviews.json, js/reviews.js) -->
+    <section class="reviews-strip" aria-label="Customer reviews">
+      <div class="reviews-strip__head">
+        <h2 class="guide-title">They've already ordered</h2>
+        <a href="/reviews" class="reviews-strip__all"><span>See all reviews</span><svg class="btn-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="rstrip" id="reviewsStrip"></div>
     </section>
 
   </main>

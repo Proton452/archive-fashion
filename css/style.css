@@ -7853,3 +7853,32 @@ html.vt-on .card-style img { transition: none; }
 @media (prefers-reduced-motion: no-preference) { .home-faq .faq-item__icon, #faq .faq-item__icon { transition-duration: 0.2s; } }   /* same pace as the answers (js/faq-page.js, js/home-end.js; user 2026-12-31) */
 #faq .faq-item__a { position: relative; }
 #faq .faq__soft { position: absolute; left: 0; right: 0; bottom: -6px; height: 78px; pointer-events: none; background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 85%); }   /* soft edge while an answer with buttons opens (js/faq-page.js); 6px past the edge, or a thin line of the button shows under it */
+
+/* ─── /how-to-order (user 2026-12-31): 7 short steps, the video on the right follows the scroll; red button in the grey box right
+   after step 7, reviews last. Phones: video under the title, nothing there until it exists ─── */
+.guide-page .how-to-order { padding-top: 20px; padding-bottom: 0; }
+.guide-page .tl-step:last-child { padding-bottom: 0; }
+.guide-page .tl-step__desc strong { font-weight: 600; color: var(--text); }
+.guide-page .order-aside { top: 122px; }
+.guide-page .track-box__form { max-width: 320px; }
+.guide-page .track-box__input { height: 38px; padding-block: 0; box-sizing: border-box; }
+.guide-page .track-box__form .track-box__btn { height: 38px; min-height: 0; padding: 0 16px; font-size: 13.5px; }
+.guide-end { max-width: calc(1320px + 2 * var(--pad-x)); margin: 64px auto 0; padding: 0 var(--pad-x); box-sizing: border-box; }
+.guide-cta { display: flex; flex-direction: column; align-items: center; padding: 34px 24px; border: 1px solid #EBEBEB; border-radius: 16px; background: #F7F7F7; text-align: center; }
+.guide-title { margin: 0; font-size: clamp(22px, 2.4vw, 28px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: var(--text); text-wrap: balance; }
+.guide-cta .btn { margin: 18px 0 14px; justify-content: center; }
+.guide-cta__sub { margin: 0; font-size: 14.5px; line-height: 1.5; color: rgba(29, 29, 29, 0.65); text-wrap: balance; }
+.guide-cta__faq { margin-top: 8px; font-size: 14px; color: var(--text); text-decoration: underline; text-decoration-color: rgba(29, 29, 29, 0.3); text-underline-offset: 3px; }
+.guide-page .reviews-strip { margin: 56px auto 48px; }
+.guide-page .reviews-strip__head { margin-bottom: 16px; }
+@media (max-width: 900px) {
+  .guide-page .order-aside { order: -1; }
+  .guide-page .order-aside:has(.video-placeholder) { display: none; }
+  .guide-page .track-box__form { max-width: none; }
+  .guide-page .track-box__input, .guide-page .track-box__form .track-box__btn { height: 42px; }
+  .guide-page .track-box__input { font-size: 16px; }
+  .guide-end { margin-top: 44px; }
+  .guide-cta { padding: 26px 18px; }
+  .guide-page .reviews-strip { margin: 44px auto 36px; }
+}
+@media (max-width: 600px) { .guide-cta .btn { width: 100%; } }
