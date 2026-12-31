@@ -376,7 +376,7 @@ window.I18N_DICT = {
  "Ask the Lovio assistant at any time, with the chat button at the bottom of the page": "페이지 아래 채팅 버튼으로 언제든지 Lovio 어시스턴트에게 물어보세요",
  "Join our Discord: hundreds of members share their experience": "Discord에 참여하세요. 수백 명의 회원이 경험을 나눠요",
  "Lovio is a selection of items picked from thousands of listings. You find your piece here, then order it on Lovegobuy with the direct link.": "Lovio는 수천 개의 상품 중에서 골라 모은 셀렉션이에요. 여기서 마음에 드는 상품을 찾고, 바로 가기 링크로 Lovegobuy에서 주문하세요.",
- "Lovegobuy is a Chinese purchasing agent: it buys your items from the sellers, shows you real photos, then ships them to you. It's a 100% legal service, rated 4.3 stars on Trustpilot and used by tens of thousands of people.": "Lovegobuy는 중국 구매 대행 서비스예요. 판매자에게서 상품을 사고, 실제 사진을 보여 준 다음, 집으로 보내 줘요. 100% 합법적인 서비스이고, Trustpilot 평점은 별 4.3개이며 수만 명이 이용해요.",
+ "Lovegobuy is a Chinese purchasing agent: it buys your items from the sellers, shows you real photos, then ships them to you. It's a 100% legal service, rated 4.3 stars on Trustpilot and used by hundreds of thousands of people.": "Lovegobuy는 중국 구매 대행 서비스예요. 판매자에게서 상품을 사고, 실제 사진을 보여 준 다음, 집으로 보내 줘요. 100% 합법적인 서비스이고, Trustpilot 평점은 별 4.3개이며 수십만 명이 이용해요.",
  "Ready to join them?": "함께해 볼까요?",
  "See how it works": "이용 방법 보기",
  "Close": "닫기",

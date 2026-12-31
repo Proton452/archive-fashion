@@ -379,7 +379,7 @@ window.I18N_DICT = {
  "Ask the Lovio assistant at any time, with the chat button at the bottom of the page": "Demande à l'assistant Lovio à tout moment, avec le bouton du chat en bas de la page",
  "Join our Discord: hundreds of members share their experience": "Rejoins notre Discord : des centaines de membres partagent leur expérience",
  "Lovio is a selection of items picked from thousands of listings. You find your piece here, then order it on Lovegobuy with the direct link.": "Lovio est une sélection d'articles choisis parmi des milliers d'annonces. Tu trouves ta pièce ici, puis tu la commandes sur Lovegobuy avec le lien direct.",
- "Lovegobuy is a Chinese purchasing agent: it buys your items from the sellers, shows you real photos, then ships them to you. It's a 100% legal service, rated 4.3 stars on Trustpilot and used by tens of thousands of people.": "Lovegobuy est un agent d'achat chinois : il achète tes articles aux vendeurs, te montre de vraies photos, puis te les expédie. C'est un service 100 % légal, noté 4,3 étoiles sur Trustpilot et utilisé par des dizaines de milliers de personnes.",
+ "Lovegobuy is a Chinese purchasing agent: it buys your items from the sellers, shows you real photos, then ships them to you. It's a 100% legal service, rated 4.3 stars on Trustpilot and used by hundreds of thousands of people.": "Lovegobuy est un agent d'achat chinois : il achète tes articles aux vendeurs, te montre de vraies photos, puis te les expédie. C'est un service 100 % légal, noté 4,3 étoiles sur Trustpilot et utilisé par des centaines de milliers de personnes.",
  "Ready to join them?": "Prêt à les rejoindre ?",
  "See how it works": "Voir comment ça marche",
  "Close": "Fermer",

@@ -382,7 +382,7 @@ window.I18N_DICT = {
  "Ask the Lovio assistant at any time, with the chat button at the bottom of the page": "اسأل مساعد Lovio في أي وقت عبر زر الدردشة أسفل الصفحة",
  "Join our Discord: hundreds of members share their experience": "انضم إلى Discord الخاص بنا: مئات الأعضاء يشاركون تجاربهم",
  "Lovio is a selection of items picked from thousands of listings. You find your piece here, then order it on Lovegobuy with the direct link.": "Lovio هو مجموعة قطع مختارة من بين آلاف الإعلانات. تجد قطعتك هنا، ثم تطلبها على Lovegobuy عبر الرابط المباشر.",
- "Lovegobuy is a Chinese purchasing agent: it buys your items from the sellers, shows you real photos, then ships them to you. It's a 100% legal service, rated 4.3 stars on Trustpilot and used by tens of thousands of people.": "Lovegobuy وكيل شراء صيني: يشتري قطعك من البائعين، ويعرض لك صورًا حقيقية، ثم يشحنها إليك. وهو خدمة قانونية 100%، بتقييم 4.3 نجوم على Trustpilot، ويستخدمها عشرات الآلاف من الأشخاص.",
+ "Lovegobuy is a Chinese purchasing agent: it buys your items from the sellers, shows you real photos, then ships them to you. It's a 100% legal service, rated 4.3 stars on Trustpilot and used by hundreds of thousands of people.": "Lovegobuy وكيل شراء صيني: يشتري قطعك من البائعين، ويعرض لك صورًا حقيقية، ثم يشحنها إليك. وهو خدمة قانونية 100%، بتقييم 4.3 نجوم على Trustpilot، ويستخدمها مئات الآلاف من الأشخاص.",
  "Ready to join them?": "مستعد للانضمام إليهم؟",
  "See how it works": "شاهد كيف يعمل",
  "Close": "إغلاق",
