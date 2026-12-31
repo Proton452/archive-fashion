@@ -378,7 +378,6 @@ window.I18N_DICT = {
  "At the warehouse: check the real photos. If the item is wrong or damaged, you can send it back and get a refund": "Im Lager: Prüfe die echten Fotos. Ist der Artikel falsch oder beschädigt, kannst du ihn zurückgeben und bekommst dein Geld zurück",
  "Ask the Lovio assistant at any time, with the chat button at the bottom of the page": "Frag jederzeit den Lovio-Assistenten, über den Chat-Button unten auf der Seite",
  "Join our Discord: hundreds of members share their experience": "Komm auf unseren Discord: Hunderte Mitglieder teilen ihre Erfahrungen",
- "Our team helps you at every step": "Unser Team hilft dir bei jedem Schritt",
  "Lovio is a selection of items picked from thousands of listings. You find your piece here, then order it on Lovegobuy with the direct link.": "Lovio ist eine Auswahl von Artikeln aus Tausenden Angeboten. Du findest dein Teil hier und bestellst es dann über den direkten Link auf Lovegobuy.",
  "Lovegobuy is a Chinese purchasing agent: it buys your items from the sellers, shows you real photos, then ships them to you. It's 100% legal and used by millions of people.": "Lovegobuy ist ein chinesischer Einkaufsagent: Er kauft deine Artikel bei den Verkäufern, zeigt dir echte Fotos und schickt sie dir dann zu. Das ist 100 % legal und wird von Millionen Menschen genutzt.",
  "Ready to join them?": "Bereit, dabei zu sein?",

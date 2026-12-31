@@ -381,7 +381,6 @@ window.I18N_DICT = {
  "At the warehouse: check the real photos. If the item is wrong or damaged, you can send it back and get a refund": "في المستودع: تحقق من الصور الحقيقية. إذا كانت القطعة خاطئة أو تالفة، يمكنك إرجاعها واسترداد أموالك",
  "Ask the Lovio assistant at any time, with the chat button at the bottom of the page": "اسأل مساعد Lovio في أي وقت عبر زر الدردشة أسفل الصفحة",
  "Join our Discord: hundreds of members share their experience": "انضم إلى Discord الخاص بنا: مئات الأعضاء يشاركون تجاربهم",
- "Our team helps you at every step": "فريقنا يساعدك في كل خطوة",
  "Lovio is a selection of items picked from thousands of listings. You find your piece here, then order it on Lovegobuy with the direct link.": "Lovio هو مجموعة قطع مختارة من بين آلاف الإعلانات. تجد قطعتك هنا، ثم تطلبها على Lovegobuy عبر الرابط المباشر.",
  "Lovegobuy is a Chinese purchasing agent: it buys your items from the sellers, shows you real photos, then ships them to you. It's 100% legal and used by millions of people.": "Lovegobuy وكيل شراء صيني: يشتري قطعك من البائعين، ويعرض لك صورًا حقيقية، ثم يشحنها إليك. وهو قانوني 100% ويستخدمه ملايين الأشخاص.",
  "Ready to join them?": "مستعد للانضمام إليهم؟",
