@@ -342,7 +342,7 @@ window.I18N_DICT = {
  "Plus 1 free item and −30% on shipping": "상품 1개 무료와 배송비 30% 할인까지",
  "Yes, the quality is good: items come straight from Chinese manufacturers, at factory price": "네, 품질이 좋아요. 상품은 중국 제조사에서 공장 가격으로 바로 와요",
  "We only feature sellers with strong ratings": "평점이 높은 판매자만 소개해요",
- "Most items are not official licensed products, but they are well made, and you see real photos before shipping": "대부분 공식 라이선스 상품은 아니지만, 잘 만들어졌고 발송 전에 실제 사진을 볼 수 있어요",
+ "Most items are not official licensed products, but they are well made and look exactly as pictured": "대부분 공식 라이선스 상품은 아니지만, 잘 만들어졌고 사진과 똑같아요",
  "Some sellers also carry authentic items, it depends on the listing": "정품을 파는 판매자도 있어요. 상품 페이지마다 달라요",
  "Sellers remove them so they don't get banned from the marketplace, it's standard practice": "마켓플레이스에서 차단되지 않으려고 판매자가 사진에서 지워요. 흔한 일이에요",
  "On the item you receive, the logo is there as expected": "받는 상품에는 로고가 제대로 있어요",

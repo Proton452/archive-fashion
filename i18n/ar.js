@@ -348,7 +348,7 @@ window.I18N_DICT = {
  "Join the Discord": "انضم إلى Discord",
  "Yes, the quality is good: items come straight from Chinese manufacturers, at factory price": "نعم، الجودة جيدة: تأتي المنتجات مباشرة من مصنّعين صينيين وبسعر المصنع",
  "We only feature sellers with strong ratings": "نعرض فقط البائعين ذوي التقييمات العالية",
- "Most items are not official licensed products, but they are well made, and you see real photos before shipping": "معظمها ليست منتجات مرخّصة رسميًا، لكنها متقنة الصنع، وترى صورًا حقيقية قبل الشحن",
+ "Most items are not official licensed products, but they are well made and look exactly as pictured": "معظمها ليست منتجات مرخّصة رسميًا، لكنها متقنة الصنع ومطابقة تمامًا للصور",
  "Some sellers also carry authentic items, it depends on the listing": "بعض البائعين لديهم أيضًا منتجات أصلية، حسب الإعلان",
  "Sellers remove them so they don't get banned from the marketplace, it's standard practice": "يزيلها البائعون حتى لا يُحظروا من المتجر، وهذا أمر شائع",
  "On the item you receive, the logo is there as expected": "على القطعة التي تستلمها، يكون الشعار موجودًا",

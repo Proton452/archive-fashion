@@ -343,7 +343,7 @@ window.I18N_DICT = {
  "Join the Discord": "Word lid van de Discord",
  "Yes, the quality is good: items come straight from Chinese manufacturers, at factory price": "Ja, de kwaliteit is goed: de artikelen komen rechtstreeks van Chinese fabrikanten, tegen fabrieksprijs",
  "We only feature sellers with strong ratings": "We tonen alleen verkopers met zeer goede beoordelingen",
- "Most items are not official licensed products, but they are well made, and you see real photos before shipping": "De meeste zijn geen officieel gelicentieerde producten, maar ze zijn goed gemaakt en je ziet echte foto's vóór verzending",
+ "Most items are not official licensed products, but they are well made and look exactly as pictured": "De meeste zijn geen officieel gelicentieerde producten, maar ze zijn goed gemaakt en precies zoals op de foto's",
  "Some sellers also carry authentic items, it depends on the listing": "Sommige verkopers hebben ook authentieke artikelen, dat hangt af van de advertentie",
  "Sellers remove them so they don't get banned from the marketplace, it's standard practice": "Verkopers halen ze weg om niet van de marktplaats te worden verbannen, dat is heel gebruikelijk",
  "On the item you receive, the logo is there as expected": "Op het artikel dat je ontvangt, staat het logo er gewoon op",

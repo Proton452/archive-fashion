@@ -345,7 +345,7 @@ window.I18N_DICT = {
  "Join the Discord": "Discord beitreten",
  "Yes, the quality is good: items come straight from Chinese manufacturers, at factory price": "Ja, die Qualität ist gut: Die Artikel kommen direkt von chinesischen Herstellern, zum Fabrikpreis",
  "We only feature sellers with strong ratings": "Wir zeigen nur Verkäufer mit sehr guten Bewertungen",
- "Most items are not official licensed products, but they are well made, and you see real photos before shipping": "Die meisten sind keine offiziell lizenzierten Produkte, aber gut verarbeitet, und du siehst echte Fotos vor dem Versand",
+ "Most items are not official licensed products, but they are well made and look exactly as pictured": "Die meisten sind keine offiziell lizenzierten Produkte, aber gut verarbeitet und genau wie auf den Fotos",
  "Some sellers also carry authentic items, it depends on the listing": "Manche Verkäufer haben auch Originalartikel, das hängt vom Angebot ab",
  "Sellers remove them so they don't get banned from the marketplace, it's standard practice": "Verkäufer entfernen sie, um nicht vom Marktplatz gesperrt zu werden, das ist üblich",
  "On the item you receive, the logo is there as expected": "Auf dem Artikel, den du bekommst, ist das Logo da",

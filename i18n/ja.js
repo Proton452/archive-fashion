@@ -342,7 +342,7 @@ window.I18N_DICT = {
  "Plus 1 free item and −30% on shipping": "さらにアイテム1点無料、送料30%オフ",
  "Yes, the quality is good: items come straight from Chinese manufacturers, at factory price": "はい、品質は良好です。商品は中国のメーカーから工場価格で直接届きます",
  "We only feature sellers with strong ratings": "評価の高い販売者だけを紹介しています",
- "Most items are not official licensed products, but they are well made, and you see real photos before shipping": "ほとんどは公式ライセンス商品ではありませんが、作りはしっかりしていて、発送前に実物の写真を確認できます",
+ "Most items are not official licensed products, but they are well made and look exactly as pictured": "ほとんどは公式ライセンス商品ではありませんが、作りはしっかりしていて写真どおりです",
  "Some sellers also carry authentic items, it depends on the listing": "正規品を扱う販売者もいます（出品によります）",
  "Sellers remove them so they don't get banned from the marketplace, it's standard practice": "マーケットプレイスから排除されないよう、販売者が写真からロゴを消しています。よくあることです",
  "On the item you receive, the logo is there as expected": "届く商品には、きちんとロゴが付いています",
