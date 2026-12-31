@@ -248,7 +248,7 @@ window.I18N_DICT = {
  "What is the 500€ bonus and how do I use it?": "C'est quoi le bonus de 500€ et comment l'utiliser ?",
  "How does sizing work?": "Comment choisir sa taille ?",
  "Asian to European size conversion": "Conversion des tailles asiatiques en tailles européennes",
- "How do I add a name, number or patch to a jersey?": "Comment ajouter un nom, un numéro ou un patch sur un maillot ?",
+ "How do I add a name, number or patch to a jersey?": "Comment ajouter un flocage sur un maillot ?",
  "How do I find other items not listed on the site?": "Comment trouver d'autres articles qui ne sont pas sur le site ?",
  "How much does shipping cost?": "Combien coûte la livraison ?",
  "How can I pay less for shipping?": "Comment payer moins cher la livraison ?",
