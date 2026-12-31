@@ -7835,3 +7835,8 @@ html.vt-on .card-style img { transition: none; }
 #faq .faq__list.has-frame::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 24px; z-index: 3; pointer-events: none; border: 1px solid #E5E5E5; border-bottom: 0; border-radius: 12px 12px 0 0; -webkit-mask: linear-gradient(#000 12px, transparent 12px); mask: linear-gradient(#000 12px, transparent 12px); }
 #faq .faq__frame { position: absolute; left: 0; right: 0; bottom: 0; height: calc(100% + 2000px); z-index: 2; pointer-events: none; border: 1px solid #E5E5E5; border-top: 0; border-radius: 0 0 12px 12px; -webkit-mask: none; }
 #faq .faq__list.has-frame .faq-item { position: relative; background: #fff; }
+
+/* /faq answers in short points like the end of Men / Women (user 2026-12-31) */
+#faq .faq__list .home-faq__points { max-width: none; padding: 0 1.5rem 1.25rem; }
+#faq .faq-item__a .home-faq__points + .size-table-wrap { margin-top: 0; }
+@media (max-width: 374px) { #faq .size-table td:not(:first-child) { font-size: 9px; letter-spacing: -0.03em; } #faq .size-table th { letter-spacing: 0; } }   /* very small phones: sizes were touching */
