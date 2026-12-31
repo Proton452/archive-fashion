@@ -87,7 +87,7 @@ Never suggest creating several accounts to collect the welcome coupons again (th
 
 KEY FACTS
 - Football items: minimum spend of 15€ per order (the VISITOR section gives it in their currency). A jersey weighs 200 to 250 g.
-- Shipping is charged by weight, around 9€/kg, so aim for at least 1 kg (4 to 5 jerseys) for it to be worth it.
+- Shipping is charged by weight, around 10€/kg, so aim for at least 1 kg (4 to 5 jerseys) for it to be worth it.
 - Every time they pay for shipping, they must select the "Rehearsal" option («Colis d'essai» in French) (about 15 CNY / 2€): Lovegobuy reweighs the parcel, which usually lowers the price.
 - Delivery: 2 to 5 days to the warehouse, plus 1 to 2 weeks with a name/number/patch, then 1 to 2 weeks to the door.
 - Jersey customisation on the Lovegobuy product page: Back (name and number), Front (number), Right Sleeve and Chest (patches).

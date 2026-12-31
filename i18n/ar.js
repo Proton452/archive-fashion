@@ -366,7 +366,7 @@ window.I18N_DICT = {
  "On the Lovegobuy homepage, tap the camera icon to search by image": "في الصفحة الرئيسية لـ Lovegobuy، اضغط على أيقونة الكاميرا للبحث بالصورة",
  "Upload a photo of what you're looking for": "ارفع صورة لما تبحث عنه",
  "The closest items show up first": "تظهر القطع الأقرب أولًا",
- "Around 9€/kg, charged by weight": "حوالي 9€/كغ، يُحسب حسب الوزن",
+ "Around 10€/kg, charged by weight": "حوالي 10€/كغ، يُحسب حسب الوزن",
  "For example, a jersey weighs around 200 to 250g": "على سبيل المثال، يزن قميص كرة القدم حوالي 200 إلى 250 غرامًا",
  "Group several items to reach at least 1kg, otherwise shipping works out expensive": "اجمع عدة قطع للوصول إلى 1 كغ على الأقل، وإلا سيكون الشحن مكلفًا",
  "When paying for shipping, tick the “Rehearsal” option (trial parcel) before confirming": "عند دفع الشحن، اختر خيار «Rehearsal» (طرد تجريبي) قبل التأكيد",

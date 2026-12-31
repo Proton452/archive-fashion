@@ -360,7 +360,7 @@ window.I18N_DICT = {
  "On the Lovegobuy homepage, tap the camera icon to search by image": "Lovegobuyのトップページで、カメラのアイコンをタップすると画像で検索できます",
  "Upload a photo of what you're looking for": "探している商品の写真をアップロードします",
  "The closest items show up first": "近い商品から順に表示されます",
- "Around 9€/kg, charged by weight": "約9€/kg、重さで計算されます",
+ "Around 10€/kg, charged by weight": "約10€/kg、重さで計算されます",
  "For example, a jersey weighs around 200 to 250g": "例えば、ユニフォーム1枚は約200〜250gです",
  "Group several items to reach at least 1kg, otherwise shipping works out expensive": "複数の商品をまとめて1kg以上にしましょう。少ないと送料が割高になります",
  "When paying for shipping, tick the “Rehearsal” option (trial parcel) before confirming": "送料を支払うとき、確定前に「Rehearsal」（試し梱包）を選びます",
