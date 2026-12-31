@@ -7882,3 +7882,7 @@ html.vt-on .card-style img { transition: none; }
   .guide-page .reviews-strip { margin: 44px auto 36px; }
 }
 @media (max-width: 600px) { .guide-cta .btn { width: 100%; } }
+/* « See all reviews » of the guide: like at the end of Men / Women. The rating under the title stays « 4.3 from 750+ reviews » with 5 stars (home's version tried, refused; user 2027-01-01) */
+.guide-page .reviews-strip__head { position: relative; max-width: calc(1320px + 2 * var(--pad-x)); margin-inline: auto; box-sizing: border-box; }
+@media (min-width: 768.02px) { .guide-page .reviews-strip__head .home-end__more { position: absolute; right: var(--pad-x); bottom: 4px; } [dir="rtl"] .guide-page .reviews-strip__head .home-end__more { right: auto; left: var(--pad-x); } }
+@media (max-width: 768px) { .guide-page .reviews-strip__head { flex-direction: column; gap: 6px; } }

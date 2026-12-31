@@ -49,7 +49,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" href="/assets/lovio-mark-132.png" as="image" fetchpriority="high">   <!-- logo heart ready before the page shows (it was missing for ~0.1 s on Men <-> Women) -->
-  <link rel="stylesheet" href="css/style.css?v=301">
+  <link rel="stylesheet" href="css/style.css?v=302">
   <script src="js/prices.js?v=5"></script>
   <script>window.I18N_V = 172;   /* bump with every change to i18n/*.js, or Safari keeps the old translations */</script>
   <script>window.FAQ_IN_PROFILE = true; window.NAV_HIDE_ALL = true; window.NAMES_PLUS = true;   /* new design (v1 Grok, 2026-12-28): FAQ in the profile menu */</script>
@@ -231,7 +231,7 @@
     <section class="reviews-strip" aria-label="Customer reviews">
       <div class="reviews-strip__head">
         <h2 class="guide-title">They've already ordered</h2>
-        <a href="/reviews" class="reviews-strip__all"><span>See all reviews</span><svg class="btn-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="home-end__more" href="/reviews">See all reviews <span aria-hidden="true">→</span></a>
       </div>
       <div class="rstrip" id="reviewsStrip"></div>
     </section>
