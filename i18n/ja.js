@@ -15,7 +15,7 @@ window.I18N_DICT = {
  "Click the item, then choose your size, colour and quantity.": "アイテムをクリックして、サイズ・カラー・数量を選びましょう。",
  "For now, you only pay for the item. It goes to the Lovegobuy warehouse. Customisation (name, number) adds 1 to 2 weeks.": "この時点で支払うのは商品代金だけです。商品は Lovegobuy の倉庫へ送られます。カスタマイズ（名前・番号）は1〜2週間ほど追加でかかります。",
  "Lovegobuy takes real photos of it at the warehouse. If you don't like it, you can get a refund before paying for shipping.": "倉庫で Lovegobuy が実物写真を撮影します。気に入らない場合は、送料を払う前に返金を受けられます。",
- "We recommend DHL or the Lovegobuy lines. Always tick \"Rehearsal\" (trial parcel, about 2€): Lovegobuy reweighs your parcel and the price drops. Then apply your coupons.": "おすすめは <strong>DHL または Lovegobuy の配送ルート</strong>です。<strong>必ず「Rehearsal（お試し梱包）」にチェック</strong>を入れてください（約2€）。Lovegobuy が荷物を計量し直し、送料が下がります。そのあとクーポンを適用しましょう。",
+ "We recommend DHL or the Lovegobuy lines. Always tick \"Rehearsal\" (trial parcel, about 2€): Lovegobuy reweighs your parcel and the price drops. Then apply your coupons.": "おすすめは DHL または Lovegobuy の配送ルートです。<strong>必ず「Rehearsal（お試し梱包）」にチェック</strong>を入れてください（約2€）。Lovegobuy が荷物を計量し直し、送料が下がります。そのあとクーポンを適用しましょう。",
  "Paste your tracking number to follow your parcel with 17track.": "追跡番号を貼り付けると、<a href=\"https://www.17track.net/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"tl-step__link\">17track</a> で荷物を追跡できます。",
  "They've already ordered": "注文した人の声",
  "Check the photos of your item": "アイテムの写真を確認",
