@@ -368,7 +368,7 @@ window.I18N_DICT = {
  "For example, a jersey weighs around 200 to 250g": "例えば、ユニフォーム1枚は約200〜250gです",
  "Group several items to reach at least 1kg, otherwise shipping works out expensive": "複数の商品をまとめて1kg以上にしましょう。少ないと送料が割高になります",
  "2 to 5 days to reach the Lovegobuy warehouse": "Lovegobuyの倉庫まで2〜5日",
- "Jersey with a name, number or patch: 1 to 2 weeks more": "名前・番号・ワッペン付きのユニフォーム：さらに1〜2週間",
+ "Jersey with a name, number or patch: 1 to 2 weeks instead": "名前・番号・ワッペン付きのユニフォーム：合わせて1〜2週間",
  "From the warehouse to your home: another 1 to 2 weeks": "倉庫からご自宅まで：さらに1〜2週間",
  "The total depends on the seller and the shipping method": "合計日数は販売者と配送方法によって変わります",
  "Lovegobuy uses a triangular commerce system: parcels go through strategic points to limit the customs risk": "Lovegobuyは三国間貿易の仕組みを使い、荷物を戦略的な経由地を通して送ることで税関のリスクを抑えています",

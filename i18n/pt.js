@@ -389,7 +389,7 @@ window.I18N_DICT = {
  "For example, a jersey weighs around 200 to 250g": "Por exemplo, uma camisola de futebol pesa cerca de 200 a 250 g",
  "Group several items to reach at least 1kg, otherwise shipping works out expensive": "Junta vários artigos para chegar a pelo menos 1 kg, senão o envio fica caro",
  "2 to 5 days to reach the Lovegobuy warehouse": "2 a 5 dias para chegar ao armazém da Lovegobuy",
- "Jersey with a name, number or patch: 1 to 2 weeks more": "Camisola de futebol com nome, número ou emblema: mais 1 a 2 semanas",
+ "Jersey with a name, number or patch: 1 to 2 weeks instead": "Camisola de futebol com nome, número ou emblema: antes 1 a 2 semanas",
  "From the warehouse to your home: another 1 to 2 weeks": "Do armazém até tua casa: mais 1 a 2 semanas",
  "The total depends on the seller and the shipping method": "O total depende do vendedor e do método de envio",
  "Lovegobuy uses a triangular commerce system: parcels go through strategic points to limit the customs risk": "A Lovegobuy usa um sistema de comércio triangular: as encomendas passam por pontos estratégicos para reduzir o risco na alfândega",

@@ -368,7 +368,7 @@ window.I18N_DICT = {
  "For example, a jersey weighs around 200 to 250g": "예를 들어 유니폼 한 벌은 약 200~250g이에요",
  "Group several items to reach at least 1kg, otherwise shipping works out expensive": "여러 상품을 모아 1kg 이상으로 맞추세요. 그렇지 않으면 배송비가 비싸져요",
  "2 to 5 days to reach the Lovegobuy warehouse": "Lovegobuy 창고까지 2~5일",
- "Jersey with a name, number or patch: 1 to 2 weeks more": "이름, 번호, 패치를 넣은 유니폼: 1~2주 더",
+ "Jersey with a name, number or patch: 1 to 2 weeks instead": "이름, 번호, 패치를 넣은 유니폼: 총 1~2주",
  "From the warehouse to your home: another 1 to 2 weeks": "창고에서 집까지: 다시 1~2주",
  "The total depends on the seller and the shipping method": "전체 기간은 판매자와 배송 방법에 따라 달라요",
  "Lovegobuy uses a triangular commerce system: parcels go through strategic points to limit the customs risk": "Lovegobuy는 삼각 무역 방식을 사용해요. 소포를 전략적인 경유지를 거쳐 보내 통관 위험을 줄여요",

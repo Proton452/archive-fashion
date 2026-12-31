@@ -369,7 +369,7 @@ window.I18N_DICT = {
  "For example, a jersey weighs around 200 to 250g": "Een voetbalshirt weegt bijvoorbeeld ongeveer 200 tot 250 g",
  "Group several items to reach at least 1kg, otherwise shipping works out expensive": "Combineer meerdere artikelen om op minstens 1 kg te komen, anders valt de verzending duur uit",
  "2 to 5 days to reach the Lovegobuy warehouse": "2 tot 5 dagen tot het magazijn van Lovegobuy",
- "Jersey with a name, number or patch: 1 to 2 weeks more": "Voetbalshirt met naam, nummer of badge: 1 tot 2 weken extra",
+ "Jersey with a name, number or patch: 1 to 2 weeks instead": "Voetbalshirt met naam, nummer of badge: eerder 1 tot 2 weken",
  "From the warehouse to your home: another 1 to 2 weeks": "Van het magazijn naar jouw huis: nog eens 1 tot 2 weken",
  "The total depends on the seller and the shipping method": "De totale tijd hangt af van de verkoper en de verzendmethode",
  "Lovegobuy uses a triangular commerce system: parcels go through strategic points to limit the customs risk": "Lovegobuy gebruikt een systeem van driehoekshandel: pakketten lopen via strategische punten om het douanerisico te beperken",
