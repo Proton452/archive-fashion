@@ -138,8 +138,38 @@
     kids.forEach(k => translateNode(k, dict));
   }
 
+  // Euro amounts inside a text, shown in the visitor's currency (user 2026-12-31): <li data-eur="10">Around 10€/kg…
+  // data-cny = the exact price in yuan when there is one (that text already gives the yuan, so it stays as is in CNY).
+  // The original text is kept: it must be back before the page is translated again
+  const amountText = new Map();   // text node → its text with euros
+  function undoAmounts() {
+    amountText.forEach((text, node) => { node.data = text; });
+    amountText.clear();
+  }
+  function showAmounts() {
+    undoAmounts();
+    const cur = window.Prices && Prices.current();
+    if (!cur || cur === 'EUR') return;
+    document.querySelectorAll('[data-eur]').forEach(el => {
+      const eur = el.dataset.eur, cny = el.dataset.cny;
+      if (cny && cur === 'CNY') return;
+      let amount = Prices.formatAbout(cny ? +cny : eur / Prices.RATES.EUR, cur);
+      if (html.dir === 'rtl') amount = '\u2068' + amount + '\u2069';   // keeps « $11 » in order inside Arabic
+      const find = new RegExp('€\\s?' + eur + '(?!\\d)|\\b' + eur + '\\s?€');
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const n = walker.currentNode;
+        if (!find.test(n.data)) continue;
+        amountText.set(n, n.data);
+        n.data = n.data.replace(find, () => amount);
+        break;
+      }
+    });
+  }
+
   // Back to the English page, before applying another language
   function restorePage() {
+    undoAmounts();
     originalHTML.forEach((h, el) => { el.innerHTML = h; });
     originalText.forEach((text, node) => { node.data = text; });
     originalAttr.forEach((attrs, el) => Object.keys(attrs).forEach(a => el.setAttribute(a, attrs[a])));
@@ -240,6 +270,7 @@
     window.I18N_DICT = dict;
     setDocLang();
     translatePage();
+    showAmounts();
     localizeLinks();
     try { localStorage.setItem(STORE_KEY, code); } catch (e) {}
     if (typeof gtag === 'function') gtag('event', 'change_language', { language: code });
@@ -252,6 +283,7 @@
     if (!window.Prices || !Prices.RATES[code] || code === Prices.current()) return;
     await pickerClosed();
     Prices.set(code);
+    showAmounts();
     if (typeof gtag === 'function') gtag('event', 'change_currency', { currency: code });
     updateButton();
     announce('currency');
@@ -465,6 +497,7 @@
     // Footer "© <year> Lovegobuy": the current year (the HTML's is only a fallback)
     document.querySelectorAll('.footer__year').forEach(y => { y.textContent = new Date().getFullYear(); });
     translatePage();
+    showAmounts();
     localizeLinks();
     buildPicker();
     document.querySelectorAll('a[data-trustpilot]').forEach(a => a.addEventListener('click', () => {

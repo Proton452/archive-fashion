@@ -92,6 +92,12 @@
     return withSymbol(Math.ceil(eur / RATES.EUR * RATES[cur] - 1e-6), cur);
   }
 
+  // An approximate amount in a text ("around 10€/kg"): nearest unit, never cut before its symbol
+  function formatAbout(cny, cur) {
+    cur = cur || current();
+    return withSymbol(Math.round(cny * RATES[cur]), cur).replace(' ', '\u00a0');
+  }
+
   // Price text from the Google Sheet ("4€", "4,50 €", "$5", "¥30") → CNY
   function parseToCny(str) {
     if (!str) return null;
@@ -102,7 +108,7 @@
     return val / RATES[cur];
   }
 
-  const api = { RATES, CURRENCIES, DEFAULT, FOOTBALL_MIN_EUR, current, detect, set, fromCny, toCny, format, formatMinimum, parseToCny };
+  const api = { RATES, CURRENCIES, DEFAULT, FOOTBALL_MIN_EUR, current, detect, set, fromCny, toCny, format, formatMinimum, formatAbout, parseToCny };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Prices = api;
 })(typeof window !== 'undefined' ? window : globalThis);
