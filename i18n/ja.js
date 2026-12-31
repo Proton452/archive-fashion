@@ -10,7 +10,7 @@ window.I18N_DICT = {
  "Your order in 3 steps": "3ステップで注文",
  "Trustpilot · 750+ reviews": "Trustpilot · 750件以上のレビュー",
  "Your first order in 7 simple steps": "かんたん7ステップで初めての注文",
- "Sign up for free through Lovio: you get 500€ in shipping coupons. If you sign up directly on Lovegobuy, you don't get the bonus.": "Lovio 経由で無料登録すると、<strong>500€分の配送クーポン</strong>がもらえます。Lovegobuy で直接登録した場合、特典はつきません。",
+ "Sign up for free through Lovio: you get 500€ in shipping coupons. If you sign up directly on Lovegobuy, you don't get the bonus.": "Lovio 経由で無料登録すると、<strong>500€分の送料クーポン</strong>がもらえます。Lovegobuy で直接登録した場合、ボーナスはつきません。",
  "Search for a brand or browse the categories.": "ブランドで検索するか、カテゴリーから探しましょう。",
  "Click the item, then choose your size, colour and quantity.": "アイテムをクリックして、サイズ・カラー・数量を選びましょう。",
  "For now, you only pay for the item. It goes to the Lovegobuy warehouse. For a customised football jersey (name, number), allow 1 to 2 weeks instead.": "この時点で支払うのは商品代金だけです。商品は Lovegobuy の倉庫へ送られます。名前・番号入りのサッカーユニフォームの場合は、合わせて1〜2週間ほどかかります。",

@@ -10,7 +10,7 @@ window.I18N_DICT = {
  "Your order in 3 steps": "طلبك في 3 خطوات",
  "Trustpilot · 750+ reviews": "Trustpilot · أكثر من 750 تقييمًا",
  "Your first order in 7 simple steps": "طلبك الأول في 7 خطوات بسيطة",
- "Sign up for free through Lovio: you get 500€ in shipping coupons. If you sign up directly on Lovegobuy, you don't get the bonus.": "سجّل مجانًا عبر Lovio: تحصل على <strong>كوبونات شحن بقيمة 500 €</strong>. إذا سجّلت مباشرة على Lovegobuy، فلن تحصل على المكافأة.",
+ "Sign up for free through Lovio: you get 500€ in shipping coupons. If you sign up directly on Lovegobuy, you don't get the bonus.": "سجّل مجانًا عبر Lovio: تحصل على <strong>قسائم شحن بقيمة 500 €</strong>. إذا سجّلت مباشرة على Lovegobuy، فلن تحصل على المكافأة.",
  "Search for a brand or browse the categories.": "ابحث عن ماركة أو تصفّح الفئات.",
  "Click the item, then choose your size, colour and quantity.": "اضغط على المنتج، ثم اختر المقاس واللون والكمية.",
  "For now, you only pay for the item. It goes to the Lovegobuy warehouse. For a customised football jersey (name, number), allow 1 to 2 weeks instead.": "في الوقت الحالي تدفع ثمن المنتج فقط. يُرسل إلى مستودع Lovegobuy. أما قميص كرة القدم المطبوع (اسم، رقم) فيستغرق من أسبوع إلى أسبوعين.",
