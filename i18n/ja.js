@@ -13,7 +13,7 @@ window.I18N_DICT = {
  "Sign up for free with this button to unlock 500€ in shipping coupons. The bonus only works with this button.": "このボタンから無料で登録すると、<strong>500€の送料クーポン</strong>を受け取れます。ボーナスはこのボタンからの登録限定です。",
  "Search for a brand or browse the categories.": "ブランドで検索するか、カテゴリーから探しましょう。",
  "Click the item, then choose your size, colour and quantity.": "アイテムをクリックして、サイズ・カラー・数量を選びましょう。",
- "For now, you only pay for the item. It goes to the Lovegobuy warehouse. Customising a football jersey (name, number) adds 1 to 2 weeks.": "この時点で支払うのは商品代金だけです。商品は Lovegobuy の倉庫へ送られます。サッカーユニフォームに名前・番号を入れる場合は、さらに1〜2週間ほどかかります。",
+ "For now, you only pay for the item. It goes to the Lovegobuy warehouse. For a customised football jersey (name, number), allow 1 to 2 weeks instead.": "この時点で支払うのは商品代金だけです。商品は Lovegobuy の倉庫へ送られます。名前・番号入りのサッカーユニフォームの場合は、合わせて1〜2週間ほどかかります。",
  "Lovegobuy takes real photos of it at the warehouse. If you don't like it, you can get a refund before paying for shipping.": "倉庫で Lovegobuy が実物写真を撮影します。気に入らない場合は、送料を払う前に返金を受けられます。",
  "Choose your shipping line, preferably DHL or a Lovegobuy line. Always tick \"Rehearsal\" (trial parcel, 15 CNY, about 2€): Lovegobuy reweighs your parcel and the price drops. Then apply your coupons.": "配送ルートを選びましょう。DHL または Lovegobuy のルートがおすすめです。<strong>必ず「Rehearsal（お試し梱包）」にチェック</strong>を入れてください（15 CNY、約2€）。Lovegobuy が荷物を計量し直し、送料が下がります。そのあとクーポンを適用しましょう。",
  "Paste your tracking number to follow your parcel with 17track.": "追跡番号を貼り付けると、<a href=\"https://www.17track.net/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"tl-step__link\">17track</a> で荷物を追跡できます。",
