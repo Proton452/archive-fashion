@@ -17,15 +17,18 @@
     document.querySelector('.collab-strip'), document.querySelector('footer.footer')].filter(Boolean);
   const top = el => el.getBoundingClientRect().top;
   const slide = (el, dy) => { if (Math.abs(dy) > 0.5) el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], OPT); };
-  // Every answer unrolls the same way (user 2026-12-31). A button inside one looked cut in two while the moving edge
-  // went over it: it stays invisible until the edge is halfway across it, then fades in and is done exactly when the
-  // rest is (fading in after the end felt late; the whole answer sliding down looked different from the others)
-  const BTNS = '.faq-item__btn, .faq__help-btns > *';
-  const bez = (a, b, u) => 3 * a * u * (1 - u) * (1 - u) + 3 * b * u * u * (1 - u) + u * u * u;
-  const timeAt = part => {   // when the edge has covered this part of the answer (0 to 1), in ms, with the easing above
-    let lo = 0, hi = 1;
-    for (let k = 0; k < 20; k++) { const mid = (lo + hi) / 2; if (bez(0, 1, mid) < part) lo = mid; else hi = mid; }
-    return bez(0.4, 0.2, lo) * OPT.duration;
+  // Every answer unrolls the same way (user 2026-12-31). In the answers with buttons, the straight moving edge looked
+  // like it cut the button in two: there the edge is soft, a white fade (.faq__soft, css) rides just above it, so the
+  // button shows up with the text, little by little. It melts away over the second half, then is removed
+  const BTNS = '.faq-item__btn, .faq__help-btns';
+  const softEdge = (a, h) => {
+    const soft = document.createElement('div');
+    soft.className = 'faq__soft';
+    soft.setAttribute('aria-hidden', 'true');
+    a.append(soft);
+    soft.animate([{ opacity: 1 }, { opacity: 1, offset: 0.5 }, { opacity: 0 }], { duration: OPT.duration, fill: 'forwards' });
+    const go = soft.animate([{ transform: `translateY(${-h}px)` }, { transform: 'none' }], OPT);
+    go.onfinish = go.oncancel = () => soft.remove();
   };
   let before = null;
   faq.addEventListener('click', e => {
@@ -34,7 +37,7 @@
     const at = new Map([...outside, ...items].map(el => [el, top(el)]));
     const clip = list.getAnimations().length ? frame.getBoundingClientRect().bottom : list.getBoundingClientRect().bottom;
     before = { at, bottom: clip, list: top(list), open: new Set(items.filter(i => i.classList.contains('is-open'))) };
-    [list, frame, ...items, ...outside, ...items.map(i => i.querySelector('.faq-item__a')), ...list.querySelectorAll(BTNS)].forEach(el => el.getAnimations().forEach(a => a.cancel()));
+    [list, frame, ...items, ...outside, ...items.map(i => i.querySelector('.faq-item__a')), ...list.querySelectorAll('.faq__soft')].forEach(el => el.getAnimations().forEach(a => a.cancel()));
   }, true);
   faq.addEventListener('click', e => {
     if (!e.target.closest('.faq-item__q') || !before) return;
@@ -50,10 +53,11 @@
       { transform: 'none', clipPath: 'inset(0 0 0px 0 round 12px)' }], OPT);
     items.forEach(i => {
       if (!i.classList.contains('is-open') || b.open.has(i)) return;
-      const a = i.querySelector('.faq-item__a'), box = a.getBoundingClientRect();
-      const btns = [...a.querySelectorAll(BTNS)].map(el => { const r = el.getBoundingClientRect(); return [el, timeAt((r.top + r.height / 2 - box.top) / box.height)]; });
-      a.animate([{ clipPath: 'inset(0 0 100% 0)', opacity: 0 }, { clipPath: 'inset(0 0 0 0)', opacity: 1 }], OPT);
-      btns.forEach(([el, at]) => el.animate([{ opacity: 0 }, { opacity: 1 }], { delay: at, duration: Math.max(OPT.duration - at, 1), easing: 'ease-in-out', fill: 'backwards' }));
+      const a = i.querySelector('.faq-item__a'), h = a.offsetHeight;
+      if (a.querySelector(BTNS)) {   // cut 30px lower, behind the next question (white): cut right at the edge, a thin red line showed; not cut at all, it showed between two questions
+        a.animate([{ clipPath: 'inset(0 0 calc(100% - 30px) 0)', opacity: 0 }, { clipPath: 'inset(0 0 -30px 0)', opacity: 1 }], OPT);
+        softEdge(a, h);
+      } else a.animate([{ clipPath: 'inset(0 0 100% 0)', opacity: 0 }, { clipPath: 'inset(0 0 0 0)', opacity: 1 }], OPT);
     });
   });
 })();

@@ -7844,3 +7844,5 @@ html.vt-on .card-style img { transition: none; }
 #faq .faq-item__btn { height: 40px; min-height: 0; padding: 0 20px; display: inline-flex; align-items: center; font-size: 14px; }   /* inside an answer: smaller than the page's sign-up buttons (46 px; user 2026-12-31) */
 .mail-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }   /* contact@: can be copied (the page's text can't) (user 2026-12-31) */
 @media (prefers-reduced-motion: no-preference) { .home-faq .faq-item__icon, #faq .faq-item__icon { transition-duration: 0.2s; } }   /* same pace as the answers (js/faq-page.js, js/home-end.js; user 2026-12-31) */
+#faq .faq-item__a { position: relative; }
+#faq .faq__soft { position: absolute; left: 0; right: 0; bottom: -6px; height: 78px; pointer-events: none; background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 85%); }   /* soft edge while an answer with buttons opens (js/faq-page.js); 6px past the edge, or a thin line of the button shows under it */
