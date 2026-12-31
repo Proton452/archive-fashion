@@ -10,7 +10,7 @@ window.I18N_DICT = {
  "Your order in 3 steps": "3단계로 주문하기",
  "Trustpilot · 750+ reviews": "Trustpilot · 리뷰 750개 이상",
  "Your first order in 7 simple steps": "간단한 7단계로 첫 주문하기",
- "Sign up for free with this button to unlock 500€ in shipping coupons. The bonus only works with this button.": "이 버튼으로 무료 가입하면 <strong>500€ 배송 쿠폰</strong>을 받을 수 있어요. 보너스는 이 버튼으로 가입할 때만 적용돼요.",
+ "Sign up for free through Lovio: you get 500€ in shipping coupons. If you sign up directly on Lovegobuy, you don't get the bonus.": "Lovio를 통해 무료로 가입하면 <strong>500€ 배송 쿠폰</strong>을 받아요. Lovegobuy에서 직접 가입하면 보너스를 받을 수 없어요.",
  "Search for a brand or browse the categories.": "브랜드를 검색하거나 카테고리를 둘러보세요.",
  "Click the item, then choose your size, colour and quantity.": "상품을 클릭한 뒤 사이즈, 색상, 수량을 고르세요.",
  "For now, you only pay for the item. It goes to the Lovegobuy warehouse. For a customised football jersey (name, number), allow 1 to 2 weeks instead.": "지금은 상품 가격만 결제해요. 상품은 Lovegobuy 창고로 가요. 이름이나 번호를 넣은 축구 유니폼은 총 1~2주가 걸려요.",

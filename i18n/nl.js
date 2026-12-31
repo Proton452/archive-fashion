@@ -10,7 +10,7 @@ window.I18N_DICT = {
  "Your order in 3 steps": "Je bestelling in 3 stappen",
  "Trustpilot · 750+ reviews": "Trustpilot · 750+ reviews",
  "Your first order in 7 simple steps": "Je eerste bestelling in 7 eenvoudige stappen",
- "Sign up for free with this button to unlock 500€ in shipping coupons. The bonus only works with this button.": "Meld je gratis aan via deze knop om <strong>500 € aan verzendcoupons</strong> te ontgrendelen. De bonus werkt alleen via deze knop.",
+ "Sign up for free through Lovio: you get 500€ in shipping coupons. If you sign up directly on Lovegobuy, you don't get the bonus.": "Meld je gratis aan via Lovio: je krijgt <strong>€ 500 aan verzendcoupons</strong>. Als je je rechtstreeks bij Lovegobuy aanmeldt, krijg je de bonus niet.",
  "Search for a brand or browse the categories.": "Zoek een merk of blader door de categorieën.",
  "Click the item, then choose your size, colour and quantity.": "Klik op het artikel en kies je maat, kleur en aantal.",
  "For now, you only pay for the item. It goes to the Lovegobuy warehouse. For a customised football jersey (name, number), allow 1 to 2 weeks instead.": "Voorlopig betaal je alleen het artikel. Het gaat naar het Lovegobuy-magazijn. Voor een bedrukt voetbalshirt (naam, nummer) duurt het eerder 1 tot 2 weken.",

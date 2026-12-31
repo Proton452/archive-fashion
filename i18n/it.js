@@ -10,7 +10,7 @@ window.I18N_DICT = {
  "Your order in 3 steps": "Il tuo ordine in 3 passi",
  "Trustpilot · 750+ reviews": "Trustpilot · +750 recensioni",
  "Your first order in 7 simple steps": "Il tuo primo ordine in 7 semplici passaggi",
- "Sign up for free with this button to unlock 500€ in shipping coupons. The bonus only works with this button.": "Iscriviti gratis con questo pulsante per sbloccare <strong>500 € di coupon spedizione</strong>. Il bonus funziona solo con questo pulsante.",
+ "Sign up for free through Lovio: you get 500€ in shipping coupons. If you sign up directly on Lovegobuy, you don't get the bonus.": "Iscriviti gratis tramite Lovio: ricevi <strong>500 € in coupon di spedizione</strong>. Se ti iscrivi direttamente su Lovegobuy, non hai il bonus.",
  "Search for a brand or browse the categories.": "Cerca un marchio o sfoglia le categorie.",
  "Click the item, then choose your size, colour and quantity.": "Clicca sull'articolo, poi scegli taglia, colore e quantità.",
  "For now, you only pay for the item. It goes to the Lovegobuy warehouse. For a customised football jersey (name, number), allow 1 to 2 weeks instead.": "Per ora paghi solo l'articolo. Va al magazzino Lovegobuy. Per una maglia da calcio personalizzata (nome, numero), calcola piuttosto 1-2 settimane.",
