@@ -77,18 +77,16 @@
    "_original": "Given by the user in French (2026-12-30): Colis reçu en parfait état et livraison rapide. Je vais recommander, je conseille."
   },
   {
-   "name": "Rafael F.",
-   "country": "Portugal",
-   "rating": 5,
-   "text": "\"Fast delivery and flawless quality, everything is perfect. There is so much choice and variety of clothes, it's crazy.\"",
+   "name": "Sofia C.",
+   "country": "Spain",
+   "rating": 4,
+   "text": "\"Used the coupons from sign up on the shipping, saved quite a bit. Barcelona kit is great, took a bit longer than expected but the quality made it worth the wait.\"",
    "type": "photo",
    "media": {
-    "src": "assets/reviews/photo-9.webp",
+    "src": "assets/reviews/photo-3b.webp",
     "alt": ""
    },
-   "photo_file": "avis 4m.jpg",
-   "strip": true,
-   "_original": "Given by the user in French (2026-12-30): Livraison rapide et qualité impeccable, tout est parfait. Il y a tellement de choix et de variété de vêtements que c'est fou."
+   "strip": true
   },
   {
    "name": "Olivia E.",
@@ -145,16 +143,18 @@
    "strip": true
   },
   {
-   "name": "Sofia C.",
-   "country": "Spain",
-   "rating": 4,
-   "text": "\"Used the coupons from sign up on the shipping, saved quite a bit. Barcelona kit is great, took a bit longer than expected but the quality made it worth the wait.\"",
+   "name": "Rafael F.",
+   "country": "Portugal",
+   "rating": 5,
+   "text": "\"Fast delivery and flawless quality, everything is perfect. There is so much choice and variety of clothes, it's crazy.\"",
    "type": "photo",
    "media": {
-    "src": "assets/reviews/photo-3b.webp",
+    "src": "assets/reviews/photo-9.webp",
     "alt": ""
    },
-   "strip": true
+   "photo_file": "avis 4m.jpg",
+   "strip": true,
+   "_original": "Given by the user in French (2026-12-30): Livraison rapide et qualité impeccable, tout est parfait. Il y a tellement de choix et de variété de vêtements que c'est fou."
   },
   {
    "name": "Leon P.",

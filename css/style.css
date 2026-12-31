@@ -7761,13 +7761,13 @@ html.vt-on .card-style img { transition: none; }
 .rstrip__row::after { left: auto; right: 0; background: linear-gradient(to left, #fff, rgba(255, 255, 255, 0)); }
 @media (prefers-reduced-motion: reduce) { .rstrip__row::before, .rstrip__row::after { display: none; } }
 
-/* Reviews page, shorter (user 2026-12-30): computers show 12 photo cards (3 or 4 full rows; 8 when 2 per row) and 8 text reviews
+/* Reviews page, shorter (user 2026-12-30): computers show 8 photo cards (9 when 3 per row; it was 12 until 2026-12-31) and 8 text reviews
    (9 when 3 per row), phones all the photos (they slide) and 4 texts; « See more reviews » shows the rest (js/reviews.js).
    Photos and texts now have the same number of columns at every width (photos went to 2 from 1200 px) */
 @media (min-width: 860.02px) { .reviews__wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 860.02px) and (max-width: 1100px) { .reviews__wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 768.02px) { .reviews__wall.is-short .review-card:nth-child(n+13) { display: none; } }
-@media (min-width: 768.02px) and (max-width: 860px) { .reviews__wall.is-short .review-card:nth-child(n+9) { display: none; } }
+@media (min-width: 768.02px) { .reviews__wall.is-short .review-card:nth-child(n+10) { display: none; } }
+@media (min-width: 768.02px) and (max-width: 860px), (min-width: 1100.02px) { .reviews__wall.is-short .review-card:nth-child(n+9) { display: none; } }
 .reviews__texts.is-short .review-card:nth-child(n+10) { display: none; }
 @media (max-width: 860px), (min-width: 1100.02px) { .reviews__texts.is-short .review-card:nth-child(n+9) { display: none; } }
 @media (max-width: 560px) { .reviews__texts.is-short .review-card:nth-child(n+5) { display: none; } }
@@ -7804,10 +7804,10 @@ html.vt-on .card-style img { transition: none; }
 .reviews__texts.is-short, .reviews__wall.is-short { position: relative; }
 .reviews__texts.is-short:not(:empty)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: var(--peek-h); z-index: 1; pointer-events: none; background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff calc(100% - 34px)); }
 @media (min-width: 1100.02px) {
-  .reviews__wall.is-short .review-card:nth-child(n+13):nth-child(-n+16), .reviews__texts.is-short .review-card:nth-child(n+9):nth-child(-n+12) { display: flex; height: var(--peek-h); min-height: 0; overflow: hidden; pointer-events: none; }
+  .reviews__wall.is-short .review-card:nth-child(n+9):nth-child(-n+12), .reviews__texts.is-short .review-card:nth-child(n+9):nth-child(-n+12) { display: flex; height: var(--peek-h); min-height: 0; overflow: hidden; pointer-events: none; }
 }
 @media (min-width: 860.02px) and (max-width: 1100px) {
-  .reviews__wall.is-short .review-card:nth-child(n+13):nth-child(-n+15), .reviews__texts.is-short .review-card:nth-child(n+10):nth-child(-n+12) { display: flex; height: var(--peek-h); min-height: 0; overflow: hidden; pointer-events: none; }
+  .reviews__wall.is-short .review-card:nth-child(n+10):nth-child(-n+12), .reviews__texts.is-short .review-card:nth-child(n+10):nth-child(-n+12) { display: flex; height: var(--peek-h); min-height: 0; overflow: hidden; pointer-events: none; }
 }
 @media (min-width: 768.02px) and (max-width: 860px) { .reviews__wall.is-short .review-card:nth-child(n+9):nth-child(-n+10) { display: flex; height: var(--peek-h); min-height: 0; overflow: hidden; pointer-events: none; } }
 @media (min-width: 560.02px) and (max-width: 860px) { .reviews__texts.is-short .review-card:nth-child(n+9):nth-child(-n+10) { display: flex; height: var(--peek-h); min-height: 0; overflow: hidden; pointer-events: none; } }
@@ -7822,3 +7822,6 @@ html.vt-on .card-style img { transition: none; }
 .reviews__more:not([hidden]) + .reviews__cta .reviews__how--main { background: #fff; box-shadow: inset 0 0 0 1px rgba(29, 29, 29, 0.22); color: var(--text); }
 .reviews__wall.is-short:not(:empty)::after, .reviews__texts.is-short:not(:empty)::after { z-index: 5; }   /* over the photos (they have their own z-index) */
 .reviews__more { z-index: 6; }
+/* « Ready to join them? » + red button in the grey box of Men / Women (.home-cta), as wide as the cards (Grok mock-up, user 2026-12-31) */
+.reviews-page .reviews__cta--mid { padding: 28px 24px 30px; border: 1px solid #EBEBEB; border-radius: 16px; background: #F7F7F7; }
+@media (max-width: 768px) { .reviews-page .reviews__cta--mid { padding: 22px 20px 24px; } }
