@@ -361,6 +361,7 @@ window.I18N_DICT = {
  "On the Lovegobuy homepage, tap the camera icon to search by image": "Lovegobuy 첫 화면에서 카메라 아이콘을 누르면 이미지로 검색할 수 있어요",
  "Upload a photo of what you're looking for": "찾는 상품의 사진을 올리세요",
  "The closest items show up first": "가장 비슷한 상품이 먼저 나와요",
+ "You pay it separately, once the item has reached the warehouse and you have checked the real photos": "배송비는 따로 결제해요. 상품이 창고에 도착하고 실제 사진을 확인한 다음이에요",
  "Around 10€/kg, charged by weight": "약 10€/kg, 무게로 계산해요",
  "For example, a jersey weighs around 200 to 250g": "예를 들어 유니폼 한 벌은 약 200~250g이에요",
  "Group several items to reach at least 1kg, otherwise shipping works out expensive": "여러 상품을 모아 1kg 이상으로 맞추세요. 그렇지 않으면 배송비가 비싸져요",

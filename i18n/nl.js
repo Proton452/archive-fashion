@@ -362,6 +362,7 @@ window.I18N_DICT = {
  "On the Lovegobuy homepage, tap the camera icon to search by image": "Tik op de homepage van Lovegobuy op het camera-icoon om met een foto te zoeken",
  "Upload a photo of what you're looking for": "Upload een foto van wat je zoekt",
  "The closest items show up first": "De best passende artikelen staan bovenaan",
+ "You pay it separately, once the item has reached the warehouse and you have checked the real photos": "Je betaalt de verzending apart, zodra het artikel in het magazijn is en je de echte foto's hebt bekeken",
  "Around 10€/kg, charged by weight": "Ongeveer €10/kg, berekend op gewicht",
  "For example, a jersey weighs around 200 to 250g": "Een voetbalshirt weegt bijvoorbeeld ongeveer 200 tot 250 g",
  "Group several items to reach at least 1kg, otherwise shipping works out expensive": "Combineer meerdere artikelen om op minstens 1 kg te komen, anders valt de verzending duur uit",

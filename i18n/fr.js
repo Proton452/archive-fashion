@@ -364,6 +364,7 @@ window.I18N_DICT = {
  "On the Lovegobuy homepage, tap the camera icon to search by image": "Sur l'accueil de Lovegobuy, touche l'icône appareil photo pour chercher par image",
  "Upload a photo of what you're looking for": "Envoie une photo de ce que tu cherches",
  "The closest items show up first": "Les articles les plus proches s'affichent en premier",
+ "You pay it separately, once the item has reached the warehouse and you have checked the real photos": "Tu la paies à part, une fois l'article arrivé à l'entrepôt et les vraies photos vérifiées",
  "Around 10€/kg, charged by weight": "Environ 10 €/kg, facturé au poids",
  "For example, a jersey weighs around 200 to 250g": "Par exemple, un maillot pèse environ 200 à 250 g",
  "Group several items to reach at least 1kg, otherwise shipping works out expensive": "Regroupe plusieurs articles pour atteindre au moins 1 kg, sinon la livraison revient cher",
