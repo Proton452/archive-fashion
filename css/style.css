@@ -7842,3 +7842,4 @@ html.vt-on .card-style img { transition: none; }
 @media (max-width: 374px) { #faq .size-table td:not(:first-child) { font-size: 9px; letter-spacing: -0.03em; } #faq .size-table th { letter-spacing: 0; } }   /* very small phones: sizes were touching */
 #faq .faq-item__a p { font-size: 14.5px; line-height: 1.55; color: rgba(29, 29, 29, 0.82); }   /* « What is Lovio / Lovegobuy? » stay in sentences: same text as the points */
 #faq .faq-item__btn { height: 40px; min-height: 0; padding: 0 20px; display: inline-flex; align-items: center; font-size: 14px; }   /* inside an answer: smaller than the page's sign-up buttons (46 px; user 2026-12-31) */
+.mail-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: default !important; }   /* contact@: can be copied (the page's text can't) (user 2026-12-31) */
