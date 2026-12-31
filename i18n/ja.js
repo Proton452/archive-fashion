@@ -490,7 +490,6 @@ window.I18N_DICT = {
  "Tap to copy the link": "タップしてリンクをコピー",
  "Confirmation email: after a collab request, we send one email to the address you gave, to confirm we received it.": "<strong>確認メール：</strong>コラボの申し込み後、受け付けたことをお知らせするメールを、入力されたアドレスに1通だけ送ります。",
  "Zoho Mail: our emails (replies and confirmation of collab requests)": "<strong>Zoho Mail</strong>：Lovioのメール（返信とコラボ申し込みの確認）",
- "By email: contact@loviofind.com": "メール：<a class=\"mail-link\" href=\"mailto:contact@loviofind.com\">contact@loviofind.com</a>",
  "For an order in progress, contact Lovegobuy support instead: we don't have access to your order": "進行中の注文については、Lovegobuyのサポートにお問い合わせください。Lovioでは注文内容を確認できません",
  "Emails you send us: if you write to contact@loviofind.com, we keep your address and your message so we can reply to you.": "<strong>お送りいただいたメール：</strong><a class=\"mail-link\" href=\"mailto:contact@loviofind.com\">contact@loviofind.com</a> にメールを送ると、返信のためにメールアドレスとメッセージを保存します。",
  "Emails you send us: up to 12 months after our last exchange, then deleted.": "<strong>お送りいただいたメール：</strong>最後のやり取りから最大12か月保存し、その後削除します。",

@@ -490,7 +490,6 @@ window.I18N_DICT = {
  "Tap to copy the link": "눌러서 링크 복사",
  "Confirmation email: after a collab request, we send one email to the address you gave, to confirm we received it.": "<strong>확인 메일:</strong> 콜라보 신청 후, 접수되었음을 알리는 메일을 입력한 주소로 한 번만 보내요.",
  "Zoho Mail: our emails (replies and confirmation of collab requests)": "<strong>Zoho Mail</strong>: Lovio 이메일(답장 및 콜라보 신청 확인)",
- "By email: contact@loviofind.com": "이메일: <a class=\"mail-link\" href=\"mailto:contact@loviofind.com\">contact@loviofind.com</a>",
  "For an order in progress, contact Lovegobuy support instead: we don't have access to your order": "진행 중인 주문은 Lovegobuy 고객 지원에 문의하세요. 저희는 주문 내역을 볼 수 없어요",
  "Emails you send us: if you write to contact@loviofind.com, we keep your address and your message so we can reply to you.": "<strong>보내 주신 이메일:</strong> <a class=\"mail-link\" href=\"mailto:contact@loviofind.com\">contact@loviofind.com</a> 주소로 메일을 보내면 답장을 위해 이메일 주소와 메시지를 보관해요.",
  "Emails you send us: up to 12 months after our last exchange, then deleted.": "<strong>보내 주신 이메일:</strong> 마지막 연락 후 최대 12개월 보관 후 삭제돼요.",

@@ -497,7 +497,6 @@ window.I18N_DICT = {
  "Tap to copy the link": "Touche pour copier le lien",
  "Confirmation email: after a collab request, we send one email to the address you gave, to confirm we received it.": "<strong>E-mail de confirmation :</strong> après une demande de collab, on envoie un seul e-mail à l'adresse que tu as donnée, pour confirmer qu'on l'a bien reçue.",
  "Zoho Mail: our emails (replies and confirmation of collab requests)": "<strong>Zoho Mail</strong> : nos e-mails (réponses et confirmation des demandes de collab)",
- "By email: contact@loviofind.com": "Par e-mail : <a class=\"mail-link\" href=\"mailto:contact@loviofind.com\">contact@loviofind.com</a>",
  "For an order in progress, contact Lovegobuy support instead: we don't have access to your order": "Pour une commande en cours, contacte plutôt le support Lovegobuy : nous n'avons pas accès à ta commande",
  "Emails you send us: if you write to contact@loviofind.com, we keep your address and your message so we can reply to you.": "<strong>E-mails que tu nous envoies :</strong> si tu écris à <a class=\"mail-link\" href=\"mailto:contact@loviofind.com\">contact@loviofind.com</a>, on garde ton adresse et ton message pour pouvoir te répondre.",
  "Emails you send us: up to 12 months after our last exchange, then deleted.": "<strong>E-mails que tu nous envoies :</strong> jusqu'à 12 mois après notre dernier échange, puis supprimés.",
