@@ -371,7 +371,7 @@ window.I18N_DICT = {
  "If your parcel is seized and you took the shipping insurance, you are reimbursed": "소포가 압류되어도 배송 보험에 가입했다면 환불받아요",
  "For any issue, contact Lovegobuy support on their website": "문제가 있으면 Lovegobuy 사이트에서 고객 지원에 문의하세요",
  "Lovegobuy's support team handles disputes with sellers": "Lovegobuy 고객 지원팀이 판매자와의 분쟁을 처리해요",
- "Item wrong or damaged: they can request a refund or a replacement": "잘못되거나 손상된 상품: 환불이나 교환을 요청해 줘요",
+ "Check the real photos at the warehouse: if the item is wrong or damaged, you can send it back and get a refund": "창고에서 찍은 실제 사진을 확인하세요. 상품이 잘못되었거나 손상되었다면 반송하고 환불받을 수 있어요",
  "Ask the Lovio assistant at any time, with the chat button at the bottom of the page": "페이지 아래 채팅 버튼으로 언제든지 Lovio 어시스턴트에게 물어보세요",
  "Join our Discord: hundreds of members share their experience": "Discord에 참여하세요. 수백 명의 회원이 경험을 나눠요",
  "Our team helps you at every step": "저희 팀이 모든 단계를 도와드려요",

@@ -372,7 +372,7 @@ window.I18N_DICT = {
  "If your parcel is seized and you took the shipping insurance, you are reimbursed": "Wordt je pakket in beslag genomen en had je de verzendverzekering, dan krijg je je geld terug",
  "For any issue, contact Lovegobuy support on their website": "Neem bij problemen contact op met de support van Lovegobuy op hun website",
  "Lovegobuy's support team handles disputes with sellers": "De klantenservice van Lovegobuy regelt geschillen met verkopers",
- "Item wrong or damaged: they can request a refund or a replacement": "Verkeerd of beschadigd artikel: zij kunnen een terugbetaling of vervanging vragen",
+ "Check the real photos at the warehouse: if the item is wrong or damaged, you can send it back and get a refund": "Bekijk de echte foto's in het magazijn: is het artikel verkeerd of beschadigd, dan kun je het terugsturen en je geld terugkrijgen",
  "Ask the Lovio assistant at any time, with the chat button at the bottom of the page": "Vraag het de Lovio-assistent wanneer je wilt, via de chatknop onderaan de pagina",
  "Join our Discord: hundreds of members share their experience": "Kom op onze Discord: honderden leden delen hun ervaringen",
  "Our team helps you at every step": "Ons team helpt je bij elke stap",

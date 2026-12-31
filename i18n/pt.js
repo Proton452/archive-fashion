@@ -392,7 +392,7 @@ window.I18N_DICT = {
  "If your parcel is seized and you took the shipping insurance, you are reimbursed": "Se a tua encomenda for apreendida e tiveres o seguro de envio, és reembolsado",
  "For any issue, contact Lovegobuy support on their website": "Para qualquer problema, contacta o apoio da Lovegobuy no site deles",
  "Lovegobuy's support team handles disputes with sellers": "O apoio ao cliente da Lovegobuy trata dos litígios com os vendedores",
- "Item wrong or damaged: they can request a refund or a replacement": "Artigo errado ou danificado: podem pedir um reembolso ou uma substituição",
+ "Check the real photos at the warehouse: if the item is wrong or damaged, you can send it back and get a refund": "Verifica as fotos reais no armazém: se o artigo estiver errado ou danificado, podes devolver e ser reembolsado",
  "Ask the Lovio assistant at any time, with the chat button at the bottom of the page": "Pergunta ao assistente Lovio a qualquer momento, com o botão do chat no fundo da página",
  "Join our Discord: hundreds of members share their experience": "Junta-te ao nosso Discord: centenas de membros partilham a sua experiência",
  "Our team helps you at every step": "A nossa equipa ajuda-te em cada passo",
