@@ -351,6 +351,7 @@ window.I18N_DICT = {
  "\"Used the coupons from sign up on the shipping, saved quite a bit. Barcelona kit is great, took a bit longer than expected but the quality made it worth the wait.\"": "「登録でもらったクーポンを送料に使って、かなり節約できました。バルセロナのユニフォームは最高です。思ったより少し時間がかかりましたが、品質を見れば待つ価値がありました」",
  "\"The QC photos before shipping are a nice touch, gives you confidence before it even arrives. PSG kit is exactly what I wanted. Can't complain for the price honestly.\"": "「発送前の検品写真はうれしいポイントで、届く前から安心できます。PSG のユニフォームはまさに欲しかったものです。この価格なら文句なしです」",
  "\"8 jerseys, everything arrived perfect. The Discord community is actually helpful if you have questions. No issues with customs, smooth from start to finish.\"": "「ユニフォーム8枚、すべて完璧に届きました。質問があるときは Discord コミュニティが本当に役立ちます。税関の問題もなく、最初から最後までスムーズでした」",
+ "Plus 1 free item and −30% on shipping": "さらにアイテム1点無料、送料30%オフ",
  "Ready to join them?": "あなたも始めてみませんか？",
  "See how it works": "使い方を見る",
  "Close": "閉じる",

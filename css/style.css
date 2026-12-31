@@ -7825,3 +7825,4 @@ html.vt-on .card-style img { transition: none; }
 /* « Ready to join them? » + red button in the grey box of Men / Women (.home-cta), as wide as the cards (Grok mock-up, user 2026-12-31) */
 .reviews-page .reviews__cta--mid { padding: 28px 24px 30px; border: 1px solid #EBEBEB; border-radius: 16px; background: #F7F7F7; }
 @media (max-width: 768px) { .reviews-page .reviews__cta--mid { padding: 22px 20px 24px; } }
+.reviews__cta--mid .reviews__cta-sub { margin: -8px 0 4px; font-size: 14.5px; line-height: 1.5; color: rgba(29, 29, 29, 0.65); text-wrap: balance; }   /* same grey line as .home-cta__sub (user 2026-12-31) */

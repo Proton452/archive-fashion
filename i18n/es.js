@@ -352,6 +352,7 @@ window.I18N_DICT = {
  "\"Used the coupons from sign up on the shipping, saved quite a bit. Barcelona kit is great, took a bit longer than expected but the quality made it worth the wait.\"": "«Usé los cupones del registro en el envío y ahorré bastante. La equipación del Barça es genial, tardó un poco más de lo esperado pero la calidad mereció la espera.»",
  "\"The QC photos before shipping are a nice touch, gives you confidence before it even arrives. PSG kit is exactly what I wanted. Can't complain for the price honestly.\"": "«Las fotos QC antes del envío son un detalle, te dan confianza antes de que llegue. La equipación del PSG es justo lo que quería. Por ese precio, no me puedo quejar.»",
  "\"8 jerseys, everything arrived perfect. The Discord community is actually helpful if you have questions. No issues with customs, smooth from start to finish.\"": "«8 camisetas, todo llegó perfecto. La comunidad de Discord ayuda de verdad si tienes dudas. Ningún problema con la aduana, todo fluido de principio a fin.»",
+ "Plus 1 free item and −30% on shipping": "Además, 1 artículo gratis y −30 % en el envío",
  "Ready to join them?": "¿Listo para unirte?",
  "See how it works": "Ver cómo funciona",
  "Close": "Cerrar",

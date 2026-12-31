@@ -351,6 +351,7 @@ window.I18N_DICT = {
  "\"Used the coupons from sign up on the shipping, saved quite a bit. Barcelona kit is great, took a bit longer than expected but the quality made it worth the wait.\"": "“가입 쿠폰을 배송비에 써서 꽤 아꼈어요. 바르셀로나 유니폼 최고예요. 예상보다 조금 오래 걸렸지만 품질을 보니 기다린 보람이 있었어요.”",
  "\"The QC photos before shipping are a nice touch, gives you confidence before it even arrives. PSG kit is exactly what I wanted. Can't complain for the price honestly.\"": "“발송 전 검수 사진이 정말 좋아요. 받기도 전에 안심이 돼요. PSG 유니폼은 딱 원하던 거예요. 솔직히 이 가격이면 불만 없어요.”",
  "\"8 jerseys, everything arrived perfect. The Discord community is actually helpful if you have questions. No issues with customs, smooth from start to finish.\"": "“유니폼 8벌, 모두 완벽하게 도착했어요. 궁금한 게 있을 때 Discord 커뮤니티가 정말 도움이 돼요. 통관 문제도 없고 처음부터 끝까지 순조로웠어요.”",
+ "Plus 1 free item and −30% on shipping": "상품 1개 무료와 배송비 30% 할인까지",
  "Ready to join them?": "함께해 볼까요?",
  "See how it works": "이용 방법 보기",
  "Close": "닫기",
