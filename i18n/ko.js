@@ -370,7 +370,7 @@ window.I18N_DICT = {
  "Lovegobuy uses a triangular commerce system: parcels go through strategic points to limit the customs risk": "Lovegobuy는 삼각 무역 방식을 사용해요. 소포를 전략적인 경유지를 거쳐 보내 통관 위험을 줄여요",
  "If your parcel is seized and you took the shipping insurance, you are reimbursed": "소포가 압류되어도 배송 보험에 가입했다면 환불받아요",
  "For any issue, contact Lovegobuy support on their website": "문제가 있으면 Lovegobuy 사이트에서 고객 지원에 문의하세요",
- "When you receive it: if there's a problem, contact Lovegobuy support with photos. They deal with the seller to request a refund": "받은 후: 문제가 있으면 사진과 함께 Lovegobuy 고객 지원에 문의하세요. 판매자에게 환불을 요청해 줘요",
+ "When you receive it: film yourself opening the parcel. If there's a problem, send the video and photos to Lovegobuy support to request a refund": "받을 때: 소포를 여는 모습을 영상으로 찍으세요. 문제가 있으면 영상과 사진을 Lovegobuy 고객 지원에 보내 환불을 요청하세요",
  "At the warehouse: check the real photos. If the item is wrong or damaged, you can send it back and get a refund": "창고에서: 실제 사진을 확인하세요. 상품이 잘못되었거나 손상되었다면 반송하고 환불받을 수 있어요",
  "Ask the Lovio assistant at any time, with the chat button at the bottom of the page": "페이지 아래 채팅 버튼으로 언제든지 Lovio 어시스턴트에게 물어보세요",
  "Join our Discord: hundreds of members share their experience": "Discord에 참여하세요. 수백 명의 회원이 경험을 나눠요",
