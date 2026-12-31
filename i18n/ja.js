@@ -367,7 +367,7 @@ window.I18N_DICT = {
  "Jersey with a name, number or patch: 1 to 2 weeks more": "名前・番号・ワッペン付きのユニフォーム：さらに1〜2週間",
  "From the warehouse to your home: another 1 to 2 weeks": "倉庫からご自宅まで：さらに1〜2週間",
  "The total depends on the seller and the shipping method": "合計日数は販売者と配送方法によって変わります",
- "Lovegobuy routes parcels through strategic points to limit the risk": "Lovegobuyはリスクを抑えるため、戦略的な拠点を経由して荷物を送ります",
+ "Lovegobuy uses a triangular commerce system: parcels go through strategic points to limit the customs risk": "Lovegobuyは三国間貿易の仕組みを使い、荷物を戦略的な経由地を通して送ることで税関のリスクを抑えています",
  "If your parcel is seized and you took the shipping insurance, you are reimbursed": "荷物が差し押さえられても、配送保険に入っていれば返金されます",
  "For any issue, contact Lovegobuy support on their website": "問題があれば、Lovegobuyのサイトからサポートに連絡してください",
  "Lovegobuy's support team handles disputes with sellers": "Lovegobuyのカスタマーサポートが、販売者とのトラブルに対応します",

@@ -368,7 +368,7 @@ window.I18N_DICT = {
  "Jersey with a name, number or patch: 1 to 2 weeks more": "Voetbalshirt met naam, nummer of badge: 1 tot 2 weken extra",
  "From the warehouse to your home: another 1 to 2 weeks": "Van het magazijn naar jouw huis: nog eens 1 tot 2 weken",
  "The total depends on the seller and the shipping method": "De totale tijd hangt af van de verkoper en de verzendmethode",
- "Lovegobuy routes parcels through strategic points to limit the risk": "Lovegobuy stuurt pakketten via strategische punten om het risico te beperken",
+ "Lovegobuy uses a triangular commerce system: parcels go through strategic points to limit the customs risk": "Lovegobuy gebruikt een systeem van driehoekshandel: pakketten lopen via strategische punten om het douanerisico te beperken",
  "If your parcel is seized and you took the shipping insurance, you are reimbursed": "Wordt je pakket in beslag genomen en had je de verzendverzekering, dan krijg je je geld terug",
  "For any issue, contact Lovegobuy support on their website": "Neem bij problemen contact op met de support van Lovegobuy op hun website",
  "Lovegobuy's support team handles disputes with sellers": "De klantenservice van Lovegobuy regelt geschillen met verkopers",

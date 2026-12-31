@@ -370,7 +370,7 @@ window.I18N_DICT = {
  "Jersey with a name, number or patch: 1 to 2 weeks more": "Maillot avec un nom, un numéro ou un patch : 1 à 2 semaines de plus",
  "From the warehouse to your home: another 1 to 2 weeks": "De l'entrepôt jusqu'à chez toi : encore 1 à 2 semaines",
  "The total depends on the seller and the shipping method": "Le total dépend du vendeur et du mode de livraison",
- "Lovegobuy routes parcels through strategic points to limit the risk": "Lovegobuy fait passer les colis par des points stratégiques pour limiter le risque",
+ "Lovegobuy uses a triangular commerce system: parcels go through strategic points to limit the customs risk": "Lovegobuy utilise un système de commerce triangulaire : les colis passent par des points stratégiques pour limiter le risque en douane",
  "If your parcel is seized and you took the shipping insurance, you are reimbursed": "Si ton colis est saisi et que tu as pris l'assurance livraison, tu es remboursé",
  "For any issue, contact Lovegobuy support on their website": "Pour tout problème, contacte le support Lovegobuy sur leur site",
  "Lovegobuy's support team handles disputes with sellers": "Le service client de Lovegobuy gère les litiges avec les vendeurs",
