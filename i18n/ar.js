@@ -15,7 +15,7 @@ window.I18N_DICT = {
  "Click the item, then choose your size, colour and quantity.": "اضغط على المنتج، ثم اختر المقاس واللون والكمية.",
  "For now, you only pay for the item. It goes to the Lovegobuy warehouse. Customisation (name, number) adds 1 to 2 weeks.": "في الوقت الحالي تدفع ثمن المنتج فقط. يُرسل إلى مستودع Lovegobuy. الطباعة (اسم، رقم) تضيف أسبوعًا إلى أسبوعين.",
  "Lovegobuy takes real photos of it at the warehouse. If you don't like it, you can get a refund before paying for shipping.": "تلتقط Lovegobuy صورًا حقيقية له في المستودع. إذا لم يعجبك، يمكنك استرداد أموالك قبل دفع الشحن.",
- "Always tick \"Rehearsal\" (trial parcel, about 2€): the price usually drops a lot. Then apply your coupons.": "<strong>فعّل دائمًا خيار «Rehearsal»</strong> (طرد تجريبي، حوالي 2 €): ينخفض السعر كثيرًا في العادة. ثم طبّق كوبوناتك.",
+ "We recommend DHL or the Lovegobuy lines. Always tick \"Rehearsal\" (trial parcel, about 2€): Lovegobuy reweighs your parcel and the price drops. Then apply your coupons.": "ننصحك بـ <strong>DHL أو خطوط Lovegobuy</strong>. <strong>فعّل دائمًا خيار «Rehearsal»</strong> (طرد تجريبي، حوالي 2 €): يعيد Lovegobuy وزن طردك وينخفض السعر. ثم طبّق كوبوناتك.",
  "Paste your tracking number to follow your parcel with 17track.": "الصق رقم التتبع لمتابعة طردك عبر <a href=\"https://www.17track.net/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"tl-step__link\">17track</a>.",
  "They've already ordered": "لقد طلبوا بالفعل",
  "Check the photos of your item": "تحقق من صور منتجك",

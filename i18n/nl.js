@@ -15,7 +15,7 @@ window.I18N_DICT = {
  "Click the item, then choose your size, colour and quantity.": "Klik op het artikel en kies je maat, kleur en aantal.",
  "For now, you only pay for the item. It goes to the Lovegobuy warehouse. Customisation (name, number) adds 1 to 2 weeks.": "Voorlopig betaal je alleen het artikel. Het gaat naar het Lovegobuy-magazijn. Bedrukking (naam, nummer) kost 1 tot 2 weken extra.",
  "Lovegobuy takes real photos of it at the warehouse. If you don't like it, you can get a refund before paying for shipping.": "Lovegobuy maakt er in het magazijn echte foto's van. Vind je het niet mooi, dan krijg je je geld terug voordat je de verzending betaalt.",
- "Always tick \"Rehearsal\" (trial parcel, about 2€): the price usually drops a lot. Then apply your coupons.": "<strong>Vink altijd 'Rehearsal' aan</strong> (proefpakket, ongeveer 2 €): de prijs daalt meestal flink. Gebruik daarna je coupons.",
+ "We recommend DHL or the Lovegobuy lines. Always tick \"Rehearsal\" (trial parcel, about 2€): Lovegobuy reweighs your parcel and the price drops. Then apply your coupons.": "We raden <strong>DHL of de Lovegobuy-lijnen</strong> aan. <strong>Vink altijd 'Rehearsal' aan</strong> (proefpakket, ongeveer 2 €): Lovegobuy weegt je pakket opnieuw en de prijs daalt. Gebruik daarna je coupons.",
  "Paste your tracking number to follow your parcel with 17track.": "Plak je trackingnummer om je pakket te volgen met <a href=\"https://www.17track.net/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"tl-step__link\">17track</a>.",
  "They've already ordered": "Zij hebben al besteld",
  "Check the photos of your item": "Controleer de foto's van je artikel",
