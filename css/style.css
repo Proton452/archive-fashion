@@ -7858,7 +7858,7 @@ html.vt-on .card-style img { transition: none; }
    the video (phones: after step 7), reviews last. Phones: video under the title, nothing there until it exists ─── */
 .guide-page .how-to-order { padding-top: 20px; padding-bottom: 0; }
 .guide-page .tl-step:last-child { padding-bottom: 0; }
-.guide-page .tl-step__desc strong { font-weight: 600; color: var(--text); }
+.guide-page .tl-step__desc strong { font-weight: 600; color: #444; }   /* softer than the step titles (user 2027-01-01) */
 .guide-page .order-aside { top: 122px; }
 .guide-page .track-box__form { max-width: 320px; }
 .guide-page .track-box__input { height: 38px; padding-block: 0; box-sizing: border-box; }
