@@ -5672,6 +5672,7 @@ select.collab__input:invalid { color: var(--text-muted); }
 .collab__step-head { display: flex; flex-direction: column; gap: 4px; padding: 0; margin: 0 0 4px; }
 .collab__step-title { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
 .collab__q { display: flex; flex-direction: column; gap: 4px; padding: 22px 0; min-width: 0; }
+.collab__q[hidden] { display: none; }   /* links block: only once a platform is ticked */
 .collab__q ~ .collab__q { border-top: 1px solid rgba(29, 29, 29, 0.08); }   /* ~ not +: the hidden bot field sits between two questions */
 .collab__q .collab__label { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
 .collab__q .collab__label em { font-weight: 400; }
