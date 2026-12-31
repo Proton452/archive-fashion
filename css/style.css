@@ -5666,7 +5666,6 @@ select.collab__input:invalid { color: var(--text-muted); }
    the chips looked "pas pro"): one question per block with a thin line between, big questions + grey
    help line, real checkboxes / radio buttons in a list, buttons + progress at the bottom ─── */
 .collab__sub { text-wrap: balance; }
-.page-hero .collab__sub--time { margin-top: 2px; }   /* second line, close to the first */
 .collab__card { max-width: 620px; padding: clamp(1.5rem, 5vw, 2.5rem); }
 .collab__step { margin: 0; padding: 0; border: 0; min-width: 0; }
 .collab__step[hidden] { display: none; }
