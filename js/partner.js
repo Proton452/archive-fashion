@@ -1,7 +1,7 @@
 (function () {
   var SHEET_ID = '1w2N8A0f_xnmU3O1l-tFTiaC3Kp6GyjVBpjVscvCDk8M';
   var CODES_URL = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:csv&sheet=Codes';
-  var PAGE_NAMES = ['index', 'women', 'reviews', 'faq', 'how-to-order', 'legal', 'collab', 'thanks', 'collab-thanks'];   // 'thanks': /collab/thanks (after a collab request) is a page, not a creator code
+  var PAGE_NAMES = ['index', '1', 'women', 'reviews', 'faq', 'how-to-order', 'legal', 'collab', 'thanks', 'collab-thanks'];   // 'thanks': /collab/thanks (after a collab request) is a page, not a creator code
 
   // Detect potential slug from URL path ("women.html" is a page, not a slug)
   var parts = window.location.pathname.split('/').filter(Boolean);
