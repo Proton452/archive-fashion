@@ -184,12 +184,12 @@
   document.querySelectorAll('.nav__link').forEach(a => {
     const page = () => a.dataset.page || a.getAttribute('href');   // page without the creator code (partner.js keeps it in data-page)
     // Hovering a link loads that page (and its catalog) in the background: the click then opens it at once
-    a.addEventListener('pointerenter', () => {
+    const warm = () => {
       if (a.classList.contains('is-active-page')) return;
       prefetch(a.getAttribute('href'));
       if (DATA[page()]) prefetch(DATA[page()]);
-    });
-    a.addEventListener('click', e => {
+    };
+    const open = e => {
       if (a.classList.contains('is-active-page') || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
       if (onCatalog && (page() === '/' || page() === '/women')) {
         try { sessionStorage.setItem('gender-switch', '1'); } catch (err) {}
@@ -208,7 +208,15 @@
       // waiting 0.3 s for nothing made Men <-> Women feel slow (user 2026-12-28)
       const wait = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : thumb.offsetWidth ? 300 : line ? 230 : 0;
       setTimeout(() => { location.href = a.getAttribute('href'); }, wait);   // with the creator code (/women/<code>), read now
-    });
+    };
+    a.addEventListener('pointerenter', warm);
+    a.addEventListener('click', open);
+    // The logo opens Men too: same slide of the line (user 2027-01-01). Phones: the links are hidden, plain link
+    const logo = page() === '/' && document.querySelector('.nav__brand');
+    if (logo) {
+      logo.addEventListener('pointerenter', () => { if (a.offsetWidth) warm(); });
+      logo.addEventListener('click', e => { if (a.offsetWidth && !e.defaultPrevented) open(e); });
+    }
   });
 
   // Men | Women switch of the category row (computers, css .cat-gender): the white pill slides to
