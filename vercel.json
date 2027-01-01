@@ -4,7 +4,6 @@
     { "src": "/catalog/(men|women)\\.md", "dest": "/api/ai-catalog?list=$1" },
     { "src": "/catalog/football-jerseys\\.md", "dest": "/api/ai-catalog?list=jerseys" },
     { "src": "/", "dest": "/index.html" },
-    { "src": "/1/?", "dest": "/1.html" },
     { "src": "/women", "dest": "/women.html" },
     { "src": "/reviews", "dest": "/reviews.html" },
     { "src": "/faq", "dest": "/faq.html" },
